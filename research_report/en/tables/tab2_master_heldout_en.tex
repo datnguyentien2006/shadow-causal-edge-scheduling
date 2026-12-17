@@ -1,0 +1,41 @@
+% Source: manifest test_master.by_group_cond_controller_mean_slaV3 +
+% RL_5seed_per_group_cond (ci95_halfwidth_t) + holm_pooled_per_cond.
+% Gain sign: delta_vs_b = 100*(RLens - b)/b for b in {DPP-buf, Fixed-C2};
+% negative means RL ensemble slaV3 is lower (better) than the baseline b.
+% Stars (pooled rows only) from pooled Holm paired-t p-values (m=6 family):
+% vs DPP-buf and vs Fixed-C2 respectively; *** p<0.001, ** p<0.01, * p<0.05.
+\begin{table*}[t]
+\centering
+\caption{Held-out master results by split and condition. RL mean $\pm$ CI half-width over seeds. Gain vs baseline $b$: $100\times(\mathrm{RL}-b)/b$ (\%); negative means RL slaV3 is lower (better) than $b$, for $b\in\{$DPP-buf, Fixed-C2$\}$. Stars (pooled rows only) from pooled Holm paired-t $p$-values (m=6 family): *** $p<0.001$, ** $p<0.01$, * $p<0.05$.}
+\label{tab:master_heldout}
+\begin{tabular}{llc@{}c@{}c@{}cccc}
+\toprule
+Split & Cond & RL (5-seed) & Fixed-C2 & DPP-C2 & DPP-buf & tuned\_v3 & FIFO & RL-25 \\
+\midrule
+test\_N6 & A & 29.59$\pm$1.03 & 29.21 & 29.07 & 27.28 & 27.62 & 27.16 & 27.87 \\
+test\_N6 & B & 32.43$\pm$1.08 & 31.01 & 31.60 & 47.47 & 49.08 & 51.29 & 49.10 \\
+\addlinespace[1pt]
+crossnode & A & 81.37$\pm$4.40 & 76.22 & 81.59 & 76.32 & 75.80 & 76.65 & 75.32 \\
+crossnode & B & 57.49$\pm$2.27 & 53.66 & 56.49 & 69.96 & 70.75 & 74.58 & 70.52 \\
+\addlinespace[1pt]
+ghent & A & 25.47$\pm$0.23 & 25.29 & 25.42 & 24.01 & 23.96 & 24.16 & 23.91 \\
+ghent & B & 19.92$\pm$0.60 & 19.05 & 19.31 & 37.56 & 37.72 & 38.48 & 37.74 \\
+\addlinespace[1pt]
+iot & A & 0.18$\pm$0.00 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18 & 0.18 \\
+iot & B & 0.45$\pm$0.00 & 0.45 & 0.45 & 14.79 & 14.79 & 14.79 & 14.79 \\
+\addlinespace[1pt]
+N64 & A & 32.08$\pm$0.29 & 31.61 & 31.87 & 28.05 & 28.67 & 28.04 & 28.61 \\
+N64 & B & 57.24$\pm$1.78 & 56.08 & 56.55 & 141.86 & 146.46 & 155.00 & 143.57 \\
+\addlinespace[1pt]
+N100 & A & 30.87$\pm$0.27 & 29.69 & 29.91 & 27.00 & 27.19 & 26.69 & 27.48 \\
+N100 & B & 64.41$\pm$2.17 & 63.88 & 64.51 & 180.53 & 193.83 & 200.06 & 183.26 \\
+\addlinespace[1pt]
+pooled & A & 36.27$\pm$1.00 & 34.93 & 35.99 & 33.23 & 33.33 & 33.24 & 33.32 \\
+pooled & B & 42.13$\pm$1.12 & 40.71 & 41.58 & 88.14 & 91.86 & 95.78 & 89.38 \\
+\midrule
+\multicolumn{9}{l}{Pooled RL gains: vs DPP-buf / vs Fixed-C2} \\
+pooled gain & A & 9.15\ %$^{***}$ / 3.83\ %$^{**}$ & & & & & & \\
+pooled gain & B & -52.20\ %$^{***}$ / 3.48\ %$^{***}$ & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table*}

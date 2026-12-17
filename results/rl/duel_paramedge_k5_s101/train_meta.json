@@ -1,0 +1,15 @@
+{
+  "run_name": "duel_paramedge_k5_s101",
+  "mode": "param_edge",
+  "macro_k": 5,
+  "profile": "balanced",
+  "seed": 101,
+  "total_steps": 250000,
+  "device": "cpu",
+  "n_envs": 4,
+  "wall_s": 1490.390697002411,
+  "gamma": 0.995,
+  "best_val_reward_subset": -98.84076499255195,
+  "aborted_watchdog": false,
+  "imperfect_prob": 0.75
+}

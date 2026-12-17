@@ -1,0 +1,13 @@
+{
+  "run_name": "meta_ppo_backfill_k10_s303",
+  "mode": "discrete_meta",
+  "macro_k": 10,
+  "profile": "backfill_priority",
+  "seed": 303,
+  "total_steps": 200000,
+  "device": "cpu",
+  "n_envs": 4,
+  "wall_s": 680.13774061203,
+  "best_val_reward_subset": -644.4623297933504,
+  "train_episodes": 136
+}

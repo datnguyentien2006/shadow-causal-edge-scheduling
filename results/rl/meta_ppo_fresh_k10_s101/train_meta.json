@@ -1,0 +1,13 @@
+{
+  "run_name": "meta_ppo_fresh_k10_s101",
+  "mode": "discrete_meta",
+  "macro_k": 10,
+  "profile": "fresh_priority",
+  "seed": 101,
+  "total_steps": 200000,
+  "device": "cpu",
+  "n_envs": 4,
+  "wall_s": 707.4486379623413,
+  "best_val_reward_subset": -799.4736720154649,
+  "train_episodes": 136
+}

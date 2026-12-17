@@ -1,0 +1,4 @@
+C:\MMT_261\data\traces\v35_test_N100_faulty\ep000	param_edge_mlp	0	C:\MMT_261\results\p5a\spotcheck_java\B\spot_v35_test_N100_faulty_B_ep000_mlp101	spot_v35_test_N100_faulty_B_ep000_mlp101	C:\MMT_261\models\param_edge_balanced_s101.json					
+C:\MMT_261\data\traces\v35_test_N100_faulty\ep000	dpp_c2	0	C:\MMT_261\results\p5a\spotcheck_java\B\spot_v35_test_N100_faulty_B_ep000_dpp_c2	spot_v35_test_N100_faulty_B_ep000_dpp_c2					0.0	0.75
+C:\MMT_261\data\traces\v35_test_N100_faulty\ep000	param_edge	0	C:\MMT_261\results\p5a\spotcheck_java\B\spot_v35_test_N100_faulty_B_ep000_fixed_c2	spot_v35_test_N100_faulty_B_ep000_fixed_c2		0.2	0.0	0.75		
+C:\MMT_261\data\traces\v35_test_N100_faulty\ep000	dpp_buf_fixed	0	C:\MMT_261\results\p5a\spotcheck_java\B\spot_v35_test_N100_faulty_B_ep000_dpp_buf_fixed	spot_v35_test_N100_faulty_B_ep000_dpp_buf_fixed						

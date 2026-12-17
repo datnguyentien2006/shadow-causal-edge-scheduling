@@ -1,0 +1,13 @@
+{
+  "run_name": "meta_ppo_balanced_k10_s101",
+  "mode": "discrete_meta",
+  "macro_k": 10,
+  "profile": "balanced",
+  "seed": 101,
+  "total_steps": 200000,
+  "device": "cpu",
+  "n_envs": 4,
+  "wall_s": 752.8027205467224,
+  "best_val_reward_subset": -664.3561611357245,
+  "train_episodes": 136
+}

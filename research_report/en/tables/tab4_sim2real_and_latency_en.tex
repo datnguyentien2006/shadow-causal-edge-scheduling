@@ -1,0 +1,64 @@
+% Source: manifest sim2real.per_scenario_controller (real vs twin means,
+% pct_diff_vs_twin_recomputed), latency_java.by_N at N=1000, and
+% sim2real.latency_per_controller (means over runs of per-run medians/p99).
+% Linux latency: testbed CSV carries no obs median and no parse p99 (n/a).
+\begin{table}[t]
+\centering
+\caption{Sim-to-real gap per scenario and controller (mean slaV3).}
+\label{tab:sim2real_latency}
+\begin{tabular}{llccc}
+\toprule
+Scenario & Controller & Real & Twin & Diff (\%) \\
+\midrule
+S1 Ideal & param\_edge\_mlp & 0.32 & 0.18 & 74.80 \\
+S1 Ideal & fixed\_c2 & 0.32 & 0.18 & 74.03 \\
+S1 Ideal & dpp\_c2 & 0.32 & 0.18 & 74.08 \\
+S1 Ideal & dpp\_buf\_fixed & 0.32 & 0.18 & 74.56 \\
+S1 Ideal & fifo & 0.32 & 0.18 & 73.87 \\
+\addlinespace[1pt]
+S2 Reconnect & param\_edge\_mlp & 8.18 & 7.93 & 3.13 \\
+S2 Reconnect & fixed\_c2 & 5.72 & 6.06 & -5.61 \\
+S2 Reconnect & dpp\_c2 & 8.96 & 8.99 & -0.31 \\
+S2 Reconnect & dpp\_buf\_fixed & 14.31 & 24.19 & -40.83 \\
+S2 Reconnect & fifo & 58.08 & 25.50 & 127.79 \\
+\addlinespace[1pt]
+S3 Chaos & param\_edge\_mlp & 30.00 & 29.43 & 1.94 \\
+S3 Chaos & fixed\_c2 & 25.46 & 25.34 & 0.46 \\
+S3 Chaos & dpp\_c2 & 28.69 & 28.91 & -0.75 \\
+S3 Chaos & dpp\_buf\_fixed & 29.37 & 37.15 & -20.95 \\
+S3 Chaos & fifo & 72.20 & 37.26 & 93.78 \\
+\addlinespace[1pt]
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\caption{Java decision latency at N=1000 (microseconds), by component.}
+\label{tab:sim2real_latency_b}
+\begin{tabular}{lccc}
+\toprule
+Component & median & p95 & p99 \\
+\midrule
+a obs & 51.2 & 58.9 & 66.5 \\
+b forward & 5.2 & 5.7 & 13.3 \\
+c C2-alloc & 39.8 & 56.7 & 62.0 \\
+d MLP-alloc & 48.7 & 110.9 & 149.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\caption{Linux (WSL2) per-controller latency summary (microseconds, mean over runs).}
+\label{tab:sim2real_latency_c}
+\begin{tabular}{lccccccc}
+\toprule
+Controller & parse med & parse p95 & obs p95 & policy med & policy p99 & alloc med & alloc p99 \\
+\midrule
+PPO & 184.8 & 325.1 & 608.8 & 406.0 & 730.0 & 137.3 & 525.6 \\
+Fixed-C2 & 169.6 & 303.7 & 2.1 & 0.6 & 1.1 & 120.0 & 342.0 \\
+DPP-C2 & 182.3 & 364.3 & 2.2 & 14.9 & 44.5 & 135.1 & 361.4 \\
+DPP-buf & 173.0 & 302.8 & 2.0 & 14.5 & 37.0 & 114.0 & 287.0 \\
+FIFO & 164.2 & 303.5 & 2.1 & 0.4 & 0.7 & 100.3 & 294.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

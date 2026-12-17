@@ -1,0 +1,15 @@
+{
+  "run_name": "param_edge_backfill_s303",
+  "mode": "param_edge",
+  "macro_k": 5,
+  "profile": "backfill_priority",
+  "seed": 303,
+  "total_steps": 250000,
+  "device": "cpu",
+  "n_envs": 4,
+  "wall_s": 1018.3249254226685,
+  "gamma": 0.995,
+  "best_val_reward_subset": -37.69533849428932,
+  "aborted_watchdog": false,
+  "imperfect_prob": 0.8
+}

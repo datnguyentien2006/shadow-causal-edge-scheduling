@@ -1,0 +1,4 @@
+C:\MMT_261\data\traces\v35_test_N6_derated\ep000	param_edge_mlp	0	C:\MMT_261\results\p5a\bitexact2_probe\mlp	probe_mlp	C:\MMT_261\models\param_edge_balanced_s101.json					
+C:\MMT_261\data\traces\v35_test_N6_derated\ep000	dpp_c2	0	C:\MMT_261\results\p5a\bitexact2_probe\dpp_c2	probe_dpp_c2					0.0	0.75
+C:\MMT_261\data\traces\v35_test_N6_derated\ep000	rl_75	0	C:\MMT_261\results\p5a\bitexact2_probe\rl75first	probe_rl75first						
+C:\MMT_261\data\traces\v35_crossnode_N6_derated\ep019	rl_75	0	C:\MMT_261\results\p5a\bitexact2_probe\rl75ep019	probe_rl75ep019						

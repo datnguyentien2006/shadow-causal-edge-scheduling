@@ -1,0 +1,74 @@
+# build outputs
+sim/build/
+build-test/
+out/
+bin/
+
+# vendored upstream artifacts not needed to build/run
+iFogSim2-vendor/output/
+
+# local toolchain (523 MB JDK) — install JDK 21 and set your own path
+tools/
+
+# IDE noise (project files themselves ARE committed)
+.idea/workspace.xml
+.idea/tasks.xml
+*.codestream
+.settings/
+
+# OS noise
+Thumbs.db
+.DS_Store
+
+# local notes
+*.log
+
+# Python bytecode (analysis/crossing.py imports analysis/stats.py)
+__pycache__/
+
+# Phase 2 RL environment + raw downloads + test caches (never commit)
+.venv_rl/
+data/raw/
+.pytest_cache/
+ml/tests/_parity_out/
+results/trace_smoke/
+results/trace_baseline/
+
+# Project-local OpenCode multi-agent workflow (never commit)
+.opencode/
+# ---- Final publication packaging (Phase 5B/6/7) ----
+# Private / internal / pre-existing local files (kept on disk, never pushed)
+KET QUA DAMMT/
+report.pdf
+.project
+.classpath
+
+# Build / env noise
+*.class
+*.pyc
+*.pyo
+.venv/
+venv/
+*.tmp
+*.bak
+
+# Bulk datasets (regenerated from public downloads via preprocessing scripts)
+data/
+
+# Bulk per-episode Java run outputs (transient; summaries aggregated into results/p5a/*.csv)
+results/p5a/java_runs/
+
+# Legacy synthetic scenario runs (superseded; keep compact summaries only)
+results/runs/
+
+# Testbed transient run dirs (logs/receipts summarised in results/p5b/)
+testbed/wsl2/runs/
+
+# Transient per-tick dumps (summaries are the receipts)
+*_tick.csv
+
+
+# IDE project metadata
+.idea/
+*.iml
+

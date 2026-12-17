@@ -1,0 +1,16 @@
+{
+  "run_name": "meta_ppo6_s303",
+  "mode": "discrete_meta",
+  "macro_k": 5,
+  "profile": "balanced",
+  "ablation": null,
+  "seed": 303,
+  "total_steps": 250000,
+  "device": "cpu",
+  "n_envs": 4,
+  "wall_s": 859.9586434364319,
+  "gamma": 0.995,
+  "best_val_reward_subset": -67.26482287825877,
+  "aborted_watchdog": false,
+  "imperfect_prob": 0.8
+}

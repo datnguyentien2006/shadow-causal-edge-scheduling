@@ -1,0 +1,16 @@
+{
+  "run_name": "abl_nooccobs_s303",
+  "mode": "param_edge",
+  "macro_k": 5,
+  "profile": "balanced",
+  "ablation": "nooccobs",
+  "seed": 303,
+  "total_steps": 250000,
+  "device": "cpu",
+  "n_envs": 4,
+  "wall_s": 1224.1980230808258,
+  "gamma": 0.995,
+  "best_val_reward_subset": -53.95280121623827,
+  "aborted_watchdog": false,
+  "imperfect_prob": 0.8
+}

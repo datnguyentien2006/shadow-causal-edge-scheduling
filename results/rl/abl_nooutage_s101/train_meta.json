@@ -1,0 +1,16 @@
+{
+  "run_name": "abl_nooutage_s101",
+  "mode": "param_edge",
+  "macro_k": 5,
+  "profile": "balanced",
+  "ablation": "nooutage",
+  "seed": 101,
+  "total_steps": 250000,
+  "device": "cpu",
+  "n_envs": 4,
+  "wall_s": 574.1511006355286,
+  "gamma": 0.995,
+  "best_val_reward_subset": -53.92927677000044,
+  "aborted_watchdog": false,
+  "imperfect_prob": 0.8
+}

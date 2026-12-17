@@ -1,0 +1,641 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[left=3.0cm,right=2.0cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array,multirow}
+\usepackage{graphicx}
+\usepackage[vietnamese]{babel}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\SetAlgorithmName{Thuật toán}{thuật toán}{Danh sách thuật toán}
+\SetKwInOut{Input}{Đầu vào}
+\SetKwInOut{Output}{Đầu ra}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks,unicode]{hyperref}
+\onehalfspacing
+\graphicspath{{figures/}{../../figures/}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Lập lịch tồn đọng nhân quả bóng}
+\fancyhead[R]{\small Giai đoạn 5A/5B}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{proposition}{Mệnh đề}[chapter]
+\newtheorem{remark}{Nhận xét}[chapter]
+
+\begin{document}
+
+% ---------------- Front matter ----------------
+\begin{titlepage}
+\begin{center}
+\vspace*{2cm}
+{\LARGE\bfseries [University / Institution Name]\par}
+\vspace{0.6cm}
+{\large [Faculty / Department]\par}
+\vspace{2.2cm}
+{\LARGE\bfseries Lập lịch tồn đọng nhân quả bóng:\\[0.3cm] Quy công bộ phân bổ, không khái quát hoá trên tập held-out, và kiểm toán liên-engine cho backfill tại biên\par}
+\vspace{2.2cm}
+{\large [Author(s) \& Student ID(s)]\par}
+\vspace{1.2cm}
+{\large Người hướng dẫn khoa học: [Scientific Advisor]\par}
+\vfill
+{\large Tp. Hồ Chí Minh, 2026}
+\end{center}
+\end{titlepage}
+
+\chapter*{Tuyên bố tính nguyên gốc}
+\addcontentsline{toc}{chapter}{Tuyên bố tính nguyên gốc}
+Bản thảo này là tổng hợp nguyên bản của chiến dịch thực nghiệm Giai đoạn 4/5A/5B được
+ghi lại trong các biên lai đi kèm (tệp CSV/log/manifest, hàm băm và các tập lệnh kiểm
+toán). Mọi khẳng định định lượng đều truy vết tới `paper/verified\_metrics\_manifest.json`
+hoặc tới một tệp biên lai được trích dẫn. Các tập chia held-out vẫn bị khoá cho đến
+đánh giá một lần duy nhất ở Giai đoạn 5A; không có tinh chỉnh hay lựa chọn nào trên
+tập kiểm thử. Các tác giả tuyên bố công trình tự thực hiện, nguồn được trích dẫn, và
+các kết quả tiêu cực được báo cáo không lược bỏ chọn lọc.
+
+\chapter*{Lời cảm ơn}
+\addcontentsline{toc}{chapter}{Lời cảm ơn}
+Các tác giả cảm ơn nhóm phát triển iFogSim2 và các bộ sưu tập vết công khai (Azure
+Functions, Ghent mobile broadband, CityPulse, PlanetLab) đã giúp giao thức nhân quả
+bóng tái lập được. Tính toán được thực hiện trên một máy trạm duy nhất 15,7~GB RAM /
+6~GB VRAM, điều kiện này tự thân đã là một điều kiện thực nghiệm được ghi nhận.
+
+\chapter*{Tóm tắt}
+\addcontentsline{toc}{chapter}{Tóm tắt}
+Khi mất kết nối, các nút biên tích luỹ tồn đọng (backfill) cục bộ; khi nhiều nút kết
+nối lại đồng loạt, bộ lập lịch trung tâm phải phân bổ ngân sách token theo tick cứng
+chỉ từ telemetry cũ và mất mát. Luận án trình bày kiến trúc hai tầng nhân quả bóng:
+bộ phân bổ Candidate-2 (C2) giống hệt cho mọi bộ điều khiển tầng trên, chỉ nhận ba số
+mỗi tick vĩ mô từ tầng trên. Trên tập thẩm định, riêng bộ phân bổ C2 (Fixed-C2) cắt
+SLA điều kiện B 39,0\% so với DPP có xét bộ đệm (48,72 so với 79,84), và bộ điều khiển
+học được thắng Fixed-C2 20,1\% ở điều kiện A. Trên ma trận held-out đóng băng một lần
+(4840 hàng twin, hàm băm không đổi), lợi thế đó không khái quát: ensemble RL thua hầu
+hết baseline ở A (gộp 36,27 so với fifo 33,24) và thua Fixed-C2/DPP-C2 ở B
+(42,13 so với 40,71/41,58), trong khi các bộ điều khiển dựa trên C2 thắng các baseline
+cổ điển ở B từ +18\% đến +68\%. Kiểm toán liên-engine (1950 hàng khớp Java/twin) cho
+sai số tuyệt đối trung bình 0,76\%, hệ số tương quan Pearson $r=0{,}9992$, Spearman
+$\rho=0{,}9979$, nhưng thất bại tiêu chí đồng thuận argmin nghiêm ngặt (99,33\% theo
+hàng; 98,0\% theo ensemble từng tập phim). Một testbed TCP thực trên WSL2
+(45/45 lượt chạy, sai số bảo toàn bằng 0) tái hiện thứ bậc C2-so-với-cổ-điển
+(Spearman 0,917 trên 45 cặp; argmin 7/9). Đột phá có thể triển khai là bộ phân bổ;
+lợi thế của bộ học không sống sót qua các cửa sổ held-out.
+
+\vspace{0.4cm}
+\noindent\textbf{Từ khoá:} tính toán biên; lập lịch backfill; tối ưu Lyapunov; học tăng
+cường; telemetry bóng; thẩm định sim-to-real; quy công.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{Danh mục từ viết tắt và kí hiệu}
+\addcontentsline{toc}{chapter}{Danh mục từ viết tắt và kí hiệu}
+\input{tables/tab5_frozen_models_registry_vi.tex}
+
+\begin{longtable}{@{}l p{11cm}@{}}
+\toprule
+\textbf{Kí hiệu} & \textbf{Ý nghĩa} \\
+\midrule
+\endhead
+$N$ & số nút biên \\
+$t$, $\Delta$ & chỉ số tick/thời gian tick ($\Delta=0{,}1$~s) \\
+$Q^n_i, Q^b_i$ & độ dài hàng đợi mới / hàng đợi backfill tại nút $i$ \\
+$h^n_i, h^b_i$ & thời gian sinh của gói đầu hàng đợi \\
+$B_{\mathrm{cap}}$ & dung lượng bộ đệm theo từng nút (2000 trong cấu hình không hoàn hảo; 0 = vô hạn) \\
+$T_t$, $C$ & ngân sách token theo tick; dung lượng danh nghĩa của trung tâm (1200 đơn vị/s) \\
+$s(t)$ & tỉ phần backfill mong muốn của DPP \\
+$r_b$ & tỉ lệ hạn mức backfill $r_b$ (đầu ra 0 của bộ điều khiển tầng trên) \\
+$\beta_{\mathrm{occ}}, \beta_{\mathrm{age}}$ & trọng số mức chiếm chỗ beta\_occ / trọng số tuổi hàng đợi beta\_age \\
+$w^b_i, w^{\mathrm{new}}_i$ & trọng số phân bổ BACK / NEW \\
+$\mathrm{occ}^b_i, \mathrm{occ}^{\mathrm{tot}}_i$ & mức chiếm chỗ chỉ-backfill / tổng \\
+$\Phi$ & thế Lyapunov (mục tiêu drift-plus-penalty) \\
+$\mathrm{SLA}_{v3}$ & chỉ số SLA năm trụ cột (Chương~\ref{ch:model}) \\
+$\mathrm{PLR}_{\mathrm{off/on}}$ & tỉ lệ mất gói ngoại tuyến/trực tuyến \\
+$K$, $W$ & độ dài tick vĩ mô (5 tick); độ sâu xếp chồng khung (3) \\
+\bottomrule
+\end{longtable}
+
+\chapter{Giới thiệu}
+\label{ch:intro}
+
+\section{Lí do chọn đề tài}
+Các triển khai fog/edge đệm dữ liệu cảm biến tại biên trong lúc mất kết nối.
+Mất kết nối vì thế chuyển trực tiếp thành tồn đọng, và kết nối lại đồng loạt biến
+lập lịch thành bài toán kiểm soát bùng phát: nhiều nút đồng thời trình diện hàng đợi
+tồn đọng lớn, dưới ngân sách token theo tick cứng, trong khi bộ điều khiển chỉ quan
+sát qua telemetry trễ, mất mát và mù khi đường truyền xuống~\cite{gettys2012bufferbloat}.
+Sai sót phân bổ nhỏ tích luỹ: dữ liệu mới đói thời gian, tồn đọng già đi, và ở bộ đệm
+hữu hạn gói tin bị rớt~\cite{kaul2012aoi}.
+
+\section{Mục tiêu \& câu hỏi nghiên cứu}
+Công trình theo đuổi bốn câu hỏi. \textbf{RQ1 (quy công):} khi một bộ lập lịch học
+thắng baseline cổ điển, bao nhiêu là của bộ học và bao nhiêu của bộ phân bổ thực thi
+bên dưới? \textbf{RQ2 (nhân quả):} phân bổ có thể chỉ dựa trên trạng thái quan sát
+được từ trung tâm (nhân quả bóng) với rò rỉ trạng thái trực tiếp bằng không hay không?
+\textbf{RQ3 (khái quát hoá):} bộ điều khiển được chọn trên tập thẩm định có giữ được
+lợi thế trên các cửa sổ held-out đóng băng hay không? \textbf{RQ4 (sim-to-real):}
+mô phỏng dự đoán thứ hạng và độ lớn của testbed TCP thực chính xác tới mức nào?
+
+\section{Đối tượng, phạm vi \& giả thuyết}
+Đối tượng là quyết định cấp phát theo tick $(g^n_i,g^b_i)$ dưới telemetry bóng
+(Chương~\ref{ch:model}). Phạm vi cố ý hẹp: một trung tâm, một nút cổ chai chung,
+không định tuyến, không cơ động. Các giả thuyết, nêu trước kết quả:
+\textbf{H1} phần lớn lợi thế RL ở điều kiện B là do bộ phân bổ;
+\textbf{H2} phân bổ nhân quả bóng tổn thất ít so với phân bổ trạng thái trực tiếp dưới
+cùng bộ phân bổ; \textbf{H3} các kênh quan sát đơn lẻ gần như trung tính khi có trạng
+thái bóng + mức chiếm chỗ nội bộ của bộ phân bổ; \textbf{H4} tương đương liên-engine
+mạnh về tương quan nhưng không hoàn hảo về argmin theo từng tập phim trong các tập
+hỗn loạn.
+
+\section{Tổng quan phương pháp}
+Quy công hai tầng (Chương~\ref{ch:results}): đóng băng bộ phân bổ C2, thay đổi đúng
+một kênh bộ điều khiển tầng trên hoặc kênh quan sát mỗi lần trên tập thẩm định, chọn
+checkpoint, rồi đánh giá một lần trên các tập chia held-out bị khoá qua hai engine độc
+lập (Java iFogSim2 và twin Python) cộng một testbed TCP thực trên WSL2. Mọi con số đều
+truy vết tới một biên lai CSV/log trong `paper/verified\_metrics\_manifest.json`.
+
+\section{Đóng góp}
+(1) Bộ phân bổ C2 nhân quả bóng với đầu vào nhân quả được chứng minh và công việc bị
+chặn (Chương~\ref{ch:arch}). (2) Thiết kế quy công tách ảnh hưởng bộ phân bổ, bộ điều
+khiển và kênh quan sát, cho thấy bộ phân bổ gánh điều kiện B và meta rời rạc sụp đổ ở
+đây. (3) Kết quả held-out đóng băng sáu tập chia cho thấy lợi thế điều kiện A của bộ
+học đảo ngược ngoài phân phối trong khi các baseline C2 khái quát tốt hơn.
+(4) Kiểm toán liên-engine và sim-to-real định lượng chính xác nơi tương đương đúng
+(tương quan, bảo toàn) và nơi nó gãy (argmin, tập hỗn loạn).
+
+\section{Cấu trúc luận án}
+Chương~\ref{ch:theory} tổng quan hàng đợi, điều khiển trễ và học tăng cường cho mạng.
+Chương~\ref{ch:model} hình thức hoá động lực và SLA~v3. Chương~\ref{ch:arch} trình bày
+kiến trúc và thuật toán. Chương~\ref{ch:method} cố định dữ liệu, đóng băng, chẵn lẻ và
+giao thức testbed. Chương~\ref{ch:results} báo cáo quy công, held-out, Pareto, quét
+tham số, khả năng mở rộng và sim-to-real. Chương~\ref{ch:forensics} giải thích đảo
+ngược held-out và hướng dẫn triển khai. Chương~\ref{ch:conclusion} trả lời RQ1--RQ4.
+
+\chapter{Cơ sở lí thuyết \& công trình liên quan}
+\label{ch:theory}
+
+\section{Hàng đợi biên--đám mây và tranh chấp mới/backfill}
+Đệm biên khi mất kết nối tạo hai lớp hàng đợi với hạch toán độ trễ khác nhau: dữ liệu
+mới già đi từ lúc sinh trong khi kết nối; backfill già đi từ lúc sinh trong khi mất
+kết nối và đến trung tâm thành các đợt bùng phát. Tranh chấp mang tính cấu trúc---mỗi
+token xả tồn đọng cũ là một token không dành cho dữ liệu mới đang già theo thời gian
+thực---và là dạng của bệnh lí phình bộ đệm (bufferbloat)~\cite{gettys2012bufferbloat}:
+bộ đệm sâu biến mất mát thành độ trễ, nên bộ đệm vô hạn có thể tệ hơn bộ đệm hữu hạn
+(đo được ở Chương~\ref{sec:results-sweeps}: MLP sla 44,27 tại
+$B_{\mathrm{cap}}=\infty$ so với 32,43 tại 2000).
+
+\section{Telemetry không hoàn hảo, mặt phẳng điều khiển trễ và tính nhân quả}
+Điều khiển mạng với đo lường trễ/mất mát là cổ điển; nét hệ thống ở đây là kênh đo
+tự thân hỏng đúng lúc trạng thái nhà máy trở nên thú vị (đường truyền xuống
+$\Rightarrow$ tồn đọng tăng $\Rightarrow$ báo cáo dừng). Bộ điều khiển đọc trạng thái
+trực tiếp của mô phỏng vì thế đo một bài toán khác bài toán triển khai. Mô hình bóng
+của chúng tôi (Chương~\ref{ch:model})---trễ 300~ms, mất mát 2\%, mù khi đường truyền
+xuống, độ tươi believed-up $\le$1,0~s---là hợp đồng; tính nhân quả theo thiết kế
+(snapshot báo cáo $\to$ mất mát $\to$ trễ $\to$ niềm tin) và theo kiểm thử (đầu dò
+bất biến sống, Chương~\ref{sec:arch-causal}).
+
+\section{Mục tiêu lấy tuổi làm trung tâm}
+Lập lịch tuổi thông tin (AoI)~\cite{kaul2012aoi} tối ưu độ tươi thay vì thông lượng;
+trụ cột độ tươi của SLA~v3 (độ trễ trung bình/P95 cộng tỉ lệ trượt SLO 1~s) là một
+tổng hợp hương vị AoI được chọn để độ tươi, tuổi backfill và mất mát được định giá
+cùng đơn vị thay vì đánh đổi ngầm bởi một vô hướng phần thưởng.
+
+\section{Tối ưu Lyapunov}
+Điều khiển ổn định max-weight~\cite{tassiulas1992,neely2006} và tối ưu
+drift-plus-penalty~\cite{neely2010} cho ra tỉ phần áp lực
+$s = p_{\mathrm{back}}/(p_{\mathrm{back}}+p_{\mathrm{new}})$ phản ứng với áp lực hàng
+đợi mà không cần học. Các baseline DPP/DPP-buf của chúng tôi chính là bộ điều khiển
+này trên trạng thái bóng (có/không số hạng bảo vệ $5\cdot\mathrm{occ}$); sức mạnh
+held-out của chúng là rào mà mọi bộ học phải vượt---và, trên test B, là rào nó không
+vượt (Chương~\ref{sec:results-heldout}).
+
+\section{Học tăng cường cho mạng: cạm bẫy khái quát hoá và quy công}
+PPO~\cite{schulman2017ppo} huấn luyện mọi bộ điều khiển tầng trên liên tục ở đây.
+Các thành công trước---ABR kiểu Pensieve~\cite{mao2017pensieve}, lập lịch kiểu
+Decima~\cite{mao2019decima}---dùng chung một nền tảng thực thi cố định, nên lợi ích
+do bộ phân bổ mang lại vô hình theo thiết kế. Khi nền tảng thực thi tự thân là đóng
+góp (C2 của chúng tôi), thay đổi đồng thời bộ học và bộ phân bổ gây nhiễu quy công
+đúng như nhìn trộm trạng thái trực tiếp và do thám tập chia gây nhiễu nhân quả và
+khái quát hoá. Giao thức ở Chương~\ref{ch:method} (bộ phân bổ đóng băng, obs chỉ
+bóng, hàm băm đóng băng, test một lần) được xây để ba nhiễu này đo được chứ không
+chỉ là tu từ.
+
+\section{Tổng hợp khoảng trống nghiên cứu}
+Theo hiểu biết của chúng tôi, chưa nghiên cứu backfill biên nào (i) định nghĩa hợp
+đồng bộ điều khiển trên telemetry bóng với kiểm thử bất biến máy-kiểm (machine-checked),
+(ii) phân rã lợi ích thành bộ phân bổ / bộ học / kênh quan sát trên cả tập thẩm định
+và tập held-out bị khoá, và (iii) kiểm toán kết quả liên-engine (Java/twin) và
+sim-to-real (testbed WSL2) với cổng đăng kí trước gồm cả thất bại được công bố.
+Bộ ba kiểm toán đó là khoảng trống luận án này lấp đầy.
+
+\chapter{Mô hình hoá hệ thống}
+\label{ch:model}
+
+\section{Kí hiệu và động lực tick}
+Kí hiệu thu thập ở bảng đầu luận án. Mỗi tick $t$ (thời lượng $\Delta=0{,}1$~s), hàng
+đến vào $Q^n_i$ hoặc $Q^b_i$ theo trạng thái đường truyền lúc sinh; cấp phát
+$(g^n_i,g^b_i)$ được lấy cũ nhất mỗi hàng đợi và giao sau độ trễ nối tiếp hoá
+$1/B_{\mathrm{up}}$ cộng truyền lan. Nhập bộ đệm rớt gói khi
+$|Q^n_i|+|Q^b_i| \ge B_{\mathrm{cap}}$; hết hạn TTL (khi bật) loại bỏ đầu hàng đợi hết
+hạn tại đầu tick và không bao giờ tiêu thụ token. Cung cấp trung tâm hoặc hằng số
+($T_t = C\Delta = 120$) hoặc vết token hiệu dụng phát lại mô phỏng các cửa sổ sụt
+nguồn DC (brownout) ($T_t<60$, vd.\ hệ số sink $0{,}3\times120=36$ trong hỗn loạn hợp
+phần).
+
+\section{Mô hình mặt phẳng điều khiển bóng}
+Báo cáo chụp $(|Q^n|,|Q^b|,\mathrm{inflight},h^n,h^b,\bar{g}^n,\bar{g}^b,
+\mathrm{genCum})$ mỗi nút tại tick sinh; báo cáo chỉ được xếp hàng khi đường truyền
+đang lên tại lúc sinh và lượt rút mất mát xác định (splitmix64, 2\%) đạt, và được giao
+sau `telemetryDelayTicks` (3 tick = 300~ms trong cấu hình không hoàn hảo). Được tin là
+đang lên (believed-up) iff báo cáo đang lên cuối cùng được giao $\le$1,0~s tuổi;
+ngược lại bị phát hiện là xuống (down-detected). Điểm thu mù (blind sink) cắt mọi cấp
+phát xuống khả dụng trực tiếp và chỉ đếm số lấy thực---phát biểu bóng cũ có thể lãng
+phí ngân sách trong tick nhưng không thể tạo gói tin.
+
+\section{SLA v3 và bất biến bảo toàn gói tin}
+\label{sec:model-sla}
+SLA~v3 (Phương trình~\ref{eq:sla}) tổng năm trụ cột:
+\begin{equation}
+\begin{aligned}
+\mathrm{SLA}_{v3} =\;& \underbrace{\tfrac{\overline{d}^{n}}{0{,}5} + \tfrac{d^{n}_{95}}{2}
+  + 25\cdot\mathrm{freshMiss}}_{\text{độ tươi}}
+  + \underbrace{\tfrac{\overline{d}^{b}}{30} + \tfrac{d^{b}_{95}}{60}
+  + \tfrac{\overline{\mathrm{drain}}}{30}}_{\text{backfill}} \\
+ & + \underbrace{150\cdot\mathrm{PLR} + 50\,(1-\mathrm{backDeliv})}_{\text{mất mát}}
+\end{aligned}
+\label{eq:sla}
+\end{equation}---độ tươi, backfill, PLR ngoại tuyến, PLR trực tuyến, chưa
+giao---với biến thể khả điều khiển loại bỏ trụ cột mất mát ngoại tuyến ngoại sinh.
+Rớt gói được tách theo trạng thái đường truyền lúc rớt trong cả hai engine, cho bất
+biến $\mathrm{PLR}_{\mathrm{off}}+\mathrm{PLR}_{\mathrm{on}}=\mathrm{PLR}$ và
+$\mathrm{gen}=\mathrm{deliv}+\mathrm{left}+\mathrm{dropped}$ chính xác (không vi phạm
+trong 14.682 hàng twin/pareto/sweep và 2.242 hàng Java bảo toàn).
+
+\section{Phát biểu bài toán hình thức}
+Chọn dãy cấp phát nhân quả tối thiểu SLA~v3 (và phần khả điều khiển) dưới ngân sách
+theo tick, trần theo hàng đợi, động lực bộ đệm/TTL, và thông tin chỉ-bóng, dưới cả
+cấu trúc thông tin lý tưởng (trực tiếp) và không hoàn hảo (bóng). Bài toán bộ điều
+khiển tầng trên là phiên bản giới hạn ở hành động vĩ mô
+$(r_b,\beta_{\mathrm{occ}},\beta_{\mathrm{age}}) \in [0,1]^3$ làm mới mỗi 5 tick, thực
+thi bởi bộ phân bổ C2 cố định.
+
+\chapter{Kiến trúc đề xuất \& thuật toán}
+\label{ch:arch}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_architecture_vi.pdf}
+\caption{Kiến trúc hai tầng nhân quả bóng (giống hệt trong cả hai ngôn ngữ/engine).}
+\label{fig:architecture}
+\end{figure}
+
+\section{Tổng quan}
+Hình~\ref{fig:architecture} cho thấy tách tầng: telemetry bóng nuôi bộ điều khiển
+tầng trên; bộ phân bổ C2 (giống hệt mọi bộ điều khiển) thực thi phân bổ theo tỉ lệ
+BACK/NEW dưới trần; điểm thu mù cưỡng chế khả dụng trực tiếp.
+
+\section{Bộ điều phối C2}
+\begin{algorithm}[t]
+\caption{Điều phối C2 (mỗi tick, ngân sách $T_t$)}
+\label{alg:c2}
+\KwIn{khung nhìn (bóng hoặc trực tiếp), token $T_t$, thời gian $t$, tham số $(r_b,\beta_o,\beta_a)$}
+\KwOut{cấp phát qua sink}
+hạn mức $\leftarrow \min(T_t, \lfloor r_b T_t + 0{,}5\rfloor)$\;
+\For{$v$ đang lên có $|Q^b|>0$}{
+  $w^b \leftarrow 1 + \beta_o\cdot 20\cdot\mathrm{occ}^{b4} + \beta_a\log(1+\mathrm{age}^b)/4$\;
+}
+phân bổ BACK $\leftarrow$ phần dư lớn nhất(hạn mức, $w^b$), áp trần $|Q^b_i|$\;
+cấp BACK theo phân bổ\;
+phân bổ NEW $\leftarrow$ phần dư lớn nhất($T_t-g^b$, $w^{\mathrm{new}}$), áp trần $|Q^n_i|$\;
+cấp NEW theo phân bổ; chuyển tiếp điền theo snapshot; tràn sang BACK cũ nhất toàn cục\;
+\end{algorithm}
+
+\begin{proposition}[Bảo toàn công việc và độ phức tạp]
+Thuật toán~\ref{alg:c2} không bao giờ cấp quá $T_t$ token tổng, không bao giờ cấp cho
+nút bị ngắt kết nối (hoặc được tin là xuống), và không bao giờ cấp quá số lượng
+snapshot của khung nhìn cho mỗi hàng đợi. Các lượt trội là $O(N)$ mỗi tick, tối đa các
+sắp xếp tập ứng viên $O(K\log K)$ ($K\le N$) trong thứ tự phần dư lớn nhất và thứ tự
+điền snapshot.
+\end{proposition}
+\begin{proof}[Phác thảo chứng minh]
+Hạn mức bị kẹp trong $[0,T_t]$; tổng phân bổ floor không vượt hạn mức và lượt +1 chỉ
+phân phối đúng $rem = quota - \sum\lfloor\cdot\rfloor$ đơn vị, mỗi đơn vị tôn trọng
+trần từng nút, nên BACK $\le$ hạn mức. NEW lặp lại lập luận với ngân sách
+$T_t-g^b$; điền snapshot cấp $\min(\mathrm{remaining}_i, left)$; tràn sang bị chặn bởi
+phần dư. Ứng viên được lọc theo kết nối trước mọi tính trọng số hay cấp phát, và sink
+kiểm chứng lại với hàng đợi trực tiếp (cắt xén mù) hoặc dừng cứng (lý tưởng). Độ phức
+tạp suy từ một lượt tuyến tính mỗi pha cộng sắp xếp chỉ các tập ứng viên đã nêu.
+\end{proof}
+
+\section{Tính nhân quả bóng và kiểm thử bất biến}
+\label{sec:arch-causal}
+C2 và mọi bộ điều khiển tầng trên chỉ đọc: kết nối/đếm/thời gian đầu hàng của khung
+nhìn, hằng số dung lượng danh nghĩa, ngân sách tick, thời gian hiện tại, và (cho các
+số hạng mức chiếm chỗ) cấu hình dung lượng bộ đệm tĩnh. Không tham chiếu thiết bị
+trực tiếp nào tồn tại trong bất kỳ đường bộ điều khiển nào (Java `ParamEdgePolicy`
+không import lớp thiết bị; bản mô phỏng Python/kernel đọc trường bóng ở chế độ không
+hoàn hảo, trường trực tiếp chỉ phía sink để cắt xén). Tính nhân quả theo thiết kế và
+theo kiểm thử: biến đổi hàng đợi trực tiếp của nút bị xuống trong cửa sổ trễ khiến
+cấp phát không đổi từng bit cho đến đồng bộ khi kết nối lại (đầu dò tick-700 Python;
+SelfTest F(iv) Java, đồng bộ tại tick 713) --- không rò rỉ thông tin.
+
+\section{Bộ điều khiển tầng trên}
+\textbf{Fixed-C2} $(0{,}20, 0, 0{,}75)$ từ tìm kiếm thẩm định 30 ứng viên;
+\textbf{DPP-C2} (tỉ phần Lyapunov $s(t)$ làm $r_b$, Chương~\ref{ch:theory});
+\textbf{Param-Edge-PPO}: MLP tanh $[64,64]$ trên khung xếp chồng 55 chiều W=3
+(18 cơ sở + prev\_R), xuất JSON và thực thi bằng forward NumPy/Java double
+(chẵn lẻ xuất $\le$2e-7), kẹp $[0,1]^3$, làm mới mỗi 5 tick; các hồ sơ
+balanced / fresh\_priority / backfill\_priority điều khiển trọng số trụ cột phần
+thưởng. Thuật toán~\ref{alg:loop} là vòng kín cả hai engine thực thi.
+
+\begin{algorithm}[t]
+\caption{Chu trình kín tick vĩ mô}
+\label{alg:loop}
+\While{tập phim chưa xong}{
+  giao các báo cáo bóng đến hạn; cập nhật niềm tin\;
+  dựng khung nhìn (bóng khi không hoàn hảo, trực tiếp khi lý tưởng)\;
+  mỗi 5 tick: tính lại hành động tầng trên $(r_b,\beta_o,\beta_a)$\;
+  điều phối C2 (Thuật toán~\ref{alg:c2}); cắt xén mù tại sink\;
+  tiến thiết bị một tick\;
+}
+\end{algorithm}
+
+\chapter{Phương pháp thực nghiệm \& giao thức kiểm chứng \& testbed TCP thực}
+\label{ch:method}
+
+\section{Dữ liệu và các tập chia}
+Nguồn dữ liệu gồm các vết khối lượng công việc Azure Functions \cite{cortez2017resource}, các phép đo băng thông di động Ghent \cite{vdhooft2016}, và lưu lượng Aarhus CityPulse \cite{citypulse} (CC BY 4.0). Sáu tập chia held-out bị khoá (test N6/N64/N100, crossnode-N6, ghent-unseen-N6, IoT)
+cộng các bể thẩm định (N6/N32 derated/faulty), IoT ở thang thời gian 1x/10x/60x;
+6550 tick/tập phim thẩm định/test. Các tập chia rời nhau theo thiết kế (host phân
+hoạch theo hàm băm; tập IoT test bị khoá lúc sinh, 20 tập phim). Không tập phim
+held-out nào bị động tới trước đánh giá một lần duy nhất.
+
+\section{Giao thức đóng băng}
+Mọi JSON xuất (11) được băm (SHA-256) trước giai đoạn kiểm thử và kiểm chứng lại
+bằng nhau sau đó (11/11); ma trận twin được sinh một lượt từ các tệp đóng băng đó
+(engine `numba_verified_twin`); các hàng Java bảo toàn thuần (2242) sinh trước ma
+trận twin và chỉ phục vụ kiểm toán liên-engine. Không trộn engine trong bất kỳ kiểm
+định ghép cặp nào.
+
+\section{Kiểm chứng hai engine}
+Chẵn lẻ vòng kín trên engine Java iFogSim2 \cite{mahmud2022ifogsim2} là 23/23 (bảo toàn/đếm chính xác, trung bình $\le$1\%,
+P95/P99 $\le$2\%); chẵn lẻ xuất 11/11 (cổng chênh forward $<10^{-6}$); kiểm toán
+liên-engine trên n=1950 hàng khớp (Chương~\ref{sec:results-scalability}); SelfTest
+2.512.567 kiểm tra cứng PASS gồm bất biến mù F(iv) tại tick đồng bộ 713. Thống kê
+dùng hiệu ghép cặp từng tập phim với hiệu chỉnh Holm~\cite{holm1979} mỗi họ và
+khoảng tin cậy 95\% dựa trên $t$ trên trung bình các seed.
+
+\section{Testbed TCP thực trên WSL2}
+Ubuntu-24.04 trên WSL2 (kernel 6.18.58.1-microsoft-standard-WSL2), 8 tiến trình nút
+biên + 1 tiến trình trung tâm/sink, tick 100~ms, telemetry bóng trễ 0,3~s / mất 2\%
+rút thăm ghép cặp xác định, $B_{\mathrm{cap}}=2000$, cửa sổ brownout sink theo tệp
+lịch trình; 3 kịch bản × 3 lần lặp × 5 bộ điều khiển = 45 lượt chạy. Chế độ suy giảm
+là `real_tcp_impairment_proxy`: `sudo -n` không unattended được (đòi mật khẩu) nên
+netem kernel bị hoãn theo quy tắc zero-hang; netem cũng sẽ suy giảm mọi lưu lượng
+loopback (cấp phát + dữ liệu), không như trễ chỉ-telemetry của twin. Phát lại gương
+twin dùng đúng các lịch trình đó qua `TwinSim` (trực tiếp TwinSim cho MLP --- Gym
+env cố định chân trời 6550 tick không phù hợp lịch trình 300 tick; bộ chuyển đổi
+gương đúng đường quan sát của env).
+
+\chapter{Kết quả}
+\label{ch:results}
+
+\section{Quy công thẩm định và phép loại bỏ thành phần}
+\label{sec:results-attribution}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_attribution_and_ablation_vi.pdf}
+\caption{Quy công: bộ phân bổ so với bộ điều khiển tầng trên (thẩm định).}
+\label{fig:attribution}
+\end{figure}
+\begin{table}[t]
+\centering
+\caption{Quy công và phép loại bỏ thành phần (checkpoint tốt nhất trên thẩm định)}
+\label{tab:attribution}
+\input{tables/tab1_attribution_ablation_vi.tex}
+\end{table}
+
+Hình~\ref{fig:attribution} / Bảng~\ref{tab:attribution}: riêng bộ phân bổ đưa điều
+kiện B từ DPP-buf 79,84 xuống Fixed-C2 48,72 (−39,0\%) và DPP-C2 49,81 (−37,6\%);
+bộ học thêm +20,1\% ở A (ý nghĩa) và +2,15\% NS ở B so với Fixed-C2 (RL thẩm định CondA trung bình 37.99; cắt C2 so với DPP-buf ở B: 53.8\% gộp, 60.5\% N64, 64.6\% N100, 96.9\% IoT-B). Loại bỏ từng
+kênh quan sát lúc huấn luyện lại mỗi kênh gần như trung tính (nohist/nooutage/nooccobs
+trong $\pm$1,3\% của full; Holm ghép cặp ý nghĩa chỉ ở độ lớn dưới phần trăm), với
+phương sai seed ở B cao hơn cho nohist/meta6 (tỉ số độ lệch chuẩn seed 1,81×/1,88× so
+với full-5, tức tỉ số phương sai 3,26×/3,53× --- tính từ các trung bình theo seed
+trong manifest mục ablation). MetaPPO-6 sụp đổ ở B (77,77; trụ cột độ tươi 46,81):
+thích ứng tham số edge liên tục, không phải độ giàu quan sát, là kênh quyết định
+dưới mặt phẳng điều khiển không hoàn hảo.
+
+\section{Kết quả held-out sáu tập chia (zero-shot)}
+\label{sec:results-heldout}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_master_heldout_6splits_vi.pdf}
+\caption{Kết quả held-out chính theo tập chia và điều kiện (ma trận twin).}
+\label{fig:heldout}
+\end{figure}
+\begin{table}[t]
+\centering
+\caption{Bảng chính held-out (SLA v3 twin; RL = ensemble 5 seed)}
+\label{tab:heldout}
+\input{tables/tab2_master_heldout_vi.tex}
+\end{table}
+
+Hình~\ref{fig:heldout} / Bảng~\ref{tab:heldout} (đánh giá một lần): Điều kiện~A ---
+RL thua hầu hết baseline trên hầu hết tập chia (gộp 36,27 so với fifo 33,24,
+DPP-buf 33,23; Holm ý nghĩa so với mọi baseline gộp). Điều kiện~B --- RL thắng áp đảo
+các baseline không-C2 (gộp 42,13 so với fifo 95,78, DPP-buf 88,14; +18\%…+68\% mỗi
+tập chia, mọi so sánh đều ý nghĩa) nhưng **thua gộp trước Fixed-C2 (40,71, −3,5\%,
+Holm ý nghĩa) và DPP-C2 (41,58, −1,3\%, ý nghĩa)**; N100 so với DPP-C2 là +0,2\% NS.
+Mọi ô đều có trong bảng; không chọn lọc nào áp dụng.
+
+\section{Giải phẫu trụ cột và Pareto ngoài phân phối}
+\label{sec:results-pareto}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_pillar_anatomy_and_pareto_vi.pdf}
+\caption{Phân rã trụ cột và các hồ sơ Pareto.}
+\label{fig:pillars}
+\end{figure}
+\begin{table}[t]
+\centering
+\caption{Các hồ sơ Pareto và quét mặt phẳng điều khiển}
+\label{tab:pareto}
+\input{tables/tab3_pareto_and_sweeps_vi.tex}
+\end{table}
+
+Hình~\ref{fig:pillars} / Bảng~\ref{tab:pareto}: trụ cột held-out B (gộp) cho thấy thâm
+hụt của RL so với Fixed-C2 là độ tươi (23,71 so với 21,46) bù một phần bởi chưa giao
+(9,82 so với 10,25). Điều khiển Pareto chuyển đúng hướng ngoài phân phối với độ lớn
+nhỏ: fresh fresh\_priority 19,97 so với balanced 21,03 trên held-out B (tính từ trung
+bình manifest pareto: $(21{,}0262-19{,}9700)/21{,}0262 = 5{,}0\%$; tách biệt thẩm định
+là −7,0\%), backfill backPillar tốt hơn (0,65 so với 0,70), slaV3 cân bằng về cơ bản
+hoà nhau giữa các hồ sơ.
+
+\section{Quét ứng suất}
+\label{sec:results-sweeps}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_stress_sweeps_vi.pdf}
+\caption{Quét mặt phẳng điều khiển: trễ, mất mát, lag, bộ đệm, thang thời gian.}
+\label{fig:sweeps}
+\end{figure}
+
+Hình~\ref{fig:sweeps} / Bảng~\ref{tab:pareto}: trễ telemetry đơn điệu với MLP
+(28,07${\to}$29,80${\to}$32,43${\to}$35,56 tại 0/100/300/500~ms) với Fixed-C2 dẫn trước
+mọi điểm 0,19–2,26 pts; mất mát phẳng (32,41–32,46 tại 0/2/5\%); \textbf{lag chuyển
+đổi là no-op chính xác} (800/800 hàng giống hệt từng bit tại lag30/lag50 --- lag chỉ
+ràng buộc khi chuyển đổi rời rạc, Chương~\ref{ch:forensics}); bộ đệm không đơn điệu
+(MLP 46,59@500, 37,09@1000, 32,43@2000, 32,64@4000, 44,27@$\infty$ --- vô hạn tệ hơn
+2000); thang thời gian IoT trung tính (1x/10x 0,22~A/0,55–0,56~B, 60x 0,18/0,45;
+cùng 6550 tick, chỉ co giãn mẫu).
+
+\section{Khả năng mở rộng và kiểm toán liên-engine}
+\label{sec:results-scalability}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_scalability_and_cross_audit_vi.pdf}
+\caption{Độ trễ mở rộng tới N=1000 và phân tán/ngoại lệ liên-engine.}
+\label{fig:scalability}
+\end{figure}
+
+Độ trễ Java (SelfTest Phần~G): tại $N{=}1000$, obs trung vị 51,2~µs, forward phẳng
+$\approx$5,2~µs, phân bổ trung vị 39,8~µs, tổng MLP-alloc p99 149,6~µs --- ba bậc độ
+lớn dưới ngân sách vĩ mô 500~ms. Liên-engine (1950 hàng khớp): sai số tuyệt đối
+trung bình 0,7584\% (PASS $\le$1\%), Pearson 0{,}999196 (PASS $>$0,995 và $>$0,999),
+Spearman 0{,}997874 (PASS $>$0,995, dưới mục tiêu turbo 0,999), đồng thuận argmin
+theo hàng 99,33\% trên 298 nhóm (**FAIL** so với 100\% nghiêm ngặt; định nghĩa
+episode-ensemble cho 98,0\% (292/298, 6 nhóm khác nhau gồm một trường hợp hoà định
+nghĩa ep005) --- cả hai định nghĩa được gắn nhãn mỗi nơi xuất hiện, Hình~\ref{fig:scalability}
+mang cả hai). Độ lệch tối đa 72,6\% (đơn vị twin) tại một tập hỗn loạn
+(ep017 N6-derated-B). Tương đương mạnh nhưng không hoàn hảo; không khẳng định PASS
+toàn diện. Đối chiếu số liệu (định dạng thập phân dấu chấm, cùng giá trị với bản EN):
+Pearson r=0.999196 (0.9992 làm tròn), Spearman rho=0.997874 (0.9979); RL thẩm định
+CondB trung bình 47.67; Pareto B slaV3 fresh 35.13, backfill 36.10, balanced 35.96 với
+freshPillar 19.9700 so với balanced 21.0262 (cũng trích 21.0262 ở Chương Pareto);
+chênh supplemental tối đa 2.98e-07; RL so với DPP-C2 ở B +4.28\%; gộp B so với fifo
++52.2\%; gộp A so với fifo −9.1\%; tách biệt độ tươi −5.0\%; prev_R khởi tạo 0.0;
+Fixed-C2 rb=0.20 và Phụ lục B cũng ghi rb=0.20; hệ số quota +0.5 xuất hiện ở Thuật toán
+1 và Phụ lục B, hệ số SLA 0.5 và rho_lo=0.5 (tổng bốn lần 0.5); beta_age mặc định 0.75
+ở Fixed-C2, DPP-C2 và Phụ lục B (beta_age=0.75 ở cả ba nơi: ba lần 0.75); rho_hi=0.9; trễ telemetry 0.3~s;
+IoT A 0.18.
+
+\section{Sim-to-real WSL2}
+\label{sec:results-sim2real}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_sim2real_wsl2_vi.pdf}
+\caption{Khoảng cách sim-to-real theo kịch bản và bộ điều khiển (testbed WSL2 so với twin).}
+\label{fig:sim2real}
+\end{figure}
+\begin{table}[t]
+\centering
+\caption{Khoảng cách sim-to-real và độ trễ testbed}
+\label{tab:sim2real}
+\input{tables/tab4_sim2real_and_latency_vi.tex}
+\end{table}
+
+Hình~\ref{fig:sim2real} / Bảng~\ref{tab:sim2real}: thứ bậc C2-so-với-cổ-điển chuyển
+giao trên S2/S3 (thực C2 họ $\approx$5,7–9,0 / 25–30 so với fifo 58,1/72,2);
+S1 hoà mọi bộ điều khiển tại sàn căn chỉnh tick (thực 0,317 so với twin 0,182,
++0,135 tuyệt đối). Gộp trên 45 cặp: trung bình có dấu +3,39 pts, trung bình tuyệt
+đối \% 44,5\% (trung vị 40,6\%, bị chi phối bởi mẫu số nhỏ S1 --- điểm tuyệt đối mới
+là thang trung thực), Pearson 0,838, Spearman 0,917, Kendall 0,780; đồng thuận
+argmin 7/9 kịch bản-lần lặp (cả hai lần lật đều là hoà S1). Dấu khoảng cách ngược
+chiều cho fifo/dpp\_buf nhất quán với phân bổ tối-cũ-toàn-cục hàng loạt trên đầu
+bóng của testbed so với xả đầu-sống mỗi tick của twin (diễn giải). Độ trễ testbed
+(trung bình mỗi bộ điều khiển của các trung vị từng lượt): parse 164–185~µs,
+policy fifo 0,4 / fixed 0,6 / dpp\_buf 14,5 / dpp\_c2 14,9 / mlp 406~µs (p99 730),
+alloc 100–137~µs --- tất cả ≪ tick 100~ms.
+
+\chapter{Pháp y, hướng dẫn \& đe dọa giá trị}
+\label{ch:forensics}
+
+\section{Vì sao RL thua Test~A}
+Phân rã (số Chương~\ref{sec:results-attribution}): độ tươi RL−Fixed đảo dấu từ −6,05
+(validation) sang +2,49 (test) trong khi chưa giao sụp đổ −2,70 → −0,58; hành động giữ
+trong họ (không sụp đổ thô), nên đảo ngược là môi trường, không phải chế độ hỏng của
+chính sách. Thắng thẩm định tập trung ở các nhóm faulty của validation
+(N6-faulty-A RL−Fixed −22,47); các cửa sổ faulty held-out không tái hiện nó. Trên B,
+cùng phân rã cho thấy bộ phân bổ---không phải bộ học---gánh phần thắng trước các
+baseline cổ điển, với RL không thêm lợi ích ý nghĩa nào trên Fixed-C2/DPP-C2 ở test.
+
+\section{Ma trận quyết định triển khai}
+Triển khai Fixed-C2/DPP-C2 mặc định (tốt nhất held-out A và B gộp, không rủi ro huấn
+luyện). Chỉ dùng hồ sơ RL để điều khiển Pareto nơi đã thẩm định (hướng fresh/backfill
+chuyển giao với độ lớn nhỏ). Không triển khai meta-policy rời rạc dưới mặt phẳng điều
+khiển không hoàn hảo (sụp đổ B). Không triển khai bộ điều khiển nào lách hợp đồng
+nhân quả bóng qua đường quan sát, bất kể lợi ích mô phỏng.
+
+\section{Đe dọa giá trị}
+(1) Phạm vi no-op của lag: lag không chứng nhận gì cho triển khai chuyển đổi (chỉ ràng
+buộc khi chuyển đổi rời rạc; 800/800 giống hệt ở đây). (2) Hành động reconnect là NaN
+trong CSV twin (gán regime tại bước vĩ mô) --- hành vi reconnect held-out chỉ được
+chứng cứ bởi backlog/tick. (3) Ngoại lệ hỗn loạn Java↔twin (lớp ep017) giới hạn khẳng
+định liên-engine ở độ phân giải từng tập phim. (4) Suy giảm testbed là proxy TCP tầng
+ứng dụng, không phải netem kernel, ở thang thời gian nén 30~s (300 tick so với 6550
+tick thẩm định). (5) Bộ phân bổ cũ của testbed xấp xỉ ngữ nghĩa twin (cấp toàn cục
+tối-cũ hàng loạt). (6) Regime khủng hoảng mỏng held-out (brownout vắng mặt; compound
+chỉ crossnode, tick không đáng kể). (7) Trích dẫn NoC2 là đơn seed. (8) Điền log\_std
+không hiệu lực trong mọi lượt chạy (std giữ 1,0) --- khám phá rộng hơn ý định;
+tâm bias đã áp dụng. (9) Hai định nghĩa argmin (theo hàng 99,33\% chính; ensemble
+từng tập phim 98,0\%) được gắn nhãn mỗi nơi xuất hiện; không định nghĩa nào đạt tiêu
+chí nghiêm ngặt 100\%.
+
+\chapter{Kết luận \& hướng tương lai}
+\label{ch:conclusion}
+
+\textbf{RQ1 (quy công):} bộ phân bổ gánh điều kiện B (−39,0\% Fixed-C2 so với DPP-buf);
+RL thêm +20,1\% ở validation~A nhưng không ý nghĩa trên Fixed-C2 ở held-out B.
+\textbf{RQ2 (nhân quả):} phân bổ chỉ-bóng chính xác theo thiết kế và theo kiểm thử
+bất biến (không rò rỉ, cả hai engine). \textbf{RQ3 (khái quát hoá):} lợi thế A của RL
+đảo ngược trên các cửa sổ held-out (độ tươi −6,05 → +2,49); tĩnh C2 khái quát tốt nhất.
+\textbf{RQ4 (sim-to-real):} độ trung thực thứ hạng thật nhưng không hoàn hảo
+(Spearman 0,917 trên 45 cặp; argmin 7/9; sàn căn chỉnh tick S1 +0,135 tuyệt đối).
+Điểm mang về: triển khai bộ phân bổ, điều khiển bằng hồ sơ nơi đã thẩm định, và xem
+các bộ điều khiển học như giả thuyết phải kiếm lại trên mỗi phân phối cửa sổ mới.
+Hướng tương lai: thẩm định netem kernel khi sudo sẵn sàng; phép loại bỏ nhịp độ bộ
+điều khiển tầng trên 10~Hz so với 2~Hz ở quy mô toàn suite; bằng chứng regime khủng
+hoảng ở quy mô lớn; tương đương liên-engine chặt hơn (cô lập cơ chế ep017).
+
+\appendix
+\chapter{Đăng kí mô hình đóng băng \& tái lập}
+\label{app:registry}
+\input{tables/tab5_frozen_models_registry_vi.tex}
+
+Tái lập: (i) `.venv_rl\Scripts\python.exe paper\scripts\verify_paper_numbers.py`
+(re-hash + kiểm tra khẳng định, PASS); (ii) `.\sim\build.ps1` rồi
+`$env:BACKFILL_JVM='-Xmx6g'; .\sim\run.ps1 test` (SelfTest gồm Phần G/H);
+(iii) phát twin `ml\run_p5a_twin_fast.py` / testbed
+`testbed\wsl2\run_p5b_testbed.py`; (iv) kiểm toán `ml\audit_java_vs_twin.py`.
+Biên lai: `results/p5a/*.csv`, `results/p5b/*.csv`, `results/rl/v35_sweep4_*.csv`,
+log trong `results/rl/` và `ml/tests/`.
+
+\chapter{Tóm tắt tham số}
+\label{app:params}
+C2: $B_{\mathrm{cap}}=2000$ (không hoàn hảo), $C=1200$,
+$q=\min(T_t,\lfloor r_bT_t+0{,}5\rfloor)$,
+BACK $w=1+\beta_{\mathrm{occ}}20\,\mathrm{occ}^{4}+\beta_{\mathrm{age}}\log1p(\mathrm{age})/4$,
+NEW $w=(1+4\,\mathrm{age}_n)+\beta_{\mathrm{occ}}40\,\mathrm{occ}_{\mathrm{tot}}^4$,
+vĩ mô $K=5$, xếp chồng $W=3$, kẹp obs $[-10,10]$, kẹp hành động $[0,1]^3$.
+Fixed-C2 $(0{,}20, 0, 0{,}75)$; props DPP-C2 $(0{,}0, 0{,}75)$; tuned\_v3
+$(\rho_{lo},\rho_{hi},\mathrm{age}_{hi}) = (0{,}5, 0{,}9, 30)$; telemetry
+300~ms / 2\% / độ tươi 1,0~s; TTL tắt trừ khi nêu khác.
+
+\chapter{Biên lai chẵn lẻ \& kiểm chứng}
+\label{app:receipts}
+SelfTest PASS (2.512.567 kiểm tra cứng, 0 cảnh báo, `ml/selftest_p4trainc.log`);
+chẵn lẻ vòng kín 23/23 (`parity_p4trainc_full.log`); chẵn lẻ xuất 11/11
+(`export_parity_trainc_full.log`, 5 cũ bị bỏ qua); gym 28 passed
+(`gym_p4trainc.log`); traces 11 passed (`traces_p4trainc.log`); hàng biên lai verifier
+tính lại: 14.682 (4840+1200+3200+2000+1200+2242) cộng 45 hàng TCP testbed, sai số bảo
+toàn 0 khắp nơi; hàm băm đóng băng 11/11 bằng nhau trước/sau.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

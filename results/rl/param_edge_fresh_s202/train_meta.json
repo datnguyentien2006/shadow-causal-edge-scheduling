@@ -1,0 +1,15 @@
+{
+  "run_name": "param_edge_fresh_s202",
+  "mode": "param_edge",
+  "macro_k": 5,
+  "profile": "fresh_priority",
+  "seed": 202,
+  "total_steps": 250000,
+  "device": "cpu",
+  "n_envs": 4,
+  "wall_s": 745.4655284881592,
+  "gamma": 0.995,
+  "best_val_reward_subset": -85.75766003981715,
+  "aborted_watchdog": false,
+  "imperfect_prob": 0.8
+}

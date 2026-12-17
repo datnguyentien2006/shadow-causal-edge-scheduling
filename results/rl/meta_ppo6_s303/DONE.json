@@ -1,0 +1,9 @@
+{
+  "run_name": "meta_ppo6_s303",
+  "seed": 303,
+  "ablation": null,
+  "mode": "discrete_meta",
+  "wall_s": 859.9586434364319,
+  "best": -67.26482287825877,
+  "ts": "2026-12-15T13:55:39+0700"
+}

@@ -1,0 +1,15 @@
+{
+  "run_name": "param_edge_balanced_s101",
+  "mode": "param_edge",
+  "macro_k": 5,
+  "profile": "balanced",
+  "seed": 101,
+  "total_steps": 350000,
+  "device": "cpu",
+  "n_envs": 4,
+  "wall_s": 2100.0035066604614,
+  "gamma": 0.995,
+  "best_val_reward_subset": -60.54374773475536,
+  "aborted_watchdog": true,
+  "imperfect_prob": 0.75
+}

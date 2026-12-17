@@ -1,0 +1,13 @@
+{
+  "run_name": "cont_ppo_balanced_k10_s101",
+  "mode": "continuous_rate",
+  "macro_k": 10,
+  "profile": "balanced",
+  "seed": 101,
+  "total_steps": 200000,
+  "device": "cpu",
+  "n_envs": 4,
+  "wall_s": 667.065349817276,
+  "best_val_reward_subset": -978.2049197276986,
+  "train_episodes": 136
+}

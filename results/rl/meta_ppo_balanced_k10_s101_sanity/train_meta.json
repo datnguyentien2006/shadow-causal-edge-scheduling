@@ -1,0 +1,13 @@
+{
+  "run_name": "meta_ppo_balanced_k10_s101_sanity",
+  "mode": "discrete_meta",
+  "macro_k": 10,
+  "profile": "balanced",
+  "seed": 101,
+  "total_steps": 175000,
+  "device": "cpu",
+  "n_envs": 4,
+  "wall_s": 498.08489203453064,
+  "best_val_reward_subset": -Infinity,
+  "train_episodes": 136
+}

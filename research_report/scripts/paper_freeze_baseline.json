@@ -1,0 +1,21 @@
+{
+ "paper/main.tex": {
+  "mtime_ns": 1797398698938537500,
+  "sha256": "652d121d134cb700fd07a288e8e31e2ecf335860c6bd78057934c31c14109d39",
+  "size": 27401
+ },
+ "paper/references.bib": {
+  "mtime_ns": 1797397895523516400,
+  "sha256": "e2d276adb897f7f0c9cf723d91502fa75b868d4516617943c32790bea9dcce5f",
+  "size": 3016
+ },
+ "paper/verified_metrics_manifest.json": {
+  "mtime_ns": 1797398282104916400,
+  "sha256": "99d2c63410afa2efb21905e9dc7abd2ac41a37ed01300f4b4a3b274803ad41a4",
+  "size": 182161
+ },
+ "report.pdf": {
+  "mtime_ns": 1796592613071276200,
+  "size": 2820230
+ }
+}

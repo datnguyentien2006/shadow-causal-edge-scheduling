@@ -1,0 +1,9 @@
+{
+  "run_name": "abl_nohist_s303",
+  "seed": 303,
+  "ablation": "nohist",
+  "mode": "param_edge",
+  "wall_s": 887.5217921733856,
+  "best": -52.960292235713524,
+  "ts": "2026-12-15T12:04:47+0700"
+}

@@ -1,0 +1,474 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{url}
+\graphicspath{{figures/}{../figures/}}
+
+\title{Shadow-Causal Backlog Scheduling: Allocator Attribution, Held-Out
+Non-Generalization, and Cross-Engine Audits for Edge Backfill}
+
+\author{Phase~5A/B Systems Attribution Project}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Edge servers that lose connectivity accumulate backfill backlog; when several edges
+reconnect together, the shared center must decide which queues to drain under a strict
+per-tick token budget and only stale, lossy telemetry. We present a shadow-causal
+two-tier scheduling architecture whose lower tier---the Candidate-2 (C2) allocator---
+separately allocates backfill (BACK) and fresh (NEW) tokens under per-edge caps using
+occupancy- and age-weighted proportional shares, and whose upper tier may be a fixed
+parameter set, an analytic Lyapunov controller, or a learned MLP. On validation, the C2
+allocator alone (Fixed-C2) cuts Condition-B SLA by 39.0\% versus buffer-aware DPP
+(48.72 vs.\ 79.84), and a learned upper controller beats Fixed-C2 by 20.1\% in
+Condition~A. On a frozen single-shot held-out test matrix (4840 twin rows, hashes
+unchanged), that Condition-A advantage does not generalize: the RL ensemble loses to
+most baselines in A (pooled 36.27 vs.\ fifo 33.24) and to Fixed-C2/DPP-C2 in B
+(42.13 vs.\ 40.71/41.58), while C2-based controllers beat classical baselines in B by
++18\% to +68\%. Cross-engine audit (1950 matched Java/twin rows) gives mean abs\%
+difference 0.76\%, Pearson $r=0.9992$, Spearman $\rho=0.9979$, but fails strict argmin
+agreement (99.33\%) with chaotic-episode outliers disclosed. A WSL2 real-TCP testbed
+(45/45 runs, zero conservation error) reproduces the C2-versus-classical hierarchy
+(Spearman 0.917 over 45 paired runs) with controller-level argmin agreement 7/9.
+The deployable breakthrough is the allocator; the learner's edge does not survive
+held-out windows.
+\end{abstract}
+
+\begin{IEEEkeywords}
+edge computing, backfill scheduling, Lyapunov optimization, reinforcement learning,
+shadow telemetry, sim-to-real validation
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+Fog and edge deployments buffer sensor data locally while disconnected from a central
+receiver. Outages therefore convert directly into backlog, and correlated reconnections
+turn scheduling into a burst-control problem: many edges present large accumulated
+queues at the same tick, under a hard per-tick ingest budget, while the controller
+observes them only through delayed, lossy, sometimes stale telemetry. Small allocation
+mistakes compound: fresh data starves, backlogs age, and at finite buffers packets drop.
+
+Naive comparisons of learning-based schedulers against classical baselines mislead for
+three structural reasons, which this paper isolates rather than assumes away.
+First, the \emph{allocator confound}: a learned policy evaluated through a strong
+execution allocator inherits most of its gains from the allocator, not the learner, so
+RL-vs-baseline gaps measured through different allocators attribute the wrong cause.
+Second, \emph{live-state peeking}: policies that read live queue state in simulation
+exploit synchrony that a real blind center cannot have; gains so obtained do not
+transfer. Third, \emph{split snooping}: tuning or selecting checkpoints on the test
+split converts evaluation into training.
+
+Our response is a strict two-tier decomposition with an audit protocol at every tier:
+\begin{enumerate}
+  \item a shadow-causal C2 allocator (BACK and NEW proportional allocation under caps,
+  driven only by center-observed telemetry) that is identical across all controllers,
+  so upper-controller comparisons isolate learning rather than execution (Sec.~\ref{sec:arch});
+  \item attribution experiments that vary exactly one channel at a time---fixed
+  parameters, analytic DPP shares, learned MLPs, discrete meta-policies, and
+  observation-channel ablations---on validation, before any held-out claim (Sec.~\ref{sec:eval});
+  \item a frozen single-shot held-out evaluation (SHA-256-frozen experts, hashed before
+  and after; twin primary matrix with a pure-Java cross-audit) reported without
+  selection (Secs.~\ref{sec:eval}--\ref{sec:forensics});
+  \item cross-engine (Java$\leftrightarrow$twin) and sim-to-real (twin$\leftrightarrow$WSL2
+  testbed) equivalence audits with pre-registered gates, including disclosed failures
+  (argmin agreement, chaotic-episode outliers) rather than blanket passes (Sec.~\ref{sec:eval}).
+\end{enumerate}
+
+Contributions:
+(1)~a shadow-causal C2 allocator with proved causal inputs and bounded work
+(Sec.~\ref{sec:arch});
+(2)~an attribution design separating allocator, controller, and observation-channel
+effects, showing the allocator carries Condition-B and discrete meta-control collapses
+there (Sec.~\ref{sec:eval});
+(3)~a frozen 6-split held-out result showing the learned controller's Condition-A
+advantage reverses out-of-distribution while C2 baselines generalize (Sec.~\ref{sec:eval});
+(4)~cross-engine and sim-to-real audits quantifying exactly where equivalence holds
+and where it breaks (Secs.~\ref{sec:eval},~\ref{sec:forensics}).
+
+\section{System Model \& Problem Formulation}
+\label{sec:model}
+
+Time is discrete with tick $\Delta = 0.1$~s. Each of $N$ edge servers $i$ maintains two
+generation-ordered queues: $Q^{n}_i$ (new data, generated while connected) and
+$Q^{b}_i$ (backfill, generated while disconnected), with head generation times
+$h^{n}_i, h^{b}_i$ and a finite shared ingress buffer of capacity $B_{\mathrm{cap}}=2000$
+units in imperfect configurations (infinite otherwise). The center ingests at most
+$C = 1200$ units/s, i.e.\ a per-tick token budget $T_t$ (constant 120 under ideal
+supply, or a replayed effective-token trace under time-varying supply). A brownout tick
+is one with $T_t < 60$. Each tick the scheduler chooses grants
+$(g^{n}_i, g^{b}_i)$ with $\sum_i (g^{n}_i+g^{b}_i) \le T_t$,
+$0 \le g^{n}_i \le |Q^{n}_i|$, $0 \le g^{b}_i \le |Q^{b}_i|$;
+granted units are transmitted and delivered after serialization delay. Units expire
+under optional TTL and are dropped at buffer admission when full; conservation
+$\mathrm{gen} = \mathrm{deliv} + \mathrm{left} + \mathrm{dropped}$ holds exactly in
+every receipt reported here (zero violations in 14,682 twin/pareto/sweep rows and
+2,242 preserved Java rows).
+
+\textbf{Shadow telemetry (imperfect mode).} The center does not observe live queues.
+Per tick it receives reports snapshot from device state, delivered after a
+telemetry delay of 300~ms with 2\% deterministic loss; reports are generated only while
+the link is up (down-edge and lost reports never arrive). Beliefs follow: an edge is
+believed-up iff its last delivered report is up and ≤1.0~s old; otherwise it is
+down-detected. Policies see only these shadow views (frozen counts/heads from the last
+delivered report) plus center-known grant/delivery ledgers. Ideal mode exposes live
+views and is used only as a simulation reference.
+
+\textbf{SLA v3.} Performance is scored by a five-pillar dimensionless metric
+(fresh-installation and loss terms use the fresh-SLO miss rate
+$\mathrm{freshMiss} = \#\{\text{delivered new units with delay} > 1.0\text{s}\} /
+\#\{\text{delivered new}\}$):
+\begin{equation}
+\begin{aligned}
+\mathrm{SLA}_{v3} =\; & \underbrace{\tfrac{\overline{d}^{n}}{0.5} + \tfrac{d^{n}_{95}}{2}
+  + 25\cdot\mathrm{freshMiss}}_{\text{fresh}}
+  + \underbrace{\tfrac{\overline{d}^{b}}{30} + \tfrac{d^{b}_{95}}{60}
+  + \tfrac{\overline{\mathrm{drain}}}{30}}_{\text{backfill}} \\
+ & + \underbrace{150\cdot\mathrm{PLR} + 50\,(1-\mathrm{backDeliv})}_{\text{loss}},
+\end{aligned}
+\label{eq:sla}
+\end{equation}
+with $\overline{d}^{n},\overline{d}^{b}$ mean delays, $d_{95}$ 95th-percentile delays
+(reservoir-sampled, replicated RNG), PLR the packet-loss rate, and
+$\mathrm{backDeliv} = \mathrm{delivBack}/\mathrm{genBack}$ (1.0 if $\mathrm{genBack}=0$).
+The \emph{controllable} variant removes the exogenous offline-drop pillar:
+$\mathrm{SLA}^{c} = \mathrm{SLA}_{v3} - 150\cdot\mathrm{PLR}_{\mathrm{off}}$.
+Backlog peak is diagnostic only in v3 (its v2 term, $0.01\cdot\mathrm{peak}\approx620$
+points in brownouts, diluted all controller differences — the v2 failure that motivated
+v3). Lower is better throughout.
+
+\section{Two-Tier Architecture}
+\label{sec:arch}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig1_architecture.pdf}
+  \caption{Two-tier shadow-causal architecture. The C2 allocator (identical for every
+  controller) executes BACK/NEW proportional allocation from shadow telemetry only;
+  upper controllers supply $(r_b,\beta_{\mathrm{occ}},\beta_{\mathrm{age}})$ at macro
+  cadence. No live device state crosses the shadow boundary.}
+  \label{fig:architecture}
+\end{figure}
+
+\subsection{The C2 dispatcher}
+Per tick, with budget $T_t$ and backfill quota $q = \min(T_t, \lfloor r_b T_t + 0.5 \rfloor)$:
+
+\textbf{BACK phase.} Over connected edges with $|Q^b_i|>0$, weights
+$w_i = 1.0 + \beta_{\mathrm{occ}}\cdot 20\cdot \mathrm{occ}^{b\,4}_i +
+\beta_{\mathrm{age}}\cdot\log1p(\mathrm{age}^b_i)/4$, where
+$\mathrm{occ}^b_i = |Q^b_i|/B_{\mathrm{cap}}$ (or $|Q^b_i|/1200$ if infinite) and
+$\mathrm{age}^b_i = t - h^b_i$. Quota is split proportionally by largest remainder
+(floor, cap at $|Q^b_i|$, then +1 passes by fractional part desc, tie by edge index),
+granted in candidate order.
+
+\textbf{NEW phase (Candidate~2).} Over connected edges with $|Q^n_i|>0$,
+$w^{\mathrm{new}}_i = (1 + 4\,\mathrm{age}^n_i) +
+\beta_{\mathrm{occ}}\cdot 40\cdot \mathrm{occ}^{\mathrm{tot}\,4}_i$ with total occupancy
+$\mathrm{occ}^{\mathrm{tot}}_i = (|Q^n_i|+|Q^b_i|)/B_{\mathrm{cap}}$ (0 if infinite).
+The remaining budget $T_t - g^b$ is split by the same largest-remainder pattern capped
+at $|Q^n_i|$; leftover rolls over by snapshot-fill (tick-start snapshot order
+$(h^n_i, i)$) and then BACK spillover oldest-global. With no NEW candidates the phase
+degenerates exactly to global-oldest NEW drain.
+
+\textbf{Complexity (stated as implemented).} Per tick the dominant passes are linear in
+$N$ (weight computation, proportional split, snapshot fill). The largest-remainder +1
+passes sort only the candidate subset ($O(K \log K)$, $K \le N$), and the snapshot-fill
+rollover sorts candidates by head time; we therefore claim $O(N)$ dominant passes up to
+small candidate-sort terms, not a literal zero-sort $O(N)$ — the shipped Java and Python
+C2 code sorts in exactly these two places and nowhere else in the allocator.
+
+Work conservation holds by construction: BACK $\le q \le T_t$, NEW $\le T_t - g^b$,
+spillover $\le$ remainder, with the scheduler's global guard rechecking
+$\sum g \le T_t$ every tick. Failure modes are bounded by the same caps: when all
+backlogs are empty the NEW phase degenerates to global-oldest drain; when new queues
+are empty the spillover drains BACK oldest-first; and when every weight degenerates
+(invalid parameterisations only) the allocator falls back to equal shares. No phase can
+starve the other kind beyond its quota except through the explicit spillover paths,
+which is precisely the behaviour the attribution experiments in Sec.~\ref{sec:eval} vary.
+
+\subsection{Shadow causality}
+C2 and every upper controller read only: view connectivity/counts/head times, the
+nominal capacity constant, the tick budget, current time, and (for the occupancy terms)
+the static buffer-capacity configuration. There is no live-device reference in any
+policy path (Java `ParamEdgePolicy` imports no device class; Python/kernel mirrors read
+shadow fields in imperfect mode and live fields only sink-side for clipping).
+The blind sink clips any over-grant to live availability and counts only actual pops,
+so stale shadow reports cannot create packets. Causality is enforced by construction
+(telemetry generated snapshot → loss → delay → belief, in that order) and tested
+dynamically: hidden live-queue mutation inside the lag window leaves grants
+bit-identical until reconnect sync (Python tick-700 probe; Java SelfTest F(iv),
+sync at tick 713) — zero leakage.
+
+\subsection{Upper controllers}
+All controllers emit $(r_b, \beta_{\mathrm{occ}}, \beta_{\mathrm{age}})$ refreshed every
+5 ticks (500~ms) except analytic DPP variants (per-tick share, Sec.~\ref{sec:eval}):
+\textbf{Fixed-C2} $(0.20, 0, 0.75)$ from a 30-candidate validation search;
+\textbf{DPP-C2} (Lyapunov share $s(t)$ as $r_b$, $\beta$ props 0/0.75;
+\cite{neely2010,tassiulas1992});
+\textbf{ParamEdge-PPO} ($[64,64]$ tanh MLP over the 55-dim W=3 stacked frame,
+pure-NumPy/Java double forward after float32 export, clip $[0,1]^3$) in balanced /
+fresh-priority / backfill-priority reward profiles; and the discrete MetaPPO-6
+comparator. Classical baselines (fifo, DRR, rl\_25/50/75, DPP, DPP-buf) run through the
+same allocator where labelled C2 and through legacy drains otherwise.
+
+\section{Methodology \& Verification Protocol}
+\label{sec:method}
+
+\textbf{Datasets.} Six locked held-out splits plus validation pools, all replayed at
+0.1~s ticks: test N6/N64/N100, crossnode-N6, ghent-unseen-N6 (5G/Ghent cellular traces
+\cite{vdhooft2016}), and IoT (CityPulse Aarhus \cite{citypulse}), each in derated and
+faulty variants at 6550 ticks/episode (IoT also at 1x/10x/60x timescales, 6550 ticks),
+with validation pools (N6/N32 derated/faulty, 400 rows/condition for the ensemble)
+used for all tuning and selection. Episode/tick counts and per-split tables are
+generated from the frozen receipts (Table~\ref{tab:heldout} inputs).
+
+\textbf{Freeze protocol.} All 11 exported JSONs were hashed (SHA-256) before the test
+phase and re-verified equal after (11/11, Sec.~\ref{sec:eval}); no retraining, export,
+or checkpoint movement intervened. The twin primary matrix (4840 rows,
+`numba_verified_twin`) is the sole source of test statistics; 2242 pure-Java preserved
+rows serve only the cross-engine audit — zero engine mixing in paired tests.
+
+\textbf{Parity stack.} Closed-loop Java↔twin parity 23/23 (20 legacy + 3 new:
+param\_edge\_mlp, fixed\_c2, dpp\_c2), with harness tolerances exact conservation,
+$\le$1\% means, $\le$2\% p95/p99; forward parity 11/11 models vs fixture
+(max diff $<10^{-6}$); cross-engine audit over 1950 matched rows (Sec.~\ref{sec:eval}).
+Statistics: paired tests are per-episode ensemble-vs-baseline differences with Holm
+correction over each family; seed-level CIs use $t_{n-1}$ over seed means. The freeze is
+mechanical, not procedural: exported JSONs were hashed before the test phase and the
+hashes re-verified equal afterwards (11/11), the twin matrix was generated in one
+pass from those frozen files, and the preserved pure-Java rows were produced by an
+independent queue that predates the twin matrix — so neither side could be tuned
+against the other after the fact.
+
+\textbf{WSL2 testbed.} Ubuntu-24.04 on WSL2 (kernel 6.18.58.1-microsoft-standard-WSL2)
+runs 8 edge processes + 1 center/sink at 100~ms ticks under
+`real_tcp_impairment_proxy` mode: unattended `sudo -n` fails (password required), so
+kernel `tc netem` is deferred — and would in any case impair all loopback traffic
+(grants and data alike), unlike the twin's telemetry-only delay. Pure-stdlib Python
+(no numpy in WSL2) keeps the testbed dependency-free.
+
+\section{Evaluation}
+\label{sec:eval}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig2_attribution_and_ablation.pdf}
+  \caption{Attribution: C2 allocator vs.\ upper controller on validation.}
+  \label{fig:attribution}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Attribution and ablation (validation best checkpoints)}
+  \label{tab:attribution}
+  \input{tables/tab1_attribution_ablation.tex}
+\end{table}
+
+\subsection{Allocator attribution and ablations}
+Figure~\ref{fig:attribution} and Table~\ref{tab:attribution} summarize the validation
+decomposition. The allocator alone moves Condition~B from DPP-buf 79.84 to Fixed-C2
+48.72 ($-39.0\%$) and DPP-C2 49.81 ($-37.6\%$); the learned controller adds a further
+Condition-A gain (+20.1\% vs Fixed-C2, significant) but only +2.15\% (NS) in B.
+Disabling individual observation channels at retrain time is ~neutral individually
+(nohist/nooutage/nooccobs within $\pm$1.3\% of full, paired Holm-significant only at
+sub-percent magnitudes): given the shadow state itself and the allocator's internal
+occupancy, no single channel is decisive. The discrete MetaPPO-6 matches full on A
+but collapses on B (77.77; fresh pillar 46.81), identifying continuous param-edge
+adaptation---not observation richness---as the decisive factor under imperfect control.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig3_master_heldout_6splits.pdf}
+  \caption{Held-out master results by split and condition (twin matrix).}
+  \label{fig:heldout}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Held-out master table (twin SLA v3; RL 5-seed ensemble)}
+  \label{tab:heldout}
+  \input{tables/tab2_master_heldout.tex}
+\end{table}
+
+\subsection{Held-out master results}
+Figure~\ref{fig:heldout} and Table~\ref{tab:heldout} are the single-shot test verdict.
+In Condition~A the RL ensemble loses to most baselines on most splits (pooled 36.27 vs.\
+fifo 33.24, DPP-buf 33.23; Holm-significant vs all pooled baselines except the two C2
+statics, where it is also behind). In Condition~B it crushes classical baselines
+(pooled 42.13 vs.\ fifo 95.78, DPP-buf 88.14; +18\% to +68\% per split, all significant)
+but **loses pooled to Fixed-C2 (40.71, −3.5\%, Holm-significant) and DPP-C2 (41.58,
+−1.3\%, significant)**, with per-split cells ranging from −7.1\% (crossnode vs Fixed)
+to +0.2\% (N100 vs DPP-C2, NS). IoT is a tie in A (0.18) and a C2-family tie in B
+(0.45 vs.\ non-C2 ≈14.8). No cell is cherry-picked: every split × condition × controller
+mean is in the table.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig4_pillar_anatomy_and_pareto.pdf}
+  \caption{Pillar decomposition (fresh/backfill/loss) on validation and held-out B.}
+  \label{fig:pillars}
+\end{figure}
+
+\subsection{Pillars and Pareto steering}
+Figure~\ref{fig:pillars} decomposes SLA v3. On validation B the C2 allocator's win is
+mostly freshness (Fixed-C2 fresh 24.60 vs DPP-buf-era $\approx$54); on held-out B the
+RL ensemble's freshness (23.71) trails Fixed-C2 (21.46) while its undelivered pillar is
+better (9.82 vs.\ 10.25). Profile steering works directionally out-of-distribution:
+fresh-priority reaches freshPillar 19.97 on held-out B vs balanced 21.03 (−5\%) at a
+backfill cost, and backfill-priority improves back pillars (0.65 vs 0.70) at a small
+freshness cost — modest, correct-direction separation with balanced slaV3 essentially
+tied across profiles (Table~\ref{tab:pareto}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig5_stress_sweeps.pdf}
+  \caption{Control-plane sweeps: delay, loss, lag, buffer, timescale.}
+  \label{fig:sweeps}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Pareto profiles and control-plane sweeps}
+  \label{tab:pareto}
+  \input{tables/tab3_pareto_and_sweeps.tex}
+\end{table}
+
+\subsection{Sweeps}
+Figure~\ref{fig:sweeps} / Table~\ref{tab:pareto}: telemetry delay is monotonic for the
+MLP (28.07${\to}$29.80${\to}$32.43${\to}$35.56 across 0/100/300/500~ms) with Fixed-C2
+ahead at every point by 0.19–2.26 pts; loss is flat (32.41–32.46); **switch lag is an
+exact no-op** (800/800 rows bit-identical at lag30/lag50 — lag binds only on discrete
+switches, which single-policy runs never perform; Sec.~\ref{sec:forensics}).
+Buffer size is non-monotonic (MLP: 46.59@500, 37.09@1000, 32.43@2000, 32.64@4000,
+44.27@$\infty$): infinite buffering is worse than 2000 because backlog/delay costs
+outweigh drop savings. IoT timescale (1x/10x/60x) is neutral for C2/RL controllers.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig6_scalability_and_cross_audit.pdf}
+  \caption{Latency scaling to N=1000 and Java–twin scatter/outliers.}
+  \label{fig:scalability}
+\end{figure}
+
+\subsection{Scalability and cross-engine audit (Fig.~\ref{fig:scalability})}
+Java latency to $N{=}1000$: observation median 51.2~µs, forward flat $\approx$5–6.5~µs,
+allocation median 39.8~µs, total MLP-alloc p99 149.6~µs — three orders below the 500~ms
+macro budget. Cross-engine: mean abs \% diff 0.76\% (PASS $\le$1\%), Pearson 0.999196
+(PASS, also $>$0.999), Spearman 0.997874 (PASS $>$0.995, below the 0.999 turbo target),
+argmin agreement 99.33\% over 298 groups (**FAIL** vs strict 100\%; the 2 differing
+groups are near-ties). The episode-ensemble definition (per-controller mean SLA
+over seeds per engine, then argmin; manifest `cross\_audit.argmin\_episode\_ens`)
+gives 98.0\% agreement (292/298 groups, 6 differing groups incl.\ a tie-definition
+ep005 case), vs the row-wise 99.33\% reported here as primary. Max divergence 72.6\% on one chaotic episode
+(ep017 N6-derated-B, disclosed in Sec.~\ref{sec:forensics}). Spot-check audits pass all
+gates (CondA/B). Equivalence is strong but not perfect; chaotic-episode divergences exist.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig7_sim2real_wsl2.pdf}
+  \caption{Sim-to-real gaps per scenario and controller (WSL2 testbed vs twin).}
+  \label{fig:sim2real}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Sim-to-real gaps and testbed latency}
+  \label{tab:sim2real}
+  \input{tables/tab4_sim2real_and_latency.tex}
+\end{table}
+
+\subsection{Sim-to-real (Fig.~\ref{fig:sim2real}, Table~\ref{tab:sim2real})}
+On the WSL2 testbed (45/45 runs, zero conservation error, orphans 0), the
+C2-versus-classical hierarchy transfers: S2/S3 C2-family controllers score
+$\approx$6–30 while fifo/dpp\_buf score far higher; S1 is an all-controller tie
+($\approx$0.317 real vs.\ 0.182 twin — a +0.135 abs / +74\% rel one-tick alignment
+offset). Pooled over 45 paired runs: Pearson 0.838, Spearman 0.917, Kendall 0.780;
+argmin agreement 7/9 scenario-reps (both flips in S1 near-ties). Legacy fifo/dpp\_buf
+gaps have opposite signs (fifo real ≫ twin; dpp\_buf real < twin), consistent with
+bulk-oldest-global allocation on shadow heads vs twin per-tick live-head drain
+(interpretation). The v1 500~ms dispatch flaw (S1 1.208) was fixed to 100~ms dispatch
+(S1 0.317; smoke S2 fixed 5.689 vs twin 5.619) and is preserved as ablation evidence.
+
+\section{Forensics \& Guidelines}
+\label{sec:forensics}
+
+\textbf{Why RL lost Test~A.} The validation freshness advantage reverses out-of-distribution
+(RL−Fixed freshness: −6.05 val → +2.49 test) while actions stay in-family
+(val-normal rb/bo/ba .334/.532/.545 vs test .372/.495/.548): the policy did not collapse,
+the windows changed. The val win was concentrated in val-faulty groups (−22.47 on
+N6-faulty-A); held-out faulty windows do not reproduce it. On B, the same decomposition
+shows the allocator (not the learner) carrying the win over classical baselines, with
+RL adding nothing significant over Fixed-C2/DPP-C2 on test.
+
+\textbf{Deployment guidance.} Deploy Fixed-C2 or DPP-C2 by default: they are
+parameter-light, stateless across ticks (DPP) or constant (Fixed), and generalize best
+on held-out A and pooled B. Use RL only for Pareto steering where a profile was
+validated (fresh/backfill directions transfer; magnitudes are small). Do not deploy
+discrete meta-policies under imperfect control (B collapse, §\ref{sec:eval}).
+
+\textbf{Threats to validity} (enumerated, none hidden): (1) switch-lag no-op scope —
+lag binds only on discrete switches, so single-policy lag sweeps certify nothing about
+switching deployments; (2) reconnect-regime actions are NaN in twin CSVs (macro-step
+regime labeling), so held-out reconnect behavior is evidenced only by backlog/ticks;
+(3) chaotic-episode Java↔twin outliers (ep017-class) bound cross-engine claims;
+(4) testbed impairment is an application-level TCP proxy, not kernel netem, at a
+30~s compressed timescale (300 ticks vs.\ 6550 validation ticks);
+(5) testbed legacy allocators approximate twin semantics (bulk oldest-global);
+(6) crisis regimes are thin held-out (brownout absent, compound crossnode-only);
+(7) NoC2 context cites are single-seed; (8) the log-std fill was ineffective in all
+runs (std stayed 1.0) — exploration was wider than intended, disclosed in Train-B.
+
+\section{Related Work}
+\label{sec:related}
+
+Max-weight stability control \cite{tassiulas1992,neely2006} and Lyapunov drift-plus-penalty
+optimization \cite{neely2010} underpin our DPP baselines: pressure-ratio shares with an
+occupancy guard are drift-plus-penalty controllers restricted to observed shadow state.
+Learned scheduling for networks---Pensieve-style ABR \cite{mao2017pensieve} and
+Decima-style job scheduling \cite{mao2019decima}---establishes that RL can beat tuned
+heuristics when the action space and feedback are stationary; our attribution shows
+the same gains can be allocator-borne when the execution tier changes concurrently,
+a confound those evaluations typically hold fixed. PPO \cite{schulman2017ppo} trains
+all our continuous upper controllers. Fog simulators such as iFogSim2
+\cite{mahmud2022ifogsim2} provide the Java event machine our twin mirrors; AoI
+analysis \cite{kaul2012aoi} motivates freshness-weighted objectives akin to our fresh
+pillar; bufferbloat \cite{gettys2012bufferbloat} is the queueing pathology the
+finite-buffer terms price explicitly. Trace datasets: Azure Functions
+\cite{cortez2017resource} (resource-central workload), Ghent 4G/5G bandwidth traces
+\cite{vdhooft2016}, and CityPulse Aarhus traffic \cite{citypulse}. Multiple-comparison
+control follows Holm's sequentially rejective procedure \cite{holm1979}.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+The deployable breakthrough is the C2 allocator: shadow-causal, cap-respecting,
+and transferable from validation to held-out windows to a real-TCP testbed, where it
+separates C2 controllers from classical ones by large margins. The learned upper
+controller's validation edge does not survive held-out evaluation---it reverses in
+Condition~A and is not significant over Fixed-C2/DPP-C2 in Condition~B---while
+profile steering transfers directionally at small magnitude. Cross-engine equivalence
+is strong (mean abs \% 0.76\%, $r{=}0.9992$) but not perfect (argmin 99.33\%,
+chaotic outliers disclosed), and sim-to-real ranking fidelity is real but imperfect
+(argmin 7/9). The durable contribution is methodological: freeze the allocator, audit
+causality and attribution before learning claims, and let the held-out split---never
+touched during selection---deliver the verdict, favorable or not.
+
+\appendix
+\section{Reproducibility Checklist}
+Frozen model hashes (before/after, 11/11 equal) in `results/p5a/`; twin matrix
+`results/p5a/test_results_twin.csv`; preserved Java rows
+`results/p5a/test_results_java_preserved.csv`; cross-audit
+`results/p5a/java_vs_twin_audit.csv`; gap summary
+`results/p5b/sim2real_gap_summary.csv`; scripts `ml/audit_java_vs_twin.py`,
+`ml/run_p5b_sim2real_compare.py`; Java harness `sim/run.ps1` (build) and
+BatchRunMain jobs mode; verified-metrics manifest
+`paper/verified_metrics_manifest.json` (every number in this manuscript traces to it
+or to a cited CSV/log receipt).
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

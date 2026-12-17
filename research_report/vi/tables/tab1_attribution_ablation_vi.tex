@@ -1,0 +1,30 @@
+% Source: manifest validation.controllers_cond_mean_slaV3_and_pillars +
+% RL_per_seed_cond_mean_slaV3 (Param-Edge-PPO CI: t half-width over 5 seeds).
+% Ablation CIs: t half-width over 3 seeds (per_seed_slaV3_mean).
+% NoC2 row: cited single-seed result (A3 s101, sweep3), no CI available.
+\begin{table}[t]
+\centering
+\caption{Quy công trên tập thẩm định (a) và phép loại bỏ thành phần (ablation) (b). slaV3 trung bình, thấp hơn là tốt hơn; $\pm$ là nửa độ rộng khoảng tin cậy 95\% trên các seed (t). $^{\dagger}$Giá trị đơn seed đã trích dẫn, không có khoảng tin cậy.}
+\label{tab:attribution_ablation}
+\begin{tabular}{lcc}
+\toprule
+(a) Quy công trên tập thẩm định & Điều kiện A & Điều kiện B \\
+\midrule
+DPP-buf-fixed & 45.52 & 79.84 \\
+Fixed-C2 & 47.53 & 48.72 \\
+DPP-C2 & 47.14 & 49.81 \\
+Tuned-C2 & 45.93 & 75.83 \\
+Param-Edge-PPO (5-seed) & 37.99 $\pm$ 0.48 & 47.67 $\pm$ 0.99 \\
+\midrule
+(b) Phép loại bỏ thành phần (ablation) & Điều kiện A & Điều kiện B \\
+\midrule
+Full (5-seed) & 37.99 $\pm$ 0.48 & 47.67 $\pm$ 0.99 \\
+NoHist (3-seed) & 37.56 $\pm$ 0.56 & 47.49 $\pm$ 3.56 \\
+NoOutage (3-seed) & 37.59 $\pm$ 1.67 & 47.05 $\pm$ 1.47 \\
+NoOccObs (3-seed) & 38.00 $\pm$ 0.61 & 47.98 $\pm$ 2.07 \\
+MetaPPO6 (3-seed) & 37.64 $\pm$ 0.56 & 77.77 $\pm$ 3.71 \\
+NoC2 (cited s101)$^\dagger$ & 36.62 & 79.95 \\
+\bottomrule
+\end{tabular}
+% $^\dagger$single-seed cited value, no confidence interval (CI).
+\end{table}

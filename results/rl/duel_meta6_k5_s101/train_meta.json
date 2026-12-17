@@ -1,0 +1,15 @@
+{
+  "run_name": "duel_meta6_k5_s101",
+  "mode": "discrete_meta",
+  "macro_k": 5,
+  "profile": "balanced",
+  "seed": 101,
+  "total_steps": 250000,
+  "device": "cpu",
+  "n_envs": 4,
+  "wall_s": 1705.9268019199371,
+  "gamma": 0.995,
+  "best_val_reward_subset": -103.47959015281177,
+  "aborted_watchdog": true,
+  "imperfect_prob": 0.75
+}
