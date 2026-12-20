@@ -1,0 +1,19 @@
+{
+    "competition_sources":  [
+
+                            ],
+    "id":  "mytham/shadownet-v2-pilot-5m",
+    "enable_gpu":  true,
+    "kernel_type":  "notebook",
+    "kernel_sources":  [
+
+                       ],
+    "dataset_sources":  [
+                            "mytham/edge-sched-v2-trainval"
+                        ],
+    "is_private":  true,
+    "enable_internet":  true,
+    "language":  "python",
+    "title":  "ShadowNet V2 Pilot 5M",
+    "code_file":  "kaggle_v2_pilot.ipynb"
+}

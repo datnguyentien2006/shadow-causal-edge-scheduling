@@ -195,7 +195,8 @@ class HardRegretSampler:
 class ProceduralEnvGen:
     """7-axis domain-randomized episode generator producing VecEdgeEnv input arrays."""
 
-    ARCHETYPES = ("hotspot", "storm", "brownout", "compound", "steady", "mobile_choppy")
+    ARCHETYPES = ("hotspot", "storm", "brownout", "compound", "steady", "mobile_choppy",
+                    "correlated_tsunami", "bursty_dirty_cp", "backlog_shock", "regime_shift")
 
     def __init__(self, n_max=N_MAX, ticks=TICKS, root=".", regret_sampler=None):
         self.n_max = int(n_max)
@@ -228,6 +229,24 @@ class ProceduralEnvGen:
         """A5 fault topologies: single, staggered storm, choppy multi-outage mobile."""
         outages = np.ones((n, self.ticks), dtype=np.int8)
         if scale <= 0.0:
+            return outages
+        if archetype == "correlated_tsunami":
+            # 30-60% of edges black out together for 15-45 s, then reconnect at once
+            k = max(1, int(round(n * rng.uniform(0.30, 0.60))))
+            start = int(rng.integers(50, max(51, self.ticks - 500)))
+            ln = int(rng.integers(150, 451))
+            edges = rng.choice(n, size=k, replace=False)
+            for e in edges:
+                outages[int(e), start:start + ln] = 0
+            return outages
+        if archetype == "regime_shift":
+            # clean 35% -> compound crisis 40% -> clean 25% (GRU must switch modes)
+            a = int(0.35 * self.ticks)
+            b = int(0.75 * self.ticks)
+            for e in range(n):
+                s = a + int(rng.integers(0, max(1, (b - a) // 3)))
+                ln = int(rng.integers(30, max(31, (b - a) // 2)))
+                outages[e, s:min(b, s + ln)] = 0
             return outages
         if archetype == "mobile_choppy":
             # 2-5 short+long link drops per episode on mobile-like edges
@@ -264,6 +283,13 @@ class ProceduralEnvGen:
                 ln = int(rng.integers(5, max(6, min(600, self.ticks // 4))))
                 fac = float(rng.uniform(0.20, 0.75))
                 cap[s:s + ln] *= fac
+        elif archetype == "regime_shift":
+            a = int(0.35 * self.ticks)
+            b = int(0.75 * self.ticks)
+            cap[a:b] *= float(rng.uniform(0.25, 0.75))
+        elif archetype == "correlated_tsunami" and rng.random() < 0.5:
+            s = int(rng.integers(200, max(201, self.ticks - 200)))
+            cap[s:s + 200] *= float(rng.uniform(0.25, 0.75))
         elif archetype == "mobile_choppy" and rng.random() < 0.5:
             s = int(rng.integers(1, max(2, self.ticks - 30)))
             ln = int(rng.integers(5, max(6, min(400, self.ticks // 5))))
@@ -311,8 +337,22 @@ class ProceduralEnvGen:
             arche = self.ARCHETYPES[int(rng.integers(0, len(self.ARCHETYPES)))]
             if stage == 3 and self.regret_sampler is not None:
                 arche = self.regret_sampler.sample_archetype(rng, list(self.ARCHETYPES))
+            if stage == 1:
+                # curriculum: stage 1 stays clean/learnable - no dirty-control-plane archetypes
+                arche = str(rng.choice(["steady", "hotspot"]))
             capacity[e] = self._axis_capacity(rng, n, arche, scale)
             outages[e, :n] = self._axis_faults(rng, n, arche, scale)[:n]
+            if arche == "bursty_dirty_cp" and stage > 1:
+                # correlated burst drops: high loss + wide delay spectrum (the kernel s
+                # splitmix64 per-report loss stays V1-exact; bursts are approximated by
+                # higher loss plus link-down suppression of reports)
+                cond_b[e] = 1
+                delay[e] = int(rng.integers(5, 9))
+                loss[e] = int(rng.integers(3, 6))
+            elif arche == "regime_shift" and stage > 1:
+                cond_b[e] = 1
+                delay[e] = 3
+                loss[e] = 2
             renew = rng.choice([1, 3], p=[0.5, 0.5])
             pool = REGIMES[:5] + (("azure_train",) if n_azure > 0 else ())
             mix = rng.choice(pool, size=n)
@@ -329,6 +369,15 @@ class ProceduralEnvGen:
                 arr_back[e, i] = np.maximum(0, btr.astype(np.int32))
             arrn, hot = self._axis_heterogeneity(rng, arr_new[e], n, mask)
             arr_new[e] = arrn.astype(np.int32)
+            if arche == "backlog_shock":
+                # 1-3 nodes start with heavy backlog near their B_cap while peers surge fresh
+                k_sh = int(rng.integers(1, 4))
+                sh_edges = rng.choice(np.flatnonzero(mask[:n]), size=min(k_sh, n), replace=False)
+                span = max(10, self.ticks // 5)
+                for i in sh_edges:
+                    arr_new[e, i, :span] = (arr_new[e, i, :span].astype(np.float64)
+                                            * rng.uniform(3.0, 6.0)).astype(np.int32)
+                b_cap[e] = int(rng.choice([500, 1000, 2000]))
             metas.append({"stage": stage, "n": n, "rho": rho, "back_mix": back_mix, "control": ctl,
                           "azure_nodes": n_azure_used,
                           "condB": bool(cb), "delay_ticks": dl, "loss_pct": ls,
@@ -371,6 +420,8 @@ if __name__ == "__main__":
     assert_no_test_paths(train_episode_dirs("."))
     print("TRAIN ALLOWLIST CLEAN:", len(train_episode_dirs(".")), "episodes")
     print("PROCEDURAL GEN SELF-CHECK PASS")
+
+
 
 
 

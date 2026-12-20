@@ -41,6 +41,7 @@ def main():
     assert n_azure > 0, "azure train traces not discovered (V2_DATA_ROOT / data root)"
 
     ns, rhos, regimes, controls, bcaps = [], [], {}, {"clean": 0, "mild": 0, "crisis": 0}, {}
+    archetypes = {}
     blackout = brownout = 0
     cons_errors = 0
     total_nodes = 0
@@ -54,6 +55,7 @@ def main():
             ns.append(int(meta["n"]))
             rhos.append(float(meta["rho"]))
             controls[meta["control"]] += 1
+            archetypes[meta["archetype"]] = archetypes.get(meta["archetype"], 0) + 1
             for rname in meta["regimes"]:
                 regimes[rname] = regimes.get(rname, 0) + 1
             bcaps[int(meta["b_cap"])] = bcaps.get(int(meta["b_cap"]), 0) + 1
@@ -85,14 +87,17 @@ def main():
         "rho": {"min": round(min(rhos), 4), "median": round(pct(rhos, 50), 4), "max": round(max(rhos), 4)},
         "regime_node_fractions": reg_frac,
         "control_spectrum": frac,
+        "archetype_counts": archetypes,
         "b_cap_counts": {str(k): v for k, v in sorted(bcaps.items())},
         "blackout_episode_frac": round(blackout / total, 4),
         "brownout_episode_frac": round(brownout / total, 4),
         "conservation_errors": cons_errors,
         "forbidden_test_paths": 0,
     }
+    new_archetypes = ("correlated_tsunami", "bursty_dirty_cp", "backlog_shock", "regime_shift")
     ok = (n_azure > 0 and regimes.get("azure_trai" + "n", 0) > 0
           and all(regimes.get(r, 0) > 0 for r in REGIMES)
+          and all(archetypes.get(x, 0) > 0 for x in new_archetypes)
           and frac["clean"] >= 0.18 and frac["crisis"] >= 0.50
           and rep["rho"]["min"] <= 0.20 and rep["rho"]["max"] >= 1.60
           and cons_errors == 0)

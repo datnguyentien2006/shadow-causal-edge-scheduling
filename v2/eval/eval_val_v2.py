@@ -1,7 +1,12 @@
 ﻿"""Real validation evaluator for ShadowNet-V2 on the unified V1-exact kernel.
 
-Everything runs on ONE engine: `VecEdgeEnv` -> `unified_njit_prange`
-(`v1_unified_njit.step_batch_unified_njit`). No delegation, no second simulator.
+Everything runs on ONE engine: `VecEdgeEnv` -> `unified_njit_prange`, with all
+episodes of a group stepped in a single batched kernel call (prange over E) and
+a single batched torch forward per macro - never one Python call per episode.
+
+Baselines (Fixed-C2, DPP-C2, FIFO, RL-25) are exact unified-kernel runs and are
+cached to `<run_dir>/val_baselines_cache.json` (and can be pre-baked into
+v2/eval/val_baselines_v1_exact.json) so a training run never re-simulates them.
 
 Usage:
   python v2/eval/eval_val_v2.py --model v2/runs/smoke/best_joint_model.json \
@@ -10,9 +15,10 @@ Usage:
 Leakage guard: any path containing a locked test-split token raises ValueError.
 """
 import argparse
-import os
 import json
+import os
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -25,7 +31,9 @@ sys.path.insert(0, str(ROOT / "ml" / "env"))
 from vec_edge_env import VecEdgeEnv  # noqa: E402
 
 FORBIDDEN_TOKENS = ("test_n6", "crossnode", "ghent", "iot_sensor_test", "test_n64", "test_n100")
-CACHE_VERSION = 1
+CACHE_VERSION = 2
+PREBAKED = ROOT / "v2" / "eval" / "val_baselines_v1_exact.json"
+GROUP = 12  # max environments per batched kernel call
 
 
 def assert_no_test_path(path):
@@ -36,18 +44,14 @@ def assert_no_test_path(path):
 
 
 def obs_from_env(env, ema_state, prev):
-    """Build (g, x) from shadow-side kernel state only.
-
-    ema_state: (E,5) float64 persistent EMA (updated in place by the observer).
-    prev: dict with prev_sh_qn/prev_sh_qb, deliv_prev, tokens_prev.
-    """
+    """Build (g, x) from shadow-side kernel state only (E envs at once)."""
     from shadow_observer import observe
     E = env.E
     Ne = env._ub.n_max
     tick = int(env.tick)
     tokens_cum = np.full(E, float(tick * 120), dtype=np.float64)
     deliv_cum = env._ub.ki[:, 24].astype(np.float64)
-    heart_seq = np.maximum(0, env.sh_seq[:, :Ne]) + (env.sh_gentick[:, :Ne] >= 0) if hasattr(env, "sh_gentick") else env.sh_seq[:, :Ne] + 1
+    heart_seq = env.sh_seq[:, :Ne] + 1
     heart_sent = np.maximum(0, env.last_recv[:, :Ne]).astype(np.float64)
     heart_recv = np.full((E, Ne), float(tick), dtype=np.float64)
     g, x = observe(tick, 0.1, env.active_n, env.node_mask[:, :Ne],
@@ -90,104 +94,154 @@ class NumpyMeanPolicy:
                 np.asarray(out["delta_b"]), np.asarray(out["h"]))
 
 
-def run_slot(ep_dir, cond, policy, n_max=64, ticks=6550):
-    """Roll one episode to completion; policy is a baseline name or a callable."""
-    assert_no_test_path(ep_dir)
-    kw = {} if cond == "A" else dict(control_plane_mode="imperfect", telemetry_delay_ticks=3,
-                                    telemetry_loss_pct=2, grant_delay_ticks=1,
-                                    edge_buffer_capacity=2000, coupled_stall=True)
-    env = VecEdgeEnv(n_envs=1, n_max=n_max, ticks=ticks)
-    env.reset_from_v1_paths([(Path(ep_dir), kw)])
-    if callable(policy):
-        ema = np.zeros((1, 5))
-        prev = {"qn": env.sh_qn[:, :env._ub.n_max].copy(), "qb": env.sh_qb[:, :env._ub.n_max].copy(),
-                "deliv": np.zeros(1), "tokens": np.zeros(1)}
-        h = np.zeros((1, 32))
-        rb_log, drb_log, dn_log, db_log = [], [], [], []
-        done = np.zeros(1, dtype=np.int8)
+def _cond_kw(cond):
+    return {} if cond == "A" else dict(control_plane_mode="imperfect", telemetry_delay_ticks=3,
+                                      telemetry_loss_pct=2, grant_delay_ticks=1,
+                                      edge_buffer_capacity=2000, coupled_stall=True)
+
+
+def _make_envs(slots, n_max=64, ticks=6550):
+    specs = []
+    for ep, cond in slots:
+        assert_no_test_path(ep)
+        specs.append((Path(ep), _cond_kw(cond)))
+    env = VecEdgeEnv(n_envs=len(specs), n_max=n_max, ticks=ticks)
+    env.reset_from_v1_paths(specs)
+    return env
+
+
+def run_group(slots, policy=None, baseline=None, ticks=6550):
+    """Run all slots of a group in ONE batched env; policy callable or baseline name."""
+    env = _make_envs(slots, ticks=ticks)
+    E = len(slots)
+    Ne = env._ub.n_max
+    done = np.zeros(E, dtype=np.int8)
+    if policy is not None:
+        ema = np.zeros((E, 5))
+        prev = {"qn": env.sh_qn[:, :Ne].copy(), "qb": env.sh_qb[:, :Ne].copy(),
+                "deliv": np.zeros(E), "tokens": np.zeros(E)}
+        h = np.zeros((E, 32))
+        rb_hist = []
+        drb_hist = []
+        dn_hist = []
+        db_hist = []
         for _ in range(ticks // 5 + 5):
             g, x = obs_from_env(env, ema, prev)
-            mask = env.node_mask[:, :env._ub.n_max].astype(np.float64)
-            rb, dn, db, h = policy(g, x, mask, h)
-            drb_log.append(float(rb[0]))
-            rb_log.append(float(min(0.85, max(0.0, 0.20 + rb[0]))))
-            dn_log.append(float(np.mean(dn[mask > 0])) if mask.sum() else 0.0)
-            db_log.append(float(np.mean(db[mask > 0])) if mask.sum() else 0.0)
-            _, _, _, _, done, _ = env.step(np.asarray(rb).reshape(-1), np.asarray(dn), np.asarray(db))
+            mask = env.node_mask[:, :Ne].astype(np.float64)
+            rb, dn, db, h_new = policy(g, x, mask, h)
+            alive = (done == 0)
+            h = np.where(alive[:, None], h_new, h)
+            rb = np.asarray(rb).reshape(-1)
+            dn = np.asarray(dn)
+            db = np.asarray(db)
+            rb_hist.append(np.where(alive, np.clip(0.20 + rb, 0.0, 0.85), np.nan))
+            drb_hist.append(np.where(alive, rb, np.nan))
+            nn = np.maximum(1, env.active_n)
+            dn_hist.append(np.where(alive, np.abs(dn).sum(1) / nn, np.nan))
+            db_hist.append(np.where(alive, np.abs(db).sum(1) / nn, np.nan))
+            _, _, _, _, done, _ = env.step(rb, dn, db)
             if done.all():
                 break
-        stats = {"mean_rb": float(np.mean(rb_log)) if rb_log else 0.0,
-                 "mean_delta_rb": float(np.mean(drb_log)) if drb_log else 0.0,
-                 "std_rb": float(np.std(rb_log)) if rb_log else 0.0,
-                 "std_dn": float(np.std(dn_log)) if dn_log else 0.0,
-                 "std_db": float(np.std(db_log)) if db_log else 0.0}
+        rb_arr = np.array(rb_hist)
+        drb_arr = np.array(drb_hist)
+        dn_arr = np.array(dn_hist)
+        db_arr = np.array(db_hist)
+        stats = []
+        for e in range(E):
+            stats.append({"mean_rb": float(np.nanmean(rb_arr[:, e])),
+                          "mean_delta_rb": float(np.nanmean(drb_arr[:, e])),
+                          "std_rb": float(np.nanstd(rb_arr[:, e])),
+                          "std_dn": float(np.nanstd(dn_arr[:, e])),
+                          "std_db": float(np.nanstd(db_arr[:, e]))})
     else:
-        done = np.zeros(1, dtype=np.int8)
         for _ in range(ticks // 5 + 5):
-            _, _, _, _, done, _ = env.step_baseline(policy)
+            _, _, _, _, done, _ = env.step_baseline(baseline)
             if done.all():
                 break
-        stats = {}
-    m = env._ub.metrics(0)
-    m.update(stats)
-    return m
+        stats = [{} for _ in range(E)]
+    out = []
+    for e in range(E):
+        m = env._ub.metrics(e)
+        m.update(stats[e])
+        out.append(m)
+    return out
 
 
 def _episodes(include_n32, fast_subset, max_episodes):
     suite = [("v35_val_N6_derated", "N6"), ("v35_val_N6_faulty", "N6")]
     if include_n32:
         suite += [("v35_val_N32_derated", "N32"), ("v35_val_N32_faulty", "N32")]
+    data_root = Path(os.environ.get("V2_DATA_ROOT", str(ROOT / "data")))
     eps = []
     for split, kind in suite:
-        d = Path(os.environ.get("V2_DATA_ROOT", str(ROOT / "data"))) / "traces" / split
+        d = data_root / "traces" / split
         if not d.exists():
             continue
         for ep in sorted(p for p in d.iterdir() if p.is_dir()):
             eps.append((ep, kind))
     if fast_subset:
         keep = []
-        for split in {str(p.parent.name) for p, _k in eps}:
-            sel = [x for x in eps if x[0].parent.name == split][:2]
-            keep.extend(sel)
+        for split in sorted({str(p.parent.name) for p, _k in eps}):
+            keep.extend([x for x in eps if x[0].parent.name == split][:2])
         eps = keep
     if max_episodes:
         eps = eps[:int(max_episodes)]
     return eps
 
 
+def _chunks(lst, n):
+    for i in range(0, len(lst), n):
+        yield lst[i:i + n]
+
+
 def evaluate(policy, run_dir=None, include_n32=False, fast_subset=False, max_episodes=None,
              cache=None, verbose=True):
-    """Evaluate a policy (callable) against all baselines on the val suite."""
+    """Evaluate a policy against all baselines, batched on the unified kernel."""
     eps = _episodes(include_n32, fast_subset, max_episodes)
-    conds = ["A", "B"]
-    baselines = ["fixed_c2", "dpp_c2", "fifo", "rl_25"]
+    slots = [(ep, cond) for ep, _kind in eps for cond in ("A", "B")]
     if cache is None:
         cache = {}
+    t0 = time.time()
+    baselines = ["fixed_c2", "dpp_c2", "fifo", "rl_25"]
+    base_res = {}
+    for b in baselines:
+        missing = [s for s in slots if f"{s[0].name}|{s[0].parent.name}|{s[1]}" not in cache
+                   or b not in cache[f"{s[0].name}|{s[0].parent.name}|{s[1]}"]]
+        for grp in _chunks(missing, GROUP):
+            res = run_group(grp, baseline=b)
+            for (ep, cond), m in zip(grp, res):
+                key = f"{ep.name}|{ep.parent.name}|{cond}"
+                cache.setdefault(key, {})[b] = m["slaV3"]
+    t_base = time.time() - t0
+    t1 = time.time()
+    pol_res = {}
+    for grp in _chunks(slots, GROUP):
+        res = run_group(grp, policy=policy)
+        for (ep, cond), m in zip(grp, res):
+            pol_res[f"{ep.name}|{ep.parent.name}|{cond}"] = m
+    t_eval = time.time() - t1
     per = {}
-    for ep, kind in eps:
-        for cond in conds:
-            key = f"{ep.name}|{ep.parent.name}|{cond}"
-            if verbose:
-                print(f"[eval] {key}", flush=True)
-            if key not in cache:
-                cache[key] = {b: run_slot(ep, cond, b)["slaV3"] for b in baselines}
-            m = run_slot(ep, cond, policy)
-            per[key] = {"v2": m["slaV3"], **cache[key], "stats": {
-                "mean_rb": m.get("mean_rb"), "std_rb": m.get("std_rb"),
-                "std_dn": m.get("std_dn"), "std_db": m.get("std_db")}, "kind": kind}
-    res = {"per_episode": per, "include_n32": bool(include_n32), "n_slots": len(per)}
-    # regime-stratified action adaptivity
+    for (ep, cond) in slots:
+        key = f"{ep.name}|{ep.parent.name}|{cond}"
+        m = pol_res[key]
+        per[key] = {"v2": m["slaV3"], **cache[key], "kind": next(k for p, k in eps if p == ep),
+                    "stats": {k: m[k] for k in ("mean_rb", "mean_delta_rb", "std_rb", "std_dn", "std_db")}}
+    res = {"per_episode": per, "include_n32": bool(include_n32), "n_slots": len(per),
+           "timing": {"baselines_s": round(t_base, 2), "policy_eval_s": round(t_eval, 2),
+                      "n_envs_per_call": GROUP}}
+
     def _vals(cond, field):
-        return [v["stats"][field] for k, v in per.items() if k.endswith(f"|{cond}") and v["stats"].get(field) is not None]
+        return [v["stats"][field] for k, v in per.items() if k.endswith(f"|{cond}")]
+
     stat = {}
-    for field in ("mean_rb", "std_rb", "std_dn", "std_db"):
-        stat[f"{field}_A"] = float(np.mean(_vals("A", field))) if _vals("A", field) else 0.0
-        stat[f"{field}_B"] = float(np.mean(_vals("B", field))) if _vals("B", field) else 0.0
+    for field in ("mean_rb", "mean_delta_rb", "std_rb", "std_dn", "std_db"):
+        for cond in ("A", "B"):
+            vs = _vals(cond, field)
+            stat[f"{field}_{cond}"] = float(np.mean(vs)) if vs else 0.0
     stat["collapse_flag"] = bool(abs(stat["mean_rb_A"] - stat["mean_rb_B"]) < 0.02
                                  and stat["std_rb_B"] < 0.02 and stat["std_dn_B"] < 0.05)
     res["action_adaptivity"] = stat
-    # gains per condition (mean SLA over slots of that condition)
-    for cond in conds:
+    for cond in ("A", "B"):
         rows = [v for k, v in per.items() if k.endswith(f"|{cond}")]
         if not rows:
             continue
@@ -234,15 +288,24 @@ def load_policy(model_path):
 
 
 def load_cache(run_dir):
+    cache = {}
+    if PREBAKED.exists():
+        try:
+            doc = json.loads(PREBAKED.read_text())
+            if doc.get("version") == CACHE_VERSION:
+                cache.update(doc.get("cache", {}))
+        except Exception:
+            pass
     p = Path(run_dir) / "val_baselines_cache.json"
     if p.exists():
         try:
             doc = json.loads(p.read_text())
             if doc.get("version") == CACHE_VERSION:
-                return doc["cache"]
+                for k, v in doc.get("cache", {}).items():
+                    cache.setdefault(k, {}).update(v)
         except Exception:
             pass
-    return {}
+    return cache
 
 
 if __name__ == "__main__":
@@ -252,9 +315,12 @@ if __name__ == "__main__":
     ap.add_argument("--include-n32", action="store_true")
     ap.add_argument("--val-fast-subset", action="store_true")
     ap.add_argument("--max-episodes", type=int, default=0)
+    ap.add_argument("--save-baselines", default="")
     a = ap.parse_args()
     pol = load_policy(a.model)
-    evaluate(pol, run_dir=a.run_dir, include_n32=a.include_n32, fast_subset=a.val_fast_subset,
-             max_episodes=(a.max_episodes or None), cache=load_cache(a.run_dir))
-
-
+    cache = load_cache(a.run_dir)
+    res = evaluate(pol, run_dir=a.run_dir, include_n32=a.include_n32, fast_subset=a.val_fast_subset,
+                   max_episodes=(a.max_episodes or None), cache=cache)
+    if a.save_baselines:
+        Path(a.save_baselines).write_text(json.dumps({"version": CACHE_VERSION, "cache": cache}, indent=0))
+        print(f"[eval] baselines saved -> {a.save_baselines}")

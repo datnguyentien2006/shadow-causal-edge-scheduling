@@ -25,11 +25,19 @@ from pathlib import Path
 
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
     os.environ[_v] = "1"
+os.environ.setdefault("NUMBA_NUM_THREADS", str(min(4, os.cpu_count() or 1)))
 
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+
+# CPU: one torch thread avoids OpenMP contention with numba prange workers.
+torch.set_num_threads(1)
+try:
+    torch.set_num_interop_threads(1)
+except Exception:
+    pass
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "v2" / "env"))
@@ -427,10 +435,14 @@ def main():
                 "deliv": np.zeros(a.E), "tokens": np.zeros(a.E)}
         h = np.zeros((a.E, 32))
         net.eval()
+        t_roll = time.time()
         ro, h = collect_rollout(net, env, gen, stage, a.T, a.E, ema, prev, h)
+        t_roll = time.time() - t_roll
         net.train()
         ent_coef = 0.008 - (0.008 - 0.001) * progress
+        t_upd = time.time()
         stats = update(net, opt, pop, ro, a.seq_len, ent_coef, progress)
+        t_upd = time.time() - t_upd
         step += a.T * a.E
         sps = (step - start_step) / max(1e-9, time.time() - t_start)
         row = {"step": step, "sps": round(sps, 1), "approx_kl": stats["kl"],
@@ -439,8 +451,14 @@ def main():
         print(f"[ppo] step={step} sps={sps:.1f} kl={stats['kl']:.5f} clipfrac={stats['clipfrac']:.3f} "
               f"gn_gru={stats['grad_gru']:.2f} gn_node={stats['grad_node']:.2f}", flush=True)
         do_eval = (not a.no_eval) and (step >= a.steps or step - start_step >= a.eval_every)
+        t_val = 0.0
         if do_eval:
+            _tv = time.time()
             row.update(run_eval(step))
+            t_val = time.time() - _tv
+        print(f"[timing] rollout_s={t_roll:.2f} ppo_update_s={t_upd:.2f} val_eval_s={t_val:.2f} "
+              f"rollout_sps={a.T * a.E / max(1e-9, t_roll):.1f} step={step} "
+              f"elapsed_s={time.time() - t_start:.1f}", flush=True)
         write_row(row)
         torch.save({"model": net.state_dict(), "optim": opt.state_dict(), "step": step,
                     "best_score": best, "popart": pop.state_dict(),
@@ -453,6 +471,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 

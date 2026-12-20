@@ -1,0 +1,15 @@
+{
+ "id": "mytham/shadownet-v2-canary",
+ "title": "ShadowNet V2 Canary",
+ "code_file": "kaggle_v2_canary.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "mytham/edge-sched-v2-trainval"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

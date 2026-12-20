@@ -116,3 +116,95 @@ Kaggle pilot is what produces the go/no-go numbers.
 - `v2/reports/phase2_smoke_receipts.json`
 - `v2/reports/phase1_gate_receipts.json`
 - `v2/runs/phase2_smoke/` (metrics.csv, checkpoints, best_joint_model.json, val_last_eval.json)
+
+## 8. V2-Phase 2C receipts (deployment prep)
+
+### 8.1 Dataset breadth audit (1,000 Stage-2 episodes) - PASS
+`v2/tests/audit_dataset_breadth.py` (receipt `v2/reports/dataset_breadth_receipt.json`):
+- `azure_train_files_loaded = 67` real V1 train traces (V2_DATA_ROOT-aware), all 6 regimes present
+  (azure_train 28.8% of nodes, the other five ~14% each).
+- `N` min/median/max = 4 / 14 / 48; `rho` 0.153 / 0.950 / 1.747 (range widened to [0.15, 1.75]).
+- Control spectrum: strictly-clean Cond A 21.0%, mild A 16.0%, imperfect B 63.0%
+  (targets 20-25 / 15-20 / 55-65).
+- `B_cap` counts 500:194, 1000:206, 2000:193, 4000:219, 8000:196.
+- Blackout episodes 51.9%, brownout episodes 29.7%, **0 conservation errors**,
+  **0 forbidden test-split paths**.
+- Generator upgrades: choppy multi-outage `mobile_choppy` archetype, 2-5x asymmetric
+  per-node surges, capacity knees 20-75%, Azure regime actually sampled (was never
+  in the mix before), explicit `azure_train_files_loaded` startup log.
+
+### 8.2 PPO calibration (65,536 steps, E=16, T=128) - PASS
+Calibrated config `lr=1e-3, epochs=4, minibatch=4` (hard-coded defaults):
+- median approx_kl **0.0029** (target [0.001, 0.025]), max 0.0069,
+  mean clipfrac **0.021** (target [0.01, 0.22]), min grad GRU 2.88 / NodeMLP 0.40,
+  0 NaN/Inf.
+- Action logging disambiguated: `mean_rb` is the actual clipped r_b in [0, 0.85]
+  and `mean_delta_rb` is logged separately.
+- `test_ppo_identity.py` still PASS (logp diff 0.0, KL 0.0, clipfrac 0.0,
+  value diff 1.19e-07); Phase-1 gates 1/2/3/5/7 re-run: all PASS.
+
+### 8.3 GitHub and Kaggle connection
+- Pushed `v2-adapter-ai` to `shadow-causal-edge-scheduling`: commit
+  `6db1963e97ed9e73066b6a5b7b090158aaf18d31`, AUTHOR == COMMITTER ==
+  `datnguyentien2006 <dat.nguyentien2006@hcmut.edu.vn>`, no bot trailers.
+- Kaggle CLI 2.2.5 authenticated via `~/.kaggle/access_token` as **`mytham`**
+  (the account owning the token - the requested `datnguyentien2006` Kaggle slug
+  is not the authenticated identity, so all Kaggle artifacts use `mytham/`).
+- Private dataset `mytham/edge-sched-v2-trainval` uploaded and `ready`
+  (523 files, 27.6 MB zip; the 5M pilot and canary mount it as `dataset_sources`).
+
+### 8.4 Zero-GPU Kaggle canary (in flight at report time)
+- Kernel `mytham/shadownet-v2-canary` (v3, `enable_gpu: false` -> 0 GPU hours),
+  private, internet on, dataset source `mytham/edge-sched-v2-trainval`.
+- It clones `v2-adapter-ai`, resolves the dataset root, asserts azure/val files > 0
+  (the two ERROR iterations before v3 were notebook bugs - `glob` returning str and
+  `*_ep*` not matching val `ep000` names - both fixed), runs the identity test,
+  16,384 PPO steps + `--resume` to 20,480, and writes `canary_receipt.json`,
+  `metrics.csv`, `best_joint_model.json` to `/kaggle/working/output/`.
+- At report time the kernel is still RUNNING; the slow part is the sequential
+  validation evals on a throttled 4-vCPU worker. Output will be fetched with
+  `kaggle kernels output mytham/shadownet-v2-canary -p v2/reports/kaggle_canary_output`.
+- Armed but NOT launched: `v2/kaggle/pilot/kernel-metadata.json` (5M GPU pilot,
+  `enable_gpu: true`, same dataset source).
+
+## 9. V2-Phase 2D receipts (canary bottleneck, dirty-data augmentation)
+
+### 9.1 Canary v3 forensics (> 2 h 40 m on Kaggle vs ~2 min locally)
+Root cause: `eval_val_v2.py` ran every validation slot SEQUENTIALLY at E=1
+(one VecEdgeEnv per episode-policy pair), so each of the 4 canary eval
+checkpoints cost 40 sequential episode runs (8 slots x 5 policies) - each macro
+step doing a single-env kernel call, a single-env torch forward and Python-loop
+plan building - and torch's default CPU thread pool competed with numba
+`prange` on the 4-vCPU worker. Training itself was never the bottleneck.
+
+Fixes applied:
+- `eval_val_v2.py` now runs every policy over the whole slot group in ONE
+  VecEdgeEnv (`prange` over E, one batched torch forward per macro); groups are
+  capped at 12 envs.
+- Exact baselines (Fixed-C2, DPP-C2, FIFO, RL-25) are pre-baked on the unified
+  kernel into `v2/eval/val_baselines_v1_exact.json` and merged from
+  `<run_dir>/val_baselines_cache.json`, so training runs never re-simulate them.
+- `torch.set_num_threads(1)` + `torch.set_num_interop_threads(1)` on CPU,
+  `NUMBA_NUM_THREADS = min(4, cpus)`.
+- `[timing]` telemetry per update (`rollout_s`, `ppo_update_s`, `val_eval_s`,
+  `rollout_sps`, `elapsed_s`).
+
+Measured locally after the fix (16,384-step smoke, E=16, T=128):
+`val_eval_s = 1.7-2.0 s` (was ~20-60 s), median approx_kl 0.003, mean clipfrac
+0.035, rollout_sps 2,500-4,000.
+
+### 9.2 Four realistic dirty-control-plane / backlog archetypes
+`ProceduralEnvGen` now samples (Stage 2/3 only; Stage 1 stays clean):
+`correlated_tsunami` (30-60% of edges black out together 15-45 s then reconnect),
+`bursty_dirty_cp` (dirty telemetry: 0.5-0.8 s delay, 3-5% loss - the kernel's
+per-report splitmix64 loss stays V1-exact; Gilbert-Elliott correlation itself
+would require a kernel change and is approximated by higher loss plus
+link-down report suppression), `backlog_shock` (1-3 nodes start near 70-95% of
+B_cap while peers surge), `regime_shift` (clean 35% -> compound crisis 40% ->
+clean 25% so the GRU must switch modes).
+
+1,000-episode audit (`v2/reports/dataset_breadth_receipt.json`, PASS):
+archetype counts include `correlated_tsunami`: 101, `bursty_dirty_cp`: 115,
+`backlog_shock`: 92, `regime_shift`: 95; control spectrum 22.4% clean A /
+18.6% mild A / 59.0% B; 67 real Azure-Train files; 0 conservation errors;
+0 forbidden test paths.
