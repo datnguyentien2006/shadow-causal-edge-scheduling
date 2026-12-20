@@ -349,6 +349,10 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--epochs", type=int, default=4)
     ap.add_argument("--minibatch", type=int, default=4)
+    ap.add_argument("--resume-auto", action="store_true", help="resume from <run-dir>/latest_checkpoint.pt if present")
+    ap.add_argument("--max-wall-hours", type=float, default=0.0, help="graceful stop+save after this many hours (0=off)")
+    ap.add_argument("--health-abort-step", type=int, default=0, help="abort if unhealthy/stalled at this step (0=off)")
+    ap.add_argument("--output-dir", default="", help="mirror metrics/best/checkpoint/status here at every eval")
     a = ap.parse_args()
     global LR0, LR_MIN, EPOCHS, MB
     LR0 = float(a.lr)
@@ -359,6 +363,12 @@ def main():
     np.random.seed(a.seed)
     run_dir = Path(a.run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = Path(a.output_dir) if a.output_dir else run_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if a.resume_auto and not a.resume:
+        cand = run_dir / "latest_checkpoint.pt"
+        if cand.exists():
+            a.resume = str(cand)
     net = PPONet(a.variant)
     opt = torch.optim.Adam(net.parameters(), lr=3e-4, eps=1e-5)
     pop = PopArt()
@@ -388,6 +398,37 @@ def main():
     step = start_step
     t_start = time.time()
     last_eval = {"A_v2": 0.0}
+    stop_reason = ""
+
+    def mirror_outputs(row):
+        import shutil
+        for name in ("metrics.csv", "best_joint_model.json", "latest_checkpoint.pt"):
+            src = run_dir / name
+            if src.exists() and src.resolve() != (out_dir / name).resolve():
+                shutil.copy(src, out_dir / name)
+        status = {"step": step, "best_joint_gain": best, "stop_reason": stop_reason or "running",
+                  "approx_kl": row.get("approx_kl"), "val_A_v2": row.get("val_A_v2"),
+                  "val_B_v2": row.get("val_B_v2"), "joint_gain_score": row.get("joint_gain_score"),
+                  "elapsed_h": round((time.time() - t_start) / 3600.0, 3)}
+        (out_dir / "pilot_status.json").write_text(json.dumps(status, indent=1))
+
+    def finalize(reason):
+        """Graceful wall-fuse exit: checkpoint + export + final eval + artifacts, exit 0."""
+        nonlocal stop_reason
+        stop_reason = reason
+        torch.save({"model": net.state_dict(), "optim": opt.state_dict(), "step": step,
+                    "best_score": best, "popart": pop.state_dict(),
+                    "torch_rng": torch.get_rng_state()}, run_dir / "latest_checkpoint.pt")
+        row = {"step": step}
+        if not a.no_eval:
+            row.update(run_eval(step))
+        write_row(row)
+        mirror_outputs(row)
+        (out_dir / "pilot_status.json").write_text(json.dumps(
+            {"step": step, "best_joint_gain": best, "stop_reason": reason,
+             "elapsed_h": round((time.time() - t_start) / 3600.0, 3),
+             "joint_gain_score": row.get("joint_gain_score")}, indent=1))
+        print(f"[fuse] STOPPED_CLEANLY_BY_{reason} step={step}", flush=True)
     KEYS = ["step", "sps", "approx_kl", "clipfrac", "grad_gru", "grad_node", "ent_coef",
             "val_A_v2", "val_A_fifo", "val_A_fixed_c2", "val_B_v2", "val_B_fixed_c2",
             "val_B_dpp_c2", "joint_gain_score", "collapse_flag", "export_parity"]
@@ -463,6 +504,27 @@ def main():
         torch.save({"model": net.state_dict(), "optim": opt.state_dict(), "step": step,
                     "best_score": best, "popart": pop.state_dict(),
                     "torch_rng": torch.get_rng_state()}, run_dir / "latest_checkpoint.pt")
+        if do_eval:
+            mirror_outputs(row)
+        # ---- Fuse 1: graceful wall-clock stop (save + export + final eval, exit 0)
+        if a.max_wall_hours > 0 and (time.time() - t_start) / 3600.0 >= a.max_wall_hours:
+            finalize("WALL_FUSE")
+            break
+        # ---- Fuse 2: early health abort at the first checkpoint >= health_abort_step
+        if (a.health_abort_step > 0 and step >= a.health_abort_step
+                and step - a.T * a.E < a.health_abort_step):
+            roll_sps = a.T * a.E / max(1e-9, t_roll)
+            healthy = all(np.isfinite([stats["kl"], stats["clipfrac"], stats["grad_gru"], stats["grad_node"]]))
+            diag = {"step": step, "rollout_sps": roll_sps, "approx_kl": stats["kl"],
+                    "clipfrac": stats["clipfrac"], "grad_gru": stats["grad_gru"],
+                    "grad_node": stats["grad_node"], "healthy": bool(healthy and roll_sps >= 400)}
+            if not diag["healthy"]:
+                (out_dir / "abort_diagnostics.json").write_text(json.dumps(diag, indent=1))
+                print(f"[fuse] EARLY_HEALTH_ABORT {diag}", flush=True)
+                (run_dir / "train_summary.json").write_text(json.dumps(
+                    {"steps": step, "stop_reason": "EARLY_HEALTH_ABORT", **diag}, indent=1))
+                raise SystemExit(2)
+            print(f"[fuse] 500k health check PASS rollout_sps={roll_sps:.1f}", flush=True)
     (run_dir / "train_summary.json").write_text(json.dumps(
         {"steps": step, "best_joint_gain": best, "wall_s": round(time.time() - t_start, 1),
          "last_eval": {k: v for k, v in last_eval.items() if k != "per_episode"}}, indent=1))
@@ -471,6 +533,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
