@@ -1,0 +1,460 @@
+﻿"""Recurrent PPO trainer for ShadowNet-V2 on the unified V1-exact kernel.
+
+Correctness guarantees (see v2/contracts/CONTRACT.md and V2-Phase 2B dispatch):
+ - Raw pre-clip Gaussian samples u are stored; log-prob is always evaluated on u
+   (never Normal.log_prob(clip(u))) so rollout and update see the same density.
+ - Chunk-start GRU hidden states h_init are captured during rollout and replayed
+   with the identical done-reset order (`h *= 1 - prev_done` before the GRU) in
+   every PPO minibatch.
+ - Advantages are normalized once over the full (T, E) rollout.
+ - Masked MEAN log-prob / entropy across variable N.
+ - target_kl = 0.03 early stop (1.5x), clip 0.2, grad-norm 0.5, cosine LR/entropy.
+ - Asymmetric regime-conditioned PopArt on the critic (actor sees no labels).
+ - Memory-safe defaults: E=32, 2000-tick training episodes, T=128, seq_len=32.
+ - Validation is the real `v2/eval/eval_val_v2.py` on unified_njit_prange.
+
+Run: python v2/train/train_recurrent_ppo.py --steps 16384 --E 16 --T 128 --smoke
+"""
+import argparse
+import json
+import math
+import os
+import sys
+import time
+from pathlib import Path
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ[_v] = "1"
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "v2" / "env"))
+sys.path.insert(0, str(ROOT / "v2" / "gen"))
+sys.path.insert(0, str(ROOT / "v2" / "models"))
+sys.path.insert(0, str(ROOT / "v2" / "eval"))
+
+from vec_edge_env import VecEdgeEnv  # noqa: E402
+from procedural_gen import ProceduralEnvGen, HardRegretSampler  # noqa: E402
+from shadownet_v2 import ShadowNetV2ActorCritic  # noqa: E402
+from json_codec import export_to_json, load_from_json  # noqa: E402
+import eval_val_v2  # noqa: E402
+
+GAMMA = 0.995
+LAMBDA = 0.95
+CLIP_COEF = 0.2
+TARGET_KL = 0.03
+MAX_GRAD_NORM = 0.5
+LR0 = 1e-3
+LR_MIN = 3e-5
+VF_COEF = 0.5
+EPOCHS = 4
+MB = 4
+N_MAX = 48
+
+
+class PPONet(nn.Module):
+    """ShadowNet-V2 actor-critic + training-only Gaussian log-stds."""
+
+    def __init__(self, variant="full"):
+        super().__init__()
+        assert variant in ("full", "global_gru_only", "no_gru_mlp")
+        self.variant = variant
+        self.actor = ShadowNetV2ActorCritic()
+        if variant != "full":
+            # ablation: freeze the node branch (global_gru_only) or bypass the GRU (no_gru_mlp)
+            if variant == "global_gru_only":
+                for p in self.actor.node_mlp.parameters():
+                    p.requires_grad_(False)
+            else:
+                for p in self.actor.gru.parameters():
+                    p.requires_grad_(False)
+        self.log_std_rb = nn.Parameter(torch.full((1,), -1.2))
+        self.log_std_node = nn.Parameter(torch.full((2,), -1.5))
+
+    def stds(self):
+        return (self.log_std_rb.clamp(-3.0, 0.15).exp(),
+                self.log_std_node.clamp(-3.0, 0.15).exp())
+
+    def forward(self, g, x, mask, h):
+        out = self.actor(g, x, mask, h)
+        if self.variant == "no_gru_mlp":
+            out["h"] = h
+        return out
+
+
+def masked_mean(v, mask):
+    return (v * mask).sum(1) / mask.sum(1).clamp(min=1.0)
+
+
+def dist_logp_ent(net, rb_mean, dn_mean, db_mean, u_rb, u_dn, u_db, mask):
+    std_rb, std_node = net.stds()
+    lp_rb = -0.5 * ((u_rb - rb_mean) / std_rb).pow(2) - torch.log(std_rb) - 0.9189385332
+    lp_dn = -0.5 * ((u_dn - dn_mean) / std_node[0]).pow(2) - torch.log(std_node[0]) - 0.9189385332
+    lp_db = -0.5 * ((u_db - db_mean) / std_node[1]).pow(2) - torch.log(std_node[1]) - 0.9189385332
+    lp_node = masked_mean(lp_dn + lp_db, mask)
+    logp = lp_rb.squeeze(-1) + lp_node
+    c = 0.5 * math.log(2 * math.pi * math.e)
+    ent = (c + torch.log(std_rb).squeeze(-1)) + 2.0 * (c + torch.log(std_node[0]))
+    return logp, ent
+
+
+class PopArt:
+    """Asymmetric regime-conditioned PopArt (critic-only, actor never sees labels)."""
+
+    def __init__(self, beta=0.03):
+        self.beta = beta
+        self.mu = {"clean_A": 0.0, "imperfect_B": 0.0}
+        self.sigma = {"clean_A": 1.0, "imperfect_B": 1.0}
+        self.v = {"clean_A": 1.0, "imperfect_B": 1.0}
+
+    def track(self, regime, returns):
+        if returns.size == 0:
+            return
+        m, s = float(np.mean(returns)), float(np.std(returns) + 1e-8)
+        r = "clean_A" if regime == 0 else "imperfect_B"
+        self.mu[r] = (1 - self.beta) * self.mu[r] + self.beta * m
+        self.sigma[r] = (1 - self.beta) * self.sigma[r] + self.beta * s
+        self.v[r] = self.sigma[r] ** 2
+
+    def norm(self, regime, x):
+        r = "clean_A" if regime == 0 else "imperfect_B"
+        return (x - self.mu[r]) / self.sigma[r]
+
+    def denorm(self, regime, z):
+        r = "clean_A" if regime == 0 else "imperfect_B"
+        return z * self.sigma[r] + self.mu[r]
+
+    def state_dict(self):
+        return {"mu": dict(self.mu), "sigma": dict(self.sigma), "v": dict(self.v)}
+
+    def load_state_dict(self, d):
+        self.mu.update(d.get("mu", {}))
+        self.sigma.update(d.get("sigma", {}))
+        self.v.update(d.get("v", {}))
+
+
+class Rollout:
+    def __init__(self, E, T, N):
+        z = np.zeros
+        self.E, self.T, self.N = E, T, N
+        self.G = z((T, E, 18), np.float32)
+        self.X = z((T, E, N, 10), np.float32)
+        self.MASK = z((T, E, N), np.float32)
+        self.U_RB = z((T, E), np.float32)
+        self.U_DN = z((T, E, N), np.float32)
+        self.U_DB = z((T, E, N), np.float32)
+        self.OLD_LP = z((T, E), np.float32)
+        self.VAL = z((T, E), np.float32)
+        self.REW = z((T, E), np.float32)
+        self.DON = z((T, E), np.float32)
+        self.ALIVE = z((T, E), np.float32)
+        self.REG = z((T, E), np.int64)
+        self.H_INIT = z((T // 32 + 1, E, 32), np.float32)
+
+
+def stage_of(progress):
+    if progress < 0.15:
+        return 1
+    if progress < 0.70:
+        return 2
+    return 3
+
+
+def gae(rewards, values, dones, alive, gamma=GAMMA, lam=LAMBDA):
+    T, E = rewards.shape
+    adv = np.zeros_like(rewards)
+    last = np.zeros(E)
+    for t in reversed(range(T)):
+        next_v = values[t + 1] if t + 1 < T else np.zeros(E)
+        nonterm = 1.0 - dones[t]
+        delta = rewards[t] + gamma * next_v * nonterm - values[t]
+        last = delta + gamma * lam * nonterm * last
+        adv[t] = last
+    return adv, adv + values
+
+
+def collect_rollout(net, env, gen, stage, T, E, ema, prev, h):
+    N = env._ub.n_max
+    ro = Rollout(E, T, N)
+    h = torch.from_numpy(np.asarray(h, dtype=np.float32).copy())
+    for t in range(T):
+        done_prev = torch.from_numpy(np.asarray(ro.DON[t - 1] if t > 0 else np.zeros(E), np.float32))
+        h = h * (1.0 - done_prev).unsqueeze(-1)
+        if t % 32 == 0:
+            ro.H_INIT[t // 32] = h.numpy()
+        g, x = eval_val_v2.obs_from_env(env, ema, prev)
+        mask = env.node_mask[:, :N].astype(np.float32)
+        g_t = torch.from_numpy(np.asarray(g, np.float32))
+        x_t = torch.from_numpy(np.asarray(x, np.float32))
+        m_t = torch.from_numpy(mask)
+        with torch.no_grad():
+            out = net(g_t, x_t, m_t, h)
+            std_rb, std_node = net.stds()
+            u_rb = out["delta_rb"] + std_rb * torch.randn_like(out["delta_rb"])
+            u_dn = out["delta_n"] + std_node[0] * torch.randn_like(out["delta_n"])
+            u_db = out["delta_b"] + std_node[1] * torch.randn_like(out["delta_b"])
+            lp, _ = dist_logp_ent(net, out["delta_rb"], out["delta_n"], out["delta_b"], u_rb, u_dn, u_db, m_t)
+        h = out["h"] if net.variant != "no_gru_mlp" else h
+        a_rb = np.clip(u_rb.numpy().reshape(-1), -0.20, 0.65)
+        a_dn = np.clip(u_dn.numpy(), -2.0, 2.0) * mask
+        a_db = np.clip(u_db.numpy(), -2.0, 2.0) * mask
+        ro.G[t] = g
+        ro.X[t] = x
+        ro.MASK[t] = mask
+        ro.U_RB[t] = u_rb.numpy().reshape(-1)
+        ro.U_DN[t] = u_dn.numpy()
+        ro.U_DB[t] = u_db.numpy()
+        ro.OLD_LP[t] = lp.numpy()
+        ro.VAL[t] = out["value"].numpy()
+        ro.ALIVE[t] = 1.0 if t == 0 else ro.ALIVE[t - 1] * (1.0 - ro.DON[t - 1])
+        ro.REG[t] = np.where(env.condB > 0, 1, 0)
+        _, _, _, rew, done, _ = env.step(a_rb, a_dn, a_db)
+        ro.REW[t] = rew
+        ro.DON[t] = done.astype(np.float32)
+    return ro, h.numpy()
+
+
+def update(net, opt, pop, ro, seq_len, ent_coef, progress):
+    T, E, N = ro.T, ro.E, ro.N
+    # GAE on real-scale values (the critic head is PopArt-normalized per regime).
+    vals_real = np.zeros_like(ro.VAL, dtype=np.float64)
+    for e in range(E):
+        reg = int(ro.REG[0, e])
+        vals_real[:, e] = pop.denorm(reg, ro.VAL[:, e].astype(np.float64))
+    adv, ret = gae(ro.REW.astype(np.float64), vals_real, ro.DON.astype(np.float64), ro.ALIVE)
+    valid = ro.ALIVE.astype(np.float64)
+    adv_m = adv[valid > 0]
+    a_mean, a_std = (adv_m.mean(), adv_m.std() + 1e-8) if adv_m.size else (0.0, 1.0)
+    adv = (adv - a_mean) / a_std
+    adv_t = torch.from_numpy(adv.astype(np.float32))
+    ret_t = torch.from_numpy(ret.astype(np.float32))
+    val_t = torch.from_numpy(valid.astype(np.float32))
+    for e in range(E):
+        pop.track(int(ro.REG[-1, e]), ret[:, e][valid[:, e] > 0])
+    chunks = [(t0, min(t0 + seq_len, T), e) for t0 in range(0, T, seq_len) for e in range(E)]
+    lr = LR0 - (LR0 - LR_MIN) * progress
+    for g in opt.param_groups:
+        g["lr"] = lr
+    stats = {"kl": [], "clipfrac": [], "grad_gru": [], "grad_node": [], "loss": []}
+    mb = MB  # chunks accumulated per optimizer step
+    stop = False
+    for _epoch in range(EPOCHS):
+        perm = np.random.permutation(len(chunks))
+        for k0 in range(0, len(perm), mb):
+            opt.zero_grad()
+            kl_mb, cf_mb, n_mb, loss_mb = 0.0, 0.0, 0, 0.0
+            for ci in perm[k0:k0 + mb]:
+                t0, t1, e = chunks[ci]
+                h = torch.from_numpy(ro.H_INIT[t0 // seq_len, e:e + 1].copy())
+                lps, ents, vals = [], [], []
+                for t in range(t0, t1):
+                    done_m = 1.0 - ro.DON[t - 1, e] if t > 0 else 1.0
+                    h = h * done_m
+                    g_t = torch.from_numpy(ro.G[t, e:e + 1])
+                    x_t = torch.from_numpy(ro.X[t, e:e + 1])
+                    m_t = torch.from_numpy(ro.MASK[t, e:e + 1])
+                    out = net(g_t, x_t, m_t, h)
+                    h = out["h"] if net.variant != "no_gru_mlp" else h
+                    lp, ent = dist_logp_ent(net, out["delta_rb"], out["delta_n"], out["delta_b"],
+                                            torch.from_numpy(ro.U_RB[t, e:e + 1]),
+                                            torch.from_numpy(ro.U_DN[t, e:e + 1]),
+                                            torch.from_numpy(ro.U_DB[t, e:e + 1]), m_t)
+                    lps.append(lp)
+                    ents.append(ent)
+                    vals.append(out["value"])
+                lp_new = torch.stack(lps).reshape(-1)
+                ent_new = torch.stack(ents).mean()
+                val_new = torch.stack(vals).squeeze(-1)
+                old_lp = torch.from_numpy(ro.OLD_LP[t0:t1, e])
+                ratio = (lp_new - old_lp).exp()
+                v_mask = torch.from_numpy(valid[t0:t1, e])
+                a_chunk = adv_t[t0:t1, e]
+                pg = -torch.min(ratio * a_chunk, ratio.clamp(1 - CLIP_COEF, 1 + CLIP_COEF) * a_chunk)
+                pg = (pg * v_mask).sum() / v_mask.sum().clamp(min=1.0)
+                regime = int(ro.REG[t1 - 1, e])
+                v_norm = pop.norm(regime, ret_t[t0:t1, e])
+                v_loss = (((val_new - v_norm) ** 2) * v_mask).sum() / v_mask.sum().clamp(min=1.0)
+                loss = pg + VF_COEF * v_loss - ent_coef * ent_new
+                (loss / mb).backward()
+                with torch.no_grad():
+                    kl_mb += float((ratio - 1 - ratio.log()).mean())
+                    cf_mb += float(((ratio - 1.0).abs() > CLIP_COEF).float().mean())
+                    n_mb += 1
+                    loss_mb += float(loss)
+            gn_gru = math.sqrt(sum(float(p.grad.pow(2).sum()) for p in net.actor.gru.parameters() if p.grad is not None))
+            gn_node = math.sqrt(sum(float(p.grad.pow(2).sum()) for p in net.actor.node_mlp.parameters() if p.grad is not None))
+            torch.nn.utils.clip_grad_norm_(net.parameters(), MAX_GRAD_NORM)
+            opt.step()
+            kl = kl_mb / max(1, n_mb)
+            if _epoch == 0 and k0 == 0:
+                print(f"[probe] first minibatch kl={kl:.6f} clipfrac={cf_mb / max(1, n_mb):.4f} gn_gru={gn_gru:.2f} gn_node={gn_node:.2f}", flush=True)
+            stats["kl"].append(kl)
+            stats["clipfrac"].append(cf_mb / max(1, n_mb))
+            stats["grad_gru"].append(gn_gru)
+            stats["grad_node"].append(gn_node)
+            stats["loss"].append(loss_mb / max(1, n_mb))
+            if kl > 1.5 * TARGET_KL:
+                stop = True
+                break
+        if stop:
+            break
+    return {k: float(np.mean(v)) for k, v in stats.items()}
+
+
+def export_actor(net, path, meta):
+    export_to_json(net.actor, str(path), meta)
+    ref, _ = load_from_json(str(path))
+    torch.manual_seed(5)
+    B, N = 2, 6
+    g = torch.randn(B, 18)
+    x = torch.randn(B, N, 10)
+    mask = torch.ones(B, N)
+    h = torch.zeros(B, 32)
+    with torch.no_grad():
+        out = net.actor(g, x, mask, h)
+    res = ref.forward(g.numpy(), x.numpy(), mask.numpy(), h.numpy())
+    md = max(float(np.max(np.abs(out[k].numpy().astype(np.float64) - res[k])))
+             for k in ("delta_rb", "delta_n", "delta_b", "h"))
+    return md
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run-dir", default="v2/runs/smoke")
+    ap.add_argument("--steps", type=int, default=16384)
+    ap.add_argument("--E", "--num-envs", dest="E", type=int, default=32)
+    ap.add_argument("--T", "--rollout-steps", dest="T", type=int, default=128)
+    ap.add_argument("--seq-len", type=int, default=32)
+    ap.add_argument("--train-episode-ticks", type=int, default=2000)
+    ap.add_argument("--variant", default="full", choices=["full", "global_gru_only", "no_gru_mlp"])
+    ap.add_argument("--seed", type=int, default=101)
+    ap.add_argument("--eval-every", type=int, default=8192)
+    ap.add_argument("--val-fast-subset", action="store_true")
+    ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--resume", default="")
+    ap.add_argument("--device", default="cpu")
+    ap.add_argument("--no-eval", action="store_true")
+    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--epochs", type=int, default=4)
+    ap.add_argument("--minibatch", type=int, default=4)
+    a = ap.parse_args()
+    global LR0, LR_MIN, EPOCHS, MB
+    LR0 = float(a.lr)
+    LR_MIN = LR0 * 0.1
+    EPOCHS = int(a.epochs)
+    MB = int(a.minibatch)
+    torch.manual_seed(a.seed)
+    np.random.seed(a.seed)
+    run_dir = Path(a.run_dir)
+    run_dir.mkdir(parents=True, exist_ok=True)
+    net = PPONet(a.variant)
+    opt = torch.optim.Adam(net.parameters(), lr=3e-4, eps=1e-5)
+    pop = PopArt()
+    start_step = 0
+    if a.resume:
+        ck = torch.load(a.resume, map_location=a.device, weights_only=False)
+        net.load_state_dict(ck["model"])
+        opt.load_state_dict(ck["optim"])
+        pop.load_state_dict(ck.get("popart", {}))
+        start_step = int(ck["step"])
+        best = float(ck.get("best_score", -1e9))
+        print(f"[resume] {a.resume} at step {start_step}", flush=True)
+    else:
+        best = -1e9
+    gen = ProceduralEnvGen(n_max=N_MAX, ticks=a.train_episode_ticks,
+                           regret_sampler=HardRegretSampler({"compound": 2.0, "storm": 1.5}))
+    env = VecEdgeEnv(n_envs=a.E, n_max=N_MAX, ticks=a.train_episode_ticks)
+    ema = np.zeros((a.E, 5))
+    prev = {"qn": np.zeros((a.E, N_MAX)), "qb": np.zeros((a.E, N_MAX)),
+            "deliv": np.zeros(a.E), "tokens": np.zeros(a.E)}
+    h = np.zeros((a.E, 32))
+    metrics_path = run_dir / "metrics.csv"
+    if not metrics_path.exists():
+        metrics_path.write_text(
+            "step,sps,approx_kl,clipfrac,grad_gru,grad_node,ent_coef,val_A_v2,val_A_fifo,val_A_fixed_c2,"
+            "val_B_v2,val_B_fixed_c2,val_B_dpp_c2,joint_gain_score,collapse_flag,export_parity\n")
+    step = start_step
+    t_start = time.time()
+    last_eval = {"A_v2": 0.0}
+    KEYS = ["step", "sps", "approx_kl", "clipfrac", "grad_gru", "grad_node", "ent_coef",
+            "val_A_v2", "val_A_fifo", "val_A_fixed_c2", "val_B_v2", "val_B_fixed_c2",
+            "val_B_dpp_c2", "joint_gain_score", "collapse_flag", "export_parity"]
+
+    def write_row(row):
+        with open(metrics_path, "a") as f:
+            f.write(",".join(str(row.get(k, "")) for k in KEYS) + "\n")
+
+    def run_eval(cur_step):
+        nonlocal best, last_eval
+        from eval_val_v2 import evaluate, load_cache
+        pol = eval_val_v2.TorchMeanPolicy(net.actor)
+        ev = evaluate(pol, run_dir=run_dir, fast_subset=a.val_fast_subset,
+                      max_episodes=None if not a.smoke else 1, cache=load_cache(run_dir),
+                      verbose=False)
+        row = {"val_A_v2": ev.get("mean_v2_A"), "val_A_fifo": ev.get("mean_fifo_A"),
+               "val_A_fixed_c2": ev.get("mean_fixed_c2_A"),
+               "val_B_v2": ev.get("mean_v2_B"), "val_B_fixed_c2": ev.get("mean_fixed_c2_B"),
+               "val_B_dpp_c2": ev.get("mean_dpp_c2_B"),
+               "joint_gain_score": ev["joint_gain_score"],
+               "collapse_flag": int(ev["action_adaptivity"]["collapse_flag"])}
+        last_eval = ev
+        print(f"[val] step={cur_step} A_v2={ev.get('mean_v2_A')} A_fifo={ev.get('mean_fifo_A')} "
+              f"B_v2={ev.get('mean_v2_B')} B_fixed={ev.get('mean_fixed_c2_B')} "
+              f"joint={ev['joint_gain_score']:.4f}", flush=True)
+        if ev["joint_gain_score"] > best:
+            best = ev["joint_gain_score"]
+            md = export_actor(net, run_dir / "best_joint_model.json",
+                              {"step": cur_step, "joint_gain_score": best,
+                               "source": "train_recurrent_ppo best_joint"})
+            row["export_parity"] = md
+            print(f"[export] best_joint_model.json joint={best:.4f} parity={md:.3e}", flush=True)
+        return row
+
+    if not a.no_eval and step == 0:
+        # Step-0 receipt: the zero-init policy must equal Fixed-C2 on the val subset.
+        write_row({"step": 0, **run_eval(0)})
+    while step < a.steps:
+        progress = step / max(1, a.steps)
+        stage = stage_of(progress)
+        batch = gen.generate(stage=stage, n_envs=a.E, seed=int((step + a.seed) % (1 << 30)))
+        env.reset_from_episode_arrays(batch)
+        ema[:] = 0
+        prev = {"qn": env.sh_qn[:, :N_MAX].copy(), "qb": env.sh_qb[:, :N_MAX].copy(),
+                "deliv": np.zeros(a.E), "tokens": np.zeros(a.E)}
+        h = np.zeros((a.E, 32))
+        net.eval()
+        ro, h = collect_rollout(net, env, gen, stage, a.T, a.E, ema, prev, h)
+        net.train()
+        ent_coef = 0.008 - (0.008 - 0.001) * progress
+        stats = update(net, opt, pop, ro, a.seq_len, ent_coef, progress)
+        step += a.T * a.E
+        sps = (step - start_step) / max(1e-9, time.time() - t_start)
+        row = {"step": step, "sps": round(sps, 1), "approx_kl": stats["kl"],
+               "clipfrac": stats["clipfrac"], "grad_gru": stats["grad_gru"],
+               "grad_node": stats["grad_node"], "ent_coef": ent_coef}
+        print(f"[ppo] step={step} sps={sps:.1f} kl={stats['kl']:.5f} clipfrac={stats['clipfrac']:.3f} "
+              f"gn_gru={stats['grad_gru']:.2f} gn_node={stats['grad_node']:.2f}", flush=True)
+        do_eval = (not a.no_eval) and (step >= a.steps or step - start_step >= a.eval_every)
+        if do_eval:
+            row.update(run_eval(step))
+        write_row(row)
+        torch.save({"model": net.state_dict(), "optim": opt.state_dict(), "step": step,
+                    "best_score": best, "popart": pop.state_dict(),
+                    "torch_rng": torch.get_rng_state()}, run_dir / "latest_checkpoint.pt")
+    (run_dir / "train_summary.json").write_text(json.dumps(
+        {"steps": step, "best_joint_gain": best, "wall_s": round(time.time() - t_start, 1),
+         "last_eval": {k: v for k, v in last_eval.items() if k != "per_episode"}}, indent=1))
+    print(f"[done] steps={step} wall={time.time() - t_start:.1f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()
+
+
+
+
+

@@ -1,0 +1,378 @@
+﻿"""7-axis procedural domain-randomization scenario generator (V2).
+
+Pure NumPy, in-RAM production of padded contiguous episode tensors ready for
+VecEdgeEnv.reset_from_episode_arrays(...) - no CSV disk I/O during training.
+
+Axes (see V2 dispatch / docs/V2_PHASE0_1_FOUNDATION_REPORT.md):
+  A1 scale N (log-uniform per curriculum stage)      A2 traffic regime mix per node
+  A3 load rho + fresh/backfill mix                    A4 control-plane spectrum (40% clean / 60% crisis)
+  A5 fault topologies                                A6 finite edge buffer B_cap
+  A7 per-node heterogeneity (hotspots)
+
+ZERO TEST-DATA LEAKAGE: every real-trace read goes through assert_no_test_paths
+against the explicit allowlist of V1 TRAIN episode dirs only.
+"""
+import json
+import math
+import os
+from pathlib import Path
+
+import numpy as np
+
+TICKS = 6550
+N_MAX = 48
+DT = 0.1
+
+_TRAIN_DIR = Path("traces/v1_v2_train_nominal")
+FORBIDDEN_TEST_PREFIXES = (
+    "data/traces/v35_test_n6",
+    "data/traces/v35_crossnode_n6",
+    "data/traces/v35_ghent_unseen_n6",
+    "data/traces/iot_sensor_test",
+    "data/traces/v35_test_n64",
+    "data/traces/v35_test_n100",
+)
+TRAIN_ALLOWLIST = None  # filled lazily: sorted train episode dirs
+
+
+def _norm(p):
+    return str(p).replace("\\", "/").lower().rstrip("/")
+
+
+def assert_no_test_paths(paths):
+    """Raise AssertionError if any path is under a locked held-out Test split."""
+    for p in paths:
+        n = _norm(p)
+        for pref in FORBIDDEN_TEST_PREFIXES:
+            if n == pref or n.startswith(pref + "/") or n.startswith(pref + "_"):
+                raise AssertionError(f"FORBIDDEN test split path referenced: {p}")
+
+
+def _train_base(root="."):
+    """Resolve the Azure train traces: V2_DATA_ROOT (Kaggle bundle) or <root>/data."""
+    env_root = os.environ.get("V2_DATA_ROOT")
+    base = Path(env_root) if env_root else Path(root) / "data"
+    return base / _TRAIN_DIR
+
+
+def train_episode_dirs(root="."):
+    global TRAIN_ALLOWLIST
+    if TRAIN_ALLOWLIST is None:
+        base = _train_base(root)
+        eps = sorted(str(p) for p in base.glob("*_ep*") if p.is_dir() and (p / "traffic.csv").exists())
+        assert eps, f"no train episodes under {base}"
+        assert_no_test_paths(eps)
+        TRAIN_ALLOWLIST = eps
+    return TRAIN_ALLOWLIST
+
+
+def azure_train_file_count(root="."):
+    """Number of real Azure-Train trace files visible (must be > 0 when present)."""
+    try:
+        return len(train_episode_dirs(root))
+    except AssertionError:
+        return 0
+
+
+_AZURE_CACHE = {}
+
+
+def _azure_train_traffic(ep):
+    """Counts per edge per tick from a V1 TRAIN episode (cached, read-only)."""
+    assert_no_test_paths([ep])
+    if ep in _AZURE_CACHE:
+        return _AZURE_CACHE[ep]
+    n_edges = json.loads((Path(ep) / "meta.json").read_text()).get("num_edges", 6)
+    arr = np.zeros((n_edges, TICKS), dtype=np.float64)
+    with open(Path(ep) / "traffic.csv") as f:
+        hdr = f.readline()
+        for line in f:
+            parts = line.strip().split(",")
+            if len(parts) < 3:
+                continue
+            t, e, a = int(parts[0]), int(parts[1]), int(parts[2])
+            if t < TICKS and e < n_edges:
+                arr[e, t] += a
+    _AZURE_CACHE[ep] = arr
+    return arr
+
+
+def _regime_stationary(rng, ticks, base):
+    return rng.poisson(base, ticks).astype(np.float64)
+
+
+def _regime_mmpp(rng, ticks, base):
+    out = np.zeros(ticks)
+    on = True
+    p_on_off, p_off_on = 0.02, 0.08
+    for t in range(ticks):
+        if on and rng.random() < p_on_off:
+            on = False
+        elif (not on) and rng.random() < p_off_on:
+            on = True
+        out[t] = rng.poisson(base * (2.2 if on else 0.25))
+    return out
+
+
+def _regime_flash(rng, ticks, base):
+    out = rng.poisson(base * 0.6, ticks).astype(np.float64)
+    bursts = max(1, ticks // 700)
+    for _ in range(bursts):
+        start = rng.integers(0, max(1, ticks - 60))
+        ln = rng.integers(20, 60)
+        out[start:start + ln] += rng.pareto(1.6, ln) * base * 2.0
+    return out
+
+
+def _regime_iot(rng, ticks, base):
+    phase = rng.integers(0, 100)
+    per = max(10, int(rng.integers(40, 120)))
+    out = np.zeros(ticks)
+    for t in range(ticks):
+        if (t + phase) % per == 0:
+            ln = int(rng.integers(3, 10))
+            out[t:t + ln] += rng.poisson(base * 3.0)
+        out[t] += rng.poisson(base * 0.2)
+    return out
+
+
+def _regime_ramp(rng, ticks, base):
+    per = int(rng.integers(800, 2400))
+    phase = rng.integers(0, per)
+    t = np.arange(ticks)
+    wave = 0.5 * (1.0 + np.sin(2 * np.pi * (t + phase) / per))
+    return rng.poisson(base * (0.3 + 1.8 * wave)).astype(np.float64)
+
+
+def _regime_azure(rng, ticks, base, root="."):
+    eps = train_episode_dirs(root)
+    ep = eps[int(rng.integers(0, len(eps)))]
+    tr = _azure_train_traffic(ep)  # asserts no test path
+    edge = int(rng.integers(0, tr.shape[0]))
+    series = tr[edge]
+    shift = int(rng.integers(0, TICKS))
+    series = np.roll(series, shift)
+    scale = float(rng.uniform(0.5, 2.0))
+    mean = series.mean() if series.mean() > 0 else 1.0
+    scaled = series * scale * (base / mean)
+    out = np.zeros(ticks)
+    m = min(ticks, TICKS)
+    out[:m] = scaled[:m]
+    return out
+
+
+REGIMES = ("stationary", "mmpp", "flash", "iot_bursty", "ramp_diurnal", "azure_train")
+
+
+def _traffic_regime(rng, name, ticks, base, root="."):
+    if name == "stationary":
+        return _regime_stationary(rng, ticks, base)
+    if name == "mmpp":
+        return _regime_mmpp(rng, ticks, base)
+    if name == "flash":
+        return _regime_flash(rng, ticks, base)
+    if name == "iot_bursty":
+        return _regime_iot(rng, ticks, base)
+    if name == "ramp_diurnal":
+        return _regime_ramp(rng, ticks, base)
+    if name == "azure_train":
+        return _regime_azure(rng, ticks, base, root)
+    raise ValueError(name)
+
+
+class HardRegretSampler:
+    """Stage-3 sampler: upweight difficult archetypes by up to 3x."""
+
+    def __init__(self, weights):
+        self.weights = dict(weights)
+
+    def sample_archetype(self, rng, archetypes):
+        w = np.array([min(3.0, max(0.1, self.weights.get(a, 1.0))) for a in archetypes], dtype=float)
+        w /= w.sum()
+        return archetypes[int(rng.choice(len(archetypes), p=w))]
+
+
+class ProceduralEnvGen:
+    """7-axis domain-randomized episode generator producing VecEdgeEnv input arrays."""
+
+    ARCHETYPES = ("hotspot", "storm", "brownout", "compound", "steady", "mobile_choppy")
+
+    def __init__(self, n_max=N_MAX, ticks=TICKS, root=".", regret_sampler=None):
+        self.n_max = int(n_max)
+        self.ticks = int(ticks)
+        self.root = root
+        self.regret_sampler = regret_sampler
+
+    # -- axis helpers --------------------------------------------------
+    def _axis_scale(self, rng, stage):
+        lo, hi = (4, 16) if stage == 1 else (4, self.n_max)
+        return int(min(self.n_max, max(4, round(math.exp(rng.uniform(math.log(lo), math.log(hi)))))))
+
+    def _axis_control(self, rng, stage):
+        """A4 3-way spectrum: ~22% strictly clean A, ~18% mild A, ~60% imperfect B.
+
+        clean  = ideal plane, delay 0, loss 0, forced zero blackouts/brownouts.
+        mild   = ideal plane with light faults (small outage/brownout scale).
+        crisis = imperfect plane with the full fault spectrum.
+        """
+        u = rng.random()
+        if u < 0.22:
+            return "clean", 0, 0.0, 0.0
+        if u < 0.40:
+            return "mild", 0, float(rng.uniform(0.0, 0.5)), 0.25
+        delay = int(rng.integers(1, 9))              # 0.1-0.8 s telemetry delay
+        loss = float(rng.uniform(0.0, 5.0))
+        return "crisis", delay, loss, 1.0
+
+    def _axis_faults(self, rng, n, archetype, scale):
+        """A5 fault topologies: single, staggered storm, choppy multi-outage mobile."""
+        outages = np.ones((n, self.ticks), dtype=np.int8)
+        if scale <= 0.0:
+            return outages
+        if archetype == "mobile_choppy":
+            # 2-5 short+long link drops per episode on mobile-like edges
+            for _ in range(int(rng.integers(2, 6))):
+                e = int(rng.integers(0, n))
+                s = int(rng.integers(1, max(2, self.ticks - 40)))
+                ln = int(rng.choice([int(rng.integers(5, 25)), int(rng.integers(60, 400))]))
+                outages[e, s:s + ln] = 0
+            return outages
+        k = int(rng.integers(1, 4)) if archetype in ("storm", "compound", "hotspot") else 0
+        for _ in range(k):
+            e = int(rng.integers(0, n))
+            s = int(rng.integers(1, max(2, self.ticks - 30)))
+            ln = int(rng.integers(10, max(11, min(900, self.ticks // 3))))
+            outages[e, s:s + ln] = 0
+        if archetype in ("storm", "compound"):
+            e = int(rng.integers(0, n))
+            s = int(rng.integers(1, max(2, self.ticks - 30)))
+            outages[e, s:s + 500] = 0
+        if scale < 1.0:
+            # mild A: keep only a fraction of the down mask
+            keep = rng.random(outages.shape) < scale
+            outages = np.where((outages == 0) & keep, 0, 1).astype(np.int8)
+        return outages
+
+    def _axis_capacity(self, rng, n, archetype, scale):
+        cap = np.full(self.ticks, 120.0)
+        if scale <= 0.0:
+            return cap
+        if archetype in ("brownout", "compound"):
+            k = int(rng.integers(1, 3)) if archetype == "compound" else 1
+            for _ in range(k):
+                s = int(rng.integers(1, max(2, self.ticks - 30)))
+                ln = int(rng.integers(5, max(6, min(600, self.ticks // 4))))
+                fac = float(rng.uniform(0.20, 0.75))
+                cap[s:s + ln] *= fac
+        elif archetype == "mobile_choppy" and rng.random() < 0.5:
+            s = int(rng.integers(1, max(2, self.ticks - 30)))
+            ln = int(rng.integers(5, max(6, min(400, self.ticks // 5))))
+            cap[s:s + ln] *= float(rng.uniform(0.20, 0.75))
+        return cap
+
+    def _axis_heterogeneity(self, rng, arrivals, n, mask):
+        """A7: asymmetric 2x-5x per-node surges (independent for fresh/backfill)."""
+        n_hot = int(rng.integers(1, 3))
+        hot = rng.choice(np.flatnonzero(mask[:n]), size=min(n_hot, n), replace=False)
+        for i in hot:
+            arrivals[i, :] = (arrivals[i, :].astype(np.float64) * float(rng.uniform(2.0, 5.0))).astype(arrivals.dtype)
+        return arrivals, hot
+
+    def generate(self, stage=1, n_envs=4, seed=0):
+        rng = np.random.default_rng(seed)
+        E, N, T = n_envs, self.n_max, self.ticks
+        an = np.zeros(E, dtype=np.int32)
+        arr_new = np.zeros((E, N, T), dtype=np.int32)
+        arr_back = np.zeros((E, N, T), dtype=np.int32)
+        capacity = np.zeros((E, T), dtype=np.float32)
+        outages = np.ones((E, N, T), dtype=np.int8)
+        b_cap = np.zeros(E, dtype=np.int32)
+        cond_b = np.zeros(E, dtype=np.int8)
+        delay = np.zeros(E, dtype=np.int32)
+        loss = np.zeros(E, dtype=np.int32)
+        if not getattr(self, "_azure_logged", False):
+            n_azure = azure_train_file_count(self.root)
+            print(f"[procedural_gen] azure_train_files_loaded={n_azure} "
+                  f"V2_DATA_ROOT={os.environ.get('V2_DATA_ROOT', '<unset>')}", flush=True)
+            self._n_azure = n_azure
+            self._azure_logged = True
+        n_azure = getattr(self, "_n_azure", 0)
+        metas = []
+        for e in range(E):
+            n = self._axis_scale(rng, stage)
+            an[e] = n
+            mask = np.zeros(N, dtype=bool); mask[:n] = True
+            rho = float(rng.uniform(0.15, 1.75))
+            back_mix = float(rng.uniform(0.2, 1.4))
+            ctl, dl, ls, scale = self._axis_control(rng, stage)
+            cb = (ctl == "crisis")
+            cond_b[e], delay[e], loss[e] = int(cb), dl, int(round(ls))
+            b_cap[e] = int(rng.choice([500, 1000, 2000, 4000, 8000]))
+            arche = self.ARCHETYPES[int(rng.integers(0, len(self.ARCHETYPES)))]
+            if stage == 3 and self.regret_sampler is not None:
+                arche = self.regret_sampler.sample_archetype(rng, list(self.ARCHETYPES))
+            capacity[e] = self._axis_capacity(rng, n, arche, scale)
+            outages[e, :n] = self._axis_faults(rng, n, arche, scale)[:n]
+            renew = rng.choice([1, 3], p=[0.5, 0.5])
+            pool = REGIMES[:5] + (("azure_train",) if n_azure > 0 else ())
+            mix = rng.choice(pool, size=n)
+            if n_azure > 0:
+                # real Azure-Train traces must appear in the mix, never a silent fallback
+                az_nodes = rng.random(n) < 0.15
+                mix = np.where(az_nodes, "azure_train", mix)
+            n_azure_used = int(np.sum(mix == "azure_train"))
+            for i in range(n):
+                base = max(1.0, 2.0 * rho)
+                ftr = _traffic_regime(rng, str(mix[i]), T, base, self.root)
+                btr = _traffic_regime(rng, str(rng.choice(pool)), T, base * 0.4 * back_mix, self.root)
+                arr_new[e, i] = np.maximum(0, ftr.astype(np.int32))
+                arr_back[e, i] = np.maximum(0, btr.astype(np.int32))
+            arrn, hot = self._axis_heterogeneity(rng, arr_new[e], n, mask)
+            arr_new[e] = arrn.astype(np.int32)
+            metas.append({"stage": stage, "n": n, "rho": rho, "back_mix": back_mix, "control": ctl,
+                          "azure_nodes": n_azure_used,
+                          "condB": bool(cb), "delay_ticks": dl, "loss_pct": ls,
+                          "b_cap": int(b_cap[e]), "archetype": arche,
+                          "regimes": [str(m) for m in mix], "hotspot_edges": [int(x) for x in hot],
+                          "renew_every": int(renew)})
+        return {"arrivals_new": arr_new, "arrivals_back": arr_back, "capacity": capacity,
+                "outages": outages, "b_cap": b_cap, "active_n": an, "condB": cond_b,
+                "delay_ticks": delay, "loss_pct": loss, "meta": metas}
+
+    def save_npz(self, out, path):
+        np.savez_compressed(path, arrivals_new=out["arrivals_new"], arrivals_back=out["arrivals_back"],
+                            capacity=out["capacity"], outages=out["outages"], b_cap=out["b_cap"],
+                            active_n=out["active_n"], condB=out["condB"], delay_ticks=out["delay_ticks"],
+                            loss_pct=out["loss_pct"])
+
+    def load_npz(self, path):
+        z = np.load(path)
+        return {k: z[k] for k in z.files}
+
+
+if __name__ == "__main__":
+    g = ProceduralEnvGen(regret_sampler=HardRegretSampler({"compound": 3.0, "storm": 2.0}))
+    for stage in (1, 2, 3):
+        out = g.generate(stage=stage, n_envs=3, seed=1234 + stage)
+        clean = int(np.sum(out["condB"] == 0))
+        print(f"stage {stage}: arrivals_new {out['arrivals_new'].shape} active_n {out['active_n'].tolist()} "
+              f"clean/imperfect {clean}/{len(out['condB']) - clean} B_caps {out['b_cap'].tolist()} "
+              f"archetypes {[m['archetype'] for m in out['meta']]}")
+    # determinism
+    a = g.generate(2, 2, 7); b = g.generate(2, 2, 7)
+    assert np.array_equal(a["arrivals_new"], b["arrivals_new"]) and np.array_equal(a["outages"], b["outages"])
+    print("DETERMINISM OK")
+    # negative leakage test: a fake test path must raise
+    try:
+        assert_no_test_paths(["data/traces/v35_test_N6_derated/ep000"])
+        raise SystemExit("negative test FAILED: test path was accepted")
+    except AssertionError:
+        print("NEGATIVE TEST-PATH ASSERTION OK (raised)")
+    assert_no_test_paths(train_episode_dirs("."))
+    print("TRAIN ALLOWLIST CLEAN:", len(train_episode_dirs(".")), "episodes")
+    print("PROCEDURAL GEN SELF-CHECK PASS")
+
+
+
+
+

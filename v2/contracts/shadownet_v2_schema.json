@@ -1,0 +1,49 @@
+{
+  "schema_version": "shadownet_v2.0",
+  "contract_version": "1.0",
+  "dims": {
+    "g_dim": 18,
+    "local_dim": 10,
+    "z_ctx_dim": 12,
+    "node_input_dim": 22,
+    "gru_hidden": 32,
+    "node_hidden": 24,
+    "delta_out": 2
+  },
+  "obs_clip": [-10.0, 10.0],
+  "action_bounds": {
+    "rb": [0.0, 0.85],
+    "delta_n": [-2.0, 2.0],
+    "delta_b": [-2.0, 2.0]
+  },
+  "base_c2": {
+    "rb": 0.2,
+    "beta_occ": 0.0,
+    "beta_age": 0.75
+  },
+  "weights_layout": "torch Linear [out,in]; forward y = x @ W.T + b",
+  "gru_gate_order": ["r", "z", "n"],
+  "activation": "tanh",
+  "required_keys": [
+    "schema_version", "dims", "obs_clip", "action_bounds", "base_c2", "weights_layout",
+    "gru", "head_rb", "head_ctx", "node_mlp", "sha256_self", "metadata"
+  ],
+  "gru": {
+    "W_ir": [32, 18], "b_ir": [32],
+    "W_hr": [32, 32], "b_hr": [32],
+    "W_iz": [32, 18], "b_iz": [32],
+    "W_hz": [32, 32], "b_hz": [32],
+    "W_in": [32, 18], "b_in": [32],
+    "W_hn": [32, 32], "b_hn": [32]
+  },
+  "head_rb": { "W": [1, 32], "b": [1] },
+  "head_ctx": { "W": [12, 32], "b": [12] },
+  "node_mlp": { "W1": [24, 22], "b1": [24], "W2": [2, 24], "b2": [2] },
+  "identity_property": "zero-init output heads => delta_r_b = delta_n = delta_b = 0 => identical to Fixed-C2 (0.20, 0.00, 0.75)",
+  "sha256_self": "",
+  "metadata": {
+    "created": "",
+    "source": "v2/models/json_codec.py export_to_json",
+    "notes": "weights go in 'gru', 'head_rb', 'head_ctx', 'node_mlp' as nested float lists at export time"
+  }
+}

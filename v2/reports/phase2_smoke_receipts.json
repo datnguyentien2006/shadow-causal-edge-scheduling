@@ -1,0 +1,49 @@
+{
+ "zero_step_identity": {
+  "status": "PASS",
+  "max_logp_diff": 0.0,
+  "zero_step_kl": 0.0,
+  "zero_step_clipfrac": 0.0,
+  "max_value_diff": 1.1920928955078125e-07,
+  "mid_rollout_dones": 20
+ },
+ "ppo_smoke_16384_resume_20480": {
+  "status": "PASS",
+  "n_updates": 11,
+  "median_kl": 0.00016138586079856047,
+  "max_kl": 0.000357970152752074,
+  "mean_clipfrac": 0.0,
+  "min_grad_gru": 0.925554574899636,
+  "min_grad_node": 0.4656349197339682,
+  "val_nonzero": true,
+  "step0_v2_vs_fixed_c2": 0.0,
+  "export_parity_max": 4.286017586674351e-08,
+  "resumed_step": 20480,
+  "popart_restored": true
+ },
+ "kaggle_kit": {
+  "status": "PASS",
+  "notebook_nbformat_ast": true,
+  "notebook_code_cells": 5,
+  "zip_entries": 523,
+  "zip_compressed_mb": 27.6,
+  "zip_test_leakage": 0,
+  "zip_gitignored": true
+ },
+ "v1_freeze_and_gates": {
+  "status": "PASS",
+  "gates": {
+   "GATE1_v1_freeze": "PASS",
+   "GATE2_v1_physics_parity": "PASS",
+   "GATE3_shadow_causality": "PASS",
+   "GATE4_procedural_conservation": "PASS",
+   "GATE5_model_json_parity": "PASS",
+   "GATE6_throughput": "PASS",
+   "GATE7_zero_test_leakage": "PASS"
+  }
+ },
+ "_meta": {
+  "elapsed_s": 211.3,
+  "fails": []
+ }
+}

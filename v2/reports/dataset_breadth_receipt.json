@@ -1,0 +1,42 @@
+{
+ "n_episodes": 1008,
+ "stage": 2,
+ "ticks_per_episode": 2000,
+ "azure_train_files_loaded": 67,
+ "azure_train_nodes_sampled": 5142,
+ "N": {
+  "min": 4,
+  "median": 14.0,
+  "max": 48
+ },
+ "rho": {
+  "min": 0.1531,
+  "median": 0.9501,
+  "max": 1.747
+ },
+ "regime_node_fractions": {
+  "stationary": 0.1444,
+  "mmpp": 0.1422,
+  "flash": 0.1398,
+  "iot_bursty": 0.1431,
+  "ramp_diurnal": 0.1427,
+  "azure_train": 0.2878
+ },
+ "control_spectrum": {
+  "clean": 0.2103,
+  "mild": 0.1597,
+  "crisis": 0.63
+ },
+ "b_cap_counts": {
+  "500": 194,
+  "1000": 206,
+  "2000": 193,
+  "4000": 219,
+  "8000": 196
+ },
+ "blackout_episode_frac": 0.5188,
+ "brownout_episode_frac": 0.2966,
+ "conservation_errors": 0,
+ "forbidden_test_paths": 0,
+ "status": "PASS"
+}
