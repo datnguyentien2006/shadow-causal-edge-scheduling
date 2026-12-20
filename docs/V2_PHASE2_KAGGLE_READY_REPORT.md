@@ -208,3 +208,47 @@ archetype counts include `correlated_tsunami`: 101, `bursty_dirty_cp`: 115,
 `backlog_shock`: 92, `regime_shift`: 95; control spectrum 22.4% clean A /
 18.6% mild A / 59.0% B; 67 real Azure-Train files; 0 conservation errors;
 0 forbidden test paths.
+
+## 10. V2-Phase 2E receipts (canary forensics, pilot hardening, launch gate)
+
+### 10.1 Canary v4 forensics
+- Status after repeated 15-25 min watch windows: still `RUNNING` (>= 45 min); the
+  CLI exposes no live logs while running and no output can be downloaded until the
+  run ends, so no verified v4 receipt exists yet.
+- Verified improvements over v3 (measured locally, same code): batched
+  `eval_val_v2` (one `prange` call + one batched torch forward per macro) gives
+  `val_eval_s = 1.7-2.0 s` vs the old sequential E=1 loop; pre-baked baselines;
+  `torch.set_num_threads(1)`; `NUMBA_NUM_THREADS = 4`.
+- Remaining dominant cost on Kaggle is CPU-bound PPO BPTT on a shared 4-vCPU
+  worker (128 sequential GRU steps per minibatch), not a bug: the canary is
+  bounded work that completes on Kaggle's side.
+- Fetch when complete: `kaggle kernels output mytham/shadownet-v2-canary -p v2/reports/kaggle_canary_output`
+  then `python v2/tests/verify_canary_output.py`.
+
+### 10.2 Pilot hardening (committed ce38222)
+- `--resume-auto`, `--max-wall-hours` graceful wall fuse (checkpoint + export +
+  final eval + output mirror + exit 0; locally verified:
+  `STOPPED_CLEANLY_BY_WALL_FUSE step=128`, `pilot_status.json` written),
+  `--health-abort-step` early abort (rollout_sps >= 400 and finite losses,
+  else `abort_diagnostics.json` and exit 2), `--output-dir` incremental mirror.
+- `v2/kaggle/run_pilot_single_proc.py`: preflight + training + final eval +
+  artifact zip in ONE process (single Numba compile per signature). Local
+  4,096-step dry run: preflight PASS, 0 NaNs, artifacts zip written, 65.7 s.
+- NOT implemented: moving the PPO compute to CUDA (`--device` is accepted but
+  the compute path remains CPU); recorded honestly rather than claimed.
+
+### 10.3 Five-condition launch gate -> HELD (0.0 GPU hours)
+`projected_pilot_hours` cannot be computed from real Kaggle numbers (no canary
+output yet); using the local 16-thread measurements as a lower bound would be
+dishonest.
+
+| # | Condition | Result |
+|---|---|---|
+| 1 | Canary v4 COMPLETE + verify PASS + parity < 1e-6 + 67 Azure files + 0 leakage | **FAIL** (still RUNNING) |
+| 2 | kaggle_rollout_sps >= 800 | **UNKNOWN** (no canary receipt) |
+| 3 | kaggle_val_eval_s <= 60 s | **UNKNOWN** (no canary receipt) |
+| 4 | projected_pilot_hours <= 4.0 h | **UNKNOWN** (needs conditions 2-3) |
+| 5 | latest commit by datnguyentien2006 + local smoke PASS + 11/11 V1 unchanged | **PASS** (ce38222) |
+
+Outcome: **CASE B - GPU pilot NOT launched; 0.0 GPU hours spent.** Gate is
+re-evaluated once canary v4 completes and its output verifies.

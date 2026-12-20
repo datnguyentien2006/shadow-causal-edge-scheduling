@@ -74,13 +74,14 @@ class TorchMeanPolicy:
 
     def __call__(self, g, x, mask, h):
         import torch
+        dev = next(self.model.parameters()).device
         with torch.no_grad():
-            out = self.model(torch.from_numpy(np.asarray(g, dtype=np.float32)),
-                             torch.from_numpy(np.asarray(x, dtype=np.float32)),
-                             torch.from_numpy(np.asarray(mask, dtype=np.float32)),
-                             torch.from_numpy(np.asarray(h, dtype=np.float32)))
-        return (out["delta_rb"].numpy().reshape(-1), out["delta_n"].numpy(),
-                out["delta_b"].numpy(), out["h"].numpy().astype(np.float64))
+            out = self.model(torch.from_numpy(np.asarray(g, dtype=np.float32)).to(dev),
+                             torch.from_numpy(np.asarray(x, dtype=np.float32)).to(dev),
+                             torch.from_numpy(np.asarray(mask, dtype=np.float32)).to(dev),
+                             torch.from_numpy(np.asarray(h, dtype=np.float32)).to(dev))
+        return (out["delta_rb"].cpu().numpy().reshape(-1), out["delta_n"].cpu().numpy(),
+                out["delta_b"].cpu().numpy(), out["h"].cpu().numpy().astype(np.float64))
 
 
 class NumpyMeanPolicy:
@@ -324,3 +325,4 @@ if __name__ == "__main__":
     if a.save_baselines:
         Path(a.save_baselines).write_text(json.dumps({"version": CACHE_VERSION, "cache": cache}, indent=0))
         print(f"[eval] baselines saved -> {a.save_baselines}")
+

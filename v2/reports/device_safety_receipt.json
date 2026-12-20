@@ -1,0 +1,17 @@
+{
+ "static": {
+  "popart_has_no_torch_state": true,
+  "unmoved_torch_allocations": [],
+  "static_pass": true
+ },
+ "runtime": {
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "param_device": "cuda:0",
+  "forward_backward_on_cuda": true,
+  "grad_device_mismatches": [],
+  "grads_finite": true,
+  "status": "PASS"
+ },
+ "status": "PASS"
+}

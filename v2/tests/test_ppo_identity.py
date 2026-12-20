@@ -31,27 +31,33 @@ from procedural_gen import ProceduralEnvGen  # noqa: E402
 
 
 def eval_chunks(net, ro, seq_len):
-    """Re-evaluate stored chunks exactly like the PPO update forward pass."""
+    """Re-evaluate stored chunks through the production chunk_eval path."""
+    import torch
+    from train_recurrent_ppo import chunk_eval
+    dev = torch.device("cpu")
     T, E = ro.T, ro.E
+    G = torch.from_numpy(ro.G)
+    X = torch.from_numpy(ro.X)
+    MASK = torch.from_numpy(ro.MASK)
+    U_RB = torch.from_numpy(ro.U_RB)
+    U_DN = torch.from_numpy(ro.U_DN)
+    U_DB = torch.from_numpy(ro.U_DB)
+    DON = torch.from_numpy(ro.DON)
+    H_INIT = torch.from_numpy(ro.H_INIT)
+    n_seq = T // seq_len
+    idx = torch.arange(n_seq * E)
+    t0 = torch.arange(0, T, seq_len).repeat_interleave(E)
+    ee = torch.arange(E).repeat(n_seq)
+    with torch.no_grad():
+        lp, val, _ent = chunk_eval(net, idx, t0, ee, seq_len, G, X, MASK, U_RB, U_DN, U_DB,
+                                  DON, H_INIT, dev)
     lp_out = np.zeros((T, E))
     val_out = np.zeros((T, E))
-    for t0 in range(0, T, seq_len):
-        for e in range(E):
-            h = torch.from_numpy(ro.H_INIT[t0 // seq_len, e:e + 1].copy())
-            for t in range(t0, min(t0 + seq_len, T)):
-                done_m = 1.0 - ro.DON[t - 1, e] if t > 0 else 1.0
-                h = h * done_m
-                g_t = torch.from_numpy(ro.G[t, e:e + 1])
-                x_t = torch.from_numpy(ro.X[t, e:e + 1])
-                m_t = torch.from_numpy(ro.MASK[t, e:e + 1])
-                out = net(g_t, x_t, m_t, h)
-                h = out["h"]
-                lp, _ = dist_logp_ent(net, out["delta_rb"], out["delta_n"], out["delta_b"],
-                                      torch.from_numpy(ro.U_RB[t, e:e + 1]),
-                                      torch.from_numpy(ro.U_DN[t, e:e + 1]),
-                                      torch.from_numpy(ro.U_DB[t, e:e + 1]), m_t)
-                lp_out[t, e] = float(lp)
-                val_out[t, e] = float(out["value"])
+    for c in range(n_seq * E):
+        s = int(t0[c])
+        e = int(ee[c])
+        lp_out[s:s + seq_len, e] = lp[c].numpy()
+        val_out[s:s + seq_len, e] = val[c].numpy()
     return lp_out, val_out
 
 

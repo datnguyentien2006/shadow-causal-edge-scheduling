@@ -75,6 +75,7 @@ def azure_train_file_count(root="."):
 
 
 _AZURE_CACHE = {}
+_AZURE_PRELOADED = False
 
 
 def _azure_train_traffic(ep):
@@ -203,6 +204,21 @@ class ProceduralEnvGen:
         self.ticks = int(ticks)
         self.root = root
         self.regret_sampler = regret_sampler
+        self._preload_azure()
+
+    def _preload_azure(self):
+        """Load all real Azure-Train trace arrays into RAM once (no FUSE reads during training)."""
+        global _AZURE_PRELOADED
+        if _AZURE_PRELOADED:
+            return
+        try:
+            eps = train_episode_dirs(self.root)
+        except AssertionError:
+            return
+        for ep in eps:
+            _azure_train_traffic(ep)
+        _AZURE_PRELOADED = True
+        print(f"[procedural_gen] azure_train_traces_preloaded_in_ram={len(eps)}", flush=True)
 
     # -- axis helpers --------------------------------------------------
     def _axis_scale(self, rng, stage):
@@ -420,6 +436,7 @@ if __name__ == "__main__":
     assert_no_test_paths(train_episode_dirs("."))
     print("TRAIN ALLOWLIST CLEAN:", len(train_episode_dirs(".")), "episodes")
     print("PROCEDURAL GEN SELF-CHECK PASS")
+
 
 
 

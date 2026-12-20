@@ -107,6 +107,7 @@ def dist_logp_ent(net, rb_mean, dn_mean, db_mean, u_rb, u_dn, u_db, mask):
     logp = lp_rb.squeeze(-1) + lp_node
     c = 0.5 * math.log(2 * math.pi * math.e)
     ent = (c + torch.log(std_rb).squeeze(-1)) + 2.0 * (c + torch.log(std_node[0]))
+    ent = ent + torch.zeros_like(logp)
     return logp, ent
 
 
@@ -161,7 +162,8 @@ class Rollout:
         self.DON = z((T, E), np.float32)
         self.ALIVE = z((T, E), np.float32)
         self.REG = z((T, E), np.int64)
-        self.H_INIT = z((T // 32 + 1, E, 32), np.float32)
+        self.H_INIT = z(((T // 32) * E, 32), np.float32)
+        self.timing = {}
 
 
 def stage_of(progress):
@@ -189,16 +191,20 @@ def collect_rollout(net, env, gen, stage, T, E, ema, prev, h):
     N = env._ub.n_max
     ro = Rollout(E, T, N)
     h = torch.from_numpy(np.asarray(h, dtype=np.float32).copy())
+    dev = next(net.parameters()).device
+    h = h.to(dev)
+    t_env = t_inf = 0.0
     for t in range(T):
-        done_prev = torch.from_numpy(np.asarray(ro.DON[t - 1] if t > 0 else np.zeros(E), np.float32))
+        done_prev = torch.from_numpy(np.asarray(ro.DON[t - 1] if t > 0 else np.zeros(E), np.float32)).to(dev)
         h = h * (1.0 - done_prev).unsqueeze(-1)
         if t % 32 == 0:
-            ro.H_INIT[t // 32] = h.numpy()
+            ro.H_INIT[(t // 32) * E + torch.arange(E)] = h.cpu().numpy()
+        _ti = time.time()
         g, x = eval_val_v2.obs_from_env(env, ema, prev)
         mask = env.node_mask[:, :N].astype(np.float32)
-        g_t = torch.from_numpy(np.asarray(g, np.float32))
-        x_t = torch.from_numpy(np.asarray(x, np.float32))
-        m_t = torch.from_numpy(mask)
+        g_t = torch.from_numpy(np.asarray(g, np.float32)).to(dev)
+        x_t = torch.from_numpy(np.asarray(x, np.float32)).to(dev)
+        m_t = torch.from_numpy(mask).to(dev)
         with torch.no_grad():
             out = net(g_t, x_t, m_t, h)
             std_rb, std_node = net.stds()
@@ -207,27 +213,63 @@ def collect_rollout(net, env, gen, stage, T, E, ema, prev, h):
             u_db = out["delta_b"] + std_node[1] * torch.randn_like(out["delta_b"])
             lp, _ = dist_logp_ent(net, out["delta_rb"], out["delta_n"], out["delta_b"], u_rb, u_dn, u_db, m_t)
         h = out["h"] if net.variant != "no_gru_mlp" else h
-        a_rb = np.clip(u_rb.numpy().reshape(-1), -0.20, 0.65)
-        a_dn = np.clip(u_dn.numpy(), -2.0, 2.0) * mask
-        a_db = np.clip(u_db.numpy(), -2.0, 2.0) * mask
+        a_rb = np.clip(u_rb.cpu().numpy().reshape(-1), -0.20, 0.65)
+        a_dn = np.clip(u_dn.cpu().numpy(), -2.0, 2.0) * mask
+        a_db = np.clip(u_db.cpu().numpy(), -2.0, 2.0) * mask
+        t_inf += time.time() - _ti
         ro.G[t] = g
         ro.X[t] = x
         ro.MASK[t] = mask
-        ro.U_RB[t] = u_rb.numpy().reshape(-1)
-        ro.U_DN[t] = u_dn.numpy()
-        ro.U_DB[t] = u_db.numpy()
-        ro.OLD_LP[t] = lp.numpy()
-        ro.VAL[t] = out["value"].numpy()
+        ro.U_RB[t] = u_rb.cpu().numpy().reshape(-1)
+        ro.U_DN[t] = u_dn.cpu().numpy()
+        ro.U_DB[t] = u_db.cpu().numpy()
+        ro.OLD_LP[t] = lp.cpu().numpy()
+        ro.VAL[t] = out["value"].cpu().numpy()
         ro.ALIVE[t] = 1.0 if t == 0 else ro.ALIVE[t - 1] * (1.0 - ro.DON[t - 1])
         ro.REG[t] = np.where(env.condB > 0, 1, 0)
+        _te = time.time()
         _, _, _, rew, done, _ = env.step(a_rb, a_dn, a_db)
+        t_env += time.time() - _te
         ro.REW[t] = rew
         ro.DON[t] = done.astype(np.float32)
-    return ro, h.numpy()
+    ro.timing = {"env_step_s": t_env, "rollout_infer_s": t_inf}
+    return ro, h.cpu().numpy()
 
 
-def update(net, opt, pop, ro, seq_len, ent_coef, progress):
+def chunk_eval(net, idx, t0, ee, seq_len, G, X, MASK, U_RB, U_DN, U_DB, DON, H_INIT, dev):
+    """Batched chunk forward shared by the PPO update and the identity test.
+
+    Runs the Tiny-GRU recurrence seq_len times for ALL chunks in parallel and
+    evaluates the Shared NodeMLP + value head batched over (B, N).
+    Returns (logp (B,seq), value (B,seq), entropy (B,seq)).
+    """
+    B = int(idx.shape[0])
+    h = H_INIT[idx]
+    lps, vals, ents = [], [], []
+    for t in range(seq_len):
+        gt = t0 + t
+        dp = torch.where(gt > 0, DON[gt - 1, ee], torch.zeros(B, device=dev))
+        h = h * (1.0 - dp).unsqueeze(-1)
+        out = net(G[gt, ee], X[gt, ee], MASK[gt, ee], h)
+        h = out["h"] if net.variant != "no_gru_mlp" else h
+        lp, ent = dist_logp_ent(net, out["delta_rb"], out["delta_n"], out["delta_b"],
+                                U_RB[gt, ee], U_DN[gt, ee], U_DB[gt, ee], MASK[gt, ee])
+        lps.append(lp)
+        vals.append(out["value"])
+        ents.append(ent)
+    return torch.stack(lps, 1), torch.stack(vals, 1), torch.stack(ents, 1)
+
+
+def update(net, opt, pop, ro, seq_len, ent_coef, progress, device="cpu"):
+    """Batched PPO update: all chunks of a minibatch advance together.
+
+    The GRU recurrence runs seq_len=32 iterations per minibatch (never per
+    chunk), with the Shared NodeMLP + value head evaluated batched over
+    (B_chunks, N) inside each step. Advantages are normalized over the full
+    rollout once; target-KL early stop guards every epoch.
+    """
     T, E, N = ro.T, ro.E, ro.N
+    dev = torch.device(device)
     # GAE on real-scale values (the critic head is PopArt-normalized per regime).
     vals_real = np.zeros_like(ro.VAL, dtype=np.float64)
     for e in range(E):
@@ -238,73 +280,72 @@ def update(net, opt, pop, ro, seq_len, ent_coef, progress):
     adv_m = adv[valid > 0]
     a_mean, a_std = (adv_m.mean(), adv_m.std() + 1e-8) if adv_m.size else (0.0, 1.0)
     adv = (adv - a_mean) / a_std
-    adv_t = torch.from_numpy(adv.astype(np.float32))
-    ret_t = torch.from_numpy(ret.astype(np.float32))
-    val_t = torch.from_numpy(valid.astype(np.float32))
     for e in range(E):
         pop.track(int(ro.REG[-1, e]), ret[:, e][valid[:, e] > 0])
-    chunks = [(t0, min(t0 + seq_len, T), e) for t0 in range(0, T, seq_len) for e in range(E)]
+    # rollout tensors -> device once
+    G = torch.from_numpy(ro.G).to(dev)
+    X = torch.from_numpy(ro.X).to(dev)
+    MASK = torch.from_numpy(ro.MASK).to(dev)
+    U_RB = torch.from_numpy(ro.U_RB).to(dev)
+    U_DN = torch.from_numpy(ro.U_DN).to(dev)
+    U_DB = torch.from_numpy(ro.U_DB).to(dev)
+    OLD_LP = torch.from_numpy(ro.OLD_LP).to(dev)
+    DON = torch.from_numpy(ro.DON).to(dev)
+    ADV = torch.from_numpy(adv.astype(np.float32)).to(dev)
+    RET = torch.from_numpy(ret.astype(np.float32)).to(dev)
+    VALID = torch.from_numpy(valid.astype(np.float32)).to(dev)
+    H_INIT = torch.from_numpy(ro.H_INIT).to(dev)  # (n_chunks, 32) flat
+    n_seq = T // seq_len
+    n_chunks = n_seq * E
+    chunk_t0 = torch.arange(0, T, seq_len).repeat_interleave(E)
+    chunk_e = torch.arange(E).repeat(n_seq)
+    offs = torch.arange(seq_len)
     lr = LR0 - (LR0 - LR_MIN) * progress
     for g in opt.param_groups:
         g["lr"] = lr
     stats = {"kl": [], "clipfrac": [], "grad_gru": [], "grad_node": [], "loss": []}
-    mb = MB  # chunks accumulated per optimizer step
     stop = False
     for _epoch in range(EPOCHS):
-        perm = np.random.permutation(len(chunks))
-        for k0 in range(0, len(perm), mb):
+        perm = torch.randperm(n_chunks)
+        for k0 in range(0, n_chunks, MB):
+            idx = perm[k0:k0 + MB]
+            t0 = chunk_t0[idx].to(dev)
+            ee = chunk_e[idx].to(dev)
+            B = int(idx.shape[0])
+            lp_new, val_new, _ent_seq = chunk_eval(
+                net, idx, t0, ee, seq_len, G, X, MASK, U_RB, U_DN, U_DB, DON, H_INIT, dev)
+            t_idx = t0.unsqueeze(1) + offs.to(dev)     # (B, seq)
+            e_idx = ee.unsqueeze(1).expand(B, seq_len)
+            old_lp = OLD_LP[t_idx, e_idx]
+            ratio = (lp_new - old_lp).exp()
+            v_mask = VALID[t_idx, e_idx]
+            a_mb = ADV[t_idx, e_idx]
+            denom = v_mask.sum().clamp(min=1.0)
+            pg = -torch.min(ratio * a_mb, ratio.clamp(1 - CLIP_COEF, 1 + CLIP_COEF) * a_mb)
+            pg = (pg * v_mask).sum() / denom
+            regs = ro.REG[t0.cpu().numpy(), ee.cpu().numpy()]
+            mu_b = torch.tensor([pop.mu["clean_A" if int(r) == 0 else "imperfect_B"] for r in regs],
+                                device=dev, dtype=torch.float32).unsqueeze(1)
+            sig_b = torch.tensor([pop.sigma["clean_A" if int(r) == 0 else "imperfect_B"] for r in regs],
+                                 device=dev, dtype=torch.float32).unsqueeze(1)
+            v_norm = (RET[t_idx, e_idx] - mu_b) / sig_b
+            v_loss = (((val_new - v_norm) ** 2) * v_mask).sum() / denom
+            ent_mb = _ent_seq.mean()
+            loss = pg + VF_COEF * v_loss - ent_coef * ent_mb
             opt.zero_grad()
-            kl_mb, cf_mb, n_mb, loss_mb = 0.0, 0.0, 0, 0.0
-            for ci in perm[k0:k0 + mb]:
-                t0, t1, e = chunks[ci]
-                h = torch.from_numpy(ro.H_INIT[t0 // seq_len, e:e + 1].copy())
-                lps, ents, vals = [], [], []
-                for t in range(t0, t1):
-                    done_m = 1.0 - ro.DON[t - 1, e] if t > 0 else 1.0
-                    h = h * done_m
-                    g_t = torch.from_numpy(ro.G[t, e:e + 1])
-                    x_t = torch.from_numpy(ro.X[t, e:e + 1])
-                    m_t = torch.from_numpy(ro.MASK[t, e:e + 1])
-                    out = net(g_t, x_t, m_t, h)
-                    h = out["h"] if net.variant != "no_gru_mlp" else h
-                    lp, ent = dist_logp_ent(net, out["delta_rb"], out["delta_n"], out["delta_b"],
-                                            torch.from_numpy(ro.U_RB[t, e:e + 1]),
-                                            torch.from_numpy(ro.U_DN[t, e:e + 1]),
-                                            torch.from_numpy(ro.U_DB[t, e:e + 1]), m_t)
-                    lps.append(lp)
-                    ents.append(ent)
-                    vals.append(out["value"])
-                lp_new = torch.stack(lps).reshape(-1)
-                ent_new = torch.stack(ents).mean()
-                val_new = torch.stack(vals).squeeze(-1)
-                old_lp = torch.from_numpy(ro.OLD_LP[t0:t1, e])
-                ratio = (lp_new - old_lp).exp()
-                v_mask = torch.from_numpy(valid[t0:t1, e])
-                a_chunk = adv_t[t0:t1, e]
-                pg = -torch.min(ratio * a_chunk, ratio.clamp(1 - CLIP_COEF, 1 + CLIP_COEF) * a_chunk)
-                pg = (pg * v_mask).sum() / v_mask.sum().clamp(min=1.0)
-                regime = int(ro.REG[t1 - 1, e])
-                v_norm = pop.norm(regime, ret_t[t0:t1, e])
-                v_loss = (((val_new - v_norm) ** 2) * v_mask).sum() / v_mask.sum().clamp(min=1.0)
-                loss = pg + VF_COEF * v_loss - ent_coef * ent_new
-                (loss / mb).backward()
-                with torch.no_grad():
-                    kl_mb += float((ratio - 1 - ratio.log()).mean())
-                    cf_mb += float(((ratio - 1.0).abs() > CLIP_COEF).float().mean())
-                    n_mb += 1
-                    loss_mb += float(loss)
+            loss.backward()
             gn_gru = math.sqrt(sum(float(p.grad.pow(2).sum()) for p in net.actor.gru.parameters() if p.grad is not None))
             gn_node = math.sqrt(sum(float(p.grad.pow(2).sum()) for p in net.actor.node_mlp.parameters() if p.grad is not None))
             torch.nn.utils.clip_grad_norm_(net.parameters(), MAX_GRAD_NORM)
             opt.step()
-            kl = kl_mb / max(1, n_mb)
-            if _epoch == 0 and k0 == 0:
-                print(f"[probe] first minibatch kl={kl:.6f} clipfrac={cf_mb / max(1, n_mb):.4f} gn_gru={gn_gru:.2f} gn_node={gn_node:.2f}", flush=True)
+            with torch.no_grad():
+                kl = float((((ratio - 1 - ratio.log()) * v_mask).sum() / denom).item())
+                cf = float((((ratio - 1.0).abs() > CLIP_COEF).float() * v_mask).sum().div(denom).item())
             stats["kl"].append(kl)
-            stats["clipfrac"].append(cf_mb / max(1, n_mb))
+            stats["clipfrac"].append(cf)
             stats["grad_gru"].append(gn_gru)
             stats["grad_node"].append(gn_node)
-            stats["loss"].append(loss_mb / max(1, n_mb))
+            stats["loss"].append(float(loss))
             if kl > 1.5 * TARGET_KL:
                 stop = True
                 break
@@ -317,15 +358,16 @@ def export_actor(net, path, meta):
     export_to_json(net.actor, str(path), meta)
     ref, _ = load_from_json(str(path))
     torch.manual_seed(5)
+    dev = next(net.actor.parameters()).device
     B, N = 2, 6
-    g = torch.randn(B, 18)
-    x = torch.randn(B, N, 10)
-    mask = torch.ones(B, N)
-    h = torch.zeros(B, 32)
+    g = torch.randn(B, 18, device=dev)
+    x = torch.randn(B, N, 10, device=dev)
+    mask = torch.ones(B, N, device=dev)
+    h = torch.zeros(B, 32, device=dev)
     with torch.no_grad():
         out = net.actor(g, x, mask, h)
-    res = ref.forward(g.numpy(), x.numpy(), mask.numpy(), h.numpy())
-    md = max(float(np.max(np.abs(out[k].numpy().astype(np.float64) - res[k])))
+    res = ref.forward(g.cpu().numpy(), x.cpu().numpy(), mask.cpu().numpy(), h.cpu().numpy())
+    md = max(float(np.max(np.abs(out[k].cpu().numpy().astype(np.float64) - res[k])))
              for k in ("delta_rb", "delta_n", "delta_b", "h"))
     return md
 
@@ -344,7 +386,7 @@ def main():
     ap.add_argument("--val-fast-subset", action="store_true")
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--resume", default="")
-    ap.add_argument("--device", default="cpu")
+    ap.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
     ap.add_argument("--no-eval", action="store_true")
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--epochs", type=int, default=4)
@@ -369,12 +411,23 @@ def main():
         cand = run_dir / "latest_checkpoint.pt"
         if cand.exists():
             a.resume = str(cand)
-    net = PPONet(a.variant)
+    if a.device == "auto":
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    elif a.device == "cuda":
+        assert torch.cuda.is_available(), "--device cuda requested but CUDA is unavailable"
+        device = "cuda"
+    else:
+        device = "cpu"
+    torch.set_num_threads(2 if device == "cuda" else 1)
+    net = PPONet(a.variant).to(device)
+    gpu_name = torch.cuda.get_device_name(0) if device == "cuda" else "cpu"
+    print(f"[device] device={device} gpu_name={gpu_name} model_param_device={next(net.parameters()).device}", flush=True)
+    assert next(net.parameters()).device.type == device
     opt = torch.optim.Adam(net.parameters(), lr=3e-4, eps=1e-5)
     pop = PopArt()
     start_step = 0
     if a.resume:
-        ck = torch.load(a.resume, map_location=a.device, weights_only=False)
+        ck = torch.load(a.resume, map_location=device, weights_only=False)
         net.load_state_dict(ck["model"])
         opt.load_state_dict(ck["optim"])
         pop.load_state_dict(ck.get("popart", {}))
@@ -469,8 +522,10 @@ def main():
     while step < a.steps:
         progress = step / max(1, a.steps)
         stage = stage_of(progress)
+        _tg = time.time()
         batch = gen.generate(stage=stage, n_envs=a.E, seed=int((step + a.seed) % (1 << 30)))
         env.reset_from_episode_arrays(batch)
+        t_gen = time.time() - _tg
         ema[:] = 0
         prev = {"qn": env.sh_qn[:, :N_MAX].copy(), "qb": env.sh_qb[:, :N_MAX].copy(),
                 "deliv": np.zeros(a.E), "tokens": np.zeros(a.E)}
@@ -482,7 +537,7 @@ def main():
         net.train()
         ent_coef = 0.008 - (0.008 - 0.001) * progress
         t_upd = time.time()
-        stats = update(net, opt, pop, ro, a.seq_len, ent_coef, progress)
+        stats = update(net, opt, pop, ro, a.seq_len, ent_coef, progress, device=device)
         t_upd = time.time() - t_upd
         step += a.T * a.E
         sps = (step - start_step) / max(1e-9, time.time() - t_start)
@@ -497,8 +552,10 @@ def main():
             _tv = time.time()
             row.update(run_eval(step))
             t_val = time.time() - _tv
-        print(f"[timing] rollout_s={t_roll:.2f} ppo_update_s={t_upd:.2f} val_eval_s={t_val:.2f} "
-              f"rollout_sps={a.T * a.E / max(1e-9, t_roll):.1f} step={step} "
+        _steady = a.T * a.E / max(1e-9, t_gen + ro.timing["env_step_s"] + ro.timing["rollout_infer_s"] + t_upd)
+        print(f"[timing] proc_gen_reset_s={t_gen:.3f} env_step_s={ro.timing['env_step_s']:.3f} "
+              f"rollout_infer_s={ro.timing['rollout_infer_s']:.3f} ppo_update_s={t_upd:.3f} "
+              f"val_eval_s={t_val:.3f} steady_state_total_sps={_steady:.1f} step={step} "
               f"elapsed_s={time.time() - t_start:.1f}", flush=True)
         write_row(row)
         torch.save({"model": net.state_dict(), "optim": opt.state_dict(), "step": step,
@@ -533,6 +590,11 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+
+
 
 
 
