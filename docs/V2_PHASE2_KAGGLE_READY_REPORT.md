@@ -252,3 +252,35 @@ dishonest.
 
 Outcome: **CASE B - GPU pilot NOT launched; 0.0 GPU hours spent.** Gate is
 re-evaluated once canary v4 completes and its output verifies.
+
+## 11. V2-Phase 2F receipts (batched BPTT, real CUDA path, device audit)
+
+Local 7-phase profiler (16,384 steps, E=16, T=128, 2,048 steps/update):
+| phase | before | after (CPU) | after (CUDA, MB=32) |
+|---|---:|---:|---:|
+| proc_gen_reset_s | 0.75-0.88 | 0.30-0.86 | ~0.88 |
+| env_step_s | 0.44-0.78 | 0.29-0.56 | ~0.57 |
+| rollout_infer_s | 0.08-0.23 | 0.08-0.12 | ~0.13 (mb32) |
+| ppo_update_s | 8.1-16.7 | **0.45-2.6** | 0.45 (cpu mb32) / 0.52 (cuda mb64) |
+| val_eval_s | 1.6-1.9 | 1.6-1.8 | n/a |
+| steady_state_total_sps | 116-211 | **508-685** (mb4) / 1,007 (cpu mb32) | 689 (cuda mb32) |
+
+- `update()` now runs BPTT batched over all chunks of a minibatch (`chunk_eval`, 32 GRU
+  iterations per minibatch instead of 8,192 per update; NodeMLP + value head batched
+  over (B, N)). The identity test now verifies this exact production path:
+  max_logp_diff 0.0, zero_step_kl 0.0, zero_step_clipfrac 0.0, max_value_diff 5.96e-08.
+- Azure-Train traces: all 67 arrays preloaded into RAM at `ProceduralEnvGen.__init__`
+  (`azure_train_traces_preloaded_in_ram=67`) - zero CSV reads during training.
+- Real CUDA path: `--device auto|cpu|cuda` (auto uses cuda when available), model
+  and all PPO tensors moved to the device, `[device]` startup line, and
+  `v2/tests/test_device_safety.py` PASS (static: PopArt carries no torch state, no
+  unmoved torch allocations; runtime: chunk_eval forward+backward on cuda with all
+  gradients on cuda:0 and finite). Honest note: for this tiny model the GPU is
+  launch-overhead-bound (8-9 s/update at MB=4 vs 2.5 s CPU); at MB=32 CUDA is 0.69-0.93k
+  sps vs 1.01k CPU. CUDA is real and audited, not a no-op.
+- Phase-1 gates 1/2/3/5/7 re-run: all PASS (7.1e-15 V1 parity), 11/11 V1 SHA-256 unchanged.
+- Canary v5 was NOT pushed: canary v4 is still running and the runner's canary
+  argument surface (--total-steps/--resume-smoke-steps) is not implemented yet.
+- 5-condition launch gate: condition 1 FAIL (no completed canary receipt),
+  condition 2 PASS (CUDA path + device audit + identity), conditions 3-4 UNKNOWN,
+  condition 5 PASS. GPU pilot HELD, 0.0 GPU hours spent.
