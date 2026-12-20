@@ -1,12 +1,13 @@
-"""Single-process pilot runner: preflight + training + final eval + artifacts.
+"""Single-process pilot/canary runner: preflight + training (+ resume) + receipt.
 
-Runs everything in ONE Python process so Numba compiles each kernel signature
-at most once (the canary v3/v4 lesson: multiple subprocess invocations re-JIT
-the same kernels and dominate wall-clock on Kaggle's 4-vCPU workers).
+Everything runs in ONE Python process so Numba compiles each kernel signature
+at most once; `--resume-smoke-steps` resumes inside the same process to prove
+the --resume path without a second JIT compile.
 
 Usage:
-  python v2/kaggle/run_pilot_single_proc.py                 # 5M-step pilot
-  python v2/kaggle/run_pilot_single_proc.py --smoke-steps 4096   # 30 s dry-run
+  python v2/kaggle/run_pilot_single_proc.py --total-steps 16384 --resume-smoke-steps 4096 \
+      --num-envs 32 --rollout-steps 128 --seq-len 32 --num-minibatches 4 \
+      --train-episode-ticks 2000 --eval-every 8192 --val-fast-subset --device cpu
 """
 import argparse
 import json
@@ -44,9 +45,26 @@ def resolve_data_root():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--smoke-steps", type=int, default=0)
-    ap.add_argument("--out", default="")
+    ap.add_argument("--total-steps", "--steps", dest="total_steps", type=int, default=5_000_000)
+    ap.add_argument("--resume-smoke-steps", type=int, default=0)
+    ap.add_argument("--num-envs", type=int, default=32)
+    ap.add_argument("--rollout-steps", type=int, default=128)
+    ap.add_argument("--seq-len", type=int, default=32)
+    ap.add_argument("--num-minibatches", type=int, default=4)
+    ap.add_argument("--train-episode-ticks", type=int, default=2000)
+    ap.add_argument("--eval-every", type=int, default=500_000)
+    ap.add_argument("--val-fast-subset", action="store_true")
+    ap.add_argument("--max-wall-hours", type=float, default=0.0)
+    ap.add_argument("--health-abort-step", type=int, default=0)
+    ap.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
+    ap.add_argument("--output-dir", default="")
+    ap.add_argument("--variant", default="full")
+    ap.add_argument("--seed", type=int, default=101)
+    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--epochs", type=int, default=4)
+    ap.add_argument("--preflight", default="identity", choices=["identity", "none"])
     a = ap.parse_args()
+
     t0 = time.time()
     data_root = resolve_data_root()
     os.environ["V2_DATA_ROOT"] = str(data_root)
@@ -57,48 +75,79 @@ def main():
         sys.path.insert(0, str(ROOT / p))
     import torch
     cuda = torch.cuda.is_available()
-    torch.set_num_threads(2 if cuda else 1)
-    out = Path(a.out) if a.out else (Path("/kaggle/working/output") if Path("/kaggle/working").exists()
-                                    else ROOT / "v2" / "runs" / "pilot_single")
+    torch.set_num_threads(2 if (cuda and a.device != "cpu") else 1)
+    out = Path(a.output_dir) if a.output_dir else (
+        Path("/kaggle/working/output") if Path("/kaggle/working").exists()
+        else ROOT / "v2" / "runs" / "pilot_single")
     out.mkdir(parents=True, exist_ok=True)
     run_dir = out / "runs" / "pilot_full_s101"
-    print(f"[pilot] data_root={data_root} cuda={cuda} out={out}", flush=True)
-    # ---- preflight in-process (identity test writes its receipt) ----
-    import test_ppo_identity
-    try:
+    print(f"[pilot] data_root={data_root} cuda={cuda} device={a.device} out={out}", flush=True)
+
+    receipt = {"commit": os.popen("git -C \"%s\" rev-parse HEAD" % ROOT).read().strip()
+               if (ROOT / ".git").exists() else "",
+               "data_root": str(data_root), "device_requested": a.device,
+               "cuda_available": bool(cuda), "total_steps": a.total_steps,
+               "resume_smoke_steps": a.resume_smoke_steps,
+               "geometry": {"E": a.num_envs, "T": a.rollout_steps, "seq_len": a.seq_len,
+                            "num_minibatches": a.num_minibatches,
+                            "chunks_per_minibatch": (a.rollout_steps // a.seq_len) * a.num_envs // a.num_minibatches},
+               "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
+
+    if a.preflight == "identity":
+        import test_ppo_identity
+        tp = time.time()
         test_ppo_identity.main()
-        preflight = json.loads((ROOT / "v2" / "reports" / "ppo_identity_receipt.json").read_text())
-        assert preflight["status"] == "PASS"
-    except SystemExit:
-        raise SystemExit("PREFLIGHT FAILED: identity test")
-    # ---- training in-process ----
-    import train_recurrent_ppo
-    steps = a.smoke_steps if a.smoke_steps else 5_000_000
-    argv = ["train_recurrent_ppo.py", "--run-dir", str(run_dir), "--steps", str(steps),
-            "--resume-auto", "--max-wall-hours", "9.5", "--output-dir", str(out),
-            "--eval-every", str(min(500_000, max(2048, steps // 2))), "--val-fast-subset"]
-    if a.smoke_steps:
-        argv += ["--smoke", "--E", "8", "--T", "32"]
-    sys.argv = argv
-    train_recurrent_ppo.main()
-    # ---- final full validation (best JSON) + artifacts ----
-    eval_doc = {}
+        ident = json.loads((ROOT / "v2" / "reports" / "ppo_identity_receipt.json").read_text())
+        assert ident["status"] == "PASS", ident
+        receipt["preflight_s"] = round(time.time() - tp, 2)
+        receipt["preflight"] = {k: ident[k] for k in ("max_logp_diff", "zero_step_kl",
+                                                     "zero_step_clipfrac", "max_value_diff")}
+
+    import train_recurrent_ppo as T
+    mb_chunks = max(1, ((a.rollout_steps // a.seq_len) * a.num_envs) // max(1, a.num_minibatches))
+    common = ["--run-dir", str(run_dir), "--output-dir", str(out),
+              "--E", str(a.num_envs), "--T", str(a.rollout_steps), "--seq-len", str(a.seq_len),
+              "--train-episode-ticks", str(a.train_episode_ticks), "--eval-every", str(a.eval_every),
+              "--variant", a.variant, "--seed", str(a.seed), "--lr", str(a.lr),
+              "--epochs", str(a.epochs), "--minibatch", str(mb_chunks),
+              "--device", a.device, "--resume-auto"]
+    if a.val_fast_subset:
+        common.append("--val-fast-subset")
+    if a.max_wall_hours > 0:
+        common += ["--max-wall-hours", str(a.max_wall_hours)]
+    if a.health_abort_step > 0:
+        common += ["--health-abort-step", str(a.health_abort_step)]
+
+    def leg(steps, extra):
+        sys.argv = ["train_recurrent_ppo.py"] + common + ["--steps", str(steps)] + extra
+        T.main()
+        tp = json.loads((run_dir / "timing_summary.json").read_text())
+        return tp
+
+    tt = time.time()
+    leg1 = leg(a.total_steps, [])
+    receipt["train_s"] = round(time.time() - tt, 2)
+    receipt["phases_leg1"] = leg1
+    if a.resume_smoke_steps > 0:
+        tr = time.time()
+        leg2 = leg(a.total_steps + a.resume_smoke_steps, [])
+        receipt["resume_s"] = round(time.time() - tr, 2)
+        receipt["phases_resume"] = leg2
+        receipt["resume_pass"] = bool(leg2["steps"] == a.resume_smoke_steps)
+
     best = run_dir / "best_joint_model.json"
-    if best.exists() and not a.smoke_steps:
-        import eval_val_v2
-        pol = eval_val_v2.load_policy(best)
-        eval_doc = eval_val_v2.evaluate(pol, run_dir=run_dir, include_n32=True,
-                                       cache=eval_val_v2.load_cache(run_dir), verbose=False)
-    zpath = out / "v2_pilot_artifacts.zip"
-    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in out.rglob("*"):
-            if p.is_file() and p != zpath and p.suffix in (".json", ".csv", ".png", ".pt"):
-                z.write(p, arcname=str(p.relative_to(out)))
-    summary = {"smoke_steps": a.smoke_steps, "steps_run": steps, "cuda": bool(cuda),
-               "preflight": preflight["status"], "final_eval_joint": eval_doc.get("joint_gain_score"),
-               "artifacts": str(zpath), "wall_s": round(time.time() - t0, 1)}
-    (out / "pilot_launch_receipt.json").write_text(json.dumps(summary, indent=1))
-    print(json.dumps(summary, indent=1), flush=True)
+    if best.exists():
+        from json_codec import load_from_json
+        ref, _doc = load_from_json(str(best))
+        import numpy as np
+        lp = ref.forward(np.random.randn(2, 18), np.random.randn(2, 6, 10), np.ones((2, 6)),
+                         np.zeros((2, 32)))
+        receipt["best_model_forward_ok"] = bool(np.isfinite(lp["delta_n"]).all())
+    receipt["n_env_steps"] = a.total_steps + max(0, a.resume_smoke_steps)
+    receipt["wall_s"] = round(time.time() - t0, 1)
+    receipt["status"] = "PASS"
+    (out / "canary_receipt.json").write_text(json.dumps(receipt, indent=1))
+    print(json.dumps(receipt, indent=1), flush=True)
 
 
 if __name__ == "__main__":

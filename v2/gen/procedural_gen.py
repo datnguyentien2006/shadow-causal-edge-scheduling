@@ -103,15 +103,16 @@ def _regime_stationary(rng, ticks, base):
 
 
 def _regime_mmpp(rng, ticks, base):
+    """Two-state MMPP via geometric on/off durations (vectorized fills)."""
     out = np.zeros(ticks)
+    t = 0
     on = True
-    p_on_off, p_off_on = 0.02, 0.08
-    for t in range(ticks):
-        if on and rng.random() < p_on_off:
-            on = False
-        elif (not on) and rng.random() < p_off_on:
-            on = True
-        out[t] = rng.poisson(base * (2.2 if on else 0.25))
+    while t < ticks:
+        dur = max(1, int(rng.geometric(0.02 if on else 0.08)))
+        ln = min(dur, ticks - t)
+        out[t:t + ln] = rng.poisson(base * (2.2 if on else 0.25), ln)
+        t += ln
+        on = not on
     return out
 
 
@@ -126,14 +127,13 @@ def _regime_flash(rng, ticks, base):
 
 
 def _regime_iot(rng, ticks, base):
-    phase = rng.integers(0, 100)
+    """Sparse periodic IoT bursts: vectorized background + O(ticks/period) burst fills."""
+    phase = int(rng.integers(0, 100))
     per = max(10, int(rng.integers(40, 120)))
-    out = np.zeros(ticks)
-    for t in range(ticks):
-        if (t + phase) % per == 0:
-            ln = int(rng.integers(3, 10))
-            out[t:t + ln] += rng.poisson(base * 3.0)
-        out[t] += rng.poisson(base * 0.2)
+    out = rng.poisson(base * 0.2, ticks).astype(np.float64)
+    for s in range(phase % per, ticks, per):
+        ln = int(rng.integers(3, 10))
+        out[s:s + ln] += rng.poisson(base * 3.0)
     return out
 
 

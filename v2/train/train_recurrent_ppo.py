@@ -452,6 +452,8 @@ def main():
     t_start = time.time()
     last_eval = {"A_v2": 0.0}
     stop_reason = ""
+    phases = {"proc_gen_reset_s": 0.0, "env_step_s": 0.0, "rollout_infer_s": 0.0,
+              "ppo_update_s": 0.0, "val_eval_s": 0.0, "n_updates": 0, "first_rollout_s": 0.0}
 
     def mirror_outputs(row):
         import shutil
@@ -552,6 +554,14 @@ def main():
             _tv = time.time()
             row.update(run_eval(step))
             t_val = time.time() - _tv
+        phases["n_updates"] += 1
+        phases["proc_gen_reset_s"] += t_gen
+        phases["env_step_s"] += ro.timing["env_step_s"]
+        phases["rollout_infer_s"] += ro.timing["rollout_infer_s"]
+        phases["ppo_update_s"] += t_upd
+        phases["val_eval_s"] += t_val
+        if phases["n_updates"] == 1:
+            phases["first_rollout_s"] = t_roll
         _steady = a.T * a.E / max(1e-9, t_gen + ro.timing["env_step_s"] + ro.timing["rollout_infer_s"] + t_upd)
         print(f"[timing] proc_gen_reset_s={t_gen:.3f} env_step_s={ro.timing['env_step_s']:.3f} "
               f"rollout_infer_s={ro.timing['rollout_infer_s']:.3f} ppo_update_s={t_upd:.3f} "
@@ -582,6 +592,12 @@ def main():
                     {"steps": step, "stop_reason": "EARLY_HEALTH_ABORT", **diag}, indent=1))
                 raise SystemExit(2)
             print(f"[fuse] 500k health check PASS rollout_sps={roll_sps:.1f}", flush=True)
+    _den = phases["proc_gen_reset_s"] + phases["env_step_s"] + phases["rollout_infer_s"] + phases["ppo_update_s"]
+    _timing = {**phases, "steps": step - start_step,
+               "steady_state_total_sps": round((step - start_step) / max(1e-9, _den), 1),
+               "ppo_update_share": round(phases["ppo_update_s"] / max(1e-9, _den), 3),
+               "wall_s": round(time.time() - t_start, 1)}
+    (run_dir / "timing_summary.json").write_text(json.dumps(_timing, indent=1))
     (run_dir / "train_summary.json").write_text(json.dumps(
         {"steps": step, "best_joint_gain": best, "wall_s": round(time.time() - t_start, 1),
          "last_eval": {k: v for k, v in last_eval.items() if k != "per_episode"}}, indent=1))
@@ -590,6 +606,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
