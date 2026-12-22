@@ -67,6 +67,9 @@ class UnifiedBatch:
         E, N, T, K = self.E, self.n_max, self.ticks, self.k_macro
         self.specs = specs
         self.n_edges = np.array([int(s.get("n_edges", N)) for s in specs], dtype=np.int64)
+        self._edge_mask = np.zeros((E, N), dtype=np.int64)
+        for _e in range(E):
+            self._edge_mask[_e, :int(self.n_edges[_e])] = 1
         counts = []
         for s in specs:
             ts = s["timestamps"]
@@ -241,27 +244,27 @@ class UnifiedBatch:
         self.step_code(8, delta_rb, delta_n, delta_b)
 
     def step_code(self, code, delta_rb, delta_n, delta_b, frac=None):
-        """One macro step with a V1 kernel policy code (0 fifo, 4 prop, 7 bufaware, 8 param_edge)."""
+        """One macro step with a V1 kernel policy code (0 fifo, 4 prop, 7 bufaware, 8 param_edge).
+
+        Plan building is fully vectorized over (E, K, N) - no per-env Python loop.
+        """
         E, K = self.E, self.k_macro
         code = int(code)
-        for e in range(E):
-            n = int(self.n_edges[e])
-            rb = 0.20 + float(delta_rb[e])
-            if rb < 0.0:
-                rb = 0.0
-            elif rb > 0.85:
-                rb = 0.85
-            for j in range(K):
-                self.seg_code[e, j, 0] = code
-                self.seg_frac[e, j, 0] = rb if code == 8 else (0.5 if (code == 4 and frac is None) else (float(frac) if code == 4 else 0.0))
-                self.seg_p2[e, j, 0] = 0.0
-                self.seg_p3[e, j, 0] = 0.75 if code == 8 else 0.0
-                self.nseg[e, j] = 1
-                self.seg_mask[e, j, 0, :] = 0
-                self.seg_mask[e, j, 0, :n] = 1
-                for i in range(n):
-                    self.seg_dn[e, j, 0, i] = float(delta_n[e, i])
-                    self.seg_db[e, j, 0, i] = float(delta_b[e, i])
+        rb = np.clip(0.20 + np.asarray(delta_rb[:E], dtype=np.float64), 0.0, 0.85)
+        if code == 8:
+            frac_v = rb
+        elif code == 4:
+            frac_v = np.full(E, 0.5 if frac is None else float(frac))
+        else:
+            frac_v = np.zeros(E)
+        self.seg_code[:, :, 0] = code
+        self.seg_frac[:, :, 0] = frac_v[:, None]
+        self.seg_p2[:, :, 0] = 0.0
+        self.seg_p3[:, :, 0] = 0.75 if code == 8 else 0.0
+        self.nseg[:, :] = 1
+        self.seg_mask[:, :, 0, :] = self._edge_mask[:, None, :]
+        self.seg_dn[:, :, 0, :] = np.asarray(delta_n)[:, None, :]
+        self.seg_db[:, :, 0, :] = np.asarray(delta_b)[:, None, :]
         step_batch_unified_njit(
             E, self.ts_flat, self.ts_off, self.out_flat, self.out_off, self.base_tokens,
             self.ht, self.hs, self.hk, self.hp, self.u_gen, self.u_isnew, self.u_edge, self.u_live,
@@ -379,5 +382,6 @@ class UnifiedBatch:
             "slaV3": sla, "slaV3Controllable": sla - 150.0 * plr_off,
             "tick": int(si[15]), "finished": bool(int(self.ki[e, KI_FINISHED])),
         }
+
 
 

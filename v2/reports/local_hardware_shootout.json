@@ -1,0 +1,45 @@
+{
+ "specs": {
+  "cpu_logical": 16,
+  "ram_gb": 16.9,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "numba_threads": "auto"
+ },
+ "geometry": {
+  "E": 32,
+  "T": 128,
+  "seq_len": 32,
+  "num_minibatches": 4,
+  "chunks_per_minibatch": 32,
+  "train_episode_ticks": 2000,
+  "bench_steps": 12288
+ },
+ "configs": {
+  "cpu_4t": {
+   "steady_state_total_sps": 1301.3,
+   "env_step_s": 0.79,
+   "proc_gen_reset_s": 0.754,
+   "rollout_infer_s": 0.165,
+   "ppo_update_s": 1.439,
+   "projected_5M_minutes": 64.0
+  },
+  "cpu_8t": {
+   "steady_state_total_sps": 1314.7,
+   "env_step_s": 0.733,
+   "proc_gen_reset_s": 0.74,
+   "rollout_infer_s": 0.125,
+   "ppo_update_s": 1.517,
+   "projected_5M_minutes": 63.4
+  },
+  "cuda_rtx4050": {
+   "steady_state_total_sps": 1006.5,
+   "env_step_s": 0.732,
+   "proc_gen_reset_s": 0.796,
+   "rollout_infer_s": 0.304,
+   "ppo_update_s": 2.238,
+   "projected_5M_minutes": 82.8
+  }
+ },
+ "winner": "cpu_8t",
+ "projected_5M_minutes_winner": 63.4
+}

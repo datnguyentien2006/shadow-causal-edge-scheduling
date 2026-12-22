@@ -44,13 +44,14 @@ def eval_chunks(net, ro, seq_len):
     U_DB = torch.from_numpy(ro.U_DB)
     DON = torch.from_numpy(ro.DON)
     H_INIT = torch.from_numpy(ro.H_INIT)
+    HC_INIT = torch.from_numpy(ro.HC_INIT)
     n_seq = T // seq_len
     idx = torch.arange(n_seq * E)
     t0 = torch.arange(0, T, seq_len).repeat_interleave(E)
     ee = torch.arange(E).repeat(n_seq)
     with torch.no_grad():
         lp, val, _ent = chunk_eval(net, idx, t0, ee, seq_len, G, X, MASK, U_RB, U_DN, U_DB,
-                                  DON, H_INIT, dev)
+                                  DON, H_INIT, HC_INIT, dev)
     lp_out = np.zeros((T, E))
     val_out = np.zeros((T, E))
     for c in range(n_seq * E):

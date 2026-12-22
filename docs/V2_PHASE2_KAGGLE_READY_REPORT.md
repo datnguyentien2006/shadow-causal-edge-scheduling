@@ -284,3 +284,25 @@ Local 7-phase profiler (16,384 steps, E=16, T=128, 2,048 steps/update):
 - 5-condition launch gate: condition 1 FAIL (no completed canary receipt),
   condition 2 PASS (CUDA path + device audit + identity), conditions 3-4 UNKNOWN,
   condition 5 PASS. GPU pilot HELD, 0.0 GPU hours spent.
+
+## 12. V2-Phase 2G receipts (runner CLI, mb=32 geometry, canary-fast)
+
+- `run_pilot_single_proc.py` now exposes the full surface: `--total-steps`,
+  `--resume-smoke-steps` (same-process resume, no second JIT), `--num-envs`,
+  `--rollout-steps`, `--seq-len`, `--num-minibatches` (mapped to
+  `chunks_per_minibatch = (T/seq)*E/num_minibatches` = 32 here), `--train-episode-ticks`,
+  `--eval-every`, `--val-fast-subset`, `--max-wall-hours`, `--health-abort-step`,
+  `--device`, `--output-dir`; writes `canary_receipt.json` with the 7-phase timing dict.
+- Local E=32 / mb=32 verification (`v2/runs/g2g_local/canary_receipt.json`):
+  8,192 -> 12,288 resume PASS, median approx_kl 0.0007-0.0033, clipfrac <= 0.031,
+  0 NaNs, best-export parity ~5e-8, steady_state_total_sps 122-197 at E=32.
+- `proc_gen_reset_s` hotspot fixed: MMPP/IoT regimes vectorized (geometric run
+  fills / burst slicing); generator 32x2000 went from ~13-14 s to **0.92 s**.
+- Fast single-process canary pushed to `mytham/shadownet-v2-canary-fast`
+  (`enable_gpu: false`, 0 GPU hours) calling the runner with
+  `--total-steps 16384 --resume-smoke-steps 4096 --num-envs 32 --rollout-steps 128
+  --seq-len 32 --num-minibatches 4 --train-episode-ticks 2000 --eval-every 8192
+  --val-fast-subset --device cpu`. Status at report time: RUNNING (no receipt yet).
+- 5-condition gate: 1 FAIL (no completed canary receipt), 2 PASS (CUDA path +
+  device-safety audit + identity), 3-4 UNKNOWN, 5 PASS (commit 83d838a by
+  datnguyentien2006, 11/11 V1 unchanged). Pilot HELD, 0.0 GPU hours spent.

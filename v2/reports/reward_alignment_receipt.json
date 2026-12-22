@@ -1,0 +1,22 @@
+{
+ "clean_A": {
+  "n": 31,
+  "pearson_r": 0.9703,
+  "spearman_rho": 0.9496,
+  "spearman_rho_vs_controllable": 0.9496,
+  "mean_terminal_sla": 1.722,
+  "mean_cum_reward": -76.01,
+  "reward_std": 183.36
+ },
+ "imperfect_B": {
+  "n": 97,
+  "pearson_r": 0.8928,
+  "spearman_rho": 0.9677,
+  "spearman_rho_vs_controllable": 0.9677,
+  "mean_terminal_sla": 11.638,
+  "mean_cum_reward": -427.52,
+  "reward_std": 749.08
+ },
+ "status": "PASS",
+ "target": "spearman rho >= 0.90 on both regimes"
+}

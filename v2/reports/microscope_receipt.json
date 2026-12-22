@@ -1,0 +1,87 @@
+{
+ "headroom_sweep": {
+  "CondA": {
+   "drb=-0.20,dn=+0.0": 188.7926,
+   "drb=-0.10,dn=+0.0": 232.7608,
+   "drb=+0.00,dn=+0.0": 246.8168,
+   "drb=+0.30,dn=+0.0": 255.9057,
+   "drb=+0.00,dn=+1.5": 246.8168
+  },
+  "CondB": {
+   "drb=-0.20,dn=+0.0": 138.7103,
+   "drb=-0.10,dn=+0.0": 149.7961,
+   "drb=+0.00,dn=+0.0": 149.8038,
+   "drb=+0.30,dn=+0.0": 150.8281,
+   "drb=+0.00,dn=+1.5": 149.8038
+  }
+ },
+ "one_update_microscope": {
+  "lr_before": 0.0015,
+  "lr_after": 0.001,
+  "n_optimizer_steps": 48,
+  "adv_raw_std": 15.919157028198242,
+  "pg_loss": 0.1584,
+  "stats_kl_mean": 0.020452,
+  "kl_k3": 0.079792,
+  "kl_k2_half_mean_sq": 0.119359,
+  "kl_signed_old_minus_new": 0.190282,
+  "max_abs_logp_diff": 2.324506,
+  "max_abs_value_diff": 1.843357,
+  "per_module": {
+   "actor_gru": {
+    "param_count": 4992,
+    "raw_grad_norm": 0.05841,
+    "delta_theta_norm": 0.325055,
+    "relative_delta": 0.045333
+   },
+   "head_rb": {
+    "param_count": 33,
+    "raw_grad_norm": 0.087265,
+    "delta_theta_norm": 0.015252,
+    "relative_delta": 1.525155
+   },
+   "head_ctx": {
+    "param_count": 396,
+    "raw_grad_norm": 0.067697,
+    "delta_theta_norm": 0.123661,
+    "relative_delta": 0.061254
+   },
+   "NodeMLP.W1": {
+    "param_count": 552,
+    "raw_grad_norm": 0.031722,
+    "delta_theta_norm": 0.113191,
+    "relative_delta": 0.039641
+   },
+   "NodeMLP.W2": {
+    "param_count": 50,
+    "raw_grad_norm": 0.482507,
+    "delta_theta_norm": 0.064204,
+    "relative_delta": 4.539882
+   },
+   "log_std_rb": {
+    "param_count": 1,
+    "raw_grad_norm": 0.020365,
+    "delta_theta_norm": 0.001946,
+    "relative_delta": 0.002162
+   },
+   "log_std_node": {
+    "param_count": 2,
+    "raw_grad_norm": 0.012494,
+    "delta_theta_norm": 0.001666,
+    "relative_delta": 0.001071
+   },
+   "critic_gru": {
+    "param_count": 4992,
+    "raw_grad_norm": 0.13681,
+    "delta_theta_norm": 0.846425,
+    "relative_delta": 0.116852
+   },
+   "critic_head": {
+    "param_count": 9985,
+    "raw_grad_norm": 1.0,
+    "delta_theta_norm": 1.318428,
+    "relative_delta": 0.152648
+   }
+  }
+ }
+}

@@ -57,6 +57,7 @@ class VecEdgeEnv:
         self.delay_ticks = np.zeros(E, dtype=np.int64)
         self.loss_pct = np.zeros(E, dtype=np.int64)
         self.done_flag = np.zeros(E, dtype=np.int8)
+        self._prev_sla = np.zeros(E)
 
     def reset_from_episode_arrays(self, batch):
         """Configure all slots from a V2 batch dict.
@@ -299,7 +300,11 @@ class VecEdgeEnv:
             info["backDelivered"][e] = m["backDelivered"]
             info["conservation_err"][e] = m["conservation_err"]
         info["regime_label"] = np.where(self.condB > 0, 1, 0)
-        reward = -info["sla_v3"]
+        # Incremental dense reward: -(SLA_t - SLA_{t-1}); telescopes to -SLA_T.
+        # (The old -SLA_t level reward is exactly 0 for the first ~32 macros and
+        # ramps 0 -> -74 within one rollout: a clock trend, not action credit.)
+        reward = -(info["sla_v3"] - self._prev_sla)
+        self._prev_sla = info["sla_v3"].copy()
         return None, None, self.node_mask.copy(), reward, self.done_flag.copy(), info
 
 

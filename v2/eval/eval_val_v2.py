@@ -54,13 +54,18 @@ def obs_from_env(env, ema_state, prev):
     heart_seq = env.sh_seq[:, :Ne] + 1
     heart_sent = np.maximum(0, env.last_recv[:, :Ne]).astype(np.float64)
     heart_recv = np.full((E, Ne), float(tick), dtype=np.float64)
+    # b_cap=0 means UNBOUNDED (V1 Cond A default). Normalizing by max(b_cap,1)
+    # turned unbounded into cap=1: g[0..2] clipped at 10 and g[10] collapsed to
+    # 0.0771 vs the 0.69-1.0 train range (audit_domain_alignment). Use the
+    # observer's nominal capacity as the reference when the buffer is unbounded.
+    _cap_b = np.where(env.b_cap > 0, env.b_cap.astype(np.float64), 1200.0)
     g, x = observe(tick, 0.1, env.active_n, env.node_mask[:, :Ne],
                    env.sh_qn[:, :Ne], env.sh_qb[:, :Ne], env.sh_hn[:, :Ne], env.sh_hb[:, :Ne],
                    env.sh_up[:, :Ne],
                    prev["qn"], prev["qb"],
                    heart_seq, heart_sent, heart_recv, env.last_recv[:, :Ne],
                    deliv_cum, prev["deliv"], tokens_cum, prev["tokens"],
-                   np.maximum(env.b_cap, 1).astype(np.float64), ema_state)
+                   _cap_b, ema_state)
     prev["qn"] = env.sh_qn[:, :Ne].copy()
     prev["qb"] = env.sh_qb[:, :Ne].copy()
     prev["deliv"] = deliv_cum
