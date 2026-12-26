@@ -1,0 +1,455 @@
+{
+  "schema": "v2_paper_v2_figures_manifest_wave2",
+  "module": "paper_v2/scripts/generate_v2_figures.py",
+  "task": "V2-Endgame-Seal-Paper-Figures-README-Push Wave 2 Track 2A",
+  "wave": "2A",
+  "wall_s": 2.330681,
+  "provenance": {
+    "repo": "C:/MMT_261",
+    "branch": "v2-adapter-ai",
+    "head": "71f848495b888662249ee1f68dda9c9e132b46a2",
+    "head_subject": "feat(v2): seal V2 paper-lock evidence and pure-Java bridge parity",
+    "source_of_provenance": "paper_v2/build_spec.json:provenance (script-pinned)",
+    "agent": "bf-work-impl-a",
+    "source_receipts_read_only": true,
+    "locked_test_access_or_rerun": false,
+    "training_or_retraining": false,
+    "git_mutation": false,
+    "out_dir": "paper_v2/figures",
+    "script": "paper_v2/scripts/generate_v2_figures.py",
+    "pinned_receipts_verified_against_build_spec": true
+  },
+  "versions": {
+    "python": "3.12.14",
+    "python_full": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
+    "matplotlib": "3.11.2",
+    "numpy": "2.2.6",
+    "matplotlib_backend": "Agg"
+  },
+  "matplotlib_rc": {
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
+    "svg.fonttype": "none",
+    "text.usetex": false,
+    "font.family": [
+      "serif"
+    ],
+    "font.serif": [
+      "DejaVu Serif"
+    ],
+    "savefig.pad_inches": 0.05
+  },
+  "source_receipts": {
+    "docs/V2_FINAL_PAPER_EVIDENCE_BUNDLE.md": {
+      "bytes": 50654,
+      "sha256": "51c75982a96c50eddad5923aa34227671c6783148754b4fc47a5bf00a2a57d3b",
+      "build_spec_sha256": "51c75982a96c50eddad5923aa34227671c6783148754b4fc47a5bf00a2a57d3b",
+      "script_pin_sha256": "51c75982a96c50eddad5923aa34227671c6783148754b4fc47a5bf00a2a57d3b",
+      "matches_build_spec": true,
+      "matches_script_pin": true
+    },
+    "v2/reports/v2_final_locked_test_receipt.json": {
+      "bytes": 74955,
+      "sha256": "9d45c75c59d550c0eb031a3644a103d3d2b1682d456df4a45434754f24460bdd",
+      "build_spec_sha256": "9d45c75c59d550c0eb031a3644a103d3d2b1682d456df4a45434754f24460bdd",
+      "script_pin_sha256": "9d45c75c59d550c0eb031a3644a103d3d2b1682d456df4a45434754f24460bdd",
+      "matches_build_spec": true,
+      "matches_script_pin": true
+    },
+    "v2/reports/v2_java_bridge_parity_receipt.json": {
+      "bytes": 18827,
+      "sha256": "fe0295a961ae1c8865ef1c627777659a2eb9c31d727a86906300375a6c5efac5",
+      "build_spec_sha256": "fe0295a961ae1c8865ef1c627777659a2eb9c31d727a86906300375a6c5efac5",
+      "script_pin_sha256": "fe0295a961ae1c8865ef1c627777659a2eb9c31d727a86906300375a6c5efac5",
+      "matches_build_spec": true,
+      "matches_script_pin": true
+    },
+    "v2/reports/v22c_pilot_receipt.json": {
+      "bytes": 56945,
+      "sha256": "b81cdf34c13b40053cccf7cb5c2f49f75eb330a494ea0dbfa01d1f3fd1aad229",
+      "build_spec_sha256": "b81cdf34c13b40053cccf7cb5c2f49f75eb330a494ea0dbfa01d1f3fd1aad229",
+      "script_pin_sha256": "b81cdf34c13b40053cccf7cb5c2f49f75eb330a494ea0dbfa01d1f3fd1aad229",
+      "matches_build_spec": true,
+      "matches_script_pin": true
+    },
+    "v2/reports/v22c_physics_identifiability_receipt.json": {
+      "bytes": 28561,
+      "sha256": "697d2f23f6c3f899cfa099b0fe34abe5c52c85b8b0c17eb6df983174060e21a1",
+      "build_spec_sha256": "697d2f23f6c3f899cfa099b0fe34abe5c52c85b8b0c17eb6df983174060e21a1",
+      "script_pin_sha256": "697d2f23f6c3f899cfa099b0fe34abe5c52c85b8b0c17eb6df983174060e21a1",
+      "matches_build_spec": true,
+      "matches_script_pin": true
+    },
+    "v2/reports/v214_proof_of_life_receipt.json": {
+      "bytes": 17864,
+      "sha256": "263eef4d04b7460f0f266c30fe1a7f25fa3d2d70f89aa9849900d84e832cbf52",
+      "build_spec_sha256": "263eef4d04b7460f0f266c30fe1a7f25fa3d2d70f89aa9849900d84e832cbf52",
+      "script_pin_sha256": "263eef4d04b7460f0f266c30fe1a7f25fa3d2d70f89aa9849900d84e832cbf52",
+      "matches_build_spec": true,
+      "matches_script_pin": true
+    },
+    "v2/reports/v22b_pilot_receipt.json": {
+      "bytes": 24192,
+      "sha256": "3fba2d76db283ec4827064d47bd9deb2d58f4d2470eccc188bdded8c37318992",
+      "build_spec_sha256": "3fba2d76db283ec4827064d47bd9deb2d58f4d2470eccc188bdded8c37318992",
+      "script_pin_sha256": "3fba2d76db283ec4827064d47bd9deb2d58f4d2470eccc188bdded8c37318992",
+      "matches_build_spec": true,
+      "matches_script_pin": true
+    },
+    "v2/reports/v22_pilot_receipt.json": {
+      "bytes": 55793,
+      "sha256": "81bed8bdc4fb40d413d2141a654e29d7bd26a9329a22e9920c9c949855805f80",
+      "build_spec_sha256": "81bed8bdc4fb40d413d2141a654e29d7bd26a9329a22e9920c9c949855805f80",
+      "script_pin_sha256": "81bed8bdc4fb40d413d2141a654e29d7bd26a9329a22e9920c9c949855805f80",
+      "matches_build_spec": true,
+      "matches_script_pin": true
+    },
+    "v2/reports/v212_audit_m2a_m3.json": {
+      "bytes": 719857,
+      "sha256": "c620833a776c70fb701a3b4e219e35a2a290d1fccaf40efeb9b86526ae7b497a",
+      "build_spec_sha256": "c620833a776c70fb701a3b4e219e35a2a290d1fccaf40efeb9b86526ae7b497a",
+      "script_pin_sha256": "c620833a776c70fb701a3b4e219e35a2a290d1fccaf40efeb9b86526ae7b497a",
+      "matches_build_spec": true,
+      "matches_script_pin": true
+    },
+    "v2/checkpoints/v22c_pilot_best.json": {
+      "bytes": 164059,
+      "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "build_spec_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "script_pin_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "matches_build_spec": true,
+      "matches_script_pin": true
+    },
+    "v2/reports/phase1_gate_receipts.json": {
+      "bytes": 7806,
+      "sha256": "6d47a5c1aaa9d602de4a52800d0e71e470d0f5427539ac17719a72273d454e34",
+      "build_spec_sha256": "6d47a5c1aaa9d602de4a52800d0e71e470d0f5427539ac17719a72273d454e34",
+      "script_pin_sha256": "6d47a5c1aaa9d602de4a52800d0e71e470d0f5427539ac17719a72273d454e34",
+      "matches_build_spec": true,
+      "matches_script_pin": true
+    },
+    "paper_v2/build_spec.json": {
+      "bytes": 33116,
+      "sha256": "75389616058ffae1ddce6272ecbdeae7116af206d556045179e6f91a5ceabe80",
+      "script_pin_sha256": "75389616058ffae1ddce6272ecbdeae7116af206d556045179e6f91a5ceabe80",
+      "matches_build_spec": true,
+      "matches_script_pin": true,
+      "note": "build_spec itself pinned by script; expected hashes for all other sources read from it"
+    }
+  },
+  "figures": [
+    {
+      "path": "paper_v2/figures/fig1_architecture_two_timescale.pdf",
+      "figure": "fig1_architecture_two_timescale",
+      "format": "pdf",
+      "bytes": 42332,
+      "sha256": "1dfbd3cc881421713f5c6bab7c4fc7a4dd060f5f2c8c4f29d61a4d117a2ef366",
+      "non_empty": true,
+      "header_valid": true,
+      "title": "ShadowNet-V2 Two-Timescale Safe-Residual Architecture and Pure-Java Deployment",
+      "panels": [
+        "single-panel architecture block diagram"
+      ],
+      "source_receipts_used": [
+        "v2/checkpoints/v22c_pilot_best.json",
+        "v2/reports/v2_final_locked_test_receipt.json",
+        "v2/reports/v2_java_bridge_parity_receipt.json",
+        "v2/reports/v22c_pilot_receipt.json"
+      ],
+      "data_paths": [
+        "v2/checkpoints/v22c_pilot_best.json:dims.18/10/12/32/24",
+        "v2/reports/v2_java_bridge_parity_receipt.json:checkpoint.actor_param_count_python/actor_param_count_java/param_breakdown",
+        "v2/reports/v22c_pilot_receipt.json:train_summary.config.M_rb/M_node;gates_summary.params.actor_exported",
+        "v2/reports/v2_final_locked_test_receipt.json:policy_contract.cadences['V2.2c-u40-cm64'];policy_contract.trust_region.low/high",
+        "v2/reports/v2_java_bridge_parity_receipt.json:parity.python_independent_recheck;parity.step0_zero_head_rpq;latency.benchmark"
+      ],
+      "pdf_fontfile2_present": true,
+      "pdf_fontfile2_count": 3
+    },
+    {
+      "path": "paper_v2/figures/fig1_architecture_two_timescale.svg",
+      "figure": "fig1_architecture_two_timescale",
+      "format": "svg",
+      "bytes": 14821,
+      "sha256": "02a84031486c75deef101e07e30f07f5ce0e30e86240163c2b75a647e55868d5",
+      "non_empty": true,
+      "header_valid": true,
+      "title": "ShadowNet-V2 Two-Timescale Safe-Residual Architecture and Pure-Java Deployment",
+      "panels": [
+        "single-panel architecture block diagram"
+      ],
+      "source_receipts_used": [
+        "v2/checkpoints/v22c_pilot_best.json",
+        "v2/reports/v2_final_locked_test_receipt.json",
+        "v2/reports/v2_java_bridge_parity_receipt.json",
+        "v2/reports/v22c_pilot_receipt.json"
+      ],
+      "data_paths": [
+        "v2/checkpoints/v22c_pilot_best.json:dims.18/10/12/32/24",
+        "v2/reports/v2_java_bridge_parity_receipt.json:checkpoint.actor_param_count_python/actor_param_count_java/param_breakdown",
+        "v2/reports/v22c_pilot_receipt.json:train_summary.config.M_rb/M_node;gates_summary.params.actor_exported",
+        "v2/reports/v2_final_locked_test_receipt.json:policy_contract.cadences['V2.2c-u40-cm64'];policy_contract.trust_region.low/high",
+        "v2/reports/v2_java_bridge_parity_receipt.json:parity.python_independent_recheck;parity.step0_zero_head_rpq;latency.benchmark"
+      ],
+      "svg_text_tag_count": 34,
+      "svg_path_tag_count": 19
+    },
+    {
+      "path": "paper_v2/figures/fig2_generalization_arc_and_identifiability.pdf",
+      "figure": "fig2_generalization_arc_and_identifiability",
+      "format": "pdf",
+      "bytes": 46331,
+      "sha256": "9842781445201ee938a3db2348cb9f23add20bf45a3e7010253a20acd32971f2",
+      "non_empty": true,
+      "header_valid": true,
+      "title": "Validation generalization arc and causal identifiability asymmetry",
+      "panels": [
+        "(a) Validation generalization arc (Full-Val 160)",
+        "(b) Causal identifiability asymmetry + V2.1.4b site-specific breakthrough"
+      ],
+      "source_receipts_used": [
+        "v2/reports/v2_final_locked_test_receipt.json",
+        "v2/reports/v22c_physics_identifiability_receipt.json",
+        "v2/reports/v214_proof_of_life_receipt.json",
+        "v2/reports/v212_audit_m2a_m3.json"
+      ],
+      "data_paths": [
+        "v2/reports/v2_final_locked_test_receipt.json:phase2_arc_data.rows[*].overall160/delta_vs_rpq/CondA80/CondB80/N6_80/N32_80",
+        "v2/reports/v2_final_locked_test_receipt.json:phase2_arc_data.oof_causal_oracle.captured_pts;phase2_arc_data.derived",
+        "v2/reports/v22c_physics_identifiability_receipt.json:track3_identifiability.probe_summary;causal_oracle_upper_bound",
+        "v2/reports/v214_proof_of_life_receipt.json:master_table[Ep1,Ep4].final_cadence/rpq_sla/d_cadence_vs_rpq/diag_cadence",
+        "v2/reports/v212_audit_m2a_m3.json:part1_per_slot[ep000|v35_val_N6_derated|A,ep001|v35_val_N32_faulty|B].static",
+        "v2/reports/v2_final_locked_test_receipt.json:phase214_site_data.derived;phase214_site_data.rows"
+      ],
+      "pdf_fontfile2_present": true,
+      "pdf_fontfile2_count": 4
+    },
+    {
+      "path": "paper_v2/figures/fig2_generalization_arc_and_identifiability.svg",
+      "figure": "fig2_generalization_arc_and_identifiability",
+      "format": "svg",
+      "bytes": 35272,
+      "sha256": "61a5e4ac03a92c1e235016896c47639f1200483b00e3925d8e4dc80b4367c0de",
+      "non_empty": true,
+      "header_valid": true,
+      "title": "Validation generalization arc and causal identifiability asymmetry",
+      "panels": [
+        "(a) Validation generalization arc (Full-Val 160)",
+        "(b) Causal identifiability asymmetry + V2.1.4b site-specific breakthrough"
+      ],
+      "source_receipts_used": [
+        "v2/reports/v2_final_locked_test_receipt.json",
+        "v2/reports/v22c_physics_identifiability_receipt.json",
+        "v2/reports/v214_proof_of_life_receipt.json",
+        "v2/reports/v212_audit_m2a_m3.json"
+      ],
+      "data_paths": [
+        "v2/reports/v2_final_locked_test_receipt.json:phase2_arc_data.rows[*].overall160/delta_vs_rpq/CondA80/CondB80/N6_80/N32_80",
+        "v2/reports/v2_final_locked_test_receipt.json:phase2_arc_data.oof_causal_oracle.captured_pts;phase2_arc_data.derived",
+        "v2/reports/v22c_physics_identifiability_receipt.json:track3_identifiability.probe_summary;causal_oracle_upper_bound",
+        "v2/reports/v214_proof_of_life_receipt.json:master_table[Ep1,Ep4].final_cadence/rpq_sla/d_cadence_vs_rpq/diag_cadence",
+        "v2/reports/v212_audit_m2a_m3.json:part1_per_slot[ep000|v35_val_N6_derated|A,ep001|v35_val_N32_faulty|B].static",
+        "v2/reports/v2_final_locked_test_receipt.json:phase214_site_data.derived;phase214_site_data.rows"
+      ],
+      "svg_text_tag_count": 56,
+      "svg_path_tag_count": 59
+    },
+    {
+      "path": "paper_v2/figures/fig3_locked_test_forest_plot.pdf",
+      "figure": "fig3_locked_test_forest_plot",
+      "format": "pdf",
+      "bytes": 54805,
+      "sha256": "e0551f596ea947d1109f389119d32c835e2b6a1e7abc81fecbd69711db1f1b33",
+      "non_empty": true,
+      "header_valid": true,
+      "title": "One-shot locked-test forest plot (440 dual-condition slots)",
+      "panels": [
+        "(a) V2.2c-u40-cm64 vs V1 Fixed-C2",
+        "(b) V2.2c-u40-cm64 vs RPQ and every-step m1 vs RPQ"
+      ],
+      "source_receipts_used": [
+        "v2/reports/v2_final_locked_test_receipt.json"
+      ],
+      "data_paths": [
+        "v2/reports/v2_final_locked_test_receipt.json:comparisons.pairs;comparisons.records[scope][pair_idx];comparisons.scope_n_clusters"
+      ],
+      "pdf_fontfile2_present": true,
+      "pdf_fontfile2_count": 4
+    },
+    {
+      "path": "paper_v2/figures/fig3_locked_test_forest_plot.svg",
+      "figure": "fig3_locked_test_forest_plot",
+      "format": "svg",
+      "bytes": 44899,
+      "sha256": "8b4a0a84c1829df8f38d4a4a380725f84ecdd580babb0e87810add7abbcd5376",
+      "non_empty": true,
+      "header_valid": true,
+      "title": "One-shot locked-test forest plot (440 dual-condition slots)",
+      "panels": [
+        "(a) V2.2c-u40-cm64 vs V1 Fixed-C2",
+        "(b) V2.2c-u40-cm64 vs RPQ and every-step m1 vs RPQ"
+      ],
+      "source_receipts_used": [
+        "v2/reports/v2_final_locked_test_receipt.json"
+      ],
+      "data_paths": [
+        "v2/reports/v2_final_locked_test_receipt.json:comparisons.pairs;comparisons.records[scope][pair_idx];comparisons.scope_n_clusters"
+      ],
+      "svg_text_tag_count": 54,
+      "svg_path_tag_count": 60
+    },
+    {
+      "path": "paper_v2/figures/fig4_knockout_and_condB_safety.pdf",
+      "figure": "fig4_knockout_and_condB_safety",
+      "format": "pdf",
+      "bytes": 45040,
+      "sha256": "74f9dd74d57a6efac6a9ea10b50dae2e904a66ce5587a15d4cdc9ef8292afd5c",
+      "non_empty": true,
+      "header_valid": true,
+      "title": "Component knockout attribution, Cond-B safety and node-age fairness",
+      "panels": [
+        "(a) Component knockout attribution (crossnode, test_N32, overall)",
+        "(b) Unseen Cond-B SLA safety and node-age fairness"
+      ],
+      "source_receipts_used": [
+        "v2/reports/v2_final_locked_test_receipt.json"
+      ],
+      "data_paths": [
+        "v2/reports/v2_final_locked_test_receipt.json:merged_locked_test_metrics.scopes[*|CondB,*/pooled,overall][policies].slaV3_mean/worst_age_final_mean/mean_age_mean/n_slots",
+        "v2/reports/v2_final_locked_test_receipt.json:merged_locked_test_metrics.knockout",
+        "v2/reports/v2_final_locked_test_receipt.json:phase2_arc_data.rows['V2.2b_physics_flipped_u60_final'].delta_vs_rpq.CondB80"
+      ],
+      "pdf_fontfile2_present": true,
+      "pdf_fontfile2_count": 3
+    },
+    {
+      "path": "paper_v2/figures/fig4_knockout_and_condB_safety.svg",
+      "figure": "fig4_knockout_and_condB_safety",
+      "format": "svg",
+      "bytes": 43664,
+      "sha256": "3b0b9b7a87fe3d125cd7d7fe4aae5f41128c216c04266e2263ed7aee77d1c8a7",
+      "non_empty": true,
+      "header_valid": true,
+      "title": "Component knockout attribution, Cond-B safety and node-age fairness",
+      "panels": [
+        "(a) Component knockout attribution (crossnode, test_N32, overall)",
+        "(b) Unseen Cond-B SLA safety and node-age fairness"
+      ],
+      "source_receipts_used": [
+        "v2/reports/v2_final_locked_test_receipt.json"
+      ],
+      "data_paths": [
+        "v2/reports/v2_final_locked_test_receipt.json:merged_locked_test_metrics.scopes[*|CondB,*/pooled,overall][policies].slaV3_mean/worst_age_final_mean/mean_age_mean/n_slots",
+        "v2/reports/v2_final_locked_test_receipt.json:merged_locked_test_metrics.knockout",
+        "v2/reports/v2_final_locked_test_receipt.json:phase2_arc_data.rows['V2.2b_physics_flipped_u60_final'].delta_vs_rpq.CondB80"
+      ],
+      "svg_text_tag_count": 72,
+      "svg_path_tag_count": 73
+    },
+    {
+      "path": "paper_v2/figures/fig5_jvm_latency_scaling_and_parity.pdf",
+      "figure": "fig5_jvm_latency_scaling_and_parity",
+      "format": "pdf",
+      "bytes": 38385,
+      "sha256": "f60c06fc649a43587a4257227eb309f8228cf609ae802c78729592292fee7e53",
+      "non_empty": true,
+      "header_valid": true,
+      "title": "Warmed-JVM latency scaling, amortized tick overhead and cross-language parity",
+      "panels": [
+        "(a) Warmed-JVM latency scaling vs N (mean/p50/p95/p99 + pure-NumPy mean)",
+        "(b) Amortized /64-tick overhead and parity badge"
+      ],
+      "source_receipts_used": [
+        "v2/reports/v2_java_bridge_parity_receipt.json",
+        "v2/reports/v2_final_locked_test_receipt.json"
+      ],
+      "data_paths": [
+        "v2/reports/v2_java_bridge_parity_receipt.json:latency.benchmark[str(N)].mean_ms/p50_ms/p95_ms/p99_ms/amortized_per64_ms",
+        "v2/reports/v2_java_bridge_parity_receipt.json:parity.python_independent_recheck;parity.by_N;parity.step0_zero_head_rpq;fixtures",
+        "v2/reports/v2_final_locked_test_receipt.json:inference_reproducibility_data.fresh_pure_numpy_latency.results[6,32].mean_ms"
+      ],
+      "pdf_fontfile2_present": true,
+      "pdf_fontfile2_count": 3
+    },
+    {
+      "path": "paper_v2/figures/fig5_jvm_latency_scaling_and_parity.svg",
+      "figure": "fig5_jvm_latency_scaling_and_parity",
+      "format": "svg",
+      "bytes": 30402,
+      "sha256": "e26d56f9fae294fdcb2ebddd8c79aa5bd65ef36819242c0f8df0926d31fcf189",
+      "non_empty": true,
+      "header_valid": true,
+      "title": "Warmed-JVM latency scaling, amortized tick overhead and cross-language parity",
+      "panels": [
+        "(a) Warmed-JVM latency scaling vs N (mean/p50/p95/p99 + pure-NumPy mean)",
+        "(b) Amortized /64-tick overhead and parity badge"
+      ],
+      "source_receipts_used": [
+        "v2/reports/v2_java_bridge_parity_receipt.json",
+        "v2/reports/v2_final_locked_test_receipt.json"
+      ],
+      "data_paths": [
+        "v2/reports/v2_java_bridge_parity_receipt.json:latency.benchmark[str(N)].mean_ms/p50_ms/p95_ms/p99_ms/amortized_per64_ms",
+        "v2/reports/v2_java_bridge_parity_receipt.json:parity.python_independent_recheck;parity.by_N;parity.step0_zero_head_rpq;fixtures",
+        "v2/reports/v2_final_locked_test_receipt.json:inference_reproducibility_data.fresh_pure_numpy_latency.results[6,32].mean_ms"
+      ],
+      "svg_text_tag_count": 44,
+      "svg_path_tag_count": 44
+    }
+  ],
+  "counts": {
+    "figures": 5,
+    "files": 10,
+    "pdf_files": 5,
+    "svg_files": 5,
+    "source_receipts_verified": 12
+  },
+  "vector_text_checks": {
+    "pdf_fonttype": 42,
+    "ps_fonttype": 42,
+    "svg_fonttype": "none",
+    "usetex": false,
+    "all_svg_contain_text_elements": true,
+    "all_pdf_contain_fontfile2": true,
+    "svg_text_tag_counts": {
+      "paper_v2/figures/fig1_architecture_two_timescale.svg": 34,
+      "paper_v2/figures/fig2_generalization_arc_and_identifiability.svg": 56,
+      "paper_v2/figures/fig3_locked_test_forest_plot.svg": 54,
+      "paper_v2/figures/fig4_knockout_and_condB_safety.svg": 72,
+      "paper_v2/figures/fig5_jvm_latency_scaling_and_parity.svg": 44
+    },
+    "pdf_fontfile2_counts": {
+      "paper_v2/figures/fig1_architecture_two_timescale.pdf": 3,
+      "paper_v2/figures/fig2_generalization_arc_and_identifiability.pdf": 4,
+      "paper_v2/figures/fig3_locked_test_forest_plot.pdf": 4,
+      "paper_v2/figures/fig4_knockout_and_condB_safety.pdf": 3,
+      "paper_v2/figures/fig5_jvm_latency_scaling_and_parity.pdf": 3
+    },
+    "note": "Selectable vector text preserved via pdf/ps fonttype 42, svg fonttype none, usetex False; no stronger rasterization claim is made."
+  },
+  "script": {
+    "path": "paper_v2/scripts/generate_v2_figures.py",
+    "bytes": 69746,
+    "sha256": "0b38d5be317793186135bf4c05635abc34c0e61315fcc54f1500cdacf9fdf3a1"
+  },
+  "verification": {
+    "all_10_exist": true,
+    "all_non_empty": true,
+    "headers_valid": true,
+    "pdf_headers_start_with_PDF": true,
+    "svg_headers_xml_or_svg": true,
+    "all_svg_contain_text_elements": true,
+    "all_pdf_contain_fontfile2": true,
+    "rcparams_match_required": true,
+    "strict_json_serialization_allow_nan_false": true,
+    "rasterization_claim": "not_claimed_beyond_rcparams_and_embedded_font_structure_checks",
+    "gate2_v1_physics_parity_crosscheck": {
+      "source": "v2/reports/phase1_gate_receipts.json",
+      "max_abs_diff": 7.105427357601002e-15,
+      "build_spec_expected": 7.105427357601002e-15,
+      "match": true
+    },
+    "defects": []
+  },
+  "defects": []
+}

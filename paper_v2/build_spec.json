@@ -1,0 +1,304 @@
+{
+  "schema": "v2_paper_v2_build_spec_wave1",
+  "task": "V2-Endgame-Seal-Paper-Figures-README-Push",
+  "wave": 1,
+  "agent": "bf-work-research",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "wall_s": 373.245,
+  "provenance": {
+    "repo": "C:/MMT_261",
+    "branch": "v2-adapter-ai",
+    "head": "71f848495b888662249ee1f68dda9c9e132b46a2",
+    "head_subject": "feat(v2): seal V2 paper-lock evidence and pure-Java bridge parity",
+    "head_date": "2026-12-26T17:57:02+07:00",
+    "tag": "v2-paper-lock-2026",
+    "tag_object": "fbb337dbdfe1fe0a7466ad029dcdcee86c0de9a4",
+    "tag_peeled": "71f848495b888662249ee1f68dda9c9e132b46a2",
+    "start_utc": "2026-12-26T11:19:09.3989907Z",
+    "end_utc": "2026-12-26T11:25:22.6444282Z",
+    "wall_s_method": "PowerShell DateTimeOffset UtcDateTime difference start to final read-only recheck",
+    "read_only": true,
+    "mutations": "none",
+    "git_status_porcelain_v1_uall_total": 154,
+    "git_status_untracked": 154,
+    "git_status_tracked_modified": 0,
+    "untracked_groups": {"v2/checkpoints": 85, "v2/reports": 68, "shadownet-v2-canary.ipynb": 1},
+    "paper_v2_exists": false,
+    "v1_paper_tracked_clean": true,
+    "v1_paper_tracked_file_count": 24,
+    "repo_seal_manifest_recorded_head": "cbf426acf325e97ee2917a4c592d6dfdcf83ded1",
+    "repo_seal_manifest_head_note": "Receipts were sealed before commit 71f8484; current HEAD is 71f8484 and tracked tree is clean."
+  },
+  "toolchain": {
+    "python": {"path": "C:/MMT_261/.venv_rl/Scripts/python.exe", "exists": true, "version": "3.12.14", "version_full": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]"},
+    "python_packages": {
+      "matplotlib": {"available": true, "version": "3.11.2"},
+      "numpy": {"available": true, "version": "2.2.6"},
+      "scipy": {"available": true, "version": "1.18.1"},
+      "PIL": {"available": true, "version": "13.0.0"}
+    },
+    "matplotlib": {
+      "backend": "Agg",
+      "backend_availability": true,
+      "mathtext_available": true,
+      "default_pdf_fonttype": 3,
+      "configured_pdf_fonttype": 42,
+      "default_svg_fonttype": "path",
+      "configured_svg_fonttype": "none",
+      "usetex_available": false,
+      "note": "Use mathtext; set rcParams['pdf.fonttype']=42 and rcParams['svg.fonttype']='none' before saving PDF/SVG."
+    },
+    "latex": {
+      "path_lookup_exact": {
+        "pdflatex": {"found": false, "path": null, "version": null, "exec_test": "not found on PATH"},
+        "xelatex": {"found": false, "path": null, "version": null, "exec_test": "not found on PATH"},
+        "lualatex": {"found": false, "path": null, "version": null, "exec_test": "not found on PATH"},
+        "tectonic": {"found": true, "path": "C:/Users/USER/AppData/Local/Programs/Tectonic/tectonic.exe", "version": "Tectonic 0.17.0", "exec_test": "tectonic --version rc=0"},
+        "bibtex": {"found": false, "path": null, "version": null, "exec_test": "not found on PATH"},
+        "latexmk": {"found": false, "path": null, "version": null, "exec_test": "not found on PATH"},
+        "kpsewhich": {"found": false, "path": null, "version": null, "exec_test": "not found on PATH"},
+        "latex": {"found": false, "path": null, "version": null, "exec_test": "not found on PATH"}
+      },
+      "standard_dirs_checked_missing": ["C:/texlive","C:/Program Files/MiKTeX","C:/Program Files (x86)/MiKTeX","C:/Program Files/TeX Live","C:/Program Files (x86)/TeX Live","C:/Users/USER/AppData/Local/Programs/MiKTeX","C:/Users/USER/AppData/Local/Programs/TeX Live","C:/ProgramData/MiKTeX"],
+      "repo_tool_candidates_found": [],
+      "ieee_trans_cls": {"found": true, "path": "C:/Users/USER/AppData/Local/TectonicProject/Tectonic/cache/bundles/data/6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c/IEEEtran.cls", "bytes": 281957, "sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7", "found_via": "Recursive search of Tectonic cache; not in repo/common TeX trees"},
+      "tectonic_bundle_other_styles_presence": {"booktabs.sty": true, "amsmath.sty": true, "graphicx.sty": true, "xcolor.sty": true, "url.sty": true, "hyperref.sty": true, "cite.sty": true, "array.sty": true, "textcomp.sty": true, "times.sty": false, "microtype.sty": false},
+      "compiler_compile_test_run": false,
+      "compile_test_note": "Read-only exploration did not compile any TeX. Tectonic 0.17.0 and IEEEtran.cls are present; full offline/online compile viability unverified."
+    }
+  },
+  "root_readme": {
+    "path": "README.md",
+    "exists_on_disk": true,
+    "git_ls_files": "README.md",
+    "bytes": 8343,
+    "sha256": "e0338e27a25bae9bca941e740c49cfa0dcb0b68e7333e300edb87c0caa57a649",
+    "head_blob": "b27013be105e282c9c28f471797c2fbe8567670d",
+    "history": [{"commit": "f46f37e452c66c4337092f41f5ff9a0d7cb08613", "subject": "release: shadow-causal C2 edge-cloud scheduling study"}],
+    "modified_in_71f8484": false,
+    "blob_at_71f8484_equals_head": true,
+    "working_tree_clean": true,
+    "in_v1_freeze_guard": false,
+    "v1_freeze_guard_mentions_readme": false,
+    "v1_freeze_guard_keys": ["created_utc", "models", "paper_manifest_sha256", "note"],
+    "absence_confirmed_from_v1_freeze_guard": true,
+    "in_v2_repo_seal_manifest": false,
+    "freeze_guard_blocks_authoring": false,
+    "is_new_file": false,
+    "safe_to_author_assessment": "Per v1_freeze_guard.json root README.md is not frozen and not mentioned; task rule authorizes authoring flagship root README.md when absent from guard. File is tracked from f46f37e and was not modified by 71f8484; overwrite authorized by task."
+  },
+  "evidence_integrity": {
+    "files": {
+      "docs/V2_FINAL_PAPER_EVIDENCE_BUNDLE.md": {"exists": true, "bytes": 50654, "sha256": "51c75982a96c50eddad5923aa34227671c6783148754b4fc47a5bf00a2a57d3b", "match_prompt": true, "note": "Matches post-Section7/8-fix committed bundle; repo_seal_manifest records older expected 50123 bytes deb108..."},
+      "v2/reports/v2_final_locked_test_receipt.json": {"exists": true, "bytes": 74955, "sha256": "9d45c75c59d550c0eb031a3644a103d3d2b1682d456df4a45434754f24460bdd", "match_prompt": true},
+      "v2/reports/v2_java_bridge_parity_receipt.json": {"exists": true, "bytes": 18827, "sha256": "fe0295a961ae1c8865ef1c627777659a2eb9c31d727a86906300375a6c5efac5", "match_prompt": true},
+      "v2/reports/v22c_pilot_receipt.json": {"exists": true, "bytes": 56945, "sha256": "b81cdf34c13b40053cccf7cb5c2f49f75eb330a494ea0dbfa01d1f3fd1aad229"},
+      "v2/reports/v22c_physics_identifiability_receipt.json": {"exists": true, "bytes": 28561, "sha256": "697d2f23f6c3f899cfa099b0fe34abe5c52c85b8b0c17eb6df983174060e21a1"},
+      "v2/reports/v214_proof_of_life_receipt.json": {"exists": true, "bytes": 17864, "sha256": "263eef4d04b7460f0f266c30fe1a7f25fa3d2d70f89aa9849900d84e832cbf52"},
+      "v2/reports/v22b_pilot_receipt.json": {"exists": true, "bytes": 24192, "sha256": "3fba2d76db283ec4827064d47bd9deb2d58f4d2470eccc188bdded8c37318992"},
+      "v2/reports/v22_pilot_receipt.json": {"exists": true, "bytes": 55793, "sha256": "81bed8bdc4fb40d413d2141a654e29d7bd26a9329a22e9920c9c949855805f80"},
+      "v2/reports/v2_repo_seal_manifest.json": {"exists": true, "bytes": 47803, "sha256": "56406f40925a34433638be126e3861f96162d9811b7c8264e84119a5e96734a0"},
+      "v2/reports/v212_audit_m2a_m3.json": {"exists": true, "bytes": 719857, "sha256": "c620833a776c70fb701a3b4e219e35a2a290d1fccaf40efeb9b86526ae7b497a"},
+      "v2/v1_freeze_guard.json": {"exists": true, "bytes": 1622, "sha256": "1f7d6e73253c750254416c400029458502e9c4ddc9d414622a3c514cea3897ac"},
+      "v2/reports/phase1_gate_receipts.json": {"exists": true, "bytes": 7806, "sha256": "6d47a5c1aaa9d602de4a52800d0e71e470d0f5427539ac17719a72273d454e34"},
+      "v2/checkpoints/v22c_pilot_best.json": {"exists": true, "bytes": 164059, "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a"},
+      "v2/checkpoints/v22c_pilot_best.pt": {"exists": true, "bytes": 100866, "sha256": "b799af3749d994c3664c27a6786f8c3939be211ea98d0474001a6eb680e472ed"},
+      "v2/env/v1_unified_njit.py": {"exists": true, "bytes": 108713, "sha256": "1a64014f34286dc4654947dad41c1e34a5689253ecdf82465280e9cbc1fc3ee3"},
+      "v2/reports/v2_java_parity_fixtures.json": {"exists": true, "bytes": 21376286, "sha256": "4229d5518ee0b76ca7980f10b71eb60e4d988668b7f2724ca50e336881dd8bd5"},
+      "v2/tests/verify_java_bridge_parity.py": {"exists": true, "bytes": 65919, "sha256": "84cf1421d101986d089dd25228796b0c0dc956ce76d50044e13549b096f1d8ce"},
+      "paper/verified_metrics_manifest.json": {"exists": true, "bytes": 182161, "sha256": "99d2c63410afa2efb21905e9dc7abd2ac41a37ed01300f4b4a3b274803ad41a4"}
+    },
+    "v1_freeze_guard": {"path": "v2/v1_freeze_guard.json", "bytes": 1622, "sha256": "1f7d6e73253c750254416c400029458502e9c4ddc9d414622a3c514cea3897ac", "models_expected_count": 11, "models_matched_count": 11, "models_drift_count": 0, "all_models_match": true, "paper_manifest_sha256_expected": "99D2C63410AFA2EFB21905E9DC7ABD2AC41A37ED01300F4B4A3B274803AD41A4", "paper_manifest_path": "paper/verified_metrics_manifest.json", "paper_manifest_bytes": 182161, "paper_manifest_actual_sha256": "99d2c63410afa2efb21905e9dc7abd2ac41a37ed01300f4b4a3b274803ad41a4", "paper_manifest_match": true, "readme_mentioned": false},
+    "locked_receipt_immutability_summary": {"source": "v2/reports/v2_final_locked_test_receipt.json pre_unlock_immutability/post_unlock_immutability", "v1_freeze_guard_entries": 11, "v1_freeze_guard_matched": 11, "v1_freeze_guard_drift_count": 0, "manifest_pinned_files": 19, "post_pinned_drift_count": 0, "raw_git_diff_bytes_pre": 914053, "raw_git_diff_bytes_post": 914053, "checkpoint_pt_sha256": "b799af3749d994c3664c27a6786f8c3939be211ea98d0474001a6eb680e472ed", "checkpoint_json_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a", "v1_unified_njit_sha256": "1a64014f34286dc4654947dad41c1e34a5689253ecdf82465280e9cbc1fc3ee3", "v1_freeze_guard_sha256": "1f7d6e73253c750254416c400029458502e9c4ddc9d414622a3c514cea3897ac"}
+  },
+  "locked_test_receipt": {
+    "path": "v2/reports/v2_final_locked_test_receipt.json",
+    "bytes": 74955,
+    "sha256": "9d45c75c59d550c0eb031a3644a103d3d2b1682d456df4a45434754f24460bdd",
+    "locked_wall_s": 976.287,
+    "merged_locked_test_metrics": {
+      "root": "d['merged_locked_test_metrics']",
+      "scope_order": ["test|pooled","test|CondA","test|CondB","crossnode|pooled","crossnode|CondA","crossnode|CondB","ghent_unseen|pooled","ghent_unseen|CondA","ghent_unseen|CondB","iot_sensor_test|pooled","iot_sensor_test|CondA","iot_sensor_test|CondB","test_N32|pooled","test_N32|CondA","test_N32|CondB","overall_pooled_440"],
+      "policy_order": ["Fixed-C2","RPQ","V2.2c-u40-cm64","V2.2c-u40-m1","V2.2c-u40-rb_only","V2.2c-u40-node_only"],
+      "columns": ["n_slots","slaV3_mean","slaV3_std","delta_vs_Fixed-C2","delta_vs_RPQ","pillar_fresh","pillar_back","pillar_plr_off","pillar_plr_on","pillar_undel","pillar_plr_total","worst_age_max","worst_age_final_mean","mean_age_mean","mean_rb","p_rb_eq0","mean_mu_rb"],
+      "row_access": "scopes[scope][policy_idx] lessons columns list; 6 rows per scope in policy_order",
+      "knockout_columns": ["full_cm64_slaV3_mean","rb_only_slaV3_mean","node_only_slaV3_mean","rb_only_minus_full","node_only_minus_full"],
+      "knockout_note": "arm - full; positive => arm worse than full (component contributes improvement)",
+      "knockout_access": "d['merged_locked_test_metrics']['knockout'][scope] -> 5 values; all 16 scopes present; overall_pooled_440 = [36.338826,36.42096,36.339198,0.082134,0.000372]",
+      "pillar_sum_check": {"n_checked": 2640, "max_abs_err": 5.684341886080802e-14, "tolerance": 1e-05, "pass": true},
+      "n_nan_fields": 0,
+      "headline_overall_pooled_440": {
+        "Fixed-C2": {"slaV3_mean": 37.820121, "slaV3_std": 46.099175, "delta_vs_Fixed-C2": 0.0, "delta_vs_RPQ": 1.380367, "worst_age_max": 338.995138, "worst_age_final_mean": 13.54345, "mean_age_mean": 3.854702, "mean_rb": 0.2, "p_rb_eq0": 0.0},
+        "RPQ": {"slaV3_mean": 36.439754, "slaV3_std": 46.240616, "delta_vs_Fixed-C2": -1.380367, "delta_vs_RPQ": 0.0, "worst_age_max": 312.603443, "worst_age_final_mean": 9.882251, "mean_age_mean": 2.793076, "mean_rb": 0.06136, "p_rb_eq0": 0.661443},
+        "V2.2c-u40-cm64": {"slaV3_mean": 36.338826, "slaV3_std": 46.099001, "delta_vs_Fixed-C2": -1.481295, "delta_vs_RPQ": -0.100928, "worst_age_max": 313.509769, "worst_age_final_mean": 9.751358, "mean_age_mean": 2.776011, "mean_rb": 0.045526, "p_rb_eq0": 0.661221},
+        "V2.2c-u40-m1": {"slaV3_mean": 36.523567, "delta_vs_Fixed-C2": -1.296554, "delta_vs_RPQ": 0.083813},
+        "V2.2c-u40-rb_only": {"slaV3_mean": 36.42096, "delta_vs_Fixed-C2": -1.399162, "delta_vs_RPQ": -0.018794},
+        "V2.2c-u40-node_only": {"slaV3_mean": 36.339198, "delta_vs_Fixed-C2": -1.480923, "delta_vs_RPQ": -0.100555}
+      },
+      "per_split_cm64_vs_refs": {
+        "test|pooled": {"n_slots": 80, "slaV3_mean": 29.207803, "Fixed-C2": 30.110337, "RPQ": 29.090757, "delta_vs_Fixed-C2": -0.902533, "delta_vs_RPQ": 0.117046},
+        "crossnode|pooled": {"n_slots": 80, "slaV3_mean": 60.178558, "Fixed-C2": 64.937608, "RPQ": 60.468217, "delta_vs_Fixed-C2": -4.75905, "delta_vs_RPQ": -0.289659},
+        "ghent_unseen|pooled": {"n_slots": 80, "slaV3_mean": 25.166087, "Fixed-C2": 22.174534, "RPQ": 25.216033, "delta_vs_Fixed-C2": 2.991553, "delta_vs_RPQ": -0.049946},
+        "iot_sensor_test|pooled": {"n_slots": 40, "slaV3_mean": 0.31575, "Fixed-C2": 0.315745, "RPQ": 0.315745, "delta_vs_Fixed-C2": 5e-06, "delta_vs_RPQ": 5e-06},
+        "test_N32|pooled": {"n_slots": 160, "slaV3_mean": 42.57661, "Fixed-C2": 45.315158, "RPQ": 42.742883, "delta_vs_Fixed-C2": -2.738548, "delta_vs_RPQ": -0.166273}
+      },
+      "derived_overall_CondA_CondB_220": {
+        "recipe": "Weighted mean over five *|CondA or *|CondB scopes by n_slots /220",
+        "CondA": {"n_slots": 220, "Fixed-C2": 34.928715, "RPQ": 32.431957, "V2.2c-u40-cm64": 32.357864, "cm64_minus_Fixed-C2": -2.57085, "cm64_minus_RPQ": -0.074092},
+        "CondB": {"n_slots": 220, "Fixed-C2": 40.711528, "RPQ": 40.447551, "V2.2c-u40-cm64": 40.319787, "cm64_minus_Fixed-C2": -0.39174, "cm64_minus_RPQ": -0.127764}
+      }
+    },
+    "comparisons": {
+      "root": "d['comparisons']",
+      "pairs": [["RPQ","Fixed-C2"],["V2.2c-u40-cm64","Fixed-C2"],["V2.2c-u40-cm64","RPQ"],["V2.2c-u40-m1","Fixed-C2"],["V2.2c-u40-m1","RPQ"],["V2.2c-u40-rb_only","V2.2c-u40-cm64"],["V2.2c-u40-node_only","V2.2c-u40-cm64"]],
+      "columns": ["mean_diff_b_minus_a","median_diff","ci_low","ci_high","p_raw","p_holm_5split_family","wins_for_b","ties","losses_for_b"],
+      "access": "d['comparisons']['records'][scope][pair_idx] -> 9 numbers; scope_n_clusters[scope]=[n_slots,n_trace_clusters]",
+      "direction": "mean_diff=mean(b-a); mean_diff<0 => b better than a; policy_a_minus_policy_b=-mean_diff",
+      "bootstrap": "paired episode-level cluster bootstrap B=2000 seed=2026 (numpy.random.default_rng(2026) per scope,pair); CI 2.5/97.5 percentiles",
+      "wilcoxon": "scipy.stats.wilcoxon(diffs, zero_method='wilcox', alternative='two-sided')",
+      "holm": "Holm within 21 families = 7 pairs x {pooled,CondA,CondB} over 5 splits; overall_pooled_440 p_holm null",
+      "overall_pooled_440_records_9col": {
+        "pair_0_RPQ_vs_Fixed-C2": [1.380367,0.029851,0.345593,2.517694,2.62302e-07,null,143,56,241],
+        "pair_1_cm64_vs_Fixed-C2": [1.481295,0.187289,0.448289,2.618538,1.2029e-12,null,133,37,270],
+        "pair_2_cm64_vs_RPQ": [0.100928,0.000475,0.051139,0.151112,2.70474e-08,null,146,53,241],
+        "pair_3_m1_vs_Fixed-C2": [1.296554,5e-06,0.232781,2.442555,7.87602e-05,null,182,36,222],
+        "pair_4_m1_vs_RPQ": [-0.083813,0.0,-0.163583,-0.009031,0.344298,null,184,49,207],
+        "pair_5_rb_only_vs_cm64": [-0.082134,-0.000326,-0.105841,-0.058302,3.07058e-07,null,236,53,151],
+        "pair_6_node_only_vs_cm64": [-0.000372,0.0,-0.040995,0.040571,0.00536714,null,118,252,70]
+      },
+      "selected_split_records": {
+        "crossnode|pooled_pair2_cm64_vs_RPQ": [0.289659,0.112237,0.175005,0.40009,7.64112e-06,3.05645e-05,25,0,55],
+        "test_N32|pooled_pair2_cm64_vs_RPQ": [0.166273,0.026354,0.063863,0.257795,1.61676e-07,8.08382e-07,44,0,116],
+        "ghent_unseen|pooled_pair1_cm64_vs_Fixed-C2": [-2.991553,-0.030378,-4.994585,-1.309858,0.00142481,0.00284963,52,1,27],
+        "ghent_unseen|pooled_pair2_cm64_vs_RPQ": [0.049946,-0.0,0.005389,0.103375,0.965568,1.0,38,11,31],
+        "test|pooled_pair2_cm64_vs_RPQ": [-0.117046,-0.0,-0.234943,-0.007196,0.374903,1.0,36,8,36],
+        "iot_sensor_test|pooled_pair2_cm64_vs_RPQ": [-5e-06,0.0,-1.4e-05,0.0,0.735317,1.0,3,34,3]
+      }
+    },
+    "fairness_knockout_findings": {
+      "root": "d['fairness_knockout_findings']",
+      "knockout_overall_440": {"full_cm64": 36.338826, "rb_only": 36.42096, "node_only": 36.339198, "rb_only_minus_full": 0.082134, "node_only_minus_full": 0.000372},
+      "per_split_knockout": {
+        "test|pooled": [29.207803,29.186231,29.103669,-0.021572,-0.104135],
+        "crossnode|pooled": [60.178558,60.277653,60.368485,0.099096,0.189928],
+        "ghent_unseen|pooled": [25.166087,25.196914,25.184029,0.030827,0.017942],
+        "iot_sensor_test|pooled": [0.31575,0.315745,0.31575,-5e-06,0.0],
+        "test_N32|pooled": [42.57661,42.748304,42.525767,0.171693,-0.050844],
+        "overall_pooled_440": [36.338826,36.42096,36.339198,0.082134,0.000372]
+      },
+      "cond_b_blowup_narrative": "No Cond-B blow-up on locked test; CondB cm64 vs Fixed-C2 / RPQ overall 220 = 40.319787 vs 40.711528 (-0.391740) vs 40.447551 (-0.127764); worst regression vs RPQ +0.232631 (test), vs Fixed-C2 +0.000009 (iot)."
+    }
+  },
+  "phase2_validation_sources": {
+    "canonical_phase2_arc_in_locked_receipt": {
+      "root": "d['phase2_arc_data']",
+      "rows_metric_order": ["overall160","CondA80","CondB80","N6_80","N32_80"],
+      "rows": {
+        "Fixed-C2_static_rb020": {"overall160": 48.124170232447085, "CondA80": 47.52817751066149, "CondB80": 48.72016295423266, "N6_80": 47.7667737450114, "N32_80": 48.48156671988277},
+        "RPQ": {"overall160": 44.39427728008841, "CondA80": 40.71116836056768, "CondB80": 48.07738619960913, "N6_80": 44.057049529, "N32_80": 44.731505031176816},
+        "V2.2_misaligned_u20_final": {"overall160": 45.81078338765702, "CondA80": 42.333487465486755, "CondB80": 49.28807930982727, "N6_80": 45.569681, "N32_80": 46.051886},
+        "V2.2b_physics_flipped_u30_best_trained": {"overall160": 45.595016965206, "CondA80": 40.733330163214, "CondB80": 50.456703767198, "N6_80": 44.822765, "N32_80": 46.367269},
+        "V2.2b_physics_flipped_u60_final": {"overall160": 50.898422573783, "CondA80": 40.842540640168, "CondB80": 60.954304507398, "N6_80": 45.708098, "N32_80": 56.088747},
+        "V2.2b_u00_fallback_not_trained": {"overall160": 44.394547618883, "CondA80": 40.711168361, "CondB80": 48.077926877, "N6_80": 44.057438699, "N32_80": 44.731656539},
+        "V2.2c_SafeResidual_best_u40_cm64": {"overall160": 44.465243784, "CondA80": 40.712635215, "CondB80": 48.217852353, "N6_80": 44.306255325, "N32_80": 44.624232244},
+        "V2.2c_SafeResidual_final_u48_cm64": {"overall160": 44.469815655, "CondA80": 40.748046507, "CondB80": 48.191584804, "N6_80": 44.286002578, "N32_80": 44.653628732},
+        "Static_oracle": {"overall160": 42.72895369446402, "CondA80": 38.217991624586304, "CondB80": 47.23991576434173, "N6_80": 41.5631958546925, "N32_80": 43.894711534235526}
+      },
+      "module_d_fixed_probe": {
+        "rpq": {"N6": 58.130957533, "N24": 63.948672573, "mean": 61.039815053},
+        "V2.2_old_u20_full_cadence": {"N6_delta": -1.841347, "N24_delta": -0.055791, "mean_delta": -0.9485691385469224},
+        "V2.2b_u30_best": {"mean_delta": 0.40051997151112, "N24_delta": 0.5039311113545608, "N6_delta": 0.29710883166767843},
+        "V2.2b_u60_final": {"mean_delta": 0.71958983582907, "N24_delta": 1.0162548636650257, "N6_delta": 0.4229248079931196},
+        "V2.2c_best_u40": {"mean_delta": 0.329441484, "N24_delta": 0.52255789, "N6_delta": 0.136325079, "mean_sla": 61.369256537},
+        "V2.2c_final_u48": {"mean_delta": 0.301052566, "N24_delta": 0.460883166, "N6_delta": 0.141221966, "mean_sla": 61.340867619}
+      },
+      "oof_causal_oracle": {"primary_kind": "pre_specified_classifier_V3_final_logistic", "overall": 43.75361, "CondA80": 38.68721, "CondB80": 48.82002, "captured_pts": {"overall": 0.64066, "CondA80": 2.02396, "CondB80": -0.74264}, "captured_fraction_pct": {"overall": 38.47, "CondA": 81.18, "CondB": -88.68}, "n_slots_rb_changed": 51, "best_probe_best_of_24": {"overall_gain": 0.88447, "CondA": 2.19409, "CondB": -0.42514}, "n_variants": 24, "n_positive_overall": 6},
+      "derived": {"gap_reduction_v22b_u60_to_v22c_u40_pct": 98.90890346529636, "gap_reduction_formula": "(6.504145293695 - 0.070966504) / 6.504145293695", "gap_reduction_from_v22b_u30_pct": 94.08976776638794, "n32_gain_v22c_u40_vs_rpq": -0.10727278717681799, "n32_gain_v22c_u48_vs_rpq": -0.07787629917681471, "n6_delta_v22c_u40_vs_rpq": 0.24920579600000536, "module_d_positive_means_worse_than_rpq": true}
+    },
+    "v22c_physics_identifiability_receipt": {
+      "path": "v2/reports/v22c_physics_identifiability_receipt.json",
+      "sha256": "697d2f23f6c3f899cfa099b0fe34abe5c52c85b8b0c17eb6df983174060e21a1",
+      "track3_root": "d['track3_identifiability']",
+      "labels_path": "d['track3_identifiability']['labels']",
+      "causal_oracle_upper_bound_path": "d['track3_identifiability']['causal_oracle_upper_bound']",
+      "causal_oracle_upper_bound": {"primary_kind": "pre_specified_classifier_V3_final_logistic", "overall_captured_pts": 0.64066, "CondA_captured": 2.02396, "CondB_captured": -0.74264, "captured_fraction_pct": {"overall": 38.47, "CondA": 81.18, "CondB": -88.68}, "selected_sla_mean": {"overall": 43.75361, "A": 38.68721, "B": 48.82002}, "best_probe": {"overall_gain": 0.88447, "CondA": 2.19409, "CondB": -0.42514}},
+      "track2_key_values": {"path": "d['track2_physics']", "val160_sweep_rpq": 44.3943, "val160_static_oracle": 42.729, "train_rt8_overall_rb0_vs_rpq": 1.5051, "train_rt8_condB_rb0_vs_rpq": 3.0102, "sign_flip_is_N32_only": true, "restored_flip_strata": ["N32_derated_B", "N32_faulty_B"]}
+    },
+    "v22b_pilot_receipt": {"path": "v2/reports/v22b_pilot_receipt.json", "sha256": "3fba2d76db283ec4827064d47bd9deb2d58f4d2470eccc188bdded8c37318992", "combined_160_u30": {"cadence": 45.595016965206, "d_cadence": 1.200739685118}, "combined_160_u60": {"cadence": 50.898422573783, "d_cadence": 6.504145293695}, "v22_old_reference_u20_final": {"combined_cad": 45.81078338765702, "d_cad": 1.41650610756861, "A_cad": 42.333487465486755, "B_cad": 49.28807930982727, "module_d_cad_mean_d": -0.948569138547}},
+    "v22_pilot_receipt": {"path": "v2/reports/v22_pilot_receipt.json", "sha256": "81bed8bdc4fb40d413d2141a654e29d7bd26a9329a22e9920c9c949855805f80", "rpq_constants_path": "d['rpq_constants']", "eval_final_u20_full": {"overall160": 45.810783, "CondA80": 42.333487, "CondB80": 49.288079, "N6_80": 45.569681, "N32_80": 46.051886}, "eval_best_u00_full": {"overall160": 44.394548, "CondA80": 40.711168, "CondB80": 48.077927, "N6_80": 44.057439, "N32_80": 44.731657}},
+    "v214_proof_of_life_receipt": {
+      "path": "v2/reports/v214_proof_of_life_receipt.json",
+      "sha256": "263eef4d04b7460f0f266c30fe1a7f25fa3d2d70f89aa9849900d84e832cbf52",
+      "master_table_path": "d['master_table']",
+      "master_table_indices": {"0": "Ep1", "1": "Ep2", "2": "Ep2_nodeonly", "3": "Ep3", "4": "Ep4", "5": "Ep4_nodeonly"},
+      "master_table_rows": {
+        "Ep1": {"cond": "A", "suite": "v35_val_N6_derated", "episode": "ep000", "rpq_sla": 25.07552108169637, "final_cadence": 16.791973640949134, "d_cadence_vs_rpq": -8.283547440747235, "diag_worst_age": 8.48156862745111, "diag_mean_age": 1.4913725490196537, "rpq_worst_age": 8.093333333333362, "rpq_mean_age": 1.4266666666666954},
+        "Ep2": {"cond": "A", "suite": "v35_val_N6_faulty", "episode": "ep001", "rpq_sla": 188.7926206201539, "final_cadence": 189.5418811717459, "d_cadence_vs_rpq": 0.7492605515919877},
+        "Ep2_nodeonly": {"cond": "A", "suite": "v35_val_N6_faulty", "episode": "ep001", "rpq_sla": 188.7926206201539, "final_cadence": 189.17935884746464, "d_cadence_vs_rpq": 0.3867382273107296},
+        "Ep3": {"cond": "B", "suite": "v35_val_N6_derated", "episode": "ep000", "rpq_sla": 31.744867988408522, "final_cadence": 29.921732439413194, "d_cadence_vs_rpq": -1.823135548995328},
+        "Ep4": {"cond": "B", "suite": "v35_val_N32_faulty", "episode": "ep001", "rpq_sla": 180.00409997515226, "final_cadence": 167.58462786878871, "d_cadence_vs_rpq": -12.419472106363543, "diag_worst_age": 71.28535353535358, "diag_mean_age": 4.385896464646542, "rpq_worst_age": 130.8909090909092, "rpq_mean_age": 23.76387310606068},
+        "Ep4_nodeonly": {"cond": "B", "suite": "v35_val_N32_faulty", "episode": "ep001", "rpq_sla": 180.00409997515226, "final_cadence": 178.2395868849258, "d_cadence_vs_rpq": -1.764513090226444, "diag_mean_age": 22.661132305194894, "rpq_mean_age": 23.76387310606068}
+      },
+      "derived_percentages": {"ep4_worst_age_reduction_pct": -45.538346375268176, "ep4_mean_age_reduction_pct": -81.54384832358, "ep4_nodeonly_worst_age_delta_vs_rpq": 0.0, "ep4_nodeonly_mean_age_pct_vs_rpq": -4.640408556063802, "ep1_static_oracle": 17.013783261049234, "ep1_final_vs_static_oracle": -0.22180962010009964, "ep4_final_vs_best_static": -5.91479318487697, "ep2_nodeonly_final_vs_static": 0.3867382273107296}
+    },
+    "v212_audit_m2a_m3": {"path": "v2/reports/v212_audit_m2a_m3.json", "bytes": 719857, "sha256": "c620833a776c70fb701a3b4e219e35a2a290d1fccaf40efeb9b86526ae7b497a", "part1_per_slot_path": "d['part1_per_slot']", "static_grid_keys": ["rb0.0","rb0.05","rb0.1","rb0.15","rb0.2","rb0.25","rb0.35","rb0.45"], "ep1_static_oracle_recipe": "min over static_grid_keys of d['part1_per_slot']['ep000|v35_val_N6_derated|A']['static'][rb]['slaV3']", "ep1_static_oracle_value": 17.013783261049234, "ep1_static_oracle_rb": "rb0.45", "ep1_slot_rpq_sla": 25.07552108169637, "ep2_static_oracle_value": 188.7926206201539, "ep2_static_oracle_rb": "rb0.0", "ep4_static_oracle_value": 173.49942105366569, "ep4_static_oracle_rb": "rb0.0"}
+  },
+  "java_bridge_parity": {
+    "path": "v2/reports/v2_java_bridge_parity_receipt.json",
+    "bytes": 18827,
+    "sha256": "fe0295a961ae1c8865ef1c627777659a2eb9c31d727a86906300375a6c5efac5",
+    "wall_s": 14.223942399999942,
+    "toolchain": {"javac_path": "C:/MMT_261/tools/jdk-21.0.12.1+1/bin/javac.exe", "javac_version": "javac 21.0.12.1", "java_path": "C:/MMT_261/tools/jdk-21.0.12.1+1/bin/java.exe", "java_version": "openjdk version \"21.0.12.1\" 2026-08-18 LTS; OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS); OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)", "compile_returncode": 0, "warnings_count": 0, "compile_wall_s": 1.78513189998921, "java_returncode": 0, "java_wall_s": 7.391775999989477},
+    "checkpoint": {"path": "v2/checkpoints/v22c_pilot_best.json", "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a", "bytes": 164059, "sha256_self": "9103db2695c3e6d75bd262f9123f8648e7d687befd2cabc83623b2689668a567", "actor_param_count_python": 6023, "actor_param_count_java": 6023, "param_breakdown": {"gru": 4992, "head_rb": 33, "head_ctx": 396, "node_mlp": 602}},
+    "fixtures": {"path": "v2/reports/v2_java_parity_fixtures.json", "sha256": "4229d5518ee0b76ca7980f10b71eb60e4d988668b7f2724ca50e336881dd8bd5", "bytes": 21376286, "seed": 2026, "trajectories": 8, "scenarios": 16, "ticks_per_scenario": 130, "Ns": [6, 32, 64, 100], "conditions": ["A", "B"], "cadences": {"M64": {"m_rb": 64, "m_node": 64}, "M1": {"m_rb": 1, "m_node": 1}}, "step0_cases": 8, "scratch_exclude_from_commit": true},
+    "parity": {
+      "root": "d['parity']",
+      "all_below_1e6": true,
+      "per_N_max_required": {"6": 3.3306690738754696e-16, "32": 2.220446049250313e-16, "64": 2.220446049250313e-16, "100": 2.220446049250313e-16},
+      "per_N_access": "d['parity']['by_N'][str(N)]['max_abs_diff_required'] / ['max_abs_diff_by_field'][field]",
+      "max_abs_diff_overall_by_field": {"mu_rb": 2.220446049250313e-16, "rb_base": 1.1102230246251565e-16, "delta_rb": 2.220446049250313e-16, "rb_eff": 8.326672684688674e-17, "delta_rb_exec": 8.326672684688674e-17, "delta_n_raw": 6.938893903907228e-17, "delta_b_raw": 1.1102230246251565e-16, "delta_n": 6.938893903907228e-17, "delta_b": 1.1102230246251565e-16, "h_next": 3.3306690738754696e-16},
+      "step0_zero_head_rpq": {"pass": true, "cases_count": 8, "max_abs_diff_actions": 0.0, "max_abs_diff_h_next": 1.6653345369377348e-16, "n_scalar_values_checked": 1096},
+      "python_independent_recheck": {"n_scalar_values_checked": 497120, "all_pass": true, "max_abs_diff": 3.3306690738754696e-16}
+    },
+    "latency": {
+      "root": "d['latency']",
+      "method": "Single-threaded pure-Java steady-state timing System.nanoTime around ShadowNetV2Inference.step; 5000 warmup + 20000 timed per N; nearest-rank percentiles; amortized_per64_ms=mean_ms/64",
+      "benchmark_path": "d['latency']['benchmark']",
+      "benchmark": {
+        "6": {"N": 6, "warmup_iters": 5000, "timed_iters": 20000, "mean_ms": 0.011327354999999982, "p50_ms": 0.009, "p95_ms": 0.018, "p99_ms": 0.0327, "amortized_per64_ms": 0.00017698992187499971},
+        "32": {"N": 32, "warmup_iters": 5000, "timed_iters": 20000, "mean_ms": 0.03846202000000049, "p50_ms": 0.0312, "p95_ms": 0.0613, "p99_ms": 0.0945, "amortized_per64_ms": 0.0006009690625000077},
+        "64": {"N": 64, "warmup_iters": 5000, "timed_iters": 20000, "mean_ms": 0.07241969499999901, "p50_ms": 0.0583, "p95_ms": 0.1207, "p99_ms": 0.1765, "amortized_per64_ms": 0.0011315577343749845},
+        "100": {"N": 100, "warmup_iters": 5000, "timed_iters": 20000, "mean_ms": 0.10950237499999942, "p50_ms": 0.0892, "p95_ms": 0.1872, "p99_ms": 0.2666, "amortized_per64_ms": 0.0017109746093749909}
+      }
+    },
+    "checks_true_count": 20,
+    "checks_total_count": 20,
+    "defects": []
+  },
+  "v1_gate_and_parity": {
+    "gate2_source_file": "v2/reports/phase1_gate_receipts.json",
+    "gate2_source_sha256": "6d47a5c1aaa9d602de4a52800d0e71e470d0f5427539ac17719a72273d454e34",
+    "gate2_path": "d['GATE2_v1_physics_parity']['max_abs_diff']",
+    "gate2_max_abs_diff": 7.105427357601002e-15,
+    "gate2_status": "PASS",
+    "gate2_n_episodes": 18,
+    "gate1_v1_freeze": {"status": "PASS", "n_models": 11, "mismatches": []},
+    "gate5_model_json_parity": {"status": "PASS", "sequences": 100, "max_abs_diff": 1.5893328164651166e-07, "target": "<1e-6"},
+    "gate7_zero_test_leakage": {"status": "PASS", "negative_assertion_raised": true, "train_allowlist_episodes": 67, "leaked_paths": [], "forbidden_string_hits": []},
+    "python_vs_json_parity_dryrun": {"forward_max_abs_diff": 7.011217717511897e-08, "rollout_parity_max_abs_diff_sla": 0.0, "rollout_parity_max_abs_diff_all_fields": 4.597215219614981e-09, "note": "Embedded dryrun evidence; .pt not loaded in locked test"}
+  },
+  "paper_v2_plan": {
+    "paper_v2_exists": false,
+    "allowed_new_dirs": ["paper_v2/", "paper_v2/scripts/", "paper_v2/figures/"],
+    "allowed_new_files": ["paper_v2/scripts/generate_v2_figures.py", "paper_v2/figures/*.pdf", "paper_v2/figures/*.svg", "paper_v2/figures/figures_manifest.json", "paper_v2/shadow_causal_edge_scheduling_v2.tex", "paper_v2/references.bib", "paper_v2/shadow_causal_edge_scheduling_v2.pdf", "paper_v2/PAPER_V2_FULL.md", "paper_v2/README.md", "paper_v2/build_spec.json", "paper_v2/qa_publication_receipt.json", "README.md (root; existing tracked file, authorized overwrite per guard absence)"],
+    "v1_paper_status": {"exists": true, "tracked_clean": true, "git_status_porcelain": "", "git_diff_stat": "", "tracked_file_count": 24, "paper_manifest_sha256": "99d2c63410afa2efb21905e9dc7abd2ac41a37ed01300f4b4a3b274803ad41a4", "untouched_verified": true}
+  },
+  "discrepancies_and_caveats": [
+    "repo_seal_manifest.json records older expected bundle 50123 B sha deb108...; actual committed docs/V2_FINAL_PAPER_EVIDENCE_BUNDLE.md is 50654 B sha 51c75982a96c50eddad5923aa34227671c6783148754b4fc47a5bf00a2a57d3b (matches prompt post-Section7/8 fix).",
+    "docs/V2_FINAL_PAPER_EVIDENCE_BUNDLE.md Section 8 item 2 still says final commit not performed/HEAD cbf426a/22 modified; actual HEAD 71f8484, tracked_modified 0, porcelain 154 untracked; do not copy stale prose into new paper.",
+    "Root README.md exists and is tracked from f46f37e (8343 B, not absent), not in v1_freeze_guard.json and not frozen; task rule authorizes flagship root README.md authoring because absent from guard.",
+    "All cited prompt values match on-disk receipts after rounding; CondB -0.1278 is derived 220-slot weighted mean.",
+    "Tectonic 0.17.0 is the only LaTeX compiler found (no pdflatex/xelatex/lualatex/bibtex/latexmk); IEEEtran.cls present in Tectonic cache; compile viability unverified in Wave1."
+  ],
+  "blockers": []
+}

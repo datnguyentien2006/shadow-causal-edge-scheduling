@@ -1,0 +1,590 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\newcommand{\SLA}{{\mathrm{SLA}_{v3}}}
+\newcommand{\rb}{r_{\mathrm{b}}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+
+\begin{document}
+
+\title{Shadow-Causal Edge Scheduling V2: Safe Two-Timescale Residual Reinforcement Learning, Causal Identifiability Limits, and Sub-Microsecond Pure-Java Deployment}
+
+\author{datnguyentien2006\\
+\normalsize Independent Researcher\\
+\normalsize Ho Chi Minh City, Vietnam}
+
+\maketitle
+
+\begin{abstract}
+Edge schedulers serving delay-sensitive fresh traffic and queued backfill traffic must allocate capacity under partial telemetry, link outages, and finite buffers. We present Shadow-Causal Edge Scheduling V2, a two-timescale residual reinforcement-learning system that layers a 6{,}023-parameter ShadowNet-V2 actor over a zero-parameter Rule-Proactive-Queue (RPQ) analytic controller. The actor couples a 32-unit gated recurrent unit with a permutation-invariant node MLP (24 hidden units), reads a strictly causal tensor of 18 global and 10 per-node features, and emits a residual reservation every 64 ticks plus per-node queue grants. Training uses grouped Monte-Carlo (GRPO-style) advantages, a censored-Gaussian (Tobit) reservation policy, and a physics-aligned safe trust region that removes a previously observed finite-buffer sign inversion. On a single one-shot 440-slot locked test over five held-out splits, the selected V2.2c-u40-cm64 policy attains $\SLA$ 36.3388 versus RPQ 36.4398 ($\Delta=-0.1009$, $p=2.70\times10^{-8}$) and Fixed-C2 37.8201 ($\Delta=-1.4813$, $p=1.20\times10^{-12}$), including $-0.2897$ on crossnode and $-0.1663$ on large-$N$ ($N=64,100$), with zero-shot extrapolation, no Condition-B collapse, and essentially preserved node-age fairness; we also report an honest loss on ghent\_unseen ($+2.9916$ versus Fixed-C2). Validation closes 98.91\% of the prior gap. The 164{,}059-byte JSON export (164~KB) is reproduced by a zero-dependency pure-Java port to $3.33\times10^{-16}$ parity, at 0.011--0.110~ms per call for $N=6$--100.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Edge computing, fog computing, reinforcement learning, scheduling, partial observability, group relative policy optimization, censored regression, trust region, Java, reproducibility.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+Edge and fog computing platforms place computation and queueing resources near the network edge so that latency-critical workloads do not traverse the wide-area core \cite{shi2016edge,satyanarayanan2017emergence}. In such platforms, an edge scheduler routinely faces two semantically different traffic classes sharing links and buffers: \emph{fresh} packets whose value decays quickly with queueing delay, and \emph{backfill} or backlogged work that can tolerate delay but must eventually drain to preserve delivery guarantees \cite{ha2014wearable,lifka1995anl}. Congestion control and active queue management offer principled primitives for such sharing---random early detection, delay-based congestion avoidance, and explicit warnings against persistent buffers \cite{floyd1993red,brakmo1994vegas,gettys2011bufferbloat}---yet the operational problem here is harder: telemetry is partial and stale, links experience outages, buffers may be absent or finite, and the scheduler observes only delayed, lossy heartbeats rather than the true system state \cite{kaelbling1998pomdp}.
+
+Learning a scheduler end-to-end in this setting is attractive because hand-tuned rules cannot adapt to distribution shift \cite{gama2014concept}, but it is hazardous. Three failure modes recur. First, a learned controller can overfit the simulator's training physics: a finite-buffer condition that rarely appears in training may induce a sign flip in the learned reservation action at test time. Second, a policy that consumes privileged simulator parameters---load factors, arrival rates, outage schedules, random seeds---is not deployable and invalidates generalization claims \cite{pearl2009causality}. Third, even a well-trained policy must eventually run inside the simulator or production stack; a Python-only prototype leaves the deployment contract untested. This paper reports a complete V2 study designed around these three hazards, including its negative results.
+
+\subsection{Contributions}
+\begin{enumerate}
+\item \textbf{Problem formulation and causal partial observability.} We formalize dual-queue edge scheduling with a five-pillar service-level agreement $\SLA = \text{fresh}+\text{back}+\text{plr\_off}+\text{plr\_on}+\text{undel}$, separate node-age fairness metrics, and a strictly causal observation contract (18 global features, 10 per-node local features, a 12-dimensional context, a 32-unit GRU, and a shared 24-unit node MLP). The underlying V1 physics reference is reproduced to $7.105427357601002\times10^{-15}$ over 18 episodes, with a model/JSON export parity of $1.5893\times10^{-7}$ over 100 sequences and a zero-leakage allowlist of 67 training traces.
+\item \textbf{Shadow-Causal V2 architecture and two-timescale training.} We combine a zero-parameter analytic Rule-Proactive-Queue (RPQ) base with a 6{,}023-parameter residual actor, trained by grouped Monte-Carlo advantages in the GRPO family \cite{shao2024deepseekmath} with a PPO-clipped surrogate \cite{schulman2017ppo}, a Tobit censored-Gaussian policy \cite{tobin1958} at the reservation boundary, and a physics-aligned safe trust region. The trust region removes the Condition-B sign inversion on all four training strata (rb$=0$ minus RPQ $>+2$ points) and cures the validation collapse of the preceding physics-flipped pilot from $+6.5041$ to $+0.0710$ overall (98.91\% gap closure).
+\item \textbf{Governance and one-shot locked evaluation.} We document a pre-registered, single-pass protocol on 440 locked slots (220 episodes $\times$ two conditions) over five unseen splits with six frozen policies, episode-cluster bootstrap confidence intervals ($B=2000$, seed 2026), two-sided Wilcoxon tests, Holm--Bonferroni correction within five-split families, and pre-/post-unlock SHA-256 seals. We report the full mixed outcome: significant wins on crossnode and large-$N$, a tie on the nominal test split, a near-tie on IoT sensor traffic, and a significant loss to Fixed-C2 on ghent\_unseen ($+2.9916$).
+\item \textbf{Causal identifiability limits and pure-Java deployment.} We quantify what causal telemetry can and cannot identify: out-of-fold probes reach AUC $1.0$ for condition identification (top feature $g_{10}$) and $0.91$--$0.96$ for reservation-direction labels, but the pre-specified causal oracle captures $+2.0240$ points on Condition~A and a \emph{negative} $-0.7426$ on Condition~B, bounding finite-buffer headroom. We further provide a zero-dependency pure-Java inference engine and iFogSim2 adapter seam \cite{gupta2017ifogsim,pallewatta2022ifogsim2} with $3.33\times10^{-16}$ maximum cross-language parity and 0.011--0.110~ms per actor call for $N=6$--100, leaving the frozen V1 Java simulator untouched.
+\end{enumerate}
+
+Section~\ref{sec:model} defines the system model and observation contract. Section~\ref{sec:method} details RPQ, ShadowNet-V2, the training objective, and the safe trust region. Section~\ref{sec:governance} specifies the locked-test protocol and sealing. Section~\ref{sec:results} reports validation, site, locked-test, ablation, and safety results. Section~\ref{sec:java} covers the pure-Java deployment. Section~\ref{sec:discussion} discusses limitations and threats to validity, and Section~\ref{sec:conclusion} concludes with the reproducibility artifact.
+
+\section{System Model and Causal Partial Observability}
+\label{sec:model}
+
+\subsection{Dual-Queue Edge Dynamics}
+We consider $N$ edge nodes sharing a scheduling horizon of macro-ticks. Node $i$ holds a fresh queue $Q^f_i(t)$ and a backfill queue $Q^b_i(t)$. Fresh workload carries hard latency value; backfill workload is schedulable only when it does not starve fresh traffic or starve individual nodes of service. The environment exposes two conditioning regimes. In \emph{Condition~A} the backfill buffer is effectively unbounded ($b_{\mathrm{cap}}=0$), so backfill may accumulate without overflow. In \emph{Condition~B} each node has a finite buffer $b_{\mathrm{cap}}>0$ (in our validation and training configurations, on the order of $10^3$ packets or fewer under training capacity derating), so persistent backfill queues cause drops, retransmissions, and stale grants.
+
+At each macro-step, the scheduler sets a scalar reserve fraction $\rb\in[0,0.45]$, which determines the share of edge capacity held for fresh traffic, and per-node multiplicative deltas $(\delta^Q_i,\delta^B_i)\in[-2,2]^2$ applied to queue-service weights, normalized by a softmax and converted to integer grants. Capacity, arrivals, and outages evolve stochastically; links may be silent or lossy, and the scheduler receives only delayed heartbeat telemetry. All policies evaluated on locked test are restricted to causal telemetry defined below; simulator parameters such as load factor, arrival/drop rates, down-time means, seeds, and future outage schedules are forbidden as inputs.
+
+\subsection{Service-Level Agreement and Fairness}
+The primary metric is the five-pillar additive loss
+\begin{equation}
+\label{eq:sla}
+\SLA = \underbrace{\ell_{\mathrm{fresh}} + \ell_{\mathrm{back}}}_{\text{queueing delay}} + \underbrace{\ell_{\mathrm{plr,off}} + \ell_{\mathrm{plr,on}}}_{\text{loss penalties}} + \underbrace{\ell_{\mathrm{undel}}}_{\text{undelivered}},
+\end{equation}
+where lower is better. Offline and online loss pillars are tracked separately ($\mathrm{plr\_total}=\mathrm{plr\_off}+\mathrm{plr\_on}$). Separately, node fairness is measured by worst-node age at the final tick ($\mathrm{worst\_age\_max}$ over slots/$\mathrm{worst\_final}$ mean), the slot-mean of final mean node age ($\mathrm{mean\_age}$), and the per-tick mean age. Fairness is deliberately not folded into $\SLA$: a policy that reduces mean loss by starving a subset of nodes would be visible here. On locked test, the pillar-sum identity $\SLA=\text{fresh}+\text{back}+\text{plr\_off}+\text{plr\_on}+\text{undel}$ holds over all 2{,}640 policy-slot records with maximum absolute error $5.6843\times10^{-14}$ (tolerance $10^{-5}$).
+
+\subsection{Causal Observation Tensor}
+\label{sec:obs}
+At macro-tick $t$ the policy observes a state $(g_t, x_t, M_t)$: a global vector $g_t\in\R^{18}$, a per-node matrix $x_t\in\R^{N\times 10}$ with an alive mask $M_t\in\{0,1\}^N$. The observation-contract table below summarizes the features. All entries are built from delayed queue snapshots, queue growth, stale-report fractions, EMA heartbeat delay/jitter/loss, sink-delivery ratio, silence duration, and node ages. In particular, $g_{10}=\mathrm{clip}(\log(1+b_{\mathrm{cap}})/\log(8000),0,1)$ is the only feature that distinguishes finite from unbounded buffers, and $g_{14}=\widehat{\mathrm{loss}}$ is an EMA of stale-heartbeat loss; both arise from telemetry available at decision time. Snapshot differences use only past reports.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\textbf{Causal observation contract.} The global vector has dimension 18; each node carries 10 local features; node-local inputs are masked by $M_t$. All values are clipped to $[-10,10]$ before entering the network.\par\vspace{3pt}
+\begin{tabular}{@{}p{0.075\columnwidth}p{0.27\columnwidth}p{0.575\columnwidth}@{}}
+\toprule
+Idx & Feature & Meaning (causal telemetry only) \\
+\midrule
+$g_0$ & mean\_occ & Mean buffer occupancy $(q_n+q_b)/b_{\mathrm{cap}}$; 0 if unbounded \\
+$g_1,g_2$ & max\_occ, std\_occ & Maximum and dispersion of occupancy \\
+$g_3,g_4$ & mean\_qn, mean\_qb & $\log(1+\bar Q^f/1200)$, $\log(1+\bar Q^b/1200)$ \\
+$g_5,g_6$ & std\_qn, std\_qb & Dispersion of normalized queues \\
+$g_7,g_8$ & growth\_n, growth\_b & Snapshot $\Delta Q^f$, $\Delta Q^b$ per macro \\
+$g_9$ & frac\_silent & Share of edges whose last report is $>5$ ticks old \\
+$g_{10}$ & log\_B\_cap & $\mathrm{clip}(\log(1+b_{\mathrm{cap}})/\log(8000),0,1)$; 0 under Cond.~A \\
+$g_{11}$ & log\_N & $\log(1+N)$ normalized node count \\
+$g_{12},g_{13}$ & hat\_delay, jitter & EMA staleness and its jitter (0 under Cond.~A) \\
+$g_{14}$ & hat\_loss\_rate & EMA stale-heartbeat loss; RPQ activity trigger \\
+$g_{15}$ & hat\_sink\_ratio & EMA delivery / (tick$\cdot$120) coarse ratio \\
+$g_{16}$ & silent\_dur\_max & Normalized maximum silence duration \\
+$g_{17}$ & mean\_age\_b & Normalized mean backfill-node age \\
+\midrule
+$x_0,x_1$ & $\hat Q^f_i,\hat Q^b_i$ & Normalized shadow fresh/backfill queue lengths \\
+$x_2$ & $\hat{\mathrm{occ}}_i$ & $\mathrm{clip}(\hat Q^b_i/b_{\mathrm{cap}},0,2)$; 0 unbounded \\
+$x_3,x_4$ & $d\hat Q^f_i,d\hat Q^b_i$ & Queue changes since previous report \\
+$x_5,x_6$ & $\hat a^f_i,\hat a^b_i$ & Shadow fresh/backfill node ages \\
+$x_7$ & $\tau^{\mathrm{silent}}_i$ & Normalized silence duration \\
+$x_8$ & $\hat\lambda^{\mathrm{arr}}_i$ & Fresh queue / max(1, tick) (non-CONTRACT; unchanged) \\
+$x_9$ & rel\_occ\_rank$_i$ & Relative occupancy rank proxy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Physics fidelity and leakage discipline.}
+The unified V1/V2 kernel reproduces the frozen V1 physics reference with maximum absolute deviation $7.105427357601002\times10^{-15}$ over 18 episodes (Gate~2, target $<10^{-6}$). The Python-to-JSON actor parity on 100 sequences is $1.5893328164651166\times10^{-7}$ (Gate~5). The zero-test-leakage gate (Gate~7) restricts training to 67 allowlisted traces under \texttt{traces/v1\_v2\_train\_nominal/} and raises a negative assertion on any held-out path; no leaked path or forbidden string is present. The 11-file V1 freeze guard matches 11/11 SHA-256 hashes throughout the study. One known non-CONTRACT detail is disclosed: node feature $x_8$ is implemented as a queue/tick ratio rather than a true arrival-rate delta; it was left untouched (\texttt{x8\_fix=false}) to preserve bit-identical baselines. Feature-importance probes do not place $x_8$ in the top-5 of the best condition (\texttt{V1\_single\_tick} logistic), regime, or need-higher probes, but $x_8$ enters the top-5 in some variants (rank 3 for the best \texttt{y\_need\_lower\_rb} probe \texttt{max\_\_x\_max\_8}, and the \texttt{V3\_final} \texttt{y\_cond} MLP variant \texttt{last\_\_x\_max\_8}); this remains a disclosed observation-contract limitation.
+
+\section{Methodology: Shadow-Causal V2 Architecture}
+\label{sec:method}
+
+\subsection{Rule-Proactive-Queue Analytic Base}
+RPQ is a zero-parameter controller computed from the causal tensor. Let $x_{n,1}$ be the clipped normalized backfill queue of node $n$, $g_{10}$ the buffer-capacity indicator, and $g_{14}$ the stale-heartbeat loss EMA. With $\mathrm{clip}_{10}(u)=\min(10,\max(-10,u))$,
+\begin{align}
+q_b &= \sum_{n=1}^{N} 1200\,\mathrm{expm1}\!\big(\mathrm{clip}_{10}(x_{n,1})\big)\,M_n, \label{eq:qb}\\
+b_{\mathrm{cap}}^{\ast} &= \mathrm{expm1}\!\big(\mathrm{clip}(g_{10},0,1)\log(1+8000)\big), \label{eq:bcap}\\
+\rho &= \ind[g_{10}>10^{-6}]\,\frac{q_b}{\max(b_{\mathrm{cap}}^{\ast},1)}, \label{eq:ratio}\\
+\mathrm{active} &= \ind[\rho>0.35]\;\lor\;\ind[g_{14}>0.001], \label{eq:active}\\
+r_{\mathrm{b}}^{\mathrm{base}} &= \mathrm{active}\cdot\big(0.15+0.20\min(1,\rho)\big). \label{eq:rpq}
+\end{align}
+The constants are exactly those exported in the checkpoint \texttt{base\_policy} record: ratio threshold $0.35$, loss threshold $g_{14}=0.001$, lower reserve $r_b^{\mathrm{lo}}=0.15$, slope $0.20$ (so the base lies in $\{0\}\cup[0.15,0.35]$), and execution bound $[0,0.45]$. Under Condition~A, $g_{10}=0$ and (in validation) $g_{14}=0$, hence $r_{\mathrm{b}}^{\mathrm{base}}=0$ and RPQ always selects zero reservation. Under Condition~B, RPQ reserves $0.15$--$0.35$ whenever the backfill queue exceeds $35\%$ of the estimated buffer or telemetry loss exceeds $10^{-3}$.
+
+\subsection{ShadowNet-V2 Actor}
+The policy factorizes into a temporal context path and a permutation-invariant node path:
+\begin{align}
+h_t &= \mathrm{GRU}_\theta(g_t, h_{t-1}),\qquad h_t\in\R^{32}, \label{eq:gru}\\
+o_t &= W_h h_t + b_h \in \R^{13},\qquad z_t = \tanh(o_{t,0:12}), \label{eq:headctx}\\
+\mu_{r,t} &= \mathrm{resid\_scale}\cdot\tanh(o_{t,12}), \label{eq:headrb}\\
+u_{t,i} &= \tanh(W_1 x_{t,i} + W_z z_t + b_1)\in\R^{24}, \label{eq:nodemlp}\\
+(\delta^Q_{t,i},\delta^B_{t,i}) &= 2\tanh(W_2 u_{t,i}+b_2)\,M_{t,i}. \label{eq:nodedelta}
+\end{align}
+The GRU \cite{cho2014gru} has 32 hidden units and is reset at episode boundaries; $h_0=0$. Recurrent policies of this kind are a standard response to partial observability \cite{mnih2015dqn,hausknecht2015drqn,sutton2018rl}. The node MLP shares weights across all $N$ nodes and uses only local features (permutation invariance in the spirit of Deep Sets \cite{zaheer2017deepsets}) plus the global context $z_t$, so the actor is defined for any $N$ and transfers zero-shot across node counts (validated on $N=6,32,64,100$ and $N=24$ probes). The actor exports to JSON with 6{,}023 parameters: GRU 4{,}992; reservation head 33 ($32\times1+1$); context head 396 ($32\times12+12$); node MLP 602 ($24\times22+24+2\times24+2$). Including critic heads, the full PyTorch state dictionary has 21{,}644 parameters; only the actor is exported for deployment. The JSON export is 164{,}059 bytes (164~KB; SHA-256 \texttt{55c14de8\ldots}). At step zero with output heads zero-initialized, $\mu_r=0$ and $\delta=0$, so the executed reservation equals the clipped RPQ base exactly; the Java step-0 check measures action difference 0.0.
+
+\subsection{Two-Timescale Coherent-MC GRPO with a Tobit Reservation Policy}
+\label{sec:training}
+Decisions need not occur at every macro-tick. We use a two-timescale cadence $(M_{rb}, M_{node})$: the reservation residual is refreshed when $t\bmod M_{rb}=0$ and node deltas when $t\bmod M_{node}=0$, holding the previous offsets between refresh ticks. The locked-test main policy uses $(64,64)$; every-step uses $(1,1)$; the earlier V2.1.4b site-breakthrough probes used $(131,64)$.
+
+Because the reward is terminal $\SLA$ and episodes are long, we train with grouped Monte-Carlo returns (a GRPO-style relative-advantage estimator \cite{shao2024deepseekmath}). Each training update samples $K_{\mathrm{ep}}$ episodes per environment over $E=8$ environments and $G=4$ group members; the PPO importance ratio is clipped \cite{schulman2017ppo,schulman2015tro,schulman2016gae}. With group membership $k$ and group return/advantage statistics,
+\begin{equation}
+\label{eq:adv}
+\begin{aligned}
+A_i &= w_k\,\mathrm{clip}\!\left(\frac{G_i-\mathrm{mean}_k}{\sqrt{\mathrm{var}_k+\sigma_{\mathrm{floor}}^2}}, -c, c\right),\\
+w_k &= \min\!\left(1,\frac{\mathrm{std}_k}{\delta_{\mathrm{dead}}}\right),
+\end{aligned}
+\end{equation}
+with $\sigma_{\mathrm{floor}}=0.08$, deadband $\delta_{\mathrm{dead}}=0.08$, and $c=3.0$. Since $\gamma=\lambda=1.0$ and the reward is terminal $-\SLA$, the coherent Monte-Carlo return equals the episode return for every alive tick; the deadband down-weights near-flat groups and the floor prevents tiny-variance amplification.
+
+The reservation action is stochastic during training. We draw a latent $Z_t\sim\mathcal{N}(m_t,\sigma_t^2)$ with $m_t=r_{\mathrm{b},t}^{\mathrm{base}}+\mu_{r,t}$ and execute the censored action
+\begin{equation}
+\label{eq:tobit}
+r_{\mathrm{b},t}^{\mathrm{exec}}=\mathrm{clip}(Z_t,\ell_t,u_t),
+\end{equation}
+with Tobit (censored-Gaussian) log-probability \cite{tobin1958}
+\begin{equation}
+\label{eq:tobitlp}
+\log p(z)=
+\begin{cases}
+\log\Phi\!\left(\frac{\ell-m}{\sigma}\right), & z\le\ell,\\
+-\tfrac12\!\left(\frac{z-m}{\sigma}\right)^2-\log(\sigma\sqrt{2\pi}), & \ell<z<u,\\
+\log\!\left(1-\Phi\!\left(\frac{u-m}{\sigma}\right)\right), & z\ge u,
+\end{cases}
+\end{equation}
+where $\ell_t,u_t$ are the trust-region bounds below. Computing the log-probability on the latent $Z_t$ rather than on the clipped action avoids the zero-gradient pathology at $0$ and $0.45$. Entropy is evaluated by the corresponding exact censored expression; the entropy coefficient decays linearly from $0.0015$ to $0.0005$ and the learning rate from $10^{-3}$ to $3\times10^{-5}$ (cosine) over 48 updates; we use 4 epoch passes over 64 minibatch chunks of 32-step sequences. To prevent state-blind collapse of the reservation bias, training adds an L2 penalty ($0.01$) on the head bias and clamps it to $\pm0.05$ after each optimizer step; these act only in the optimizer, never in the log-probability mapping or in rollout sampling.
+
+\paragraph{PPO identity checks.}
+Rollout and update paths share exactly the same stored bounds and latent log-probabilities. In the dedicated identity receipt, the maximum log-probability discrepancy between rollout and re-evaluation is $0.0$ for the reservation head and $1.1920928955078125\times10^{-7}$ for the node head (factored reconstruction $2.05\times10^{-7}$); the zero-step KL is $0.0$ (reservation) and $4.67\times10^{-17}$ (node); zero-step clip fraction is $0.0$; maximum value discrepancy is $8.94\times10^{-8}$. For the trust-region configuration with $M_{rb}=M_{node}=64$, per-environment bounds match the formula to 0.0, the executed reservation always lies within bounds, and the $b_{\mathrm{cap}}=0$ environments use the full $[0,0.45]$ range. The legacy trust-region-off path remains backward compatible.
+
+\subsection{Physics Alignment and the Safe Trust-Region Residual}
+\label{sec:trust}
+The preceding V2.2b pilot was ``physics-flipped'': it trained on a mismatched finite-buffer capacity distribution (mean $b_{\mathrm{cap}}$ near 340 on large-$N$ training strata versus 2{,}000 in validation, with 3.44$\times$ buffer overfill instead of 1.73$\times$ and realized load 1.14 versus 0.87), learned a predominantly negative reservation residual, and collapsed on Condition~B at validation ($+12.8769$ at update 60; $+2.3793$ at update 30). Diagnostic probes localized the sign flip to the $N=32$ Condition-B strata and showed that the causal observations already identify the condition and reservation direction. The V2.2c remedy is twofold: (i) restore the training capacity distribution toward validation-like load and capacity statistics, and (ii) constrain the executed reservation to a physics-aligned safe set.
+
+The executed action obeys the state-dependent trust region
+\begin{equation}
+\label{eq:trust}
+\ell_t=
+\begin{cases}
+0, & b_{\mathrm{cap}}=0,\\
+0.65\,r_{\mathrm{b},t}^{\mathrm{base}}, & b_{\mathrm{cap}}>0,
+\end{cases}
+\quad
+u_t=
+\begin{cases}
+0.45, & b_{\mathrm{cap}}=0,\\
+\min\!\big(0.45,\;r_{\mathrm{b},t}^{\mathrm{base}}+0.10\big), & b_{\mathrm{cap}}>0.
+\end{cases}
+\end{equation}
+\emph{Proposition 1 (no Condition-B reservation collapse).} Under Condition~B, if RPQ is active ($r_{\mathrm{b}}^{\mathrm{base}}\in[0.15,0.35]$), every executed reservation satisfies $r_{\mathrm{b}}^{\mathrm{exec}}\in[0.65r_{\mathrm{b}}^{\mathrm{base}},\min(0.45,r_{\mathrm{b}}^{\mathrm{base}}+0.10)]$, hence $r_{\mathrm{b}}^{\mathrm{exec}}\ge 0.65\cdot 0.15=0.0975>0$. The learned policy can reduce but cannot annihilate the rule's reservation; it can also add at most $+0.10$ above the rule. Under Condition~A, the bound reverts to $[0,0.45]$.
+
+\emph{Proof.} Immediate from \eqref{eq:tobit} and \eqref{eq:trust}: the lower bound is monotone in $r_{\mathrm{b}}^{\mathrm{base}}$ and the clipping in \eqref{eq:tobit} cannot produce a negative value when $r_{\mathrm{b}}^{\mathrm{base}}\ge 0.15$. \hfill$\square$
+
+The training-pool manifest gate confirms the restored finite-buffer physics. All four Train-B strata satisfy $\SLA(\rb=0)-\SLA(\mathrm{RPQ})>+2$ points: $+2.9074$ ($N=6$ derated), $+7.2616$ ($N=6$ faulty), $+5.5155$ ($N=32$ derated), and $+2.6129$ ($N=32$ faulty). Realized correlation $\rho$ (arrival-to-capacity load) lies in $[0.8098,0.8462]$ across all eight strata (gate range $[0.70,0.97]$). Large-$N$ finite-buffer capacity is genuinely varied: $b_{\mathrm{cap}}$ has mean 2{,}086.4 (std 626.8, min 1{,}164, max 3{,}066) for $N=32$ derated~B and mean 2{,}222.0 (std 585.5, min 1{,}151, max 3{,}107) for $N=32$ faulty~B. The training pool consists of 192 episodes (eight strata $\times$ 24), 6{,}550 ticks each, with real-trace fraction 1.0 in overall, Condition~A, and Condition~B; all 67 distinct trace paths lie under the nominal training allowlist, with zero validation or locked-split references. Two honest limitations remain: the faulty/derated capacity bands are narrow and design-anchored to validation ranges rather than sensitivity-swept, and under Train-A derated strata the static reserve $\rb=0.20$ still has positive headroom over RPQ ($+11.6183$ at $N=6$; $+1.5214$ at $N=32$), so Train-A is not by itself a generalization test.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_architecture_two_timescale.pdf}
+\caption{Shadow-Causal V2 architecture and two-timescale control. A zero-parameter Rule-Proactive-Queue (RPQ) base maps the causal observation tensor (18 global features, 10 per-node features, mask) to $r_{\mathrm{b}}^{\mathrm{base}}$; ShadowNet-V2 (32-unit GRU, 6{,}023 parameters, permutation-invariant node MLP) emits a reservation residual $\mu_r$ and node deltas at cadence $(M_{rb},M_{node})=(64,64)$; the safe trust region constrains $r_{\mathrm{b}}^{\mathrm{eff}}$ to $[0,0.45]$ under Condition~A ($b_{\mathrm{cap}}=0$) and $[0.65r_{\mathrm{b}}^{\mathrm{base}},\min(0.45,r_{\mathrm{b}}^{\mathrm{base}}+0.10)]$ under Condition~B. Training uses grouped Monte-Carlo GRPO advantages with a Tobit censored-Gaussian reservation policy and PPO clipping.}
+\label{fig:arch}
+\end{figure*}
+
+\section{Experimental Governance and One-Shot Locked Test Protocol}
+\label{sec:governance}
+
+\subsection{Data Partitions, Validation, and Probe Design}
+All training uses 67 allowlisted nominal traces and no held-out data. Development uses two fixed panels. The first is \emph{Full-Val}: 160 slots (80 Condition~A, 80 Condition~B) from the \texttt{v35\_val\_*} suites, stratified into eight cells ($N\in\{6,32\}$ $\times$ \{derated, faulty\} $\times$ \{A, B\}, 20 slots each), evaluated at 6{,}550 ticks with the same kernel as locked test. The second is the \emph{Fixed Module~D} synthetic probe: a deterministic four-phase workload with phase length 600 macros, 2{,}400 probe ticks, 120 phase macros, total capacity 120, backfill fraction 0.5, third-phase burst parameter 15, and seeds 506 ($N=6$) and 524 ($N=24$). RPQ scores 58.1310 ($N=6$), 63.9487 ($N=24$), mean 61.0398. Policies are scored in cadence-matched $(64,64)$ and every-step $(1,1)$ modes; positive delta means worse than RPQ. The 160-slot selection panel and Module~D are disjoint from locked test.
+
+\paragraph{Causal identifiability probe.}
+We ask what any causal policy could achieve on Full-Val using only the observation contract. A five-fold, episode-grouped out-of-fold protocol builds 160 slots grouped into 80 episode clusters (two condition slots per episode), so no episode contributes to both training and test folds. Labels include condition $y_{\mathrm{cond}}$, regime $y_{\mathrm{regime}}$, whether the static-oracle reservation should be higher or lower than RPQ ($y_{\mathrm{need\_higher}}$, $n_1=42$; $y_{\mathrm{need\_lower}}$, $n_1=16$), and continuous oracle-minus-RPQ difference (mean 0.5262, std 1.6635). Four observation views are probed (single-tick 48-dim; early-summary 144-dim; running-decision 144-dim; final-episode 144-dim) with logistic, ridge, and 32-unit MLP probes, yielding 48 probe results across 24 variants. The pre-specified causal oracle uses a multi-class logistic classifier on the final-episode view to choose among the eight static reservation grid points $\{0.00,0.05,0.10,0.15,0.20,0.25,0.35,0.45\}$; best-of-24 is reported only as an optimistic bound.
+
+\subsection{Locked Splits and the One-Shot Protocol}
+The locked test is a single pass with no tuning, no re-runs, and no additional unlocks after the pre-unlock manifest. Five primary unseen splits are evaluated; each primary episode yields two slots (Condition~A and Condition~B):
+\begin{itemize}
+\item \texttt{test}: 40 episodes $\times 2 = 80$ slots ($N=6$; 20 derated + 20 faulty episodes, ep000--ep019 each).
+\item \texttt{crossnode}: 40 episodes $\times 2 = 80$ slots ($N=6$; 20 derated + 20 faulty; derated episodes split across two track processes ep000--ep009 and ep010--ep019).
+\item \texttt{ghent\_unseen}: 40 episodes $\times 2 = 80$ slots ($N=6$; 20 derated + 20 faulty).
+\item \texttt{iot\_sensor\_test}: 20 episodes $\times 2 = 40$ slots ($N=6$; 60$\times$ time-scale suite only, single IoT regime, empty outage file).
+\item \texttt{test\_N32}: 80 episodes $\times 2 = 160$ slots, a documented \emph{family alias} for large-$N$ suites: $N=64$ (80 slots) plus $N=100$ (80 slots), 20 episodes per suite $\times$ four suites. No literal $N=32$ locked-test directory exists; $N=32$ appears only in validation.
+\end{itemize}
+Totals are 220 episodes, 440 slots, 11 suites, 280 $N=6$ slots, 80 $N=64$ slots, and 80 $N=100$ slots. Every episode contributes both conditions (220/220 dual-condition groups; zero singletons). Legacy \texttt{v1\_v2\_test*} and \texttt{crossnode\_test*} suites plus \texttt{iot\_sensor\_test\_1x/10x} (120 episodes, 240 slots, 400 files) are locked but excluded from the primary five splits and were not evaluated. The primary scope therefore deliberately excludes low-information auxiliary suites, which limits claims of universality.
+
+Six frozen policies are evaluated on every slot (2{,}640 policy-slot records): Fixed-C2 (V1 constant $\rb=0.20$, $\beta_{\mathrm{occ}}=0.00$, $\beta_{\mathrm{age}}=0.75$, applied every macro); RPQ (analytic base, every macro); V2.2c-u40-cm64 (full actor, $(64,64)$, trust region on); V2.2c-u40-m1 (full actor, every step $(1,1)$); V2.2c-u40-rb\_only (node head disabled, $(64,64)$); and V2.2c-u40-node\_only (reservation residual disabled, $(64,64)$). The selected checkpoint is update 40 (``best'' equals ``best\_trained'' byte-identically); update 48 is the final checkpoint. The evaluator was frozen at SHA-256 \texttt{1f0d4a2f\ldots} (90{,}907 bytes). It uses the pure-NumPy JSON backend \texttt{json\_numpy}: the PyTorch \texttt{.pt} file was not loaded and torch was not imported during the locked test. Parity of this backend was verified in a pre-unlock dry run and embedded in the receipts: forward max absolute difference $7.0112\times10^{-8}$ (tolerance $10^{-6}$), rollout $\SLA$ difference $0.0$, all-fields difference $4.5972\times10^{-9}$, and V2.2c-vs-receipt difference $1.6465\times10^{-9}$ (PyTorch) and $6.2516\times10^{-9}$ (NumPy). These parity values are embedded dry-run evidence, not freshly re-executed inside the locked run.
+
+\paragraph{Two parallel tracks and one shot.}
+Locked evaluation ran as two detached processes (Track~A: Condition-A slots and part of crossnode; Track~B: Condition-B slots and the remainder) launched 3.56~ms apart. Track~A completed in 1{,}000.362~s with 220 slots/110 episodes; Track~B completed in 965.847~s with 220 slots/110 episodes; overall wall time equals 1{,}000.362~s. Both logs end with status COMPLETE and zero-byte stderr; receipts contain zero NaN fields. Process exit codes were not captured by the detached launcher (disclosed); completion evidence is the terminal log status, empty stderr, and strict-parse receipts. Peak RSS reached 617.914~MB (Track~A) and 616.195~MB (Track~B), above the 600~MB soft target; this is disclosed as a resource finding, not a correctness gate.
+
+\subsection{Pre-/Post-Unlock Immutability Seal}
+Before unlocking, a manifest of 63{,}187 bytes (SHA-256 \texttt{efdb5b3b\ldots}) pinned 19 files and recorded the V1 freeze guard (11 entries) and the pre-unlock repository diff. The pre-unlock state was branch \texttt{v2-adapter-ai} at base commit \texttt{cbf426ac}; after the audit, the sealed evidence and pure-Java bridge were committed as \texttt{71f848495b888662249ee1f68dda9c9e132b46a2} and tagged \texttt{v2-paper-lock-2026} (tag object \texttt{fbb337db\ldots}). Sealing evidence: (i) raw \texttt{git diff} is 914{,}053 bytes with SHA-256 \texttt{ae7a1482b3d4add42d2097a3f7ac5db95aaa7954db6912cee6d0d77dbb76a4e2}, identical before and after unlocking; (ii) the V1 freeze guard matches 11/11 model hashes with zero drift; (iii) all 19 pinned files show zero post-unlock drift; (iv) the selected checkpoint hashes are \texttt{b799af37\ldots} (100{,}866 bytes, \texttt{.pt}) and \texttt{55c14de8\ldots} (164{,}059 bytes, JSON, embedded self-hash \texttt{9103db26\ldots}); and (v) the unified environment \texttt{v1\_unified\_njit.py} is pinned at SHA-256 \texttt{1a64014f\ldots} (108{,}713 bytes). Receipt immutability is verified after the one-shot run. No post-unlock training, tuning, or additional locked evaluation occurred.
+
+\subsection{Statistical Protocol}
+Each comparison uses paired per-slot differences $d_s=\SLA_{\text{policy}}(s)-\SLA_{\text{ref}}(s)$ on the same slots, so negative means favor the policy. Confidence intervals are paired episode-level percentile bootstrap intervals with $B=2{,}000$ resamples and fixed seed 2026 \cite{efron1993bootstrap}; resampling is over trace clusters (\texttt{trace\_id}$=$suite/episode) with replacement, preserving all condition slots of a sampled trace within the scope. Raw two-sided $p$-values are paired Wilcoxon signed-rank tests with \texttt{zero\_method='wilcox'} \cite{wilcoxon1945}. Multiplicity is controlled by Holm--Bonferroni \cite{holm1979} within each family of $m=5$ split-level tests for a given policy pair and scope type (pooled, Condition~A, Condition~B), yielding 21 families (7 pairs $\times$ 3 scope types) over the five splits; the overall 440-slot pooled $p$-values are reported raw ($p_{\mathrm{Holm}}$ not applicable). For the overall pooled estimate we report
+\begin{equation}
+\label{eq:holm}
+p^{\mathrm{adj}}_{(i)}=\min\!\Big(1,\max_{j\le i}(m-j+1)p_{(j)}\Big)
+\end{equation}
+for ordered raw $p$-values $p_{(1)}\le\cdots\le p_{(m)}$. Win/tie/loss (W/T/L) counts compare paired slots at tie tolerance $10^{-6}$; ties arise both from exact equivalence (e.g., Condition~A with $\rb=0$) and near-identical losses.
+
+\section{Empirical Results}
+\label{sec:results}
+
+\paragraph{Overview.}
+Table~\ref{tab:locked} reports the primary locked-test generalization, Table~\ref{tab:pillars} the pillar/fairness and knockout results, Table~\ref{tab:val} the Phase-2 validation arc, Table~\ref{tab:site} the two-timescale site proofs of life, and Table~\ref{tab:inference} the inference and deployment contract. Five figures complement the tables: architecture (Fig.~\ref{fig:arch}), validation and identifiability (Fig.~\ref{fig:gen}), the locked-test forest (Fig.~\ref{fig:forest}), knockout and Condition-B safety (Fig.~\ref{fig:knock}), and the JVM latency/parity profile (Fig.~\ref{fig:jvm}).
+
+\begin{table*}[t]
+\centering
+\caption{Table I --- One-shot locked test generalization (440 slots, five unseen splits, six frozen policies). Negative $\Delta=$ policy better than reference. CI: paired episode-cluster bootstrap 95\% percentile ($B=2000$, seed 2026); $p_{\mathrm{raw}}$: two-sided paired Wilcoxon signed-rank; $p_{\mathrm{Holm}}$: Holm within the five-split family of the same pair and scope type; W/T/L: policy better/tie/worse at $10^{-6}$ tie tolerance; n/a: overall 440 is not in the five-split family. (a) Pooled means for all six policies. (b) Full and every-step residual policies versus Fixed-C2 and RPQ on pooled splits. (c) Condition-stratified means and cm64 comparisons (overall Condition A/B 220 are n-slot weighted means; m1 overall condition values not reported).}
+\label{tab:locked}
+\vspace{2pt}
+\textbf{(a) Pooled $\SLA$ means (lower is better)}\\[2pt]
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Scope ($n$ slots) & Fixed-C2 & RPQ & V2.2c-u40-cm64 & V2.2c-u40-m1 & V2.2c-u40-rb\_only & V2.2c-u40-node\_only \\
+\midrule
+test/pooled (80) & 30.1103 & 29.0908 & 29.2078 & 29.3719 & 29.1862 & 29.1037 \\
+crossnode/pooled (80) & 64.9376 & 60.4682 & 60.1786 & 60.3035 & 60.2777 & 60.3685 \\
+ghent\_unseen/pooled (80) & 22.1745 & 25.2160 & 25.1661 & 25.2890 & 25.1969 & 25.1840 \\
+iot\_sensor\_test/pooled (40) & 0.3157 & 0.3157 & 0.3157 & 0.3157 & 0.3157 & 0.3157 \\
+test\_N32/pooled (160) & 45.3152 & 42.7429 & 42.5766 & 42.8787 & 42.7483 & 42.5258 \\
+\midrule
+overall\_pooled\_440 (440) & 37.8201 & 36.4398 & 36.3388 & 36.5236 & 36.4210 & 36.3392 \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\textbf{(b) Comparisons for V2.2c-u40-cm64 (upper) and V2.2c-u40-m1 (lower)}\\[2pt]
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Scope & Policy & vs Fixed-C2: $\Delta$ [95\% CI]; $p_{\mathrm{raw}}/p_{\mathrm{Holm}}$; W/T/L & vs RPQ: $\Delta$ [95\% CI]; $p_{\mathrm{raw}}/p_{\mathrm{Holm}}$; W/T/L \\
+\midrule
+test & cm64 & $-0.9025$ [$-2.5345,0.6110$]; 0.000293/0.00117; 56/2/22 & $+0.1170$ [$0.0072,0.2349$]; 0.375/1; 36/8/36 \\
+crossnode & cm64 & $-4.7590$ [$-9.4173,-0.5621$]; 0.000888/0.00266; 56/0/24 & $-0.2897$ [$-0.4001,-0.1750$]; $7.64\times10^{-6}$/$3.06\times10^{-5}$; 55/0/25 \\
+ghent\_unseen & cm64 & $+2.9916$ [$1.3099,4.9946$]; 0.00142/0.00285; 27/1/52 & $-0.0499$ [$-0.1034,-0.0054$]; 0.966/1; 31/11/38 \\
+iot\_sensor\_test & cm64 & $+0.0000$ [$-2.95\times10^{-7},1.39\times10^{-5}$]; 0.735/0.735; 3/34/3 & $+0.0000$ [$-2.95\times10^{-7},1.39\times10^{-5}$]; 0.735/1; 3/34/3 \\
+test\_N32 & cm64 & $-2.7385$ [$-3.9424,-1.6167$]; $1.18\times10^{-12}$/$5.9\times10^{-12}$; 128/0/32 & $-0.1663$ [$-0.2578,-0.0639$]; $1.62\times10^{-7}$/$8.08\times10^{-7}$; 116/0/44 \\
+overall\_440 & cm64 & $-1.4813$ [$-2.6185,-0.4483$]; $1.2\times10^{-12}$/n/a; 270/37/133 & $-0.1009$ [$-0.1511,-0.0511$]; $2.7\times10^{-8}$/n/a; 241/53/146 \\
+\midrule
+test & m1 & $-0.7384$ [$-2.2867,0.7568$]; 0.0156/0.0469; 48/2/30 & $+0.2811$ [$0.0527,0.5745$]; 0.248/0.991; 35/5/40 \\
+crossnode & m1 & $-4.6341$ [$-9.2831,-0.4371$]; 0.0527/0.105; 45/0/35 & $-0.1647$ [$-0.2753,-0.0481$]; 0.000226/0.00113; 53/0/27 \\
+ghent\_unseen & m1 & $+3.1145$ [$1.3366,5.1694$]; $4.03\times10^{-5}$/0.000161; 20/1/59 & $+0.0730$ [$-0.0632,0.2900$]; 0.283/0.991; 29/11/40 \\
+iot\_sensor\_test & m1 & $-0.0000$ [$-4.13\times10^{-6},1.91\times10^{-7}$]; 0.401/0.401; 4/33/3 & $-0.0000$ [$-4.13\times10^{-6},1.91\times10^{-7}$]; 0.401/0.991; 4/33/3 \\
+test\_N32 & m1 & $-2.4365$ [$-3.6213,-1.3296$]; $2.25\times10^{-7}$/$1.12\times10^{-6}$; 105/0/55 & $+0.1358$ [$0.0326,0.2515$]; 0.939/0.991; 86/0/74 \\
+overall\_440 & m1 & $-1.2966$ [$-2.4426,-0.2328$]; $7.88\times10^{-5}$/n/a; 222/36/182 & $+0.0838$ [$0.0090,0.1636$]; 0.344/n/a; 207/49/184 \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\textbf{(c) Condition-stratified (Condition A / Condition B)}\\[2pt]
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Scope ($n$) & Fixed-C2 & RPQ & cm64 & m1 & cm64$-$Fixed: $\Delta$; $p_{\mathrm{raw}}/p_{\mathrm{Holm}}$ & cm64$-$RPQ: $\Delta$; $p_{\mathrm{raw}}/p_{\mathrm{Holm}}$ \\
+\midrule
+test/CondA (40) & 29.2062 & 27.5698 & 27.5713 & 27.7523 & $-1.6349$; 0.0636/0.191 & $+0.0015$; 0.677/1 \\
+test/CondB (40) & 31.0145 & 30.6117 & 30.8443 & 30.9915 & $-0.1701$; 0.000197/0.00059 & $+0.2326$; 0.211/0.634 \\
+crossnode/CondA (40) & 76.2189 & 67.1070 & 66.9229 & 66.9864 & $-9.2960$; 0.0655/0.191 & $-0.1841$; 0.0155/0.0777 \\
+crossnode/CondB (40) & 53.6563 & 53.8294 & 53.4342 & 53.6206 & $-0.2221$; $4.13\times10^{-5}$/0.000165 & $-0.3952$; 0.000102/0.000512 \\
+ghent/CondA (40) & 25.2949 & 31.4132 & 31.2945 & 31.5151 & $+5.9996$; $5.21\times10^{-5}$/0.00026 & $-0.1187$; 0.412/1 \\
+ghent/CondB (40) & 19.0542 & 19.0189 & 19.0377 & 19.0630 & $-0.0165$; 0.619/1 & $+0.0188$; 0.39/0.779 \\
+iot/CondA (20) & 0.1786 & 0.1786 & 0.1786 & 0.1786 & $-0.0000$; 1/1 & $-0.0000$; 1/1 \\
+iot/CondB (20) & 0.4529 & 0.4529 & 0.4529 & 0.4529 & $+0.0000$; 0.735/1 & $+0.0000$; 0.735/0.779 \\
+test\_N32/CondA (80) & 30.6493 & 26.0982 & 26.0451 & 26.0921 & $-4.6042$; 0.000721/0.00288 & $-0.0531$; 0.0216/0.0864 \\
+test\_N32/CondB (80) & 59.9810 & 59.3875 & 59.1081 & 59.6652 & $-0.8729$; $7.84\times10^{-15}$/$3.92\times10^{-14}$ & $-0.2795$; 0.00016/0.000641 \\
+\midrule
+overall CondA (220) & 34.9287 & 32.4320 & 32.3579 & n/a & $-2.5709$; n/a & $-0.0741$; n/a \\
+overall CondB (220) & 40.7115 & 40.4476 & 40.3198 & n/a & $-0.3917$; n/a & $-0.1278$; n/a \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Table II --- Physical pillars, node-age fairness, and knockout attribution on the frozen locked test. (a) Pillar means, node-age fairness, and reservation statistics for Fixed-C2, RPQ, and V2.2c-u40-cm64 on overall and split pooled scopes (SLA: lower better; fresh/back/plr\_off/plr\_on/undel sum to SLA with max error $5.68\times10^{-14}$ over 2{,}640 records; worst\_max = max over slots of worst-node final age; worst\_final and mean\_age average over slots; $P(\rb{=}0)$ mean; lower is better except $P$ descriptive). (b) Knockout attribution: arm $-$ full (positive = arm worse = component contributes improvement); paired cluster bootstrap 95\% CI, two-sided Wilcoxon $p_{\mathrm{raw}}/p_{\mathrm{Holm}}$, arm W/T/L (better/tie/worse), all 16 scopes.}
+\label{tab:pillars}
+\vspace{2pt}
+\textbf{(a) Pillars and node-age fairness}\\[2pt]
+\scriptsize
+\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{@{}llccccccccccccc@{}}
+\toprule
+Scope & Policy & SLA & fresh & back & plr\_off & plr\_on & undel & plr\_tot & worst\_max & worst\_fin & mean\_age & mean\_rb & $P(\rb{=}0)$ & mean $\mu_r$ \\
+\midrule
+overall\_pooled\_440 & Fixed-C2 & 37.8201 & 26.6753 & 1.1650 & 1.5799 & 2.4287 & 5.9712 & 4.0086 & 338.9951 & 13.5435 & 3.8547 & 0.2000 & 0.0000 & $+0.0000$ \\
+overall\_pooled\_440 & RPQ & 36.4398 & 21.1588 & 2.1669 & 1.5193 & 2.4313 & 9.1634 & 3.9506 & 312.6034 & 9.8823 & 2.7931 & 0.0614 & 0.6614 & $+0.0000$ \\
+overall\_pooled\_440 & cm64 & 36.3388 & 20.8398 & 2.2440 & 1.5692 & 2.3410 & 9.3448 & 3.9102 & 313.5098 & 9.7514 & 2.7760 & 0.0455 & 0.6612 & $-0.2891$ \\
+test/pooled & Fixed-C2 & 30.1103 & 19.5363 & 1.4801 & 1.4319 & 1.0091 & 6.6529 & 2.4410 & 165.3586 & 8.6684 & 4.2332 & 0.2000 & 0.0000 & $+0.0000$ \\
+test/pooled & RPQ & 29.0908 & 14.5917 & 2.7493 & 1.3030 & 1.0185 & 9.4283 & 2.3214 & 93.3219 & 5.4428 & 2.5976 & 0.0655 & 0.6591 & $+0.0000$ \\
+test/pooled & cm64 & 29.2078 & 14.1162 & 2.8300 & 1.4148 & 0.9894 & 9.8574 & 2.4042 & 92.5719 & 5.4781 & 2.6149 & 0.0494 & 0.6591 & $-0.3021$ \\
+crossnode/pooled & Fixed-C2 & 64.9376 & 46.7412 & 1.2687 & 3.2446 & 4.6543 & 9.0289 & 7.8989 & 338.9951 & 24.7918 & 10.8162 & 0.2000 & 0.0000 & $+0.0000$ \\
+crossnode/pooled & RPQ & 60.4682 & 35.8372 & 2.3906 & 3.1488 & 4.6963 & 14.3954 & 7.8451 & 312.6034 & 18.4070 & 7.5518 & 0.0851 & 0.5519 & $+0.0000$ \\
+crossnode/pooled & cm64 & 60.1786 & 35.3001 & 2.4508 & 3.2296 & 4.6294 & 14.5687 & 7.8589 & 313.5098 & 18.0268 & 7.4485 & 0.0629 & 0.5513 & $-0.3217$ \\
+ghent\_unseen/pooled & Fixed-C2 & 22.1745 & 17.4377 & 1.0368 & 0.0726 & 1.0016 & 2.6258 & 1.0742 & 149.1600 & 5.5538 & 3.3837 & 0.2000 & 0.0000 & $+0.0000$ \\
+ghent\_unseen/pooled & RPQ & 25.2160 & 16.3437 & 1.9319 & 0.0720 & 1.0001 & 5.8684 & 1.0721 & 127.6475 & 5.0708 & 3.0828 & 0.0218 & 0.8588 & $+0.0000$ \\
+ghent\_unseen/pooled & cm64 & 25.1661 & 16.2591 & 1.9611 & 0.0725 & 0.9991 & 5.8744 & 1.0715 & 127.4642 & 5.0234 & 3.0867 & 0.0161 & 0.8581 & $-0.2618$ \\
+iot\_sensor\_test/pooled & Fixed-C2 & 0.3157 & 0.3157 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.3917 & 0.1376 & 0.1323 & 0.2000 & 0.0000 & $+0.0000$ \\
+iot\_sensor\_test/pooled & RPQ & 0.3157 & 0.3157 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.3917 & 0.1376 & 0.1323 & 0.0000 & 1.0000 & $+0.0000$ \\
+iot\_sensor\_test/pooled & cm64 & 0.3157 & 0.3157 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.3917 & 0.1376 & 0.1323 & 0.0000 & 1.0000 & $-0.1712$ \\
+test\_N32/pooled & Fixed-C2 & 45.3152 & 31.4205 & 1.3110 & 1.9701 & 3.3465 & 7.2670 & 5.3166 & 250.2534 & 17.7031 & 1.3508 & 0.2000 & 0.0000 & $+0.0000$ \\
+test\_N32/pooled & RPQ & 42.7429 & 24.7216 & 2.4231 & 1.9162 & 3.3287 & 10.3533 & 5.2449 & 180.5972 & 12.6815 & 1.0318 & 0.0825 & 0.5341 & $+0.0000$ \\
+test\_N32/pooled & cm64 & 42.5766 & 24.3928 & 2.5501 & 1.9568 & 3.1288 & 10.5481 & 5.0857 & 181.2776 & 12.5177 & 1.0259 & 0.0610 & 0.5341 & $-0.3093$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\textbf{(b) Knockout attribution: full cm64, rb\_only, node\_only (arm $-$ full)}\\[2pt]
+\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Scope & full cm64 & rb\_only & node\_only & rb\_only $-$ full [95\% CI]; $p_{\mathrm{raw}}/p_{\mathrm{Holm}}$; W/T/L & node\_only $-$ full [95\% CI]; $p_{\mathrm{raw}}/p_{\mathrm{Holm}}$; W/T/L \\
+\midrule
+test/pooled & 29.2078 & 29.1862 & 29.1037 & $-0.0216$ [$-0.0473,0.0026$]; 0.268/0.804; 38/8/34 & $-0.1041$ [$-0.2183,0.0037$]; 0.254/1; 16/48/16 \\
+test/CondA & 27.5713 & 27.5698 & 27.5713 & $-0.0015$ [$-0.0372,0.0339$]; 0.677/1; 13/8/19 & $-0.0000$ [0,0]; 1/1; 0/40/0 \\
+test/CondB & 30.8443 & 30.8027 & 30.6361 & $-0.0417$ [$-0.0902,0.0038$]; 0.206/0.826; 25/0/15 & $-0.2083$ [$-0.4366,0.0074$]; 0.254/1; 16/8/16 \\
+crossnode/pooled & 60.1786 & 60.2777 & 60.3685 & $+0.0991$ [$0.0205,0.1784$]; 0.0736/0.294; 35/0/45 & $+0.1899$ [$0.1041,0.2804$]; $2.58\times10^{-5}$/0.000129; 8/40/32 \\
+crossnode/CondA & 66.9229 & 67.1070 & 66.9229 & $+0.1841$ [$0.0388,0.3446$]; 0.0155/0.0777; 15/0/25 & $-0.0000$ [0,0]; 1/1; 0/40/0 \\
+crossnode/CondB & 53.4342 & 53.4483 & 53.8141 & $+0.0141$ [$-0.0470,0.0753$]; 0.819/1; 20/0/20 & $+0.3799$ [$0.2083,0.5608$]; $2.58\times10^{-5}$/0.000129; 8/0/32 \\
+ghent\_unseen/pooled & 25.1661 & 25.1969 & 25.1840 & $+0.0308$ [$-0.0147,0.0854$]; 0.893/1; 37/11/32 & $+0.0179$ [$0.0014,0.0386$]; 0.499/1; 16/44/20 \\
+ghent\_unseen/CondA & 31.2945 & 31.4132 & 31.2945 & $+0.1187$ [$0.0333,0.2318$]; 0.412/1; 14/11/15 & $-0.0000$ [0,0]; 1/1; 0/40/0 \\
+ghent\_unseen/CondB & 19.0377 & 18.9806 & 19.0735 & $-0.0570$ [$-0.1148,-0.0057$]; 0.242/0.826; 23/0/17 & $+0.0359$ [$0.0028,0.0771$]; 0.499/1; 16/4/20 \\
+iot\_sensor\_test/pooled & 0.3157 & 0.3157 & 0.3157 & $-0.0000$ [$-1.39\times10^{-5},2.95\times10^{-7}$]; 0.735/1; 3/34/3 & $-0.0000$ [0,0]; 1/1; 0/40/0 \\
+iot\_sensor\_test/CondA & 0.1786 & 0.1786 & 0.1786 & $-0.0000$ [0,0]; 1/1; 0/20/0 & $-0.0000$ [0,0]; 1/1; 0/20/0 \\
+iot\_sensor\_test/CondB & 0.4529 & 0.4529 & 0.4529 & $-0.0000$ [$-2.77\times10^{-5},5.89\times10^{-7}$]; 0.735/1; 3/14/3 & $-0.0000$ [0,0]; 1/1; 0/20/0 \\
+test\_N32/pooled & 42.5766 & 42.7483 & 42.5258 & $+0.1717$ [$0.1349,0.2094$]; $5.08\times10^{-12}$/$2.54\times10^{-11}$; 38/0/122 & $-0.0508$ [$-0.1358,0.0243$]; 0.372/1; 30/80/50 \\
+test\_N32/CondA & 26.0451 & 26.0982 & 26.0451 & $+0.0531$ [$0.0163,0.0988$]; 0.0216/0.0864; 26/0/54 & $-0.0000$ [0,0]; 1/1; 0/80/0 \\
+test\_N32/CondB & 59.1081 & 59.3984 & 59.0064 & $+0.2903$ [$0.2234,0.3585$]; $2.29\times10^{-10}$/$1.14\times10^{-9}$; 12/0/68 & $-0.1017$ [$-0.2716,0.0485$]; 0.372/1; 30/0/50 \\
+overall\_pooled\_440 & 36.3388 & 36.4210 & 36.3392 & $+0.0821$ [$0.0583,0.1058$]; $3.07\times10^{-7}$/n/a; 151/53/236 & $+0.0004$ [$-0.0406,0.0410$]; 0.00537/n/a; 70/252/118 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Table III --- Phase-2 validation generalization arc (Full-Val 160, `v35\_val\_*' only) and fixed Module~D probe. Cells are $\SLA$ mean with delta versus RPQ in parentheses (negative better). Full-Val = 80 Condition-A + 80 Condition-B slots; $N6\_80$/$N32\_80$ are means of the four $n=20$ strata; Module~D cells are policy minus RPQ (positive worse) on the mean of $N=6$/$N=24$ and on $N=24$; RPQ Module~D = 58.1310 ($N=6$), 63.9487 ($N=24$), mean 61.0398 (0/0 reference). Fixed-C2 = static sweep $\rb=0.20$; V2.2b = physics-flipped u30 (best trained) and u60 (final), cadence $M_{rb}=131$/$M_{node}=64$; V2.2c = Safe-Residual + physics-aligned u40 (best) and u48 (final), cadence 64/64; Static Oracle = per-slot best static grid; OOF Causal Oracle = pre-specified V3\_final logistic classifier on causal telemetry.}
+\label{tab:val}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Policy / step (Full-Val 160) & Overall160 & CondA80 & CondB80 & N6\_80 & N32\_80 & Mod-D mean $\Delta$ & Mod-D N24 $\Delta$ \\
+\midrule
+Fixed-C2 (static rb=0.20) & 48.1242 (+3.7299) & 47.5282 (+6.8170) & 48.7202 (+0.6428) & 47.7668 (+3.7097) & 48.4816 (+3.7501) & n/a & n/a \\
+RPQ (V2.1 rule-proactive-queue) & 44.3943 (+0.0000) & 40.7112 (+0.0000) & 48.0774 (+0.0000) & 44.0570 (+0.0000) & 44.7315 (+0.0000) & 0 / 0 & 0 / 0 \\
+V2.2 misaligned (u20 final) & 45.8108 (+1.4165) & 42.3335 (+1.6223) & 49.2881 (+1.2107) & 45.5697 (+1.5126) & 46.0519 (+1.3204) & $-0.9486$ & $-0.0558$ \\
+V2.2b physics-flipped (u30 best trained) & 45.5950 (+1.2007) & 40.7333 (+0.0222) & 50.4567 (+2.3793) & 44.8228 (+0.7657) & 46.3673 (+1.6358) & $+0.4005$ & $+0.5039$ \\
+V2.2b physics-flipped (u60 final) & 50.8984 (+6.5041) & 40.8425 (+0.1314) & 60.9543 (+12.8769) & 45.7081 (+1.6510) & 56.0887 (+11.3572) & $+0.7196$ & $+1.0163$ \\
+V2.2b u00 fallback (zero-init, not trained) & 44.3945 (+0.0003) & 40.7112 (+0.0000) & 48.0779 (+0.0005) & 44.0574 (+0.0004) & 44.7317 (+0.0002) & n/a & n/a \\
+V2.2c Safe-Residual (best u40, 64/64) & 44.4652 (+0.0710) & 40.7126 (+0.0015) & 48.2179 (+0.1405) & 44.3063 (+0.2492) & 44.6242 ($-0.1073$) & $+0.3294$ & $+0.5226$ \\
+V2.2c Safe-Residual (final u48, 64/64) & 44.4698 (+0.0755) & 40.7480 (+0.0369) & 48.1916 (+0.1142) & 44.2860 (+0.2290) & 44.6536 ($-0.0779$) & $+0.3011$ & $+0.4609$ \\
+OOF Causal Oracle (pre-specified) & 43.7536 ($-0.6407$) & 38.6872 ($-2.0240$) & 48.8200 ($+0.7426$) & n/a & n/a & n/a & n/a \\
+Static Oracle (per-slot best grid) & 42.7290 ($-1.6653$) & 38.2180 ($-2.4932$) & 47.2399 ($-0.8375$) & 41.5632 ($-2.4939$) & 43.8947 ($-0.8368$) & n/a & n/a \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Phase-2 Validation Arc and Causal Identifiability Limits}
+\label{sec:ident}
+Table~\ref{tab:val} reports the Phase-2 validation arc on Full-Val 160 and the fixed Module~D probe; Fig.~\ref{fig:gen} shows the corresponding generalization trajectory and identifiability summary. The misaligned V2.2 policy (update 20) was $+1.4165$ behind RPQ overall, and the physics-flipped V2.2b pilot degraded further: $+1.2007$ at update 30 (with Condition~B $+2.3793$, $N=32$ $+1.6358$) and $+6.5041$ at update 60 (Condition~B $+12.8769$, $N=32$ $+11.3572$). The V2.2c Safe-Residual policy at update 40 reaches 44.4652 overall, just $+0.0710$ behind RPQ, with Condition~A $+0.0015$, Condition~B $+0.1405$, $N=6$ $+0.2492$, and $N=32$ $-0.1073$. Relative to the V2.2b-update-60 gap of $6.504145$, this closes $(6.504145-0.070967)/6.504145=98.9089\%$ of the gap; relative to update 30 it closes $94.0898\%$. The final update-48 policy is similar (44.4698, $+0.0755$; $N=32$ $-0.0779$). Under every-step cadence the V2.2c policies are worse than under $(64,64)$: update 40 scores 44.9775 ($+0.5833$) and update 48 scores 44.6675 ($+0.2732$). The untrained zero-init fallback scores 44.3945 ($+0.00027$), indistinguishable from RPQ.
+
+The fixed Module~D probe tempers the validation story: V2.2c-u40 is $+0.3294$ worse than RPQ on the mean of $N=6$ and $N=24$, with $N=24$ $+0.5226$ (only $N=6$ $+0.1363$ is within $+0.25$). The failure decomposes into phase-shift redistribution on $N=6$ (phase~3 $+0.7947$, phase~4 $-0.6603$) and all-positive phase deltas on $N=24$. The static sweep oracle (per-slot best fixed reservation among eight grid points) scores 42.7290 ($-1.6653$ versus RPQ), showing a real headroom of 1.6653 points. This headroom is not symmetric across conditions.
+
+\paragraph{Identifiability asymmetry.}
+Condition identification from causal telemetry is easy: the out-of-fold probe reaches AUC 1.0, with $g_{10}$ (the buffer-cap indicator) as the top feature. Regime (derated versus faulty) identification is moderate (AUC 0.7498--0.8503; best 0.8503, $A=0.8337$, $B=0.8625$). Reservation-direction labels are highly predictable: need-higher AUC ranges 0.9517--0.9626 (best 0.9626; $A=0.9371$, $B=0.9776$), and need-lower ranges 0.9062--0.9627 (best 0.9627; $B=0.9160$; no Condition-A positives exist, $n_1=0$ in A and 16 in B). Continuous difference regression reaches AUC 0.8693 and direction accuracy 0.8358. Identifiability alone, however, does not imply realizable gain. The pre-specified causality-constrained oracle selects $\SLA_{\mathrm{OOF}}=43.7536$ overall, capturing $+0.6407$ points (38.47\% of the 1.6653 static headroom), but this decomposes into $+2.0240$ on Condition~A (81.18\% of the 2.4932 A-headroom; $\SLA=38.6872$ versus RPQ 40.7112) and a \emph{negative} $-0.7426$ on Condition~B ($-88.68\%$ of the 0.8375 B-headroom; $\SLA=48.8200$ versus RPQ 48.0774). Changing the reservation on 51/160 slots helps overall primarily through Condition~A. The best-of-24 variant reaches $+0.8845$ overall, $+2.1941$ on A, and still $-0.4251$ on B; it is optimistic by construction and not the primary. We therefore treat the causal-oracle Condition~B ceiling as negative: within this action space and observation contract, static-grid reservation selection on Condition~B is not reliably beneficial, which bounds what any causal policy can claim there. Static-oracle decomposition on Condition~B still suggests 0.8375 points of theoretical headroom (possibly dynamic and unproven), so the negative OOF capture reflects estimation/realization difficulty rather than absence of headroom.
+
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_generalization_arc_and_identifiability.pdf}
+\caption{Validation generalization arc and causal identifiability limits. Left: Full-Val 160 $\SLA$ across policies/updates relative to RPQ (44.3943), showing the V2.2b physics-flipped collapse (u60 $+6.5041$; Condition~B $+12.8769$) and its cure by V2.2c-u40 Safe-Residual ($+0.0710$ overall, 98.91\% gap closure; $N=32$ $-0.1073$). Right: out-of-fold identifiability (condition AUC 1.0; reservation-direction AUC $\approx0.91$--$0.96$; regime AUC 0.75--0.85) and the causal-oracle capture asymmetry: $+2.0240$ points on Condition~A versus a negative $-0.7426$ on Condition~B (overall $+0.6407$, 38.47\% of the 1.6653 static headroom).}
+\label{fig:gen}
+\end{figure*}
+
+\subsection{Two-Timescale Site Breakthrough (V2.1.4b)}
+Before the full 160-slot validation, single-slot proof-of-life probes demonstrated that two-timescale reinforcement learning can break static behavior on selected sites. Table~\ref{tab:site} reports the V2.1.4b rows: 12-update Track~A/B runs at seed 101 with cadence $(131,64)$, evaluated against per-slot RPQ and the best eight-point static reservation grid. On Ep1 (Condition~A, $N=6$ derated), final cadence reaches $\SLA=16.7920$, beating both RPQ (25.0755, $\Delta=-8.2835$) and the best static grid (17.0138 at $\rb=0.45$, by 0.2218). On Ep4 (Condition~B, $N=32$ faulty), final cadence reaches 167.5846 versus RPQ 180.0041 ($-12.4195$ points) and beats the best static grid (173.4994 at $\rb=0.0$) by 5.9148 points, while reducing worst-node age from 130.8909 to 71.2854 ($-45.54\%$) and mean node age from 23.7639 to 4.3859 ($-81.54\%$). Ep3 also improves ($-1.8231$). The pure node-only variant on Ep4 achieves $-1.7645$ points (178.2396) with exactly zero worst-age loss and $-4.64\%$ mean age. Negative results are equally clear: Ep2 (faulty Condition~A) regresses by $+0.7493$ (and node-only by $+0.3867$; the best static grid equals RPQ at $\rb=0$), and Ep1/Ep3 worst-age values sit slightly above RPQ ($+4.80\%$/$+0.43\%$). Each row is one slot at a single seed with 12 updates; these are existence proofs and ablations of mechanism, not population estimates.
+
+\begin{table*}[t]
+\centering
+\caption{Table IV --- Site-specific two-timescale breakthrough (V2.1.4b; 12-update Track~A/B, seed 101, cadence $M_{rb}=131$/$M_{node}=64$). Per-slot probes: Ep1--Ep4 are joint two-timescale learning; Ep2\_nodeonly and Ep4\_nodeonly freeze the reservation head. RPQ $\SLA$ and node ages are per-slot values; best static grid is the minimum over eight reservation grid points. Pillars are fresh/back/plr\_off/plr\_on/plr\_total/undel of the final cadence-matched policy.}
+\label{tab:site}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llccccccccccc@{}}
+\toprule
+Row (cond; suite/ep) & RPQ & Best static (rb) & Final cad. & $\Delta$ vs RPQ & Final every & $\Delta$ every & Worst age fin. (RPQ; $\Delta$, \%) & Mean age fin. (RPQ; $\Delta$, \%) & Pillars f/b/off/on/tot/und & mean\_rb & $P(\rb{=}0)$ & KL rb/node \\
+\midrule
+Ep1 (A; N6 derated/ep000) & 25.0755 & 17.0138 (rb0.45) & 16.7920 & $-8.2835$ & 20.0740 & $-5.0015$ & 8.4816 (8.0933; $+0.3882$, $+4.80\%$) & 1.4914 (1.4267; $+0.0647$, $+4.54\%$) & 0.8973/1.1293/0.0000/0.0000/0.0000/14.7654 & 0.0632 & 0.1000 & 0.0100/0.0064 \\
+Ep2 (A; N6 faulty/ep001) & 188.7926 & 188.7926 (rb0.0) & 189.5419 & $+0.7493$ & 189.3033 & $+0.5107$ & 84.0429 (82.6297; $+1.4132$, $+1.71\%$) & 68.6691 (68.5899; $+0.0792$, $+0.12\%$) & 139.5419/0/0/0/0/50.0000 & 0.0000 & 1.0000 & 0.0050/0.0044 \\
+Ep2\_nodeonly (A; N6 faulty/ep001) & 188.7926 & 188.7926 (rb0.0) & 189.1794 & $+0.3867$ & 189.2267 & $+0.4341$ & 84.1706 (82.6297; $+1.5409$, $+1.86\%$) & 68.6193 (68.5899; $+0.0295$, $+0.04\%$) & 139.1794/0/0/0/0/50.0000 & 0.0000 & 1.0000 & 0.0000/0.0051 \\
+Ep3 (B; N6 derated/ep000) & 31.7449 & 29.9498 (rb0.45) & 29.9217 & $-1.8231$ & 30.1410 & $-1.6039$ & 8.3051 (8.2698; $+0.0353$, $+0.43\%$) & 1.7142 (1.7083; $+0.0059$, $+0.34\%$) & 2.0506/1.1898/2.7173/0.1370/2.8543/23.8270 & 0.3350 & 0.0000 & 0.0082/0.0056 \\
+Ep4 (B; N32 faulty/ep001) & 180.0041 & 173.4994 (rb0.0) & 167.5846 & $-12.4195$ & 173.1486 & $-6.8555$ & 71.2854 (130.8909; $-59.6056$, $-45.54\%$) & 4.3859 (23.7639; $-19.3780$, $-81.54\%$) & 76.6766/11.4798/13.9735/18.1669/32.1405/47.2878 & 0.0264 & 0.7168 & 0.0182/0.0026 \\
+Ep4\_nodeonly (B; N32 faulty/ep001) & 180.0041 & 173.4994 (rb0.0) & 178.2396 & $-1.7645$ & 178.2429 & $-1.7612$ & 130.8909 (130.8909; $+0.0000$, $+0.00\%$) & 22.6611 (23.7639; $-1.1027$, $-4.64\%$) & 110.8807/1.4891/12.7937/21.2266/34.0203/31.8495 & 0.1806 & 0.0038 & 0.0000/0.0028 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{One-Shot Locked Test Generalization}
+Table~\ref{tab:locked} reports the primary locked-test results; Fig.~\ref{fig:forest} visualizes the forest of policy differences. On the pooled 440 slots, V2.2c-u40-cm64 attains $\SLA=36.3388$ (std 46.0990), compared with Fixed-C2 37.8201 (std 46.0992), RPQ 36.4398 (std 46.2406), V2.2c-u40-m1 36.5236, rb\_only 36.4210, and node\_only 36.3392. Relative to Fixed-C2 the full policy improves by $-1.4813$ (95\% CI $[-2.6185,-0.4483]$, $p=1.20\times10^{-12}$, W/T/L 270/37/133). Relative to RPQ it improves by $-0.1009$ (95\% CI $[-0.1511,-0.0511]$, $p=2.70\times10^{-8}$, W/T/L 241/53/146). The margin over RPQ is real but small (0.10 point on a mean loss near 36), and the split picture is mixed. RPQ itself beats Fixed-C2 by $-1.3804$ ($p=2.62\times10^{-7}$, W/T/L 241/56/143).
+
+Per split, for cm64 versus RPQ (negative better): \texttt{crossnode} $-0.2897$ (95\% CI $[-0.4001,-0.1750]$, $p=7.64\times10^{-6}$, $p_{\mathrm{Holm}}=3.06\times10^{-5}$, 55/0/25) and \texttt{test\_N32} $-0.1663$ ($[-0.2578,-0.0639]$, $p=1.62\times10^{-7}$, $p_{\mathrm{Holm}}=8.08\times10^{-7}$, 116/0/44) are significant wins; \texttt{test} is $+0.1170$ worse ($[0.0072,0.2349]$, $p=0.375$, $p_{\mathrm{Holm}}=1.0$, 36/8/36, not significant); \texttt{iot\_sensor\_test} is $+0.000005$ ($p=0.735$, $p_{\mathrm{Holm}}=1.0$, 3/34/3, a practical tie); and \texttt{ghent\_unseen} is $-0.0499$ versus RPQ ($p=0.966$, $p_{\mathrm{Holm}}=1.0$, 31/11/38). Versus Fixed-C2, cm64 significantly improves on \texttt{test} ($-0.9025$, $p=0.000293$, Holm 0.00117, 56/2/22), \texttt{crossnode} ($-4.7590$, $p=0.000888$, Holm 0.00266, 56/0/24), and \texttt{test\_N32} ($-2.7385$, $p=1.18\times10^{-12}$, Holm $5.9\times10^{-12}$, 128/0/32); it is statistically tied on IoT ($+0.000005$, $p=0.735$, Holm 0.735) and loses significantly on \texttt{ghent\_unseen} by $+2.9916$ ($[1.3099,4.9946]$, $p=0.00142$, $p_{\mathrm{Holm}}=0.00285$, 27/1/52). The Condition-stratified table shows that the overall win is present in both conditions but larger in Condition~B: the 220-slot weighted means are Condition~A cm64 32.3579 versus RPQ 32.4320 ($-0.0741$) and Fixed-C2 34.9287 ($-2.5709$); Condition~B cm64 40.3198 versus RPQ 40.4476 ($-0.1278$) and Fixed-C2 40.7115 ($-0.3917$).
+
+\paragraph{Cadence holds the gain.}
+Every-step execution (m1) is not better than the two-timescale $(64,64)$ cadence. Overall m1 scores 36.5236: it improves on Fixed-C2 ($-1.2966$, $p=7.88\times10^{-5}$) but is $+0.0838$ worse than RPQ ($p=0.344$, not significant; CI on RPQ$-$m1 $[-0.1636,-0.0090]$) and $+0.184741$ worse than cm64 (4-dp $+0.1847$). The gap is largest on \texttt{test\_N32}, where m1 is $+0.3020$ worse than cm64 (42.8787 versus 42.5766, and $+0.1358$ worse than RPQ), and on \texttt{crossnode} ($+0.1249$ worse than cm64). By split, m1 vs RPQ: test $+0.2811$ ($p=0.248$), crossnode $-0.1647$ ($p=0.000226$, Holm 0.00113), ghent $+0.0730$ ($p=0.283$), iot $-0.000005$ ($p=0.401$), test\_N32 $+0.1358$ ($p=0.939$). Thus the 64-tick decision cadence is part of the locked-test gain, not an implementation detail.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_locked_test_forest_plot.pdf}
+\caption{One-shot locked-test forest plot (440 slots, five unseen splits, six frozen policies). Points show paired mean $\SLA$ differences with 95\% episode-cluster bootstrap intervals ($B=2000$, seed 2026); negative favors the policy. Key pooled comparisons: cm64 versus RPQ $-0.1009$ $[-0.1511,-0.0511]$ ($p=2.70\times10^{-8}$); cm64 versus Fixed-C2 $-1.4813$ $[-2.6185,-0.4483]$ ($p=1.20\times10^{-12}$). Split-level wins versus RPQ on crossnode ($-0.2897$) and test\_N32 ($-0.1663$); tie on test ($+0.1170$, ns) and IoT ($+0.000005$); ghent\_unseen loss versus Fixed-C2 ($+2.9916$, Holm $0.00285$).}
+\label{fig:forest}
+\end{figure*}
+
+\subsection{Knockout Attribution and Two-Head Synergy}
+Table~\ref{tab:pillars}(b) lists all 16 scopes for the knockout arms; Fig.~\ref{fig:knock} visualizes component removal and Condition-B safety. Overall 440, removing either head does not improve on the full actor: rb\_only scores 36.4210 ($+0.0821$ worse than full; 95\% CI $[0.0583,0.1058]$, $p=3.07\times10^{-7}$, 151/53/236 arm W/T/L); node\_only scores 36.3392 ($+0.0004$, $p=0.00537$, 252/440 ties, practically indistinguishable). Attribution is strongly split-dependent. On \texttt{test\_N32}, the node head carries the gain: disabling it (rb\_only) costs $+0.1717$ ($[0.1349,0.2094]$, $p=5.08\times10^{-12}$, Holm $2.54\times10^{-11}$), while disabling the reservation head (node\_only) slightly helps ($-0.0508$, $p=0.372$). On \texttt{crossnode}, both heads contribute additively: removal costs $+0.0991$ (rb\_only, $p=0.0736$) and $+0.1899$ (node\_only, $p=2.58\times10^{-5}$, Holm $1.29\times10^{-4}$); in Condition~B their costs are $+0.0141$ and $+0.3799$, and in Condition~A $+0.1841$ and $0.0$. On \texttt{test}, removing either head slightly helps ($-0.0216$ / $-0.1041$, not significant); on \texttt{ghent\_unseen}, removing either slightly hurts ($+0.0308$ / $+0.0179$); on IoT both are null. This reverses the validation-160 picture, where both single-head ablations beat the full actor (rb\_only $-0.0584$, node\_only $-0.0326$ for best u40). The honest reading is that no single head explains the gain uniformly and the learned residual pair is mildly harmful on the nominal test split.
+
+
+
+\subsection{Condition-B Safety, Node-Age Fairness, and the Ghent Loss}
+Table~\ref{tab:pillars}(a) reports pillar decompositions for Fixed-C2, RPQ, and cm64. On locked test, the physical gain comes mostly from lower fresh loss (cm64 20.8398 versus RPQ 21.1588 overall; 14.1162 versus 14.5917 on test) offset by higher backfill (2.2440 vs 2.1669), slightly higher offline loss (1.5692 vs 1.5193), lower online loss (2.3410 vs 2.4313), and higher undelivered loss (9.3448 vs 9.1634); the net of the five pillars is $-0.1009$. Mean reserve drops from 0.0614 (RPQ) to 0.0455 (cm64) overall, with $P(\rb=0)=0.6612$ versus 0.6614. The negative predicate mean $\mu_{r}$ ($-0.2891$ overall) reflects the learned tendency to shave reservation under Condition~B inside the trust region, while Condition~A floors execution at zero.
+
+\paragraph{Condition-B safety.}
+There is no Condition-B blow-up of the kind that affected V2.2b. Pooled Condition~B (220 slots): cm64 40.319787 versus RPQ 40.447551 ($-0.127764$) and Fixed-C2 40.711528 ($-0.391740$). Per split in Condition~B, cm64 versus RPQ: test $+0.232631$ (the worst regression; $p=0.634$), crossnode $-0.3952$, ghent $+0.0188$, iot $+0.000009$, test\_N32 $-0.2795$. Versus Fixed-C2, every Condition-B split improves except IoT ($+0.000009$): test $-0.1701$, crossnode $-0.2221$, ghent $-0.0165$, test\_N32 $-0.8729$. The worst Condition-B regression against RPQ is $+0.2326$ (test), compared with the $+12.8769$ validation collapse of the physics-flipped pilot. Proposition~1 explains the mechanism: the trust region keeps the executed reserve at or above $0.65r_{\mathrm{b}}^{\mathrm{base}}$ whenever RPQ is active, so the policy cannot drive Condition-B reserve to zero; the trade is a small loss in the scenarios where RPQ's own reserve is slightly excessive.
+
+\paragraph{Node-age fairness.}
+Overall 440: worst-node age maximum is 313.51 (cm64) versus 312.60 (RPQ, $+0.29\%$) and 339.00 (Fixed-C2); worst final-node age equals 9.7514 versus 9.8823 ($-1.32\%$) and 13.5435 (Fixed); mean node age is 2.7760 versus 2.7931 ($-0.61\%$) and 3.8547 (Fixed). On Condition B, worst-node age maximum is $+4.62\%$ higher (47.578 versus 45.479), while worst-final ($8.5712$ vs $8.7877$, $-2.46\%$) and mean age ($1.8218$ vs $1.8761$, $-2.89\%$) improve; on Condition~A, worst-final improves $-0.41\%$ and mean age is $+0.54\%$. Per split, the only split where mean worst-final age is worse than RPQ is test ($5.4781$ vs $5.4428$, $+0.64\%$); mean age is slightly worse on test ($+0.67\%$) and ghent ($+0.13\%$) and improves on crossnode ($-1.37\%$) and test\_N32 ($-0.57\%$). So fairness is essentially preserved relative to RPQ and clearly better than Fixed-C2, with small honest regressions.
+
+\paragraph{The ghent\_unseen loss.}
+On \texttt{ghent\_unseen}, the simpler Fixed-C2 baseline attains $\SLA=22.1745$ versus cm64 25.1661 ($+2.9916$ worse, $p=0.00142$, Holm 0.00285; cm64 W/T/L 27/1/52) and RPQ 25.2160 ($+3.0415$ for RPQ; $p=0.0119$, Holm 0.0358). The loss is concentrated in Condition~A: cm64 31.2945, RPQ 31.4132 (cm64 $-0.1187$ vs RPQ, not significant after Holm), Fixed-C2 25.2949 ($+5.9996$ for cm64, $p=5.21\times10^{-5}$, Holm 0.00026). In Condition~B the three policies are statistically tied (cm64 19.0377, RPQ 19.0189, Fixed 19.0542; cm64 vs Fixed $-0.0165$). The mechanism is visible in the trust region and the trained residual: under Condition~A, $b_{\mathrm{cap}}=0$ and cm64's residual is negative, so the executed reserve is floored at 0, making cm64 behave like RPQ (zero reserve). On ghent-unseen Condition~A, a constant reserve of 0.20 is worth $>6$ points, but the learned policy never proposes it. At the same time, Fixed-C2 pays a fairness cost: on ghent\_unseen its worst-final node age is 5.5538 and mean age 3.3837, versus cm64 5.0234 and 3.0867, and worst-age-max 149.16 vs 127.46. Fixed-C2 wins the primary SLA metric here at the expense of node age, while cm64 dominates it on fairness. We report this as a genuine generalization failure of the learned residual outside the training physics, not as noise.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_knockout_and_condB_safety.pdf}
+\caption{Knockout attribution and Condition-B safety. Left: single-head ablations on the locked test (arm minus full; positive means the removed head contributes improvement). Overall full 36.3388, rb\_only 36.4210 ($+0.0821$), node\_only 36.3392 ($+0.0004$, 252/440 ties); the node head carries the test\_N32 gain (rb\_only $+0.1717$) and both heads contribute on crossnode ($+0.0991$ / $+0.1899$), whereas removing either helps slightly on test. Right: Condition-B (220 slots) safety: cm64 40.3198 versus RPQ 40.4476 ($-0.1278$) and Fixed-C2 40.7115 ($-0.3917$); worst split regression versus RPQ is $+0.2326$ on test, contrasted with the validation V2.2b collapse ($+12.8769$), and the trust region floor $0.65r_{\mathrm{b}}^{\mathrm{base}}$ prevents reservation collapse.}
+\label{fig:knock}
+\end{figure*}
+
+\subsection{Summary of Empirical Picture}
+Taken together: (i) the safe residual cures the physics-flip collapse and transfers to most unseen splits, with statistically strong wins against Fixed-C2 and wins against RPQ on the two splits where reservation state matters most (crossnode and large-$N$); (ii) the overall gain over RPQ is small (0.10 points), the nominal test split and IoT are ties, and ghent is a real loss; (iii) two-timescale cadence is necessary for the gain; (iv) the node head carries the large-$N$ gain; (v) Condition~B safety and fairness hold relative to RPQ, with minor regressions; and (vi) causal identifiability is high, yet the out-of-fold causal-oracle ceiling on Condition~B is negative.
+
+\section{Zero-Dependency Pure-Java Deployment and Latency Scaling}
+\label{sec:java}
+
+To test whether the actor is deployable outside the Python research stack, we implemented a pure-JDK port under \texttt{v2/java\_bridge/}: five Java sources plus a README---\texttt{MiniJsonParser.java} (self-contained RFC-8259 parser), \texttt{RuleProactiveQueue.java} (pure-\texttt{double} base policy and trust-region functions), \texttt{ShadowNetV2Inference.java} (loads the JSON actor, validates every tensor shape and the 6{,}023-parameter count, runs the fused GRU, context/reservation head, and shared node MLP in \texttt{double}, and applies cadence and trust region), \texttt{VerifyJavaParity.java} (parity and latency verifier), and \texttt{IFogSim2ShadowNetAdapter.java} (standalone iFogSim2 seam). The build uses the repository-local JDK 21.0.12.1 (Temurin/OpenJDK 21.0.12.1+1-LTS): \texttt{javac -Xlint:all} exits 0 with zero output and zero warnings in 1.785~s; \texttt{java VerifyJavaParity} exits 0 in 7.392~s; the Python wrapper wall time is 14.224~s. There are no external JARs, no Maven/Gradle, and no edits to the \texttt{sim/} tree; all 20/20 checks pass with zero defects.
+
+\paragraph{Cross-language parity.}
+The parity fixture is a synthetic, seed-2026 JSON file (21{,}376{,}286 bytes; SHA-256 \texttt{4229d551\ldots}; regenerated on demand and excluded from version control) containing 16 scenarios: $N\in\{6,32,64,100\}$ $\times$ Condition $\in\{A,B\}$ $\times$ cadence $\in\{M64,M1\}$, each with 130 stateful ticks. The pure-Java output is compared against the pure-NumPy JSON reference across all ten fields ($\mu_{r}$, $r_{\mathrm{b}}^{\mathrm{base}}$, $\delta_{r}$, $r_{\mathrm{b}}^{\mathrm{eff}}$, $\delta_{r}^{\mathrm{exec}}$, $\delta^Q_{\mathrm{raw}}$, $\delta^B_{\mathrm{raw}}$, $\delta^Q$, $\delta^B$, $h_{\mathrm{next}}$). The maximum absolute difference over 497{,}120 scalar values is $3.3306690738754696\times10^{-16}$ (all below the $10^{-6}$ gate); per-$N$ maxima are $3.3307\times10^{-16}$ ($N=6$), $2.2204\times10^{-16}$ ($N=32$), $2.2204\times10^{-16}$ ($N=64$), and $2.2204\times10^{-16}$ ($N=100$). Field maxima overall are at most $3.3307\times10^{-16}$ (GRU next state); other fields range from $6.94\times10^{-17}$ to $2.22\times10^{-16}$. With output heads zeroed, all eight step-0 zero-head RPQ cases match exactly on actions ($0.0$ difference) with $h_{\mathrm{next}}$ difference $1.6653\times10^{-16}$ over 1{,}096 scalar values. Both Python and Java count 6{,}023 actor parameters (GRU 4{,}992; reservation head 33; context head 396; node MLP 602).
+
+\paragraph{Latency scaling.}
+Table~\ref{tab:inference} and Fig.~\ref{fig:jvm} report warmed-JVM per-call latency of \texttt{ShadowNetV2Inference.step} measured single-threaded with \texttt{System.nanoTime()}, 5{,}000 warmup calls and 20{,}000 timed calls per $N$, nearest-rank percentiles. Mean latency grows sub-linearly with node count: 0.011327~ms at $N=6$ (p50 0.009, p95 0.018, p99 0.0327), 0.038462~ms at $N=32$ (p50 0.0312, p95 0.0613, p99 0.0945), 0.072420~ms at $N=64$ (p50 0.0583, p95 0.1207, p99 0.1765), and 0.109502~ms at $N=100$ (p50 0.0892, p95 0.1872, p99 0.2666). Amortized over a 64-tick decision interval, per-tick cost is 0.177, 0.601, 1.132, and 1.711~$\mu$s for $N=6,32,64,100$; per-call latency means span 0.011327--0.109502~ms (11--110~$\mu$s) and p99 spans 0.0327--0.2666~ms (32.7--266.6~$\mu$s) across $N=6$--100. For reference, the fresh pure-NumPy actor (batch size 1, 100 warmup + 2{,}000 timed calls, torch absent) averages 0.049409~ms at $N=6$ (p50 0.0417, p99 0.100005) and 0.044864~ms at $N=32$ (p50 0.0444, p99 0.065312), corresponding to 0.772 and 0.701~$\mu$s amortized per tick. These are actor-forward microbenchmarks on one host with synthetic probe vectors, not end-to-end simulator rollouts; they establish feasibility, not production latency guarantees.
+
+\paragraph{iFogSim2 seam and scope.}
+\texttt{IFogSim2ShadowNetAdapter.java} maps causal edge telemetry to the same observations, evaluates the actor at $(M_{rb},M_{node})=(64,64)$ with the trust region on macro boundaries, and maps $(r_{\mathrm{b}}^{\mathrm{eff}},\delta^Q,\delta^B)$ to per-edge multiplicative weights and integer grants, falling back to pure RPQ when weights are absent. It compiles without the \texttt{sim/} tree on the classpath and is intended for a caller-side hook into \texttt{BackfillSim.run(SimParams, SchedulingPolicy, outDir, runName)}. We intentionally did not modify \texttt{sim/} or execute a real \texttt{BackfillSim} run in this wave, because doing so would break the V1 11/11 SHA-256 freeze \cite{gupta2017ifogsim,pallewatta2022ifogsim2}. Consequently, all locked-test results come from the Python unified kernel/twin, with V1 Gate~2 parity ($7.1054\times10^{-15}$) established against the frozen V1 physics reference rather than against a newly wired Java simulator. Because the Java bridge itself matched the JSON reference on synthetic fixtures only and never accessed locked splits, its scope is cross-language numerical reproducibility of the actor, not an independent re-evaluation; the adapter seam is the integration point for future end-to-end iFogSim2 validation.
+
+\begin{table*}[t]
+\centering
+\caption{Table V --- Inference contract, footprint, amortization, JVM deployment, and reproducibility seal. Latency rows: pure-Java warmed-JVM single-threaded 5{,}000 warmup + 20{,}000 timed calls per $N$ (mean/p50/p95/p99 ms; amortized per 64 ticks); pure-NumPy fresh reference $B=1$, 100 warmup + 2{,}000 timed calls (mean/p50/p99 ms). All numbers are from the frozen receipts listed in the artifact section.}
+\label{tab:inference}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.60\textwidth}p{0.13\textwidth}@{}}
+\toprule
+Item & Value / evidence & Source \\
+\midrule
+Actor parameters & 6{,}023 = GRU 4{,}992 + head\_rb 33 + head\_ctx 396 + node\_mlp 602; PyTorch state dict with critics 21{,}644 & v22c receipt; JSON recount \\
+PT-vs-JSON forward parity (dry-run) & max abs diff $7.011217717511897\times10^{-8}$ (delta\_rb $2.980\times10^{-9}$, delta\_n $7.955\times10^{-9}$, delta\_b $1.216\times10^{-8}$, $h$ $7.011\times10^{-8}$; tol $10^{-6}$) & locked receipts, dryrun-verified \\
+PT-vs-JSON rollout parity (dry-run, 2 Val slots) & SLA $0.0$; all fields max $4.597215219614981\times10^{-9}$; all variants 0.0 for cm64, m1, rb\_only, node\_only & locked receipts \\
+V2.2c vs receipts (dry-run) & PyTorch $1.6465\times10^{-9}$; JSON-NumPy $6.2516\times10^{-9}$; SLA/pillars/ages $0.0$ both & pre-unlock QA dry-run \\
+V1 Gate 2 physics parity & max abs diff $7.105427357601002\times10^{-15}$ over 18 episodes (target $<10^{-6}$) & phase1\_gate\_receipts.json \\
+V1 freeze / Gate 5 / Gate 7 & 11/11 model SHA-256 match; Gate 5 $1.5893328164651166\times10^{-7}$ (100 seq); Gate 7 allowlist 67, leaked paths [] & v1\_freeze\_guard; Gate receipts \\
+Checkpoint hashes & \texttt{.pt} \texttt{b799af37\ldots} (100{,}866 B); JSON \texttt{55c14de8\ldots} (164{,}059 B); JSON self-hash \texttt{9103db26\ldots} & SHA-256 recomputed \\
+Evaluator / manifest / tracks & evaluator \texttt{1f0d4a2f\ldots} (90{,}907 B); manifest \texttt{efdb5b3b\ldots} (63{,}187 B); Track A \texttt{da64893f\ldots} (1{,}912{,}403 B); Track B \texttt{30e9de9e\ldots} (1{,}902{,}064 B) & SHA-256 recomputed \\
+Pre/post-unlock git diff & raw diff 914{,}053 B, SHA-256 \texttt{ae7a1482b3d4add42d2097a3f7ac5db95aaa7954db6912cee6d0d77dbb76a4e2}, identical pre/post; 19 pinned files zero drift; 11/11 V1 guard & locked receipt immutability \\
+Locked-test walls / memory & Track A 1{,}000.362 s, Track B 965.847 s, parallel overall 1{,}000.362 s; 440 slots; 0 NaN; peak RSS 617.914/616.195 MB $>$ 600 MB soft target; exit codes not captured (disclosed) & locked receipts/logs \\
+Locked-test backend & \texttt{json\_numpy}; \texttt{.pt} not loaded, torch not imported; parity is embedded dry-run evidence & locked receipts \\
+Gap reduction / key gains & $(6.504145293695-0.070966504)/6.504145293695=98.9089\%$ (vs u30 best 94.0898\%); $N=32$ gain $-0.1073$; Val CondB oracle $-0.74264$ & Phase-2 receipts \\
+Pure-Java build & JDK 21.0.12.1 Temurin/OpenJDK (repo-local); 5 sources + README; 0 external JARs; \texttt{javac -Xlint:all} rc 0, 0 warnings, 1.785 s; \texttt{java VerifyJavaParity} rc 0, 7.392 s; wrapper 14.224 s & java bridge receipt \\
+Cross-language parity & 16 scenarios ($N\in\{6,32,64,100\}\times$ Cond A/B $\times$ M64/M1) $\times$ 130 stateful ticks; max abs diff $3.3306690738754696\times10^{-16}$ over 497{,}120 scalars (Python independent recheck all pass); step-0 zero-head actions $0.0$ exact, $h_{\mathrm{next}}$ $1.6653\times10^{-16}$ (1{,}096 scalars, 8 cases) & java bridge receipt \\
+Pure-Java latency $N=6$ & mean 0.011327 ms; p50 0.009; p95 0.018; p99 0.0327; amortized /64 0.177 $\mu$s & java bridge receipt \\
+Pure-Java latency $N=32$ & mean 0.038462 ms; p50 0.0312; p95 0.0613; p99 0.0945; amortized /64 0.601 $\mu$s & java bridge receipt \\
+Pure-Java latency $N=64$ & mean 0.072420 ms; p50 0.0583; p95 0.1207; p99 0.1765; amortized /64 1.132 $\mu$s & java bridge receipt \\
+Pure-Java latency $N=100$ & mean 0.109502 ms; p50 0.0892; p95 0.1872; p99 0.2666; amortized /64 1.711 $\mu$s & java bridge receipt \\
+Pure-NumPy reference latency & $N=6$: mean 0.049409, p50 0.0417, p99 0.100005 ms (amortized 0.772 $\mu$s); $N=32$: mean 0.044864, p50 0.0444, p99 0.065312 ms (amortized 0.701 $\mu$s); $B=1$, torch absent & fresh audit benchmark \\
+Reproducibility / scope of Java bridge & \texttt{v2/tests/verify\_java\_bridge\_parity.py} (65{,}919 B, \texttt{84cf1421\ldots}) builds synthetic seed-2026 fixtures (21{,}376{,}286 B, \texttt{4229d551\ldots}; excluded from commit), compiles/runs verifier, writes receipt; adapter is a standalone seam for \texttt{BackfillSim.run} with no \texttt{sim/} edits; real BackfillSim evaluation not run; locked splits not accessed & java bridge receipt; README \\
+Limitations & Single seed 101; dry-run parity for JSON backend; $x_8$ non-CONTRACT; Train-A derated positive headroom +11.6183/+1.5214; CondB oracle negative; \texttt{test\_N32} $=$ N64+N100 alias (no literal N=32); IoT 60$\times$ only; legacy/aux excluded; peak RSS $>$ 600 MB soft target; Java bridge synthetic fixtures only & honesty lists \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_jvm_latency_scaling_and_parity.pdf}
+\caption{Pure-Java deployment: warmed-JVM latency scaling and cross-language parity. Left: per-call latency versus $N$ (mean 0.011327/0.038462/0.072420/0.109502~ms and p99 0.0327/0.0945/0.1765/0.2666~ms at $N=6/32/64/100$; amortized per 64 ticks 0.177/0.601/1.132/1.711~$\mu$s), compared with pure-NumPy reference means 0.049409~ms ($N=6$) and 0.044864~ms ($N=32$). Right: cross-language max absolute difference by $N$ and field, all $\le 3.330669\times10^{-16}$ over 497{,}120 scalars (16 scenarios $\times$ 130 ticks), far below the $10^{-6}$ gate; step-0 zero-head actions match exactly (0.0).}
+\label{fig:jvm}
+\end{figure*}
+
+\section{Discussion, Limitations, and Threats to Validity}
+\label{sec:discussion}
+
+\paragraph{What works and what does not.}
+The evidence supports a narrow, mechanistic claim. Starting from RPQ, a 6{,}023-parameter causal residual trained with a safe trust region and two-timescale cadence improves locked-test $\SLA$ by a statistically secure but modest 0.1009 points overall, driven by crossnode ($-0.2897$) and large-$N$ ($-0.1663$). Against the simpler constant-reservation baseline Fixed-C2, the overall gain is larger ($-1.4813$) and holds on three of five splits, but Fixed-C2 beats both learned and rule policies on ghent\_unseen by 2.99 points for cm64 and 3.04 for RPQ because Condition-A ghent strongly rewards positive reservation while RPQ and cm64 execute zero. The learned policy is therefore not universally dominant; it is best understood as a safe residual refinement of RPQ that transfers under some distribution shifts and fails under others. A practical corollary is that a deployment should keep both the rule and constant-reserve fallbacks selectable by an observed condition indicator; here $g_{10}$ alone separates the conditions with AUC 1.0, though the policy was not trained to exploit it for positive Condition-A reservation.
+
+\paragraph{Causal ceiling.}
+The identifiability analysis explains why gains are not larger. Condition~A offers large static headroom (2.4932) and causal telemetry identifies where it lies (oracle captures $+2.0240$, 81.18\%), yet the trained residual stays at zero reserve on Condition~A because its learned tendency is negative and the trust region floors at 0. That is a training-signal/exploration limitation, not an observability limitation, and it directly explains the ghent Condition-A loss: the policy could in principle reserve more (bounds permit $[0,0.45]$), but never learned to. Conversely, on Condition~B, out-of-fold oracle selection is negative ($-0.7426$), which indicates that static-grid reservation decisions conditioned on causal telemetry do not reliably realize the theoretical 0.8375 headroom, likely because the beneficial decisions depend on dynamics and long-horizon queue evolution that one-shot slot-level classification does not capture. This ceiling is specific to our pre-specified classifier, static-grid lookup approximation, and observation contract; broader function classes might improve it, but they would require new validation.
+
+\paragraph{Limitations and threats to validity.}
+\begin{itemize}
+\item \emph{Internal validity: single seed and one-shot test.} All reported learning runs use seed 101. Confidence intervals are paired episode-cluster bootstrap intervals over 440 slots and quantify test-split sampling uncertainty, not training-seed variability. The locked test was executed once; no re-runs were performed, and the checkpoint was selected on 160 validation slots with guard rules (the selection guard thresholds were looser than the strict GO thresholds for Condition~B). The V2.1.4b site results are single-slot, single-seed proofs of life. No claim of seed-robust dominance is made.
+\item \emph{Construct validity: metrics and scope.} $\SLA$ is an equal-weight additive sum of five loss pillars; other trade-offs are possible, and node-age fairness is reported separately rather than optimized jointly. The primary scope excludes 240 auxiliary locked slots (legacy suites without \texttt{capacity.csv}, IoT $1\times$/$10\times$), evaluates IoT only at the 60$\times$ time-scale, and uses \texttt{test\_N32} as an alias for $N=64$ and $N=100$; no literal $N=32$ locked test exists. Cross-condition generalization beyond these splits is untested.
+\item \emph{External validity: synthetic physics and training distribution.} Capacity, outage, and regime generators are procedural and anchored to validation ranges; the faulty/derated capacity bands are narrow and not sensitivity-swept. Real-trace fraction is 1.0 for the training pool, but the joint capacity/outage processes are simulated. Validation has only two node counts ($N=6,32$) across eight strata, while locked test includes $N=64,100$ zero-shot transfers, which are exactly where the largest wins occur. A production deployment may diverge further from both training and validation distributions.
+\item \emph{Statistical validity.} Holm adjustment covers the pre-specified family of five splits per pair and scope type; it does not adjust across the many secondary endpoints (pillars, fairness, ablations, Module~D, validation). Bootstrap percentiles on small clusters (20 episodes for IoT) are approximate. The overall 440-slot $p$-values have no $p_{\mathrm{Holm}}$ because that scope is outside the five-split family. W/T/L counts use a $10^{-6}$ tie tolerance and are descriptive. We avoid claiming equivalence from non-significant tests: the test and IoT results are reported as statistically indistinguishable and practically tied, not as evidence of equality.
+\item \emph{Implementation caveats.} Node feature $x_8$ is non-CONTRACT and unchanged; the JSON backend was used for locked test with only dry-run PyTorch parity; the peak RSS of the locked evaluation (617.9/616.2~MB) slightly exceeds the 600~MB soft target; the \texttt{.pt} checkpoint was not loaded in the locked run; and the Java adapter has no end-to-end \texttt{BackfillSim} execution yet. The Java latency and parity measurements use synthetic fixtures in one JVM on one host, and pure-NumPy reference latency is a separate microbenchmark; neither substitutes for end-to-end simulator profiling. We did not run `sim/build.ps1` or modify the iFogSim2 vendor tree.
+\item \emph{Conclusion validity.} The overall RPQ margin (0.10 points) is small relative to the scale of $\SLA$ (mean 36.3, std 46.1) and to split heterogeneity; its practical significance depends on the deployment cost of adding a learned actor. The evidence supports a conditional, split-aware benefit and documents conditions under which the rule or a static baseline is preferable. No universal superiority is claimed.
+\end{itemize}
+
+\paragraph{Deployment considerations.}
+The actor's small footprint (164~KB JSON, 6{,}023 parameters) and 0.011--0.110~ms pure-Java inference make it cheap relative to macro-tick budgets; the dominant integration risk is observational, mapping real telemetry to the causal contract without leaking future or privileged information, and validating the adapter inside iFogSim2's scheduling seam. We recommend deploying the residual only where a frozen validation protocol like the one in Section~\ref{sec:governance} can be reproduced, with an RPQ fallback available by construction (zeroing the actor heads recovers RPQ exactly at step 0 and, for zero-init outputs, at any step).
+
+\section{Conclusion and Reproducibility Artifact}
+\label{sec:conclusion}
+
+We presented Shadow-Causal Edge Scheduling V2, a complete study of safe residual reinforcement learning for dual-queue edge scheduling under causal partial observability. The 6{,}023-parameter ShadowNet-V2 actor, trained with grouped Monte-Carlo GRPO, a Tobit censored-Gaussian reservation policy, two-timescale cadence, and a physics-aligned safe trust region, cures the Condition-B collapse of earlier pilots and achieves a statistically strong but modest improvement over RPQ on a one-shot 440-slot locked test (36.3388 versus 36.4398, $-0.1009$, $p=2.70\times10^{-8}$), with clear wins on crossnode and large-$N$, ties on test and IoT, and an honest loss on ghent\_unseen versus Fixed-C2. Validation closes 98.91\% of the prior gap; causal identifiability reveals high predictability of condition and reservation direction alongside a negative out-of-fold oracle ceiling on Condition~B. The JSON export is reproduced by a zero-dependency pure-Java port to $3.33\times10^{-16}$ and runs in 0.011--0.110~ms per actor call for $N=6$--100, with an iFogSim2 adapter seam ready for future end-to-end integration. We release the complete provenance so that every number in this paper traces to a frozen receipt.
+
+\paragraph{Reproducibility artifact.}
+The sealed repository state is branch \texttt{v2-adapter-ai}, commit \texttt{71f848495b888662249ee1f68dda9c9e132b46a2} (short \texttt{71f8484}), tag \texttt{v2-paper-lock-2026} (annotated tag object \texttt{fbb337db\ldots}), built on the pre-unlock base commit \texttt{cbf426ac}. Canonical sources on disk (all under \texttt{C:/MMT\_261}) include:
+\begin{itemize}
+\item This manuscript: \texttt{paper\_v2/shadow\_causal\_edge\_scheduling\_v2.tex}, \texttt{paper\_v2/references.bib}, \texttt{paper\_v2/shadow\_causal\_edge\_scheduling\_v2.pdf}, \texttt{paper\_v2/PAPER\_V2\_FULL.md}, and figures under \texttt{paper\_v2/figures/}.
+\item Evidence bundle: \texttt{docs/V2\_FINAL\_PAPER\_EVIDENCE\_BUNDLE.md} (50{,}654 bytes, SHA-256 \texttt{51c75982a96c50eddad5923aa34227671c6783148754b4fc47a5bf00a2a57d3b}).
+\item Canonical locked-test receipt: \texttt{v2/reports/v2\_final\_locked\_test\_receipt.json} (74{,}955 bytes, SHA-256 \texttt{9d45c75c59d550c0eb031a3644a103d3d2b1682d456df4a45434754f24460bdd}).
+\item Pure-Java parity receipt: \texttt{v2/reports/v2\_java\_bridge\_parity\_receipt.json} (18{,}827 bytes, SHA-256 \texttt{fe0295a961ae1c8865ef1c627777659a2eb9c31d727a86906300375a6c5efac5}); bridge sources in \texttt{v2/java\_bridge/}; parity driver \texttt{v2/tests/verify\_java\_bridge\_parity.py}.
+\item Supporting receipts: \texttt{v22c\_pilot\_receipt.json}, \texttt{v22c\_physics\_identifiability\_receipt.json}, \texttt{v214\_proof\_of\_life\_receipt.json}, \texttt{v22b\_pilot\_receipt.json}, \texttt{v22\_pilot\_receipt.json}, \texttt{v212\_audit\_m2a\_m3.json}, \texttt{phase1\_gate\_receipts.json}, all under \texttt{v2/reports/}.
+\item Selected checkpoint: \texttt{v2/checkpoints/v22c\_pilot\_best.json} (164{,}059 bytes, SHA-256 \texttt{55c14de8\ldots}) and \texttt{v22c\_pilot\_best.pt} (100{,}866 bytes, SHA-256 \texttt{b799af37\ldots}); evaluator \texttt{v2/eval/eval\_v2\_final\_locked\_test.py} (90{,}907 bytes, SHA-256 \texttt{1f0d4a2f\ldots}).
+\end{itemize}
+\paragraph{Key commands (from repository root).}
+Python commands use \texttt{.venv\_rl\textbackslash Scripts\textbackslash python.exe} with \texttt{PYTHONDONTWRITEBYTECODE=1}.
+\begin{itemize}
+\item Recompile the manuscript with Tectonic 0.17.0: \texttt{tectonic.exe paper\_v2/shadow\_causal\_edge\_scheduling\_v2.tex} (run twice to resolve cross-references).
+\item Rebuild and verify the pure-Java bridge: \texttt{tools\textbackslash jdk-21.0.12.1+1\textbackslash bin\textbackslash javac.exe -Xlint:all -d v2\textbackslash java\_bridge\textbackslash build v2\textbackslash java\_bridge\textbackslash*.java}, then run \texttt{java -cp v2\textbackslash java\_bridge\textbackslash build VerifyJavaParity} with fixture/weights arguments documented in \texttt{v2/java\_bridge/README.md}.
+\item Regenerate parity fixtures and receipts: \texttt{.venv\_rl\textbackslash Scripts\textbackslash python.exe v2\textbackslash tests\textbackslash verify\_java\_bridge\_parity.py}.
+\item Integrity checks: \texttt{git rev-parse HEAD} (expect \texttt{71f8484...}); \texttt{git rev-parse v2-paper-lock-2026}; verify 11/11 V1 freeze-guard model hashes and the raw \texttt{git diff} digest \texttt{ae7a1482...} (docs in the evidence bundle, Section~7). Locked-test re-execution is intentionally not part of routine reproduction because the test is one-shot by protocol; the frozen per-slot receipts and the audit recomputation recipe in the evidence bundle are the reference.
+\end{itemize}
+No locked data were accessed, no training was re-run, and no existing receipts were modified in preparing this manuscript.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
