@@ -1,0 +1,624 @@
+{
+ "module": "v22c_audit_m1_obs_and_gen",
+ "wall_s": 841,
+ "provenance": {
+  "agent": "bf-work-research (read-only, edit:deny)",
+  "date": "2026-12-26",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "python": "C:\\MMT_261\\.venv_rl\\Scripts\\python.exe",
+  "how_run": "All probes executed read-only from temp scripts under %TEMP%\\opencode\\ ; no repo file written, no training update, no locked split opened, no sim build, no git mutation. Repo file reads + Val structural CSV stats (val_* only) + one in-RAM rollout probe on TR-ain pool episodes rebuilt in memory via build_pool(write_manifest=False).",
+  "wall_breakdown_s": {
+   "file_inspection_and_code_reading": "not timed separately (interleaved with tool calls)",
+   "val_structural_stats_80_dirs": 18.84,
+   "inram_probe_rt8_4ep_x2arm": 37.98,
+   "inram_probe_16ep_x3arm_incl_pool_rebuild_22s": 110.06,
+   "json_build_and_verify": 3.0,
+   "total_wall_s": 841
+  },
+  "wall_s_note": "wall_s is measured from 2026-12-26 09:31:49 to JSON build time (includes file reading time between tool calls).",
+  "write_status": "SAVED temp copy C:\\\\Users\\\\USER\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\v22c_audit_m1_obs_and_gen.json (623 lines, 49646 compact chars); repo path v2/reports/v22c_audit_m1_obs_and_gen.json NOT written by this worker (edit:deny) -> primary must copy this JSON verbatim from the reply."
+ },
+ "obs_inventory": {
+  "schema_verified": {
+   "g_dim": 18,
+   "local_dim": 10,
+   "z_ctx_dim": 12,
+   "node_in": 22,
+   "gru_h": 32,
+   "node_h": 24,
+   "resid_scale": 1.0,
+   "action_bounds": {
+    "rb_min": 0.0,
+    "rb_max": 0.45,
+    "delta_n": [
+     -2,
+     2
+    ],
+    "delta_b": [
+     -2,
+     2
+    ],
+    "delta_rb": [
+     -0.2,
+     0.65
+    ]
+   },
+   "per_node_ctx": "z_ctx(12)=tanh(W_ctx h_t) broadcast to every node -> node_mlp input 22 = local10 + z_ctx12 (shadownet_v2.py:104-107, CONTRACT.md:33,49)",
+   "actor_input_tensor_layout": "g: (B,18) float32 -> GRUCell(18,32) (gate order r,z,n, torch default); x_local: (B,N,10); node_mask (B,N) float; h_prev (B,32) zeros at episode reset; head_rb: Linear(32,1); resid_rb = 1.0*tanh(head_rb(h)) (RESID_SCALE=1.0 overrides rb_base's 0.45); rb_latent_mean = rb_base(g,x,mask).detach() + resid_rb; rb_mean = clamp(m,0,0.45); rb = straight-through(m); delta_rb = rb-0.20; z_ctx = tanh(head_ctx(h)) (32->12); xz = cat([x_local, z_ctx expand], -1) (B,N,22); raw = node_mlp(xz) (22->24 tanh->2); delta = 2*tanh(raw); delta_n = delta[...,0]*mask; delta_b = delta[...,1]*mask; critic_gru GRUCell(18,32) -> critic(32+44->64 tanh->1) on detached pooled xz; critic_node(32+22->64 tanh->32 tanh->1). Train-only heads never exported; head_rb and node_mlp last layer zero-initialised at init_gain=0."
+  },
+  "global": [
+   {
+    "idx": 0,
+    "name": "mean_occ",
+    "formula": "mean over active nodes of occ_i=(sh_qn_i+sh_qb_i)/b_cap, 0 when b_cap<=0",
+    "norm": "divide by b_cap (per-edge buffer size, scalar per env), then _clip10",
+    "range": "[0,10]; 0 when unbounded; 0.11-0.63 measured in sampled Train-B under RPQ",
+    "meaning": "mean edge-buffer occupancy fraction; informative only for finite buffers (Cond B)",
+    "code": "v2/env/shadow_observer.py:55-65,80,141; v2/eval/eval_val_v2.py:67-84"
+   },
+   {
+    "idx": 1,
+    "name": "max_occ",
+    "formula": "max over active nodes of occ_i",
+    "norm": "same",
+    "range": "[0,10]; 0.67-0.93 measured Train-B",
+    "meaning": "worst-edge buffer occupancy (hotspot / headroom)",
+    "code": "v2/env/shadow_observer.py:62-63,142"
+   },
+   {
+    "idx": 2,
+    "name": "std_occ",
+    "formula": "population std over active nodes of occ_i",
+    "norm": "same",
+    "range": "[0,10]",
+    "meaning": "spread of buffer occupancy across edges",
+    "code": "v2/env/shadow_observer.py:81,93,110,143"
+   },
+   {
+    "idx": 3,
+    "name": "mean_qn_norm",
+    "formula": "mean over active nodes of log1p(sh_qn_i/C_NOM), C_NOM=1200.0",
+    "norm": "log1p(x/1200), _clip10",
+    "range": "[0,10] (inverse up to 1200*expm1(10))",
+    "meaning": "fresh-queue magnitude (shadow-reported Q_new per edge)",
+    "code": "v2/env/shadow_observer.py:82,94,144"
+   },
+   {
+    "idx": 4,
+    "name": "mean_qb_norm",
+    "formula": "mean over active nodes of log1p(sh_qb_i/C_NOM)",
+    "norm": "log1p(x/1200), _clip10",
+    "range": "[0,10]; 0.0008-0.11 measured Train-B",
+    "meaning": "backfill-queue magnitude (packets parked while link down)",
+    "code": "v2/env/shadow_observer.py:83,95,145"
+   },
+   {
+    "idx": 5,
+    "name": "std_qn_norm",
+    "formula": "population std of log1p(sh_qn_i/C)",
+    "norm": "sqrt(mean((z_i-mean)^2))",
+    "range": "[0,10]",
+    "meaning": "fresh-queue heterogeneity across edges",
+    "code": "v2/env/shadow_observer.py:101,103,106,146"
+   },
+   {
+    "idx": 6,
+    "name": "std_qb_norm",
+    "formula": "population std of log1p(sh_qb_i/C)",
+    "norm": "sqrt(mean((z_i-mean)^2))",
+    "range": "[0,10]",
+    "meaning": "backfill-queue heterogeneity",
+    "code": "v2/env/shadow_observer.py:102,104,107,147"
+   },
+   {
+    "idx": 7,
+    "name": "growth_n",
+    "formula": "mean_i (sh_qn_i(t) - sh_qn_i(t-1)) between consecutive macro observations",
+    "norm": "raw packet difference per macro step (5 ticks = 0.5 s), _clip10",
+    "range": "[-10,10]",
+    "meaning": "fresh queue growth since previous macro (report-snapshot dQn/dt)",
+    "code": "v2/env/shadow_observer.py:84,108,148; v2/eval/eval_val_v2.py:85"
+   },
+   {
+    "idx": 8,
+    "name": "growth_b",
+    "formula": "mean_i (sh_qb_i(t) - sh_qb_i(t-1))",
+    "norm": "raw packet difference per macro step, _clip10",
+    "range": "[-10,10]",
+    "meaning": "backfill queue growth since previous macro",
+    "code": "v2/env/shadow_observer.py:85,109,149"
+   },
+   {
+    "idx": 9,
+    "name": "frac_silent",
+    "formula": "fraction of active nodes with tick - last_recv_tick > 5",
+    "norm": "/cnt(active nodes), _clip10",
+    "range": "[0,1]; 0.076-0.335 measured Train-B",
+    "meaning": "share of edges whose last shadow report is older than 5 ticks (0.5 s)",
+    "code": "v2/env/shadow_observer.py:86-88,96,150"
+   },
+   {
+    "idx": 10,
+    "name": "log_B_cap_norm",
+    "formula": "clip(log1p(b_cap)/log1p(8000),0,1); exactly 0.0 iff b_cap==0; observe writes _clip10(log1p(cap_b)/log1p(8000)), eval_val_v2 re-clips [0,1] and forces 0 for b_cap==0",
+    "norm": "dimensionless log-normalised",
+    "range": "[0,1]; 0 iff unbounded; 0.8457 for Val-B b_cap=2000; 0.573-0.818 for sampled Train-B b_cap 104-937; saturates at 1 for b_cap>=8000",
+    "meaning": "the ONLY finite-vs-unbounded indicator and the only buffer-size feature; rb_base reconstructs bcap=expm1(clip(g10,0,1)*log1p(8000))",
+    "code": "v2/env/shadow_observer.py:151; v2/eval/eval_val_v2.py:74-80; v2/models/rb_base.py:45-51"
+   },
+   {
+    "idx": 11,
+    "name": "log_N_norm",
+    "formula": "log(max(1,active_n))/log(100)",
+    "norm": "divide by log(100)",
+    "range": "[0,1] (N=6 -> 0.389; N=32 -> 0.753; N=4 -> 0.301)",
+    "meaning": "episode scale (number of active edges)",
+    "code": "v2/env/shadow_observer.py:152"
+   },
+   {
+    "idx": 12,
+    "name": "hat_delay_norm",
+    "formula": "EMA alpha=0.05 of mean_lag/30, mean_lag = mean over active nodes with heart_seq>0 of (heart_recv - heart_sent); in the unified env heart_recv==tick and heart_sent==sh_gentick (tick at which the last shadow report was applied) -> mean_lag = mean report staleness in ticks",
+    "norm": "/30 then EMA(0.05), _clip10",
+    "range": "[0,10]; exactly 0.0 in ideal (Cond A) mode; 0.09-0.41 measured Train-B Cond B",
+    "meaning": "control-plane report staleness (telemetry delay + lost reports)",
+    "code": "v2/env/shadow_observer.py:112-125,153; v2/eval/eval_val_v2.py:55-58; v2/env/v1_unified_njit.py:329,386"
+   },
+   {
+    "idx": 13,
+    "name": "hat_delay_jitter",
+    "formula": "EMA alpha=0.05 of |mean_lag - prev_mean_lag|/30",
+    "norm": "/30 then EMA(0.05), _clip10",
+    "range": "[0,10]",
+    "meaning": "jitter of report staleness",
+    "code": "v2/env/shadow_observer.py:124,154"
+   },
+   {
+    "idx": 14,
+    "name": "hat_loss_rate",
+    "formula": "EMA alpha=0.05 of missing/expected, missing = #{active i: tick - last_recv_tick_i > 10}, expected = active_n",
+    "norm": "ratio then EMA(0.05), _clip10",
+    "range": "[0,1]; 0.067-0.301 measured Train-B; threshold 0.001 crossed ~89% of Val-B macros (u00 P0=0.1136)",
+    "meaning": "causal stale-heartbeat loss proxy; ALSO an OR-trigger of rb_base (g14>0.001) so it quantises the control-plane regime into RPQ activation",
+    "code": "v2/env/shadow_observer.py:126-136,155; v2/contracts/CONTRACT.md:28; v2/models/rb_base.py:50"
+   },
+   {
+    "idx": 15,
+    "name": "hat_sink_ratio",
+    "formula": "EMA alpha=0.05 of (sink_deliv_cum - sink_deliv_prev)/(tokens_cum - tokens_prev); tokens_cum := tick*120.0 (eval_val_v2 synthetic), sink_deliv_cum := ub.ki[:,24] (arrival counter)",
+    "norm": "ratio then EMA(0.05), _clip10",
+    "range": "[0,10]",
+    "meaning": "coarse delivery-vs-nominal-token-issue ratio; NOT per-edge and NOT true capacity usage because tokens_cum ignores base_tokens",
+    "code": "v2/env/shadow_observer.py:137-140,156; v2/eval/eval_val_v2.py:53-54,72"
+   },
+   {
+    "idx": 16,
+    "name": "silent_duration_max_norm",
+    "formula": "max over active nodes of (tick - last_recv_tick)/300",
+    "norm": "/300, _clip10",
+    "range": "[0,10]; 0.046-0.238 measured Train-B",
+    "meaning": "longest edge silence; flags edges whose reports stopped (outage / stall)",
+    "code": "v2/env/shadow_observer.py:89-90,157"
+   },
+   {
+    "idx": 17,
+    "name": "mean_age_b_norm",
+    "formula": "mean over active nodes of log1p(max(0,sh_head_b_age_i)+max(0,silent_i)*DT)/4, DT=0.1",
+    "norm": "/4, _clip10",
+    "range": "[0,10]; 0.035-0.66 measured Train-B",
+    "meaning": "backfill head-of-line age including the silent gap (staleness-corrected)",
+    "code": "v2/env/shadow_observer.py:91,97,158"
+   }
+  ],
+  "node": [
+   {
+    "idx": 0,
+    "name": "hat_Qn_norm_i",
+    "formula": "log1p(sh_qn_i/1200)",
+    "norm": "log1p, _clip10",
+    "range": "[0,10]",
+    "meaning": "per-edge fresh queue (shadow snapshot); masked 0 for inactive nodes",
+    "code": "v2/env/shadow_observer.py:101,164"
+   },
+   {
+    "idx": 1,
+    "name": "hat_Qb_norm_i",
+    "formula": "log1p(sh_qb_i/1200)",
+    "norm": "log1p, _clip10",
+    "range": "[0,10]",
+    "meaning": "per-edge backfill queue; rb_base inverts qb_i=1200*expm1(x1)",
+    "code": "v2/env/shadow_observer.py:102,165; v2/models/rb_base.py:43-44"
+   },
+   {
+    "idx": 2,
+    "name": "hat_occ_i",
+    "formula": "observe() writes occ=(sh_qn_i+sh_qb_i)/b_cap; eval_val_v2 OVERRIDES (finite only) to clip(sh_qb_i/b_cap,0,2) and 0 for unbounded",
+    "norm": "divide by b_cap; clip [0,2] after override (observe used _clip10)",
+    "range": "[0,2]; 0 when unbounded",
+    "meaning": "per-edge buffer occupancy (CONTRACT says qb/B_cap, observe computes total/B_cap -> the override decides)",
+    "code": "v2/env/shadow_observer.py:163,166; v2/eval/eval_val_v2.py:74-84"
+   },
+   {
+    "idx": 3,
+    "name": "d_hat_Qn_i",
+    "formula": "sh_qn_i(t) - sh_qn_i(t-1)",
+    "norm": "raw packet delta per macro, _clip10",
+    "range": "[-10,10]",
+    "meaning": "per-edge fresh queue growth",
+    "code": "v2/env/shadow_observer.py:167"
+   },
+   {
+    "idx": 4,
+    "name": "d_hat_Qb_i",
+    "formula": "sh_qb_i(t) - sh_qb_i(t-1)",
+    "norm": "raw packet delta per macro, _clip10",
+    "range": "[-10,10]",
+    "meaning": "per-edge backfill queue growth",
+    "code": "v2/env/shadow_observer.py:168"
+   },
+   {
+    "idx": 5,
+    "name": "hat_age_n_i",
+    "formula": "log1p(max(0,sh_head_n_age_i))/4 with sh_head_n_age = now - sh_headn (ticks), NaN->0",
+    "norm": "/4, _clip10",
+    "range": "[0,10]",
+    "meaning": "age (ticks; 1 tick = 0.1 s) of the fresh head-of-line packet at the last report",
+    "code": "v2/env/shadow_observer.py:169; v2/env/vec_edge_env.py:272-276"
+   },
+   {
+    "idx": 6,
+    "name": "hat_age_b_i",
+    "formula": "log1p(max(0,sh_head_b_age_i))/4",
+    "norm": "/4, _clip10",
+    "range": "[0,10]",
+    "meaning": "age of the backfill head-of-line packet at the last report",
+    "code": "v2/env/shadow_observer.py:170"
+   },
+   {
+    "idx": 7,
+    "name": "tau_silent_i_norm",
+    "formula": "(tick - last_recv_tick_i)/300",
+    "norm": "/300, _clip10",
+    "range": "[0,10]; 0.009-0.042 measured Train-B means",
+    "meaning": "per-edge staleness of the last shadow report (30 s full scale)",
+    "code": "v2/env/shadow_observer.py:171"
+   },
+   {
+    "idx": 8,
+    "name": "hat_arrival_rate_i CONTRACT vs sh_qn_i/max(1,tick) IMPLEMENTATION",
+    "formula": "implementation = sh_qn_i / max(1.0, float(tick)) -- an instantaneous queue divided by the absolute tick index, NOT an arrival-rate delta",
+    "norm": "divide by tick, _clip10",
+    "range": "[0,10] but effectively ~1e-3 for tick>1000",
+    "meaning": "CONTRACT declares arrival rate = (sh_gen delta since prev report)/max(1,elapsed_ticks) but the code never computes a delta -> there is NO arrival-rate feature",
+    "code": "v2/contracts/CONTRACT.md:46; v2/env/shadow_observer.py:172 (MISMATCH)"
+   },
+   {
+    "idx": 9,
+    "name": "rel_occ_rank_proxy_i",
+    "formula": "(occ_i - mean_occ)/(std_occ + 1e-4); forced 0 when b_cap==0",
+    "norm": "z-score, _clip10",
+    "range": "[-10,10]",
+    "meaning": "cross-edge relative buffer occupancy (hotspot identity)",
+    "code": "v2/env/shadow_observer.py:173; v2/eval/eval_val_v2.py:77-78"
+   }
+  ],
+  "answers": {
+   "schema_count_note": "G_DIM is 18 (g0..g17), NOT 16: v2/models/shadownet_v2.py:23 G_DIM=18; v2/env/shadow_observer.py:46 g=zeros((E,18)); v2/contracts/CONTRACT.md:9 D_g=18. The task text asked for g0..g15 - the last two (g16 silent_duration_max_norm, g17 mean_age_b_norm) exist and are real inputs to the GRU. Per-node local dim is 10 (x0..x9) + broadcast z_ctx 12 = 22 = NODE_IN (shadownet_v2.py:24-26,104-107).",
+   "a_finite_buffer": "g10 (log_B_cap_norm) is the only exact indicator: g10==0.0 <-> b_cap==0 (unbounded, Cond A), g10>0 <-> finite (Cond B). By construction Cond A episodes always have b_cap=0 and Cond B always b_cap>0 (v2/gen/procedural_gen.py:467-473; v2/train/train_pool_v22b.py:215-222), and Val Cond A has no edge_buffer_capacity kwarg (v2/eval/eval_val_v2.py:119-122 -> vec_edge_env.py:167 kw.get default 0) while Val Cond B always uses 2000. Derived/indirect indicators (all identically 0 when unbounded, non-zero only for a finite, non-empty buffer): g0, g1, g2 (occupancy), x2 and x9 (v2/eval/eval_val_v2.py:74-84), and rb_base's 'finite = g10>1e-6' branch (v2/models/rb_base.py:48-50). No other feature depends on b_cap.",
+   "b_derated_vs_faulty": "NO feature in obs_t separates the capacity mode (derated vs faulty) or even encodes capacity at all: there is no C_t, no capacity fraction, no rho, no outage flag. What the policy actually sees: (i) queue-level symptoms - g0/g1/g2 (occupancy, finite buffer only), g3/g4 (queue magnitudes), g5/g6 (spread), g7/g8 and x3/x4 (growth), g17/x6 (backlog ages), x0/x1 (per-edge queues), x5 (fresh head age); (ii) telemetry-staleness symptoms - g9/g16/x7 (silence), g12/g13 (report delay/jitter), g14 (stale-loss EMA). Physical separation is only indirect: a derated capacity episode shows up as slow growth of fresh backlog (g7/x3) and rising fresh head age (x5) with sustained occupancy, while a faulty episode shows up as backfill bursts (g4, g8, x1, x4, g17, x6) plus silence spikes (g9, g16) and rising g14. The capacity-mode label exists only in the env input arrays (capacity.csv / batch['capacity'] / procedural_gen capacity profile) and in episode metadata, never in obs_t; vec_edge_env.py:311 emits info['regime_label']=condB only (not capacity mode, not obs). Consequence: distinguishing 'moderate gradual capacity drop' from 'sharp outage + congestion spikes' must be inferred from the temporal signature of the same 4-6 proxy families, and in Cond A (unbounded) the occupancy family is identically 0 so the only capacity evidence is queue growth / age / staleness.",
+   "c_omitted_causal": [
+    {
+     "feature": "raw per-edge buffer capacity B_cap (integer)",
+     "where": "env.b_cap (v2/env/vec_edge_env.py:46,82,130,167); ub.buffer_cap (v2/env/unified_batch.py:257,314; v2/env/v1_unified_njit.py:595)",
+     "in_obs": "only the log-normalised scalar g10 = clip(log1p(B_cap)/log1p(8000),0,1); values >=8000 collapse to g10=1 and reconstruct 8000",
+     "causal_java": "YES - static per-edge configuration (edge node capacity in slots/packets); trivially available locally"
+    },
+    {
+     "feature": "instantaneous / EMA service capacity C_t (token budget per tick)",
+     "where": "ub.base_tokens[e,t] (v2/env/unified_batch.py:196,300-308); kernel base=base_tokens[tidx] (v2/env/v1_unified_njit.py:665-668); env input batch capacity (v2/env/vec_edge_env.py:122); Val: data/traces/v35_val_*/ep*/capacity.csv col eff_tokens",
+     "in_obs": "NONE. No capacity, capacity-fraction or rho feature exists in g or x",
+     "causal_java": "YES if the iFogSim2 controller knows the token pool it is about to grant in the current tick (the kernel reads base_tokens at the start of tick t before allocation, v1_unified_njit.py:667); NOT directly a device-side telemetry item for Val because the capacity is an exogenous DC-workload-driven schedule (it is however the exact quantity the grant mechanism is built from)"
+    },
+    {
+     "feature": "per-edge arrival rates lambda_fresh, lambda_back (and their ratio)",
+     "where": "hist_new / hist_back per tick (v2/env/unified_batch.py:233); gen_new_edge / gen_back_edge cumulative (v2/env/unified_batch.py:222, v1_unified_njit.py:589,591); shadow-side cumulative counters sh_cumnew / sh_cumb (v2/env/unified_batch.py:240, kernel 324,328,373,381,385) exist and are updated every report but are NEVER passed to observe()",
+     "in_obs": "NONE. x8 is a static proxy sh_qn_i/tick; the CONTRACT arrival-rate feature is unimplemented (v2/env/shadow_observer.py:172)",
+     "causal_java": "YES - an edge counts its own arrivals each window (local telemetry; in iFogSim2 the edge module sees every tuple it generates). Causal as a windowed count over past ticks"
+    },
+    {
+     "feature": "dQ/dt of the live queues (instantaneous net growth per macro)",
+     "where": "new_len / back_len live counters (v2/env/unified_batch.py:207); shadow delta g7/g8, x3/x4 are only inter-report snapshot differences over the macro (v2/env/shadow_observer.py:84-85,167-168)",
+     "in_obs": "PARTIAL: g7,g8,x3,x4 give the snapshot delta only (delayed by telemetry delay + loss)",
+     "causal_java": "YES - queue length is local state at the edge"
+    },
+    {
+     "feature": "outage / link-state fraction per node (true link_up) and believed-down duration",
+     "where": "link_up (v2/env/unified_batch.py:208; kernel is_new=link_up[e] v1_unified_njit.py:586); sh_bel, sh_det, sh_link, sh_downdur, sh_belchange (v2/env/unified_batch.py:235,241,243; kernel 330-345,388-408); observe() receives sh_believed_up as a parameter (v2/env/shadow_observer.py:33) but NEVER reads it",
+     "in_obs": "NONE of the believed-up flag or the down-duration is used. Only silence proxies g9, g16, x7, g12/g13, g14 (indirect)",
+     "causal_java": "YES for the edge-local link state (the edge/AP knows whether its own link is up) and for the controller-held belief (sh_bel is the shadow-side believed-up flag). The true outage mask is deliberately excluded by the causality contract (CONTRACT.md:110)"
+    },
+    {
+     "feature": "mean queue delay per edge (shadow mean ages)",
+     "where": "sh_meann / sh_meanb computed in the kernel every report (v2/env/unified_batch.py:239; v2/env/v1_unified_njit.py:315,320,327) - available shadow-side, never passed to observe()",
+     "in_obs": "PARTIAL: only head-of-line ages x5,x6 and g17 (back head age incl. silence)",
+     "causal_java": "YES - mean sojourn/queue delay is reported by the edge"
+    },
+    {
+     "feature": "packets in flight (sh_inflight)",
+     "where": "sh_inflight (v2/env/unified_batch.py:242; kernel 331,361,388)",
+     "in_obs": "NONE",
+     "causal_java": "YES - edge-side counter of granted-not-yet-acked tuples"
+    },
+    {
+     "feature": "grant rate / token utilisation (grants issued per edge, per class)",
+     "where": "grant_cnt, cur_grant, grant_new_edge, grant_back_edge (v2/env/unified_batch.py:215,224,214); kernel bookkeeping g_new/g_back (v2/env/v1_unified_njit.py:1070-1073,1285-1298); tick_tokens (unified_batch.py:232)",
+     "in_obs": "NONE",
+     "causal_java": "YES - the controller itself issues the grants, so grant counts are known"
+    },
+    {
+     "feature": "cumulative fresh vs undelivered pressure (per edge and aggregate)",
+     "where": "sh_cumnew / sh_cumb (v2/env/unified_batch.py:240); gen_new_edge/gen_back_edge (222); deliv_back_edge (223); ki[24] deliveries is used ONLY inside the global EMA g15 (v2/env/shadow_observer.py:137-140)",
+     "in_obs": "NONE per-edge; g15 is a single env-wide EMA of deliveries/nominal tokens (and tokens_cum=tick*120 is synthetic: v2/eval/eval_val_v2.py:53)",
+     "causal_java": "YES - cumulative counters received in reports (the shadow already holds them)"
+    },
+    {
+     "feature": "admission-drop / TTL-drop counts (plr split)",
+     "where": "kernel ki[26] (DROP_NEW), ki[27] (DROP_BACK), ki[28]/ki[29] (TTL), ki[41]/ki[42] (offline/online) (v2/env/v1_unified_njit.py:292-309,599-604); drop_cum (v2/env/unified_batch.py:253)",
+     "in_obs": "NONE (only in the episode-end metrics: v2/env/unified_batch.py:434-460)",
+     "causal_java": "YES - the edge/controller observes its own drops"
+    },
+    {
+     "feature": "episode time / phase index (tick, fraction of horizon)",
+     "where": "env.tick (v2/env/vec_edge_env.py:36,259); kernel ki[3] tick (v2/env/v1_unified_njit.py:651)",
+     "in_obs": "NONE (only x8 divides by tick); the policy therefore cannot know how far a 3000-tick capacity plateau or a spike is from the end",
+     "causal_java": "YES - the controller has a clock"
+    },
+    {
+     "feature": "condB regime label",
+     "where": "info[regime_label] = where(condB>0,1,0) (v2/env/vec_edge_env.py:311); env.condB (v2/env/vec_edge_env.py:47,85)",
+     "in_obs": "NONE directly; ONLY indirectly via g10==0 vs g10>0 (the two are perfectly correlated by construction: Cond A always b_cap=0, Cond B always b_cap>0)",
+     "causal_java": "NO as a delivered field (it is an env-internal label), but it is a deterministic function of B_cap which is causal"
+    }
+   ]
+  }
+ },
+ "train_vs_val_b_diff": {
+  "val_b_construction": {
+   "source_on_disk": "data/traces/v35_val_N6_derated|v35_val_N6_faulty|v35_val_N32_derated|v35_val_N32_faulty / ep000..ep019 (20 each = 80 dirs). Loader: v2/eval/eval_val_v2.py:207-259 _episodes() -> run_group; before it, v2/eval/eval_val_v2.py:125-132 _make_envs -> VecEdgeEnv.reset_from_v1_paths (v2/env/vec_edge_env.py:149-185) reads meta.json, traffic.csv (timestamps), outages.csv, capacity.csv via ml/env/backfill_twin.load_episode/load_capacity. LOCK: FORBIDDEN_TOKENS in eval_val_v2.py:34 (test_n6/test_n32/crossnode/ghent/iot_sensor_test/test_n64/test_n100) - not opened in this audit; only val_* dirs were read.",
+   "generator": "ml/data/prepare_traces.py:1031-1040 split_defs (val_N6, val_N32 -> dc_pool 'val', locked False); 1081-1123 per mode in (derated, faulty), 20 episodes; capacity written 1123; traffic 1117; outages 1118.",
+   "capacity_construction": "eff_tokens[t] = round_half_up(clip(0.9 - beta*u, 0, 0.9) * C_CAPACITY*DT) clipped to [0,108], C=1200, DT=0.1 (prepare_traces.py:37-38, 647-653). beta=(0.90-0.25)/p99(u_train); u_cap=(0.90-0.80)/beta (569-581). DERATED='steady': u replaced by min(u, u_cap) before the formula -> Ceff/C in [0.80,0.90] i.e. eff in [96,108] (650-652, 1157). FAULTY: raw u -> eff in [0,108] (1149-1157). u is the 5-min PlanetLab overloaded-host fraction of the VAL pool (u_bg(t), 288 samples/day), sampled once per 3000 ticks: sample_idx=(u_start+arange(6550)//3000)%288, u_start=(ep_idx*47)%288 -> at most 3 piecewise-constant DC plateaus per episode (1107-1110; V35_DC_SAMPLE_TICKS=3000 line 323, V35_DC_SAMPLES=288 line 322).",
+   "capacity_measured": "From the 80 val dirs (structural read only): N6_derated cap mean 100.37 (min 96, max 108), cap_frac mean 0.836 [0.80,0.90], fraction of ticks with cap_frac<0.80 = 0.0, n_changes(episode) max 2. N6_faulty cap mean 91.25 (min 45, max 108), cap_frac mean 0.760, cap_frac min mean 0.691 (worst episode 0.375), q05 cap_frac mean 0.691, frac ticks cap_frac<0.80 mean 0.59 (max 1.0), frac ticks cap_frac<=0.10 = 0.0 (capacity never collapses to 0). N32 identical capacity series (one shared 0..108 series over 32 edges).",
+   "traffic": "V1 Azure per-minute counts x frozen scale, spread 10 ticks per traffic-minute (prepare_traces.py:668-682), canonical_rho_target 0.75 (1047). Measured: N6 total arrivals/tick 81.6 -> 13.60/edge; N32 2.551/edge; realized rho (arrivals/capacity) mean 0.814 (derated, range 0.752-0.851) and 0.918 (faulty, range 0.752-1.245); N32 0.815 / 0.918.",
+   "outages": "Real V2 Irish 5G sessions (pool 'val' = val split of the sessions, prepare_traces.py:714-718), rule V2_RULE: UL_bitrate<50 kbps sustained >=5 s. Measured: N6 down_frac 8.87% mean (48.4 intervals/episode, 22-68); N32 down_frac 9.04% mean (263.0 intervals/episode).",
+   "cond_b_kwargs": "v2/eval/eval_val_v2.py:119-122 _cond_kw: Cond A -> {} (ideal plane, b_cap=0); Cond B -> control_plane_mode=imperfect, telemetry_delay_ticks=3, telemetry_loss_pct=2, grant_delay_ticks=1, edge_buffer_capacity=2000, coupled_stall=True. So Val-B b_cap=2000 (per edge, CONSTANT for all 80 slots), delay 3 ticks, loss 2%.",
+   "b_cap_vs_capacity": "Val-B beta = B_cap/cap_node = 2000/(108/6)=111.1 for N6 and 2000/(108/32)=592.6 for N32 (cap_node=eff/n). g10 = log1p(2000)/log1p(8000) = 0.84566 for every Val-B slot.",
+   "backfill_stream": "No separate backfill arrivals: reset_from_v1_paths feeds one timestamp stream; the kernel classifies is_new = link_up[e] at sendup (v2/env/v1_unified_njit.py:586). Backfill queue = packets generated while the link is down.",
+   "val_b_reference_numbers": "v2/reports/v22b_eval_trackB_best.json rpq_baseline.aggregates_on_evaluated_slots (80 slots): RPQ slaV3 48.0774 vs static_rb0.0 68.2279 (rb=0 worse by +20.150 pts; per stratum RPQ vs rb0: N6_derated 26.846/35.538, N6_faulty 66.210/70.701, N32_derated 29.753/72.853, N32_faulty 69.501/93.819). RPQ pillars by stratum: fresh 8.89/30.72/18.58/44.89, undel 13.95/22.50/8.25/12.52, plr_on 0.19/6.29/0.35/7.95."
+  },
+  "train_rt8_b": {
+   "construction": "v2/train/train_pool_v22b.py:157-234 rt8_new_episode; 64 Cond-B episodes (16 per B stratum N6_derated_B, N6_faulty_B, N32_derated_B, N32_faulty_B), seeds SEED_BASE_RT8(22317717)+100*STRATA_idx+j (STRATA idx 4..7), j=0..15 (lines 77-79, 373-380).",
+   "traffic": "k=1 (N6) or 6 (N32) random picks from the 67 allowlisted V1 train trace dirs (PG.train_episode_dirs; line 166-170); each trace rolled by rng.integers(0,6550) (179-192); arr filled 6 edges per trace; arrivals_back is EXPLICITLY ZEROS (line 254: np.zeros((1,n,TICKS))).",
+   "outages": "edge = rolled copy of the train trace outages.csv (188-192): up=ones, set 0 on each (a,b) interval.",
+   "capacity": "r(t): 8 equal blocks edges=np.linspace(0,6550,9) (194-198); derated: r_b ~ U(0.80,0.90); faulty: r_b ~ U(0.84,0.90) plus ksp=rng.integers(2,7) spikes, each start U[0,6530], len U[20,181] ticks, level U(0.10,0.45), with 15% chance level U(0.03,0.10) (199-209). cap = max(1, n*cap_node*r) (214), cap_node = lam/rho with lam=arr.sum()/(n*6550) and rho ~ U(0.55,1.35) drawn AFTER r (210-213).",
+   "b_cap": "Cond B (215-218): beta = exp(U(log 6, log 50)); b_cap = max(8, round(cap_node*beta)); delay=3, loss=2, condB=1.",
+   "measured_pool": "From v2/reports/v22b_train_pool_manifest.json (64 RT8 Cond-B): b_cap 69..891 (median 284, mean ~329), beta 6.05..47.3 (median 17.79), cap_node 9.22..26.48 (median 13.69), rho 0.556..1.339 (median 1.01). From my in-RAM probe on 8 RT8-B episodes (j00/j01 of the 4 B strata): realized rho_mean 0.829..1.734, frac ticks overloaded (rho>1) 0.011..0.924, cap_min/cap_max 0.042..0.952, down_frac 0.083..0.363."
+  },
+  "train_restored97_b": {
+   "construction": "v2/train/train_pool_v22b.py:273-333 _build_restored: for b in 0..87 seed=22261000+b, PG.ProceduralEnvGen.generate(stage=2,n_envs=4,seed,real_frac=0.0); keep envs with meta.real_trace and condB==1 -> 97 episodes. Band: faulty iff min(cap)/max(cap) < 0.75 else derated (289-290, BAND_DEEP_DIP_THRESHOLD=0.75 line 83). ncls: N32 iff n_src==32 else N6 (291) -> n_target 32 or 6 (292). Materialization: v2/train/train_pool_v22b.py:267-270 -> v2/train/run_v22_multiep_pilot.py:319-382 materialize_episode (crop 12/24 -> 6, 32 -> 32, 6 -> 6).",
+   "traffic": "procedural_gen.py:517-576 real branch: k in {1,2,4,6} (p 0.40/0.25/0.20/0.15) -> n=6k (line 523-524); each picked trace rolled (539) and windowed (540-541, off=0 because avail=TICKS-T=0); arrivals_back stays ALL ZERO (ab=zeros at 510, never written in the real branch).",
+   "outages": "rolled copy of the trace outages.csv (542-546).",
+   "capacity": "procedural_gen.py:550-564 (real branch profile): u<0.35 moderate (mult *= 1-frac*(1-fac) with frac U(0.20,0.45), fac U(0.45,0.75); plus a 100-tick window *= fac); u<0.70 faulty (kf=15-35% of nodes get 1-3 outage runs of 10-200 ticks each and mult *= U(0.3,0.8) over the same window); else nominal. Then _apply_phases (632-633, 392-443) applies 2-4 random phases: calm_load (arrivals x U(0.45,0.85)), localized_burst (15-40% nodes x U(2,5)), node_derating (mult *= U(0.55,0.80), floor 0.55 on the block), intermittent_outage (10-40% nodes, 1-3 runs), recovery_valley (arrivals x U(0.25,0.55)); then a GLOBAL floor mult = maximum(mult, 0.65) (line 636).",
+   "sizing": "procedural_gen.py:445-474 _size_episode: lam = (arr+ab).sum()/(n*T); rho ~ U(0.55,1.35) (464) independent of lam; cap_node = lam/rho (465); cap = max(1, n*cap_node*mult) (466); Cond B beta=exp(U(log6,log50)) (469); b_cap=max(8, round(cap_node*beta)) (470).",
+   "crop": "run_v22_multiep_pilot.py:345-359: idx=round(linspace(0,src_n-1,n_target)); load_factor=(tot_sel/n_target)/(tot_all/src_n); capacity_new = capacity_old*(n_target/src_n)*load_factor; b_cap_new = max(8, round(b_cap_old*load_factor)). Crop counts: n_src 12->6: 19, 24->6: 18, 6->6: 46, 32->32: 14 (v2/train/train_pool_v22b.py:100-103).",
+   "measured_pool": "From the manifest (97 restored B): b_cap 38..1814 (median 238, mean ~277); min(cap)/max(cap) 0.65..1.0 (median 0.726; i.e. capacity dips NEVER go below 0.65 of the episode max because of the floor at procedural_gen.py:636); cap max/min ratio 1.0..1.538; n_active 6 (93 episodes) or 32 (14 episodes). Probe on 8 restored B: realized rho_mean 0.753..1.575, frac ticks overloaded 0.0..0.917, down_frac 0.097..0.285."
+  },
+  "exact_divergent_lines": [
+   "LOAD: v2/train/train_pool_v22b.py:212 `rho = float(rng.uniform(0.55, 1.35))` and v2/gen/procedural_gen.py:464 `rho = float(rng.uniform(0.55, 1.35))` (drawn per episode INDEPENDENT of the arrivals) vs Val: ml/data/prepare_traces.py:1047 canonical_rho_target 0.75 and the frozen traffic scaling (prepare_traces.py:1026-1029, 668-682). Measured consequence: Val-B realized rho 0.814 (derated) / 0.918 (faulty) [0.752..1.245]; Train-B 16-episode probe rho_mean 0.753..1.734 (mean 1.239), frac ticks rho>1 mean 0.58 (max 0.924).",
+   "CAPACITY SHAPE: v2/train/train_pool_v22b.py:194-209 (8 blocks, 0.80-0.90 / 0.84-0.90 + 2-6 spikes to 0.10-0.45 or 0.03-0.10, 20-180 ticks) and procedural_gen.py:550-564,392-443,636 (derate/phase multiplier, floor 0.65) vs ml/data/prepare_traces.py:1107-1111 + 647-653 (one DC u sample held 3000 ticks; eff in [96,108] derated, [0,108] faulty). Measured: Val capacity changes per episode <=2 (piecewise-constant plateaus of 3000 ticks); Train RT-8 changes 8 times (blocks of 819 ticks) + spikes; restored changes 2-4 times + derate windows.",
+   "CAPACITY RANGE: Val faulty min cap_frac worst 0.375 (q05 mean 0.691), never 0 (frac<=0.10 = 0.0). RT-8 faulty min r(t)=0.03-0.10 (cap_min/cap_max measured 0.042, 0.088, 0.102, 0.102) but only for 20-180 ticks. Restored 'faulty' cannot go below cap min/max 0.65 (manifest min 0.65, median 0.726). So neither train branch reproduces the Val-faulty object (sustained 3000-tick plateau down to 0.375).",
+   "BUFFER SIZE: v2/eval/eval_val_v2.py:119-122 edge_buffer_capacity=2000 (constant, all 80 Val-B slots) vs v2/train/train_pool_v22b.py:215-217 and v2/gen/procedural_gen.py:468-470 b_cap = max(8, round(cap_node*beta)), beta ~ logU(6,50). Measured b_cap: Val-B 2000 (beta 111 at N6 / 593 at N32); Train-B 38..1814 (RT-8 69..891 median 284; restored 38..1814 median 238). g10 feed: 0.846 vs 0.573-0.818.",
+   "FAULTY vs DERATED LABEL: v2/train/train_pool_v22b.py:289-290 band = faulty iff min(cap)/max(cap) < 0.75 -- a purely derived label on a capacity trajectory whose global floor is 0.65 (procedural_gen.py:636), so the restored 'faulty' band lives in min/max in [0.65,0.75) and can never express Val's faulty depth; RT-8 labels are assigned by construction (mode argument), not derived.",
+   "ARRIVALS_BACK: both train branches use arrivals_back = zeros (v2/train/train_pool_v22b.py:254; v2/gen/procedural_gen.py:510 real branch never writes ab) - SAME as Val (v1 path single stream, class decided at sendup v2/env/v1_unified_njit.py:586). NOT a divergence.",
+   "TELEMETRY IMPERFECTION: identical knobs on both sides. Cond B: delay_ticks=3, loss_pct=2, grant_delay_ticks=1, coupled_stall=True, mode_imp=1 (Val: v2/eval/eval_val_v2.py:119-122; Train: v2/train/train_pool_v22b.py:218 + v2/gen/procedural_gen.py:568 + v2/env/vec_edge_env.py:123-132). So g14, g9, g12, g13, g16 have the SAME definition and the same generator-driven statistics; the only reason their VALUES differ is the state they observe (b_cap / load / outages). NOT a code divergence.",
+   "OUTAGE SOURCE: Val = V2 Irish 5G sessions val pool (prepare_traces.py:1099-1105) down_frac 8.87-9.04%; Train RT-8/restored = the 67 V1 train traces' outages.csv rolled (train_pool_v22b.py:188-192; procedural_gen.py:542-546) - measured down_frac 8.3-36.3% (mean 18.6% on the 16-episode probe)."
+  ],
+  "measured_evidence": {
+   "probe_protocol": "Read-only in-RAM probe (no repo write, no training, no locked split). Pool rebuilt in RAM via train_pool_v22b.build_pool(write_manifest=False) (225 episodes, same code path, asserts intact). Episodes: 8 RT-8-B (j00,j01 of each B stratum) + 8 restored-97-B (first two per B stratum in catalog order). Each episode run on VecEdgeEnv (reset_from_episode_arrays, same batch type the trainer uses) for 1310 macro steps (T=1312, 6550 ticks) with delta_n=delta_b=0 and three static/rule rb arms: rb0 (delta_rb=-0.20 -> rb=0), rpq (delta_rb=rb_base_np-0.20, recomputed every macro from obs_from_env exactly as eval_val_v2.run_group(baseline='rule_proactive') v2/eval/eval_val_v2.py:178-192), rb020 (delta_rb=0 -> Fixed-C2 rb=0.20). SLA = ub.metrics()['slaV3'] (v2/env/unified_batch.py:447-469).",
+   "wall_s_arms": {
+    "RT-8 4-ep arm (first probe)": 8.38,
+    "rpq": 7.48,
+    "rb020": 7.99,
+    "16-ep 3-arm probe (2 batches)": 110.06,
+    "val_structural_stats_80_dirs": 18.84
+   },
+   "aggregate_16ep": {
+    "sla_rb0_mean": 100.198,
+    "sla_rpq_mean": 101.149,
+    "sla_rb020_mean": 100.501,
+    "rb0_minus_rpq_mean": -0.951,
+    "rb0_minus_rpq_sd": 5.66,
+    "rb0_minus_rpq_median": -1.453,
+    "frac_episodes_rb0_better": 0.688,
+    "n": 16,
+    "by_source": {
+     "RT8_NEW(8)": {
+      "rb0": 97.173,
+      "rpq": 96.868,
+      "rb020": 95.87,
+      "frac_rb0_better": 0.5
+     },
+     "RESTORED_V22(8)": {
+      "rb0": 103.223,
+      "rpq": 105.431,
+      "rb020": 105.132,
+      "frac_rb0_better": 0.875
+     }
+    },
+    "by_stratum": {
+     "N6_derated_B": {
+      "rb0": 117.436,
+      "rpq": 117.498,
+      "rb020": 117.508,
+      "mean_d": -0.061
+     },
+     "N6_faulty_B": {
+      "rb0": 107.977,
+      "rpq": 109.687,
+      "rb020": 109.718,
+      "mean_d": -1.709
+     },
+     "N32_derated_B": {
+      "rb0": 88.95,
+      "rpq": 90.272,
+      "rb020": 88.928,
+      "mean_d": -1.322
+     },
+     "N32_faulty_B": {
+      "rb0": 86.429,
+      "rpq": 87.14,
+      "rb020": 85.849,
+      "mean_d": -0.711
+     }
+    },
+    "state_means": {
+     "rho_mean_mean": 1.239,
+     "rho_mean_range": [
+      0.753,
+      1.734
+     ],
+     "frac_overload_mean": 0.58,
+     "down_frac_mean": 0.186,
+     "down_frac_range": [
+      0.083,
+      0.363
+     ],
+     "cap_min_frac_mean": 0.632,
+     "b_cap_mean": 323.125,
+     "b_cap_range": [
+      104,
+      937
+     ]
+    }
+   },
+   "correlates_of_d": {
+    "d = sla_rb0 - sla_rpq (negative = rb0 better)": "",
+    "corr(d, down_frac)": -0.529,
+    "corr(d, fresh_rpq)": -0.421,
+    "corr(d, fmiss_rpq)": -0.403,
+    "corr(d, rpq_sla)": -0.286,
+    "corr(d, frac_overload)": 0.091,
+    "corr(d, cap_min_frac)": 0.078,
+    "corr(d, rho_mean)": -0.06,
+    "corr(d, b_cap)": -0.002,
+    "split_by_fmiss_rpq": {
+     "fmiss_rpq>0.2 (n=9)": {
+      "mean_d": -2.846
+     },
+     "fmiss_rpq<=0.2 (n=7)": {
+      "mean_d": 1.486
+     }
+    },
+    "split_by_down_frac": {
+     "<=median (n=8)": {
+      "mean_d": 0.537
+     },
+     ">median (n=8)": {
+      "mean_d": -2.439
+     }
+    }
+   },
+   "key_mechanism_numbers": "Under RPQ the fresh pillar blows up in overloaded/outage-heavy Train-B episodes: e.g. rt8_N6_derated_B_j01 fresh 23.961 (fmiss 0.805) at RPQ vs 9.057 (fmiss 0.277) at rb=0; rt8_N32_derated_B_j01 fresh 18.328 (fmiss 0.563) vs 1.563 (fmiss 0.020). Under RPQ the undelivered pillar is 33-48 on Train-B (backDeliv 0.04-0.43) versus 8.25-22.50 on Val-B (v22b_eval_trackB_best.json rpq_baseline by_stratum pillar_undel). plr_on (150x) reaches 56-58 on RT-8 N6 (admission drops at b_cap 141-216) vs 0.19-7.95 on Val-B.",
+   "val_b_reference": "Val-B (80 slots): RPQ 48.0774 vs static rb0 68.2279 -> d = +20.150 (rb0 much worse) in ALL four strata (+8.69 / +4.49 / +43.10 / +24.32). Train-B 16-episode sample: d = -0.951 (rb0 marginally better), 11/16 episodes rb0 better, and per-stratum d: N6_derated -0.06, N6_faulty -1.71, N32_derated -1.32, N32_faulty -0.71 -> the SIGN FLIPS in every stratum relative to Val-B.",
+   "prior_wave_corroboration": "v2/reports/v22_pilot_receipt.json (w1_blueprint.long_horizon_domain_check.verdict): 'CHECK B FAIL: procedural Train-B static rb=0 beats RPQ by 2.28 pts (6/16 real_train_aug faulty eps ...), opposite to Val-B where RPQ strongly beats rb0 (-20.15).' Independent confirmation on the V2.2 procedural Train-B.",
+   "caveat": "n=16 episodes, sd(d)=5.66 -> the pool-level Train-B mean is only ~ -0.95 +/- 1.4 (SE); the robust statement is (i) per-episode sign is heterogeneous, (ii) the aggregate flips from +20.15 (Val-B) to slightly negative (Train-B), (iii) restored-97 (phase-modulated, rho drawn U[0.55,1.35]) is the consistently rb0-favouring subset (7/8)."
+  },
+  "ranked_hypotheses": [
+   {
+    "rank": 1,
+    "parameter": "realized utilization rho_real = arrivals / capacity (rho drawn independent of arrivals + capacity derate multiplier)",
+    "evidence": "Val target rho 0.75 (prepare_traces.py:1047), measured 0.814/0.918; Train rho ~ U[0.55,1.35] (train_pool_v22b.py:212, procedural_gen.py:464) times a derate profile (r<=0.90 for RT-8, mult>=0.65 for restored) -> 16-episode probe rho_mean mean 1.239, 58% of ticks overloaded (RT-8 N6 0.92).",
+    "mechanism": "In Val-B there is slack (19% at derated, 8% at faulty), so rb 0.15-0.35 costs almost nothing on the fresh pillar (Val-B RPQ fresh 8.9-44.9, fresh SLO miss low) and pays for backfill delivery (undel 8.3-22.5). Above rho~1 the token budget is scarce: every token shifted to backfill pushes fresh p95/mean/freshSloMiss up multiplicatively in pillar_fresh = newMean/0.5 + p95/2 + 25*freshSloMiss (unified_batch.py:447); measured fresh pillar 18-24 (fmiss 0.55-0.81) at RPQ vs 1.3-9.1 at rb=0 in the overloaded episodes.",
+    "support": "d is most negative where RPQ's fresh SLO miss is large (fmiss_rpq>0.2 -> mean d -2.85 vs +1.49); restored-97 (higher rho: 1.10-1.58) is 7/8 rb0-better; Val-B N32_derated (lowest per-node capacity, huge static-rb0 penalty 72.9) flips to rb0-better -1.32 on Train-B.",
+    "confidence": "high (mechanism + direction), medium on it alone explaining the mean (corr with rho is weak on n=16 because rho also raises both arms' SLA floor)"
+   },
+   {
+    "rank": 2,
+    "parameter": "outage duty cycle (down fraction) of the outage stream",
+    "evidence": "Val 8.87% (N6) / 9.04% (N32) vs Train 16-episode probe mean 18.6% (8.3%-36.3%). Source difference: Val = Irish 5G val pool (prepare_traces.py:1099-1105) vs Train = the 67 train traces' outages.csv rolled (train_pool_v22b.py:188-192; procedural_gen.py:542-546).",
+    "mechanism": "Longer/more frequent outages park more fresh traffic into the back queue: the back queue never drains in Train-B (backDeliv 0.04-0.43 in BOTH arms; undel pillar 33-48 in both arms), so RPQ's rb buys almost no undel improvement but keeps a permanent rb>0 charge on the fresh budget, and the parked backlog inflates qb/b_cap which pins rb near 0.15-0.35 (measured mean_rb under RPQ 0.153-0.237, frac_rb_active 0.9977 on Train-B; g14 mean 0.067-0.301 >> 0.001 threshold).",
+    "support": "strongest single correlate of d in the 16-episode probe: corr(d, down_frac) = -0.529; split at median: <=median mean d +0.537, >median mean d -2.439."
+   },
+   {
+    "rank": 3,
+    "parameter": "edge buffer capacity b_cap / beta (finite-buffer admission)",
+    "evidence": "Val-B b_cap = 2000 constant per edge (eval_val_v2.py:120-122) = beta 111 (N6) / 593 (N32) ticks of per-node capacity; Train-B b_cap 38..1814 (RT-8 median 284, restored median 238) = beta 6..50 ticks (train_pool_v22b.py:216-217; procedural_gen.py:468-470). g10 feed 0.846 vs 0.573-0.818.",
+    "mechanism": "(i) admission drop when new_len+back_len >= b_cap (v1_unified_njit.py:594-604) is marginal in Val-B (plr_on pillar 0.19-7.95) but dominant on Train-B (plr_on pillar up to 56-58 at b_cap 141-216) - a full buffer turns a backfill backlog into fresh drops (+150/plr) with no capacity to absorb; (ii) the rb_base OR-trigger ratio = (sum qb_i)/b_cap > 0.35 (rb_base.py:48-52) crosses far more easily when b_cap is 2-100x smaller, which keeps RPQ permanently active (0.9977 of macros measured) instead of being the rare 'proactive' pulse it is in Val-B (u00 P0=0.1136).",
+    "support": "systematic between-environments difference (mean effect), but within the Train-B 16-episode sample corr(d, b_cap) = -0.002 -> it shifts the operating point rather than deciding the sign episode-by-episode.",
+    "confidence": "medium"
+   },
+   {
+    "rank": 4,
+    "parameter": "faulty-band geometry and timescale (deep-short spikes / floor-limited dips vs sustained 3000-tick plateaus)",
+    "evidence": "Val faulty: 3000-tick plateau per DC sample, cap_frac as low as 0.375 (min cap 45), Ceff/C rarely 0. RT-8 faulty: 2-6 spikes of 20-180 ticks down to 0.10-0.45 x base (15% to 0.03-0.10) on an 8-block baseline 0.84-0.90. Restored 'faulty': min/max in [0.65,0.75) enforced by the global floor 0.65 (procedural_gen.py:636) and the band rule min/max<0.75 (train_pool_v22b.py:289-290).",
+    "mechanism": "A sustained 3000-tick capacity drop makes backfill deferral cheap for a while and then expensive (deferred fresh fine, deferred back ages); a 20-180-tick spike is fully absorbed by temporarily starving fresh without lasting penalty, whereas a 200-800-tick phase derate behaves in between. The training pool therefore never contains the Val-faulty object whose rb=0 cost is +24.3 (N32_faulty) / +4.5 (N6_faulty) on Val.",
+    "support": "Val-B's biggest rb0 penalties are in the derated strata (N32_derated +43.10, N6_derated +8.69); those are the strata that flip most on Train-B (-1.32, -0.06) where restored/RT-8 capacity never stays low."
+   },
+   {
+    "rank": 5,
+    "parameter": "capacity trajectory granularity / dwell time",
+    "evidence": "Val: <=2 capacity changes per episode (plateaus of 3000 ticks; sample_idx increments once per 3000 ticks). RT-8: 8 blocks of 819 ticks. Restored: 2-4 random phase switches (procedural_gen.py:400-443).",
+    "mechanism": "Policy-visible state (g7/x3/growth, x5/x6 ages, g12/g13 staleness, x9 z-score) has very different autocorrelation, so the learned residual and the hand rule are calibrated on a different dwell-time distribution. Low weight as a direct sign-flipper; listed because it is a true code divergence (train does not reproduce Val's plateau structure).",
+    "confidence": "low-medium"
+   },
+   {
+    "rank": 6,
+    "parameter": "telemetry imperfection (g14 / g9 / g12 / g13 / g16)",
+    "evidence": "Identical knobs on both sides: delay_ticks=3, loss_pct=2, grant_delay_ticks=1, coupled_stall=True (eval_val_v2.py:119-122 vs procedural_gen.py:568 / train_pool_v22b.py:218 / vec_edge_env.py:123-132).",
+    "mechanism": "No definition difference; g14 is saturated (>0.001) in ~89% of Val-B macros and 99.8% of Train-B macros, so the RPQ activation gate is nearly always open on both. Only the g10/log-bcap and load differ. Conclusion: the control-plane telemetry is NOT the cause of the sign flip.",
+    "confidence": "excluded as cause (verified same code path)"
+   },
+   {
+    "rank": 7,
+    "parameter": "backfill arrival stream (arrivals_back)",
+    "evidence": "zeros in both Train branches (train_pool_v22b.py:254; procedural_gen.py:510) and absent in the Val V1 path (single timestamp stream, class at sendup v1_unified_njit.py:586).",
+    "mechanism": "Not a divergence - both sides create backfill only from packets generated during outages. Excluded.",
+    "confidence": "excluded as cause"
+   }
+  ]
+ },
+ "citations": [
+  "v2/env/shadow_observer.py:31-43 observe() signature (inputs are shadow-side only); :46-47 g (E,18), x (E,NMAX,10); :141-158 g0..g17; :159-173 x0..x9; :33 sh_believed_up parameter unused in body",
+  "v2/eval/eval_val_v2.py:47-89 obs_from_env (heart_recv=tick :57, tokens_cum=tick*120 :53, deliv_cum=ki[:,24] :54, b_cap passed :73, finite override :74-84); :119-122 _cond_kw; :125-132 _make_envs; :178-192 rule_proactive baseline; :207-259 _episodes",
+  "v2/contracts/CONTRACT.md:9-31 global table (18 rows); :33-47 node table (10 rows); :46 arrival-rate definition vs implementation; :51-59 V2.1 Pillar 1; :63-86 network; :108-110 causality contract",
+  "v2/models/shadownet_v2.py:23-31 dims; :37-41 gru/head_rb/head_ctx/node_mlp; :44-55 critic_gru/critic/critic_node; :58-69 zero-init heads; :72-83 _rb_base_torch; :85-131 forward (resid_rb=RESID_SCALE*tanh(head_rb(h)) :98; rb_mean=clamp(m,0,0.45) :101; straight-through :102; delta_rb=rb-0.20 :103; z_ctx tanh :104; xz 22 dims :106; delta 2*tanh(raw) :108; critics :118-126); :134-167 identity test",
+  "v2/models/rb_base.py:1-25 formula; :28-37 BASE_POLICY (ratio_threshold 0.35, g14_threshold 0.001, rb_lo 0.15, rb_slope 0.20, resid_scale 0.45, rb_min 0, rb_max 0.45); :40-56 rb_base_components",
+  "v2/gen/procedural_gen.py:290-304 _axis_control; :306-351 _axis_faults; :353-382 _axis_derate (floor 0.55 :381); :392-443 _apply_phases; :445-474 _size_episode (rho U[0.55,1.35] :464; cap_node=lam/rho :465; cap=n*cap_node*mult :466; beta logU(6,50) :469; b_cap :470; b=0 when not finite :473); :517-576 real branch (n=6k :523-524; roll/off :539-546; capacity derate/faulty :550-564; condB/delay/loss :565-568); :633 phases; :636 mult floor 0.65; :638 _size_episode call",
+  "v2/train/train_pool_v22b.py:100-103 EXPECTED_RESTORED_CROPS; :157-234 rt8_new_episode (traffic :166-192; capacity r(t) :194-209; rho/lam/cap_node :210-214; Cond B beta/b_cap/delay/loss :215-222); :237-263 _wrap_rt8_episode (arrivals_back zeros :254); :267-270 materialize_restored_episode; :273-333 _build_restored (band rule :289-290; ncls/n_target :291-292; stratum :305; meta :307-314); :337-604 build_pool; :83 BAND_DEEP_DIP_THRESHOLD=0.75",
+  "v2/train/run_v22_multiep_pilot.py:192-202 _classify_regime; :319-382 materialize_episode (crop idx :346, load_factor :350-351, cap_scale :356-357, b_cap :358-359); :385-423 build_padded_grouped_batch; :81-117 constants (K_EP/G/E/T/M_RB/M_NODE); :764-816 v22b config",
+  "v2/env/vec_edge_env.py:62-138 reset_from_episode_arrays (b_cap :82, delay :83, loss :84, condB :85, timestamp merge :89-102, outage runs :107-121, capv :122, imperfect :123, spec :124-132); :149-185 reset_from_v1_paths (b_cap from kw :167, condB :168, delay :169, loss :170); :188-202 step; :263-281 _sync_compat (sh_qn/sh_qb/sh_hn/sh_hb/sh_up/last_recv :270-281); :311 regime_label; :315 reward",
+  "v2/env/unified_batch.py:196 base_tokens; :207 new_len/back_len; :208 link_up; :214-215 cur_grant/grant_cnt; :222 gen_new_edge/gen_back_edge; :223 deliv_back_edge; :224 grant_new_edge/grant_back_edge; :233 hist_new/hist_back; :235-243 sh_* shadow arrays; :257 buffer_cap; :314 buffer_cap set; :426-471 metrics/slaV3 (447-449 pillars)",
+  "v2/env/v1_unified_njit.py:267-409 _housekeeping_nb (ideal snapshot :310-347; imperfect delay/loss :348-388; freshness/staleness :389-408); :586 is_new=link_up[e]; :595-604 buffer_cap admission drop; :665-668 base_tokens; :669-694 coupled stall; :1040-1140 code-8 allocator (occupancy uses (nc+bc)/buffer_cap :1110-1113)",
+  "ml/data/prepare_traces.py:36-43 C_CAPACITY/DT/WARMUP/MEASURE/TAIL/TICKS; :321-325 V35 consts (288 samples, 3000 ticks/sample); :569-581 beta/u_cap calibration; :632-635 capacity_modes; :647-653 _v35_eff_tokens; :656-682 traffic writer; :685-692 outages writer; :695-699 capacity writer; :1031-1040 split_defs; :1047 canonical_rho_target; :1081-1123 derated/faulty loop; :1107-1111 u sampling; :1157 dc_u_clipping",
+  "v2/reports/v22b_train_pool_manifest.json: episodes[] keys (b_cap, rho, cap_node, beta for RT8; b_cap, min_ratio, cap_ratio_src for restored); strata counts; restored_allocation",
+  "v2/reports/v22b_eval_trackB_best.json: rpq_baseline.aggregates_on_evaluated_slots.overall (slaV3 48.0774, static_rb0.0_slaV3 68.2279, pillar splits) and by_stratum (4 Cond-B strata)",
+  "v2/reports/v22_pilot_receipt.json: w1_blueprint.long_horizon_domain_check.verdict (procedural Train-B static rb=0 beats RPQ by 2.28 pts, 6/16, opposite to Val-B -20.15)",
+  "docs/V2_PHASE2_V22B_DOMAIN_ALIGNED_PILOT.md: sections (f)2 and (g) (Val-B needs rb>0; train-B gradient points down; suggested fix to align capacity profiles)",
+  "data/traces/v35_val_N6_derated/ep000/{meta.json,capacity.csv,traffic.csv,outages.csv} and v35_val_N6_faulty/... : structural inspection only (headers tick,edge_id,arrivals,src_minute | tick,eff_tokens | edge_id,t_start_tick,t_end_tick; meta capacity_mode derated/faulty, dc_pool val, beta, u_cap, dc_sample_ticks 3000)"
+ ],
+ "honesty": {
+  "verified": [
+   "18 global + 10 local node features read verbatim from v2/env/shadow_observer.py and the eval override in v2/eval/eval_val_v2.py",
+   "x8 mismatch (CONTRACT arrival-rate delta vs implementation sh_qn_i/tick) read from CONTRACT.md:46 and shadow_observer.py:172",
+   "Val structural stats recomputed read-only from the 80 val dirs (capacity mean/min/max, per-tick rho, down fraction, interval counts) - val_* only, no locked split opened",
+   "Train pool b_cap/beta/rho/cap_node stats read from v22b_train_pool_manifest.json; 16-episode in-RAM probe (8 RT-8-B + 8 restored-97-B) x 3 arms (rb0, rpq, rb020) executed read-only with the production kernel; wall 110.06 s",
+   "Val-B reference RPQ 48.0774 vs static rb0 68.2279 read from v22b_eval_trackB_best.json rpq_baseline (80 slots)"
+  ],
+  "not_done": [
+   "no repo file written (edit:deny); JSON not written to v2/reports/v22c_audit_m1_obs_and_gen.json by this worker",
+   "no training, no update step, no build, no git mutation, no locked split access (test/crossnode/ghent_unseen/iot_sensor_test/test_N32)",
+   "did not re-measure Val-B g14 / g12 / occupancy distributions (Val-arm rollouts not run in this audit; Val-B numbers quoted from on-disk receipts)",
+   "the 16-episode Train-B sample is not the full 161-episode Train-B population (cost); no significance claim beyond what is stated"
+  ],
+  "write_blocker": "edit:deny -> v2/reports/v22c_audit_m1_obs_and_gen.json MUST be written by the primary agent from this reply; a verbatim copy was attempted at %TEMP%\\opencode\\v22c_audit_m1_obs_and_gen.json (see write_status)."
+ }
+}

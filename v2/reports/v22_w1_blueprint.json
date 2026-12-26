@@ -1,0 +1,630 @@
+{
+ "module": "v22_w1_blueprint",
+ "provenance": {
+  "agent": "bf-work-research (read-only, edit:deny)",
+  "date": "2026-12-26",
+  "write": "PRIMARY fallback write; numbers from returned reply + temp W1_selector.json",
+  "model": "opencode-go/deepseek-v4.1-flash#high"
+ },
+ "long_horizon_domain_check": {
+  "protocol": "32 disjoint procedural train episodes (16 A, 16 B; faulty/derated/nominal x N6/N32 etc) generated seeds 20262200..20262207 stage2 T=6550, evaluated RPQ/rb0/rb0.10/rb0.20 exact kernel E batches 4, conservation_err 0.0, all 1310 macros",
+  "condA": {
+   "n": 16,
+   "rpq": 162.9295,
+   "rb0.00": 162.9295,
+   "rb0.10": 171.783,
+   "rb0.20": 179.2381,
+   "rb0.10_minus_rpq": 8.8535,
+   "rb0.20_minus_rpq": 16.3086,
+   "rb0.10_beats_n": 4,
+   "rb0.20_beats_n": 4
+  },
+  "condB": {
+   "n": 16,
+   "rpq": 81.4556,
+   "rb0.00": 79.1722,
+   "rb0.10": 79.7362,
+   "rb0.20": 80.96,
+   "rb0.00_minus_rpq": -2.2834,
+   "rb0.10_minus_rpq": -1.7194,
+   "rb0.20_minus_rpq": -0.4956
+  },
+  "strata": {
+   "CondA|faulty": {
+    "n": 8,
+    "rpq": 194.3026,
+    "rb0.10": 218.8645,
+    "rb0.20": 234.3894
+   },
+   "CondA|derated": {
+    "n": 4,
+    "rpq": 168.3789,
+    "rb0.10": 155.5598,
+    "rb0.20": 155.5363
+   },
+   "CondA|nominal": {
+    "n": 4,
+    "rpq": 94.7338,
+    "rb0.10": 93.843,
+    "rb0.20": 92.6373
+   },
+   "CondB|faulty": {
+    "n": 8,
+    "rpq": 107.9841,
+    "rb0.00": 103.4172,
+    "rb0.10": 104.5453,
+    "rb0.20": 106.9929
+   },
+   "CondB|derated": {
+    "n": 4,
+    "rpq": 52.7068
+   },
+   "CondB|nominal": {
+    "n": 4,
+    "rpq": 57.1474
+   }
+  },
+  "verdict": "CHECK A PASS: Train-A rb0.10/0.20 do NOT beat RPQ on average (+8.85/+16.31 points worse, only 4/16 beat); structural 2000t incentive gone. CHECK B FAIL: procedural Train-B static rb=0 beats RPQ by 2.28 pts (6/16 real_train_aug faulty eps; derated/nominal zero-outage synthetic rb irrelevant), opposite to Val-B where RPQ strongly beats rb0 (-20.15). CHECK C PASS: derated/nominal A pockets still expose headroom (A|derated -12.82, A|nominal -2.10). Root cause: natural generator 82.5% faulty, N6/N32 95.7% faulty; N6/N32 derated/nominal almost absent (95% synthetic zero-outage with no backfill queue -> rb irrelevant); B-faulty real_train_aug segment misaligned with Val-B.",
+  "train_sampler_mix_recommended": {
+   "by_cond": {
+    "A": 0.5,
+    "B": 0.5
+   },
+   "by_Nclass": {
+    "N6": 0.3,
+    "N32": 0.3,
+    "N12_or_N24": 0.25,
+    "other": 0.15
+   },
+   "by_regime": {
+    "faulty_outage": 0.55,
+    "sparse_outage_or_derated_with_outages": 0.15,
+    "derated_no_outage": 0.15,
+    "nominal_no_outage": 0.15
+   },
+   "rules": [
+    "force >=50% accepted into N in {6,32} split evenly; within N6/N32 faulty:derated:nominal 6:2:2",
+    "Cond B faulty: at most 50% real_train_aug; >=50% synthetic crisis; >=60% b_cap>=300; keep sparse-outage/backlog pockets",
+    "Module-D-like 4-phase slice from run_module_d_v21.make_probe_v2 patterns with independent seeds"
+   ],
+   "seed_namespace": "default_rng(22260000 + 1000*run_id + batch_idx); disjoint from audit/M2A/ModuleD seeds 500+n"
+  },
+  "disjointness_proof": "Train episodes procedurally synthesized in RAM (seeds 2226xxxx namespace; not file reads); only V1 train files via allowlist v1_v2_train_nominal; val/test/crossnode/ghent paths blocked by assert_no_test_paths; Val slots are file-based data/traces/v35_val_* raw traces never used in generation. Selected-32 fingerprint sha256: f293ebdf437216bacc0855e8ebea1995001a6dc8481cb49c6029bf50625090ac."
+ },
+ "val_selector": {
+  "n_slots": 40,
+  "alt_32_slots": [
+   "ep013|v35_val_N6_derated|A",
+   "ep001|v35_val_N6_derated|A",
+   "ep002|v35_val_N6_derated|A",
+   "ep000|v35_val_N6_derated|A",
+   "ep013|v35_val_N6_derated|B",
+   "ep011|v35_val_N6_derated|B",
+   "ep005|v35_val_N6_derated|B",
+   "ep012|v35_val_N6_derated|B",
+   "ep008|v35_val_N6_faulty|A",
+   "ep010|v35_val_N6_faulty|A",
+   "ep005|v35_val_N6_faulty|A",
+   "ep011|v35_val_N6_faulty|A",
+   "ep016|v35_val_N6_faulty|B",
+   "ep003|v35_val_N6_faulty|B",
+   "ep014|v35_val_N6_faulty|B",
+   "ep015|v35_val_N6_faulty|B",
+   "ep012|v35_val_N32_derated|A",
+   "ep009|v35_val_N32_derated|A",
+   "ep010|v35_val_N32_derated|A",
+   "ep001|v35_val_N32_derated|A",
+   "ep009|v35_val_N32_derated|B",
+   "ep006|v35_val_N32_derated|B",
+   "ep014|v35_val_N32_derated|B",
+   "ep005|v35_val_N32_derated|B",
+   "ep000|v35_val_N32_faulty|A",
+   "ep016|v35_val_N32_faulty|A",
+   "ep014|v35_val_N32_faulty|A",
+   "ep005|v35_val_N32_faulty|A",
+   "ep019|v35_val_N32_faulty|B",
+   "ep017|v35_val_N32_faulty|B",
+   "ep015|v35_val_N32_faulty|B",
+   "ep002|v35_val_N32_faulty|B"
+  ],
+  "selection_rule": "Probability-ordered systematic per stratum (8 strata x 5 slots for 40; k=5 stride4 offset3-style via SeedSequence base 2201), attempt=11 for 40-slot; exact slot list in slots list",
+  "slots": [
+   {
+    "key": "ep016|v35_val_N6_derated|A",
+    "suite": "v35_val_N6_derated",
+    "cond": "A",
+    "ep": "ep016",
+    "rpq_slaV3": 4.819439297051016,
+    "stratum": "N6_derated_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep005|v35_val_N6_derated|A",
+    "suite": "v35_val_N6_derated",
+    "cond": "A",
+    "ep": "ep005",
+    "rpq_slaV3": 8.289552274187866,
+    "stratum": "N6_derated_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep011|v35_val_N6_derated|A",
+    "suite": "v35_val_N6_derated",
+    "cond": "A",
+    "ep": "ep011",
+    "rpq_slaV3": 10.494343362972316,
+    "stratum": "N6_derated_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep000|v35_val_N6_derated|A",
+    "suite": "v35_val_N6_derated",
+    "cond": "A",
+    "ep": "ep000",
+    "rpq_slaV3": 25.07552108169637,
+    "stratum": "N6_derated_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep009|v35_val_N6_derated|A",
+    "suite": "v35_val_N6_derated",
+    "cond": "A",
+    "ep": "ep009",
+    "rpq_slaV3": 29.28071518865195,
+    "stratum": "N6_derated_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep013|v35_val_N6_derated|B",
+    "suite": "v35_val_N6_derated",
+    "cond": "B",
+    "ep": "ep013",
+    "rpq_slaV3": 14.38459760456924,
+    "stratum": "N6_derated_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep008|v35_val_N6_derated|B",
+    "suite": "v35_val_N6_derated",
+    "cond": "B",
+    "ep": "ep008",
+    "rpq_slaV3": 18.309496541984277,
+    "stratum": "N6_derated_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep014|v35_val_N6_derated|B",
+    "suite": "v35_val_N6_derated",
+    "cond": "B",
+    "ep": "ep014",
+    "rpq_slaV3": 27.76749787846911,
+    "stratum": "N6_derated_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep004|v35_val_N6_derated|B",
+    "suite": "v35_val_N6_derated",
+    "cond": "B",
+    "ep": "ep004",
+    "rpq_slaV3": 29.438031888461648,
+    "stratum": "N6_derated_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep003|v35_val_N6_derated|B",
+    "suite": "v35_val_N6_derated",
+    "cond": "B",
+    "ep": "ep003",
+    "rpq_slaV3": 35.154638684627706,
+    "stratum": "N6_derated_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep007|v35_val_N6_faulty|A",
+    "suite": "v35_val_N6_faulty",
+    "cond": "A",
+    "ep": "ep007",
+    "rpq_slaV3": 6.036349887544906,
+    "stratum": "N6_faulty_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep006|v35_val_N6_faulty|A",
+    "suite": "v35_val_N6_faulty",
+    "cond": "A",
+    "ep": "ep006",
+    "rpq_slaV3": 23.289411077359865,
+    "stratum": "N6_faulty_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep004|v35_val_N6_faulty|A",
+    "suite": "v35_val_N6_faulty",
+    "cond": "A",
+    "ep": "ep004",
+    "rpq_slaV3": 27.651929067000566,
+    "stratum": "N6_faulty_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep005|v35_val_N6_faulty|A",
+    "suite": "v35_val_N6_faulty",
+    "cond": "A",
+    "ep": "ep005",
+    "rpq_slaV3": 116.67523337154816,
+    "stratum": "N6_faulty_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep002|v35_val_N6_faulty|A",
+    "suite": "v35_val_N6_faulty",
+    "cond": "A",
+    "ep": "ep002",
+    "rpq_slaV3": 199.6772138727096,
+    "stratum": "N6_faulty_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep013|v35_val_N6_faulty|B",
+    "suite": "v35_val_N6_faulty",
+    "cond": "B",
+    "ep": "ep013",
+    "rpq_slaV3": 14.38459760456924,
+    "stratum": "N6_faulty_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep007|v35_val_N6_faulty|B",
+    "suite": "v35_val_N6_faulty",
+    "cond": "B",
+    "ep": "ep007",
+    "rpq_slaV3": 31.222498360220847,
+    "stratum": "N6_faulty_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep006|v35_val_N6_faulty|B",
+    "suite": "v35_val_N6_faulty",
+    "cond": "B",
+    "ep": "ep006",
+    "rpq_slaV3": 41.598596656246656,
+    "stratum": "N6_faulty_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep010|v35_val_N6_faulty|B",
+    "suite": "v35_val_N6_faulty",
+    "cond": "B",
+    "ep": "ep010",
+    "rpq_slaV3": 61.26075373295908,
+    "stratum": "N6_faulty_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep015|v35_val_N6_faulty|B",
+    "suite": "v35_val_N6_faulty",
+    "cond": "B",
+    "ep": "ep015",
+    "rpq_slaV3": 122.06475436801217,
+    "stratum": "N6_faulty_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep013|v35_val_N32_derated|A",
+    "suite": "v35_val_N32_derated",
+    "cond": "A",
+    "ep": "ep013",
+    "rpq_slaV3": 5.976585489482445,
+    "stratum": "N32_derated_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep009|v35_val_N32_derated|A",
+    "suite": "v35_val_N32_derated",
+    "cond": "A",
+    "ep": "ep009",
+    "rpq_slaV3": 7.830181687474636,
+    "stratum": "N32_derated_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep005|v35_val_N32_derated|A",
+    "suite": "v35_val_N32_derated",
+    "cond": "A",
+    "ep": "ep005",
+    "rpq_slaV3": 8.453887201339228,
+    "stratum": "N32_derated_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep002|v35_val_N32_derated|A",
+    "suite": "v35_val_N32_derated",
+    "cond": "A",
+    "ep": "ep002",
+    "rpq_slaV3": 10.579060716351337,
+    "stratum": "N32_derated_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep018|v35_val_N32_derated|A",
+    "suite": "v35_val_N32_derated",
+    "cond": "A",
+    "ep": "ep018",
+    "rpq_slaV3": 17.841850966836702,
+    "stratum": "N32_derated_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep009|v35_val_N32_derated|B",
+    "suite": "v35_val_N32_derated",
+    "cond": "B",
+    "ep": "ep009",
+    "rpq_slaV3": 24.67358696851849,
+    "stratum": "N32_derated_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep011|v35_val_N32_derated|B",
+    "suite": "v35_val_N32_derated",
+    "cond": "B",
+    "ep": "ep011",
+    "rpq_slaV3": 26.644499764494945,
+    "stratum": "N32_derated_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep015|v35_val_N32_derated|B",
+    "suite": "v35_val_N32_derated",
+    "cond": "B",
+    "ep": "ep015",
+    "rpq_slaV3": 32.96293751202696,
+    "stratum": "N32_derated_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep018|v35_val_N32_derated|B",
+    "suite": "v35_val_N32_derated",
+    "cond": "B",
+    "ep": "ep018",
+    "rpq_slaV3": 37.43837802189842,
+    "stratum": "N32_derated_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep001|v35_val_N32_derated|B",
+    "suite": "v35_val_N32_derated",
+    "cond": "B",
+    "ep": "ep001",
+    "rpq_slaV3": 41.35229808904768,
+    "stratum": "N32_derated_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep013|v35_val_N32_faulty|A",
+    "suite": "v35_val_N32_faulty",
+    "cond": "A",
+    "ep": "ep013",
+    "rpq_slaV3": 5.976585489482445,
+    "stratum": "N32_faulty_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep016|v35_val_N32_faulty|A",
+    "suite": "v35_val_N32_faulty",
+    "cond": "A",
+    "ep": "ep016",
+    "rpq_slaV3": 8.895739518716201,
+    "stratum": "N32_faulty_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep004|v35_val_N32_faulty|A",
+    "suite": "v35_val_N32_faulty",
+    "cond": "A",
+    "ep": "ep004",
+    "rpq_slaV3": 19.90737032420798,
+    "stratum": "N32_faulty_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep010|v35_val_N32_faulty|A",
+    "suite": "v35_val_N32_faulty",
+    "cond": "A",
+    "ep": "ep010",
+    "rpq_slaV3": 42.44412493915877,
+    "stratum": "N32_faulty_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep001|v35_val_N32_faulty|A",
+    "suite": "v35_val_N32_faulty",
+    "cond": "A",
+    "ep": "ep001",
+    "rpq_slaV3": 199.63379732772304,
+    "stratum": "N32_faulty_CondA",
+    "weight": 0.025
+   },
+   {
+    "key": "ep006|v35_val_N32_faulty|B",
+    "suite": "v35_val_N32_faulty",
+    "cond": "B",
+    "ep": "ep006",
+    "rpq_slaV3": 29.977017877290123,
+    "stratum": "N32_faulty_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep008|v35_val_N32_faulty|B",
+    "suite": "v35_val_N32_faulty",
+    "cond": "B",
+    "ep": "ep008",
+    "rpq_slaV3": 36.84589888533144,
+    "stratum": "N32_faulty_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep004|v35_val_N32_faulty|B",
+    "suite": "v35_val_N32_faulty",
+    "cond": "B",
+    "ep": "ep004",
+    "rpq_slaV3": 51.927394689273996,
+    "stratum": "N32_faulty_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep012|v35_val_N32_faulty|B",
+    "suite": "v35_val_N32_faulty",
+    "cond": "B",
+    "ep": "ep012",
+    "rpq_slaV3": 110.85042913238966,
+    "stratum": "N32_faulty_CondB",
+    "weight": 0.025
+   },
+   {
+    "key": "ep002|v35_val_N32_faulty|B",
+    "suite": "v35_val_N32_faulty",
+    "cond": "B",
+    "ep": "ep002",
+    "rpq_slaV3": 186.13893618751095,
+    "stratum": "N32_faulty_CondB",
+    "weight": 0.025
+   }
+  ],
+  "stratum_weights": {
+   "N6_derated_CondA": 0.125,
+   "N6_derated_CondB": 0.125,
+   "N6_faulty_CondA": 0.125,
+   "N6_faulty_CondB": 0.125,
+   "N32_derated_CondA": 0.125,
+   "N32_derated_CondB": 0.125,
+   "N32_faulty_CondA": 0.125,
+   "N32_faulty_CondB": 0.125
+  },
+  "shares_rpq_sum_40": {
+   "N6_derated_CondA": 0.04446636263398804,
+   "N6_derated_CondB": 0.07132810126703715,
+   "N6_faulty_CondA": 0.2129390017135895,
+   "N6_faulty_CondB": 0.15430483119960334,
+   "N32_derated_CondA": 0.028907610194969607,
+   "N32_derated_CondB": 0.09301238130650774,
+   "N32_faulty_CondA": 0.15791327520067144,
+   "N32_faulty_CondB": 0.2371284364836331
+  },
+  "max_faulty_share_40": 0.2371284364836331,
+  "max_faulty_share_limit": 0.45,
+  "pass": true,
+  "rpq_calibration": {
+   "selector40_CondA": 38.941444607074764,
+   "full160_CondA": 40.71116836056768,
+   "diff_pct_CondA": -4.3470227575366005,
+   "selector40_CondB": 48.71984202239512,
+   "full160_CondB": 48.07738619960913,
+   "diff_pct_CondB": 1.336295238927132,
+   "selector40_N32": 45.31752803942777,
+   "full160_N32": 44.731505031176816,
+   "diff_pct_N32": 1.310090075982262,
+   "all_within_10pct": true,
+   "max_abs_diff_pct": 4.35
+  },
+  "alt32_calibration": {
+   "wA": 42.777947162140094,
+   "dA": 5.076687515493328,
+   "wB": 51.56058247211138,
+   "dB": 7.244978456275897,
+   "wN32": 44.11034829613261,
+   "dN": -1.3886336590089643,
+   "max_faulty": 0.2844283277040499
+  },
+  "checkpoint_objective": "J_sel(theta)=sum_i w_i SLA_v3_i(theta) (w=0.025), argmin over updates subject to guards: CondA_sel <= 40.711168+0.50=41.211168, CondB_sel <= 48.077386+0.50=48.577386, max_i worst_node_age_i(theta)/worst_node_age_i(RPQ,same cadence) <= 1.05. Guards use published full-160 RPQ constants. No silent fallback: if none pass, report argmin with violated guards flagged."
+ },
+ "cadence_budget": {
+  "module_d": "T_P=2400 ticks, PH=600 ticks/phase (120 macros/phase), 4 phases, 480 macros; BETA_P3=15 (b_cap N6=300, N24=75); outages ticks 650-690 & 1250-1600; capacity x0.75 ticks 1200-1800",
+  "decisions_per_phase_M40": {
+   "M_rb=40": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "total_module_d": 12,
+   "full_val_1310_macros": 33,
+   "M_rb=64": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "M_rb=100": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "M_rb=131": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "M_rb_recommended": 40,
+  "M_node_recommended": 40,
+  "cadence_caveat": "M_rb=40 structural for >=3 decisions/phase; not directly SNR-probed (nearest M=32 Ep1 z=+0.247, M=16 z=+1.859); probe-validated alternative M_rb=131/M_node=64 gives only 1 and 2 decisions/phase on Module D. M=64 failed Ep1 sign in probe.",
+  "K_ep_blueprint_recommendation": 4,
+  "G": 4,
+  "E_blueprint": 16,
+  "sigma_floor": 0.5,
+  "MB_blueprint": 128,
+  "updates_blueprint": 12,
+  "val_selector_every": 4,
+  "operational_override_for_memory_budget": {
+   "rationale": "Wave1 measured E=32 n_eff=32 OOM and recommends E=8 patches at N32; E=8 proven by V2.1.4b (memory safe, ~92-107s/update incl eval). Choose K_ep=2,G=4,E=8,updates=20 => same 40 episodes x4 rollouts =160 rollouts; MB=64, EPOCHS=4, val every 5 updates (0,5,10,15,20 => 5-6 evals) estimated 30-45 min.",
+   "K_ep": 2,
+   "G": 4,
+   "E": 8,
+   "updates": 20,
+   "MB": 64,
+   "EPOCHS": 4,
+   "val_selector_every": 5,
+   "sigma_floor": 0.5,
+   "antithetic": false,
+   "gamma": 1.0,
+   "gae_lambda": 1.0,
+   "reward_mode": "terminal_sla",
+   "adv_mode": "grouped_mc_floored",
+   "M_rb": 40,
+   "M_node": 40
+  },
+  "grouped_advantage_formula": "For each episode group k (G envs): G_k,i = -SLA_v3(final); mean_k=(1/G)sum G; var_k=(1/G)sum (G-mean)^2; A_k,i = clip((G_k,i-mean_k)/sqrt(var_k+sigma_floor^2), -3.0, +3.0); broadcast over alive decision steps. sigma_floor=0.5 SLA pts (keeps std>=0.5 so near-zero-variance nominal/derated episodes do not blow up; faulty std ~10 saturates clip).",
+  "memory_note": "E=8 patch at n_eff=32 needs >=1GB free; host ok. Mixed N padding to N_max with node_mask zero is required; never leak inactive padded nodes.",
+  "wall_estimate": "v214 E=8 measured ~99.7s/update incl 2 det evals; dropping per-update duplicative evals plus 5-6 selector evals ~130s each: 20*(~70-85s)+~780s \u2248 2200-2480s (37-41 min); smoke will confirm; Wave3B may adjust updates slightly to stay 30-45 min."
+ },
+ "citations": [
+  "v2/reports/v214_w1_snr_probe.json",
+  "v2/reports/v214_pol_trackA.json",
+  "v2/reports/v214_pol_trackB.json",
+  "v2/reports/v212_audit_m2a_m3.json",
+  "v2/gen/procedural_gen.py",
+  "v2/tests/run_module_d_v21.py",
+  "v2/eval/eval_val_v2.py",
+  "v2/train/train_recurrent_ppo.py"
+ ],
+ "honesty": {
+  "verified": [
+   "32-ep x4-policy long-horizon (conservation 0.0)",
+   "480-ep generator sweep",
+   "160-slot inventory & 40-slot selector calibration",
+   "Module D phase/cadence counts",
+   "v214 walls"
+  ],
+  "estimates": [
+   "E=8/E16 per-update wall projected",
+   "40-slot selector eval ~130s/eval projected from 160-slot 483.93s"
+  ],
+  "not_done": [
+   "no training",
+   "no model eval",
+   "blueprint file written by primary fallback (edit:deny)"
+  ]
+ }
+}

@@ -1,0 +1,1930 @@
+{
+ "module": "v22_pilot_receipt",
+ "title": "V2.2 Wave5 merged pilot receipt and ruling (best-u00 zero-init fallback + final-u20; Module D; NO-GO)",
+ "date": "2026-12-26",
+ "provenance": {
+  "agent": "bf-qa-audit (read-only, edit:deny)",
+  "write": "PRIMARY fallback write: audit cannot write files; full verbatim contents returned in reply. All values read directly from on-disk JSON via .venv_rl\\Scripts\\python.exe; floats rounded 6 dp unless noted; parity fields full precision.",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "inputs": [
+   "v2/reports/v22_w1_blueprint.json",
+   "v2/reports/v22_smoke_receipt.json",
+   "v2/reports/v22_train_receipt.json",
+   "v2/reports/v22_eval_trackA.json",
+   "v2/reports/v22_eval_trackA_final.json",
+   "v2/reports/v22_eval_trackB.json",
+   "v2/reports/v22_eval_trackB_final.json",
+   "v2/reports/v212_audit_m2a_m3.json"
+  ],
+  "logs_checked": [
+   "v2/reports/v22_pilot_stdout.log",
+   "v2/reports/v22_pilot_stderr.log (0 B)",
+   "v2/reports/v22_trackA_best_stdout.log",
+   "v2/reports/v22_trackA_best_stderr.log (0 B)",
+   "v2/reports/v22_trackA_final_stdout.log",
+   "v2/reports/v22_trackA_final_stderr.log (0 B)",
+   "v2/reports/v22_trackB_best_stdout.log",
+   "v2/reports/v22_trackB_best_stderr.log (0 B)",
+   "v2/reports/v22_trackB_final_stdout.log",
+   "v2/reports/v22_trackB_final_stderr.log (0 B)"
+  ],
+  "locked_split_guard": "All evaluated slots in all four eval receipts are v35_val_* only (80 per receipt; suites v35_val_N32_derated, v35_val_N32_faulty, v35_val_N6_derated, v35_val_N6_faulty). No test/crossnode/ghent_unseen/test_N32 scores in v22 receipts.",
+  "canonical_command_note": "Canonical Wave4 command evaluated --ckpt v22_pilot_best.pt -> v22_eval_trackA.json / v22_eval_trackB.json (ckpt_info.update=0, zero-init fallback). Primary/impl additionally evaluated v22_pilot_final.pt (update 20) -> v22_eval_trackA_final.json / v22_eval_trackB_final.json. best_trained u05 was NOT evaluated on Wave4.",
+  "sha256": {
+   "v2/reports/v22_w1_blueprint.json": "1eddd2cc80587419ad761704e74dfdd00e8f76984a26efa7b5df892d60b71206",
+   "v2/reports/v22_smoke_receipt.json": "80a1f96012f811d485e5a30ceae5f2161cc998fb429637f0217a6a84bf11369b",
+   "v2/reports/v22_train_receipt.json": "2a4651af429bd880a1c8324bd052a9209c86f2842e790b83b36ce436f3a7df87",
+   "v2/reports/v22_eval_trackA.json": "08c0ffb7ebc75ecbf7649e7395671aa3bae7be3597afcd6bb4376dbf4b033fbf",
+   "v2/reports/v22_eval_trackA_final.json": "50496ce1d2e8e627d018b6449c2caef52ea11a35fcb8b9d3eb13b2c869be350f",
+   "v2/reports/v22_eval_trackB.json": "2f00326e6acc7283e66eef9aa5f4afd0be923b14ad014d9185f589b9ae39cbaf",
+   "v2/reports/v22_eval_trackB_final.json": "6d25bbc324048b81bdebd590bc63cadb60ade92a1c06336a56982bb622993e52",
+   "v2/reports/v22_pilot_stdout.log": "658ddc2a645a7156e603fa0b4ed9639f6f92c778564dee4cb16ff5301e2d1757",
+   "v2/reports/v22_trackA_best_stdout.log": "f7a47e0b2359d1c4d669d6de714b8e1671a09a63559cb2f7e14f52524a9c9974",
+   "v2/reports/v22_trackA_final_stdout.log": "d2df1599eba7c1655dc5471597c320a3d0b5f5093c9d8944f69797beef4adae2",
+   "v2/reports/v22_trackB_best_stdout.log": "e1c7353a37a205403eaf2f2fb4e8ba6891abed6339b3265c3c1f98c68bd284b4",
+   "v2/reports/v22_trackB_final_stdout.log": "a1bca9ac51ad824823f35901c2a5a02e2b3a22409bc0778ded31500a96f9500d"
+  }
+ },
+ "wave_timing": {
+  "W1": {
+   "artifact": "v2/reports/v22_w1_blueprint.json",
+   "wall_time_s": null,
+   "note": "UNVERIFIED-PENDING: no wall_time_s on disk; ~457.5 s primary-reported only"
+  },
+  "W2_smoke": {
+   "wall_time_s": 101.080066,
+   "status": "COMPLETE",
+   "updates": 2,
+   "n_nan_updates": 0,
+   "pass": true
+  },
+  "W3_train": {
+   "wall_time_s": 739.97862,
+   "status": "COMPLETE",
+   "updates": 20,
+   "n_nan_updates": 0,
+   "stderr_bytes": 0
+  },
+  "W4_best": {
+   "trackA": {
+    "wall_time_s": 494.378103,
+    "status": "COMPLETE",
+    "n_nan_fields": 0,
+    "stderr_bytes": 0
+   },
+   "trackB": {
+    "wall_time_s": 510.113841,
+    "status": "COMPLETE",
+    "n_nan_fields": 0,
+    "stderr_bytes": 0
+   }
+  },
+  "W4_extra_final": {
+   "trackA": {
+    "wall_time_s": 476.434907,
+    "status": "COMPLETE",
+    "n_nan_fields": 0,
+    "stderr_bytes": 0
+   },
+   "trackB": {
+    "wall_time_s": 509.443264,
+    "status": "COMPLETE",
+    "n_nan_fields": 0,
+    "stderr_bytes": 0
+   }
+  }
+ },
+ "w1_blueprint": {
+  "receipt": "v2/reports/v22_w1_blueprint.json",
+  "long_horizon_domain_check": {
+   "protocol": "32 disjoint procedural train episodes (16 A, 16 B; faulty/derated/nominal x N6/N32 etc) generated seeds 20262200..20262207 stage2 T=6550, evaluated RPQ/rb0/rb0.10/rb0.20 exact kernel E batches 4, conservation_err 0.0, all 1310 macros",
+   "condA": {
+    "n": 16,
+    "rpq": 162.9295,
+    "rb0.00": 162.9295,
+    "rb0.10": 171.783,
+    "rb0.20": 179.2381,
+    "rb0.10_minus_rpq": 8.8535,
+    "rb0.20_minus_rpq": 16.3086,
+    "rb0.10_beats_n": 4,
+    "rb0.20_beats_n": 4
+   },
+   "condB": {
+    "n": 16,
+    "rpq": 81.4556,
+    "rb0.00": 79.1722,
+    "rb0.10": 79.7362,
+    "rb0.20": 80.96,
+    "rb0.00_minus_rpq": -2.2834,
+    "rb0.10_minus_rpq": -1.7194,
+    "rb0.20_minus_rpq": -0.4956
+   },
+   "verdict": "CHECK A PASS: Train-A rb0.10/0.20 do NOT beat RPQ on average (+8.85/+16.31 points worse, only 4/16 beat); structural 2000t incentive gone. CHECK B FAIL: procedural Train-B static rb=0 beats RPQ by 2.28 pts (6/16 real_train_aug faulty eps; derated/nominal zero-outage synthetic rb irrelevant), opposite to Val-B where RPQ strongly beats rb0 (-20.15). CHECK C PASS: derated/nominal A pockets still expose headroom (A|derated -12.82, A|nominal -2.10). Root cause: natural generator 82.5% faulty, N6/N32 95.7% faulty; N6/N32 derated/nominal almost absent (95% synthetic zero-outage with no backfill queue -> rb irrelevant); B-faulty real_train_aug segment misaligned with Val-B.",
+   "train_sampler_mix_recommended": {
+    "by_cond": {
+     "A": 0.5,
+     "B": 0.5
+    },
+    "by_Nclass": {
+     "N6": 0.3,
+     "N32": 0.3,
+     "N12_or_N24": 0.25,
+     "other": 0.15
+    },
+    "by_regime": {
+     "faulty_outage": 0.55,
+     "sparse_outage_or_derated_with_outages": 0.15,
+     "derated_no_outage": 0.15,
+     "nominal_no_outage": 0.15
+    },
+    "rules": [
+     "force >=50% accepted into N in {6,32} split evenly; within N6/N32 faulty:derated:nominal 6:2:2",
+     "Cond B faulty: at most 50% real_train_aug; >=50% synthetic crisis; >=60% b_cap>=300; keep sparse-outage/backlog pockets",
+     "Module-D-like 4-phase slice from run_module_d_v21.make_probe_v2 patterns with independent seeds"
+    ],
+    "seed_namespace": "default_rng(22260000 + 1000*run_id + batch_idx); disjoint from audit/M2A/ModuleD seeds 500+n"
+   },
+   "disjointness_proof": "Train episodes procedurally synthesized in RAM (seeds 2226xxxx namespace; not file reads); only V1 train files via allowlist v1_v2_train_nominal; val/test/crossnode/ghent paths blocked by assert_no_test_paths; Val slots are file-based data/traces/v35_val_* raw traces never used in generation. Selected-32 fingerprint sha256: f293ebdf437216bacc0855e8ebea1995001a6dc8481cb49c6029bf50625090ac."
+  },
+  "val_selector": {
+   "n_slots": 40,
+   "selection_rule": "Probability-ordered systematic per stratum (8 strata x 5 slots for 40; k=5 stride4 offset3-style via SeedSequence base 2201), attempt=11 for 40-slot; exact slot list in slots list",
+   "stratum_weights": {
+    "N6_derated_CondA": 0.125,
+    "N6_derated_CondB": 0.125,
+    "N6_faulty_CondA": 0.125,
+    "N6_faulty_CondB": 0.125,
+    "N32_derated_CondA": 0.125,
+    "N32_derated_CondB": 0.125,
+    "N32_faulty_CondA": 0.125,
+    "N32_faulty_CondB": 0.125
+   },
+   "max_faulty_share_40": 0.2371284364836331,
+   "max_faulty_share_limit": 0.45,
+   "pass": true,
+   "rpq_calibration": {
+    "selector40_CondA": 38.941444607074764,
+    "full160_CondA": 40.71116836056768,
+    "diff_pct_CondA": -4.3470227575366005,
+    "selector40_CondB": 48.71984202239512,
+    "full160_CondB": 48.07738619960913,
+    "diff_pct_CondB": 1.336295238927132,
+    "selector40_N32": 45.31752803942777,
+    "full160_N32": 44.731505031176816,
+    "diff_pct_N32": 1.310090075982262,
+    "all_within_10pct": true,
+    "max_abs_diff_pct": 4.35
+   },
+   "alt32_calibration": {
+    "wA": 42.777947162140094,
+    "dA": 5.076687515493328,
+    "wB": 51.56058247211138,
+    "dB": 7.244978456275897,
+    "wN32": 44.11034829613261,
+    "dN": -1.3886336590089643,
+    "max_faulty": 0.2844283277040499
+   },
+   "checkpoint_objective": "J_sel(theta)=sum_i w_i SLA_v3_i(theta) (w=0.025), argmin over updates subject to guards: CondA_sel <= 40.711168+0.50=41.211168, CondB_sel <= 48.077386+0.50=48.577386, max_i worst_node_age_i(theta)/worst_node_age_i(RPQ,same cadence) <= 1.05. Guards use published full-160 RPQ constants. No silent fallback: if none pass, report argmin with violated guards flagged."
+  },
+  "cadence_budget": {
+   "module_d": "T_P=2400 ticks, PH=600 ticks/phase (120 macros/phase), 4 phases, 480 macros; BETA_P3=15 (b_cap N6=300, N24=75); outages ticks 650-690 & 1250-1600; capacity x0.75 ticks 1200-1800",
+   "M_rb_recommended": 40,
+   "M_node_recommended": 40,
+   "sigma_floor": 0.5,
+   "K_ep_blueprint": 4,
+   "G": 4,
+   "E_blueprint": 16,
+   "MB_blueprint": 128,
+   "updates_blueprint": 12,
+   "operational_override_for_memory_budget": {
+    "rationale": "Wave1 measured E=32 n_eff=32 OOM and recommends E=8 patches at N32; E=8 proven by V2.1.4b (memory safe, ~92-107s/update incl eval). Choose K_ep=2,G=4,E=8,updates=20 => same 40 episodes x4 rollouts =160 rollouts; MB=64, EPOCHS=4, val every 5 updates (0,5,10,15,20 => 5-6 evals) estimated 30-45 min.",
+    "K_ep": 2,
+    "G": 4,
+    "E": 8,
+    "updates": 20,
+    "MB": 64,
+    "EPOCHS": 4,
+    "val_selector_every": 5,
+    "sigma_floor": 0.5,
+    "antithetic": false,
+    "gamma": 1.0,
+    "gae_lambda": 1.0,
+    "reward_mode": "terminal_sla",
+    "adv_mode": "grouped_mc_floored",
+    "M_rb": 40,
+    "M_node": 40
+   },
+   "grouped_advantage_formula": "For each episode group k (G envs): G_k,i = -SLA_v3(final); mean_k=(1/G)sum G; var_k=(1/G)sum (G-mean)^2; A_k,i = clip((G_k,i-mean_k)/sqrt(var_k+sigma_floor^2), -3.0, +3.0); broadcast over alive decision steps. sigma_floor=0.5 SLA pts (keeps std>=0.5 so near-zero-variance nominal/derated episodes do not blow up; faulty std ~10 saturates clip)."
+  },
+  "citations": [
+   "v2/reports/v214_w1_snr_probe.json",
+   "v2/reports/v214_pol_trackA.json",
+   "v2/reports/v214_pol_trackB.json",
+   "v2/reports/v212_audit_m2a_m3.json",
+   "v2/gen/procedural_gen.py",
+   "v2/tests/run_module_d_v21.py",
+   "v2/eval/eval_val_v2.py",
+   "v2/train/train_recurrent_ppo.py"
+  ],
+  "wall_time_s": null
+ },
+ "smoke": {
+  "receipt": "v2/reports/v22_smoke_receipt.json",
+  "status": "COMPLETE",
+  "wall_time_s": 101.080066,
+  "updates": 2,
+  "n_nan_updates": 0,
+  "pass": true,
+  "kl_rb_by_update": [
+   0.008094,
+   0.009097
+  ],
+  "kl_node_by_update": [
+   0.002323,
+   0.001845
+  ],
+  "dec_rows_by_update": {
+   "rb": [
+    264,
+    264
+   ],
+   "node": [
+    264,
+    264
+   ]
+  },
+  "step0_check": true,
+  "selector_evals": [
+   {
+    "update": 0,
+    "J_sel": 43.829753,
+    "CondA_sel": 38.941445,
+    "CondB_sel": 48.718061,
+    "guards_pass": false
+   },
+   {
+    "update": 2,
+    "J_sel": 44.73198,
+    "CondA_sel": 40.629415,
+    "CondB_sel": 48.834544,
+    "guards_pass": false
+   }
+  ],
+  "best_update": 0,
+  "best_trained_update": 2,
+  "final_export_parity": 6.336013025354248e-08
+ },
+ "pilot_train": {
+  "receipt": "v2/reports/v22_train_receipt.json",
+  "status": "COMPLETE",
+  "wall_time_s": 739.97862,
+  "updates": 20,
+  "n_nan_updates": 0,
+  "config": {
+   "mode": "pilot",
+   "updates": 20,
+   "seed": 101,
+   "K_ep": 2,
+   "G": 4,
+   "E": 8,
+   "T": 1312,
+   "seq_len": 32,
+   "ticks": 6550,
+   "alive_macro_steps": 1310,
+   "M_rb": 40,
+   "M_node": 40,
+   "EPOCHS": 4,
+   "MB": 64,
+   "n_chunks": 328,
+   "minibatches_per_epoch": 6,
+   "nominal_grad_steps_per_update": 24,
+   "gamma": 1.0,
+   "gae_lambda": 1.0,
+   "reward_mode": "terminal_sla",
+   "adv_mode": "grouped_mc_floored",
+   "group_size": 4,
+   "sigma_floor": 0.5,
+   "group_adv_clip": 3.0,
+   "antithetic_pairs": false,
+   "expected_dec_rb_rows": 264,
+   "expected_dec_node_rows": 264,
+   "val_every": 5,
+   "val_modes": [
+    "cadence_matched"
+   ],
+   "selector_E_batch": 8
+  },
+  "sampler": {
+   "pool_stats": {
+    "base_seed": 22261000,
+    "n_per_batch": 4,
+    "batches": 88,
+    "total_generated": 255,
+    "excluded_real_train_aug_B": 97,
+    "guarded_real_trace_paths": 193,
+    "meta_episode_path_guard": "traces/v1_v2_train_nominal only",
+    "targets_ge32": {
+     "A|faulty_outage": 4,
+     "A|derated_no_outage": 3,
+     "A|nominal_no_outage": 1,
+     "B|faulty_outage": 4,
+     "B|derated_no_outage": 3,
+     "B|nominal_no_outage": 2
+    },
+    "targets_met": true,
+    "pool_size": 255,
+    "n_ge32": {
+     "A|faulty_outage": 16,
+     "A|derated_no_outage": 3,
+     "A|nominal_no_outage": 1,
+     "B|faulty_outage": 15,
+     "B|derated_no_outage": 6,
+     "B|nominal_no_outage": 3
+    },
+    "by_cond": {
+     "A": 140,
+     "B": 115
+    },
+    "by_regime": {
+     "faulty_outage": 207,
+     "derated_no_outage": 36,
+     "nominal_no_outage": 12
+    },
+    "B_b_cap_ge300_frac": 0.40869565217391307,
+    "B_real_trace_frac": 0.0
+   },
+   "schedule_meta": {
+    "cycle": "4-cycle (A,N6)-(B,N32) / (A,N32)-(B,N6) / (B,N6)-(A,N32) / (B,N32)-(A,N6)",
+    "regime_pattern_frac": {
+     "faulty_outage": 0.55,
+     "derated_no_outage": 0.3,
+     "nominal_no_outage": 0.15
+    },
+    "expected_decisions_per_env": {
+     "rb": 33,
+     "node": 33
+    },
+    "fallbacks": []
+   }
+  },
+  "step0_check": true,
+  "trajectory_summary": {
+   "n_steps_all_24": true,
+   "n_valid_steps_all_10480": true,
+   "dec_rb_264_all": true,
+   "dec_node_264_all": true,
+   "finite_all": true,
+   "kl_rb_min": 0.000669,
+   "kl_rb_max": 0.01587,
+   "kl_node_min": 0.001025,
+   "kl_node_max": 0.005608,
+   "mean_rb_train_min": 0.039811,
+   "mean_rb_train_max": 0.16124,
+   "p0_train_min": 0.254771,
+   "p0_train_max": 0.729008,
+   "group_std_A_min": 0.020915,
+   "group_std_A_max": 9.791763,
+   "group_std_B_min": 0.005166,
+   "group_std_B_max": 0.348898,
+   "group_std_B_all_below_floor": true,
+   "frac_lt_floor_counts": {
+    "0.5": 16,
+    "1.0": 4
+   },
+   "updates_frac_eq_1": [
+    11,
+    14,
+    18,
+    19
+   ],
+   "commit_wall_min": 18.059544,
+   "commit_wall_max": 40.318937,
+   "ev_global_negative_outliers": {
+    "2": -186.098,
+    "4": -172.525,
+    "7": -244.022,
+    "12": -468.627
+   },
+   "ev_A_extreme_negative": {
+    "5": -28615.7,
+    "11": -149542.6,
+    "14": -39683.7,
+    "17": -88614.9,
+    "18": -93181523.0,
+    "19": -11795020.9
+   },
+   "raw_arrays": "v2/reports/v22_train_receipt.json trajectory (20 updates)"
+  },
+  "selector_evals": [
+   {
+    "update": 0,
+    "J_sel": 43.829753,
+    "CondA_sel": 38.941445,
+    "CondB_sel": 48.718061,
+    "N6_sel": 42.343759,
+    "N32_sel": 45.315747,
+    "guards_pass": false,
+    "status": "COMPLETE_GUARDS_FAILED",
+    "condA_ok": true,
+    "condA_margin": 2.269724,
+    "condB_ok": false,
+    "condB_margin": -0.140675,
+    "age_ratio_max": 1.025776,
+    "age_ok": true,
+    "age_violations": 0,
+    "age_worst_slot": "ep004|v35_val_N32_faulty|B",
+    "mean_rb": 0.08662,
+    "p0": 0.549962,
+    "CondA_mean_rb": 0.0,
+    "CondB_mean_rb": 0.17324
+   },
+   {
+    "update": 5,
+    "J_sel": 44.475668,
+    "CondA_sel": 39.845342,
+    "CondB_sel": 49.105993,
+    "N6_sel": 43.315747,
+    "N32_sel": 45.635588,
+    "guards_pass": false,
+    "status": "COMPLETE_GUARDS_FAILED",
+    "condA_ok": true,
+    "condA_margin": 1.365826,
+    "condB_ok": false,
+    "condB_margin": -0.528607,
+    "age_ratio_max": 8.857143,
+    "age_ok": false,
+    "age_violations": 10,
+    "age_worst_slot": "ep004|v35_val_N6_faulty|A",
+    "mean_rb": 0.116602,
+    "p0": 0.199733,
+    "CondA_mean_rb": 0.031397,
+    "CondB_mean_rb": 0.201806
+   },
+   {
+    "update": 10,
+    "J_sel": 44.812749,
+    "CondA_sel": 39.910775,
+    "CondB_sel": 49.714723,
+    "N6_sel": 43.559652,
+    "N32_sel": 46.065846,
+    "guards_pass": false,
+    "status": "COMPLETE_GUARDS_FAILED",
+    "condA_ok": true,
+    "condA_margin": 1.300393,
+    "condB_ok": false,
+    "condB_margin": -1.137337,
+    "age_ratio_max": 20.642857,
+    "age_ok": false,
+    "age_violations": 10,
+    "age_worst_slot": "ep004|v35_val_N6_faulty|A",
+    "mean_rb": 0.138324,
+    "p0": 0.260859,
+    "CondA_mean_rb": 0.045673,
+    "CondB_mean_rb": 0.230976
+   },
+   {
+    "update": 15,
+    "J_sel": 44.94087,
+    "CondA_sel": 39.999081,
+    "CondB_sel": 49.882658,
+    "N6_sel": 43.599372,
+    "N32_sel": 46.282367,
+    "guards_pass": false,
+    "status": "COMPLETE_GUARDS_FAILED",
+    "condA_ok": true,
+    "condA_margin": 1.212087,
+    "condB_ok": false,
+    "condB_margin": -1.305272,
+    "age_ratio_max": 22.495536,
+    "age_ok": false,
+    "age_violations": 11,
+    "age_worst_slot": "ep004|v35_val_N6_faulty|A",
+    "mean_rb": 0.145443,
+    "p0": 0.258244,
+    "CondA_mean_rb": 0.047797,
+    "CondB_mean_rb": 0.243088
+   },
+   {
+    "update": 20,
+    "J_sel": 44.90616,
+    "CondA_sel": 39.841671,
+    "CondB_sel": 49.970649,
+    "N6_sel": 43.580999,
+    "N32_sel": 46.231321,
+    "guards_pass": false,
+    "status": "COMPLETE_GUARDS_FAILED",
+    "condA_ok": true,
+    "condA_margin": 1.369498,
+    "condB_ok": false,
+    "condB_margin": -1.393263,
+    "age_ratio_max": 23.5,
+    "age_ok": false,
+    "age_violations": 12,
+    "age_worst_slot": "ep004|v35_val_N6_faulty|A",
+    "mean_rb": 0.149081,
+    "p0": 0.218378,
+    "CondA_mean_rb": 0.050896,
+    "CondB_mean_rb": 0.247266
+   }
+  ],
+  "best": {
+   "update": 0,
+   "J_sel": 43.829753,
+   "guards_pass": false,
+   "guard_violation_flagged": true
+  },
+  "best_trained": {
+   "update": 5,
+   "J_sel": 44.475668
+  },
+  "final_checkpoint": {
+   "export_parity": 5.479374765027245e-08
+  },
+  "timing": {
+   "pool_build_s": 5.328077554702759,
+   "commit_wall_per_update_s": {
+    "min": 18.0595440864563,
+    "mean": 28.449186074733735,
+    "max": 40.318936586380005
+   },
+   "rollout_wall_per_update_s": {
+    "min": 11.560714483261108,
+    "mean": 18.744118225574493,
+    "max": 26.11873698234558
+   },
+   "update_wall_per_update_s": {
+    "min": 4.519920587539673,
+    "mean": 6.503561651706695,
+    "max": 9.073175191879272
+   },
+   "selector_eval_wall_s": {
+    "min": 26.86784267425537,
+    "mean": 31.571328973770143,
+    "max": 36.20763683319092
+   }
+  }
+ },
+ "eval_best_u00": {
+  "trackA": {
+   "receipt": "v2\\reports\\v22_eval_trackA.json",
+   "ckpt": "v2\\checkpoints\\v22_pilot_best.pt",
+   "ckpt_update": 0,
+   "status": "COMPLETE",
+   "n_nan_fields": 0,
+   "wall_time_s": 494.378103,
+   "ckpt_json_parity_max_abs_diff": 4.2860175873682405e-08,
+   "step0_zero_init_check_pass": true,
+   "arm_invariant_checks_pass": true,
+   "results": {
+    "cadence_full": {
+     "slaV3": 40.711168,
+     "pillars": {
+      "pillar_fresh": 22.093205,
+      "pillar_back": 3.044189,
+      "pillar_plr_off": 0.0,
+      "pillar_plr_on": 0.0,
+      "pillar_undel": 15.573775,
+      "pillar_plr_total": 0.0,
+      "mean_rb": 0.0,
+      "mean_mu_rb": 0.0,
+      "p_rb_eq0": 1.0,
+      "mean_node_age_final": 8.043224,
+      "worst_node_age_final": 25.862,
+      "worst_node_age_max": 243.417857
+     },
+     "delta_overall": {
+      "n": 80,
+      "slaV3": 0.0,
+      "pillar_fresh": 0.0,
+      "pillar_back": 0.0,
+      "pillar_plr_off": 0.0,
+      "pillar_plr_on": 0.0,
+      "pillar_undel": 0.0,
+      "pillar_plr_total": 0.0
+     }
+    },
+    "cadence_rb_only": {
+     "slaV3": 40.711168
+    },
+    "cadence_node_only": {
+     "slaV3": 40.711168
+    },
+    "every_full": {
+     "slaV3": 40.711168,
+     "pillars": {
+      "pillar_fresh": 22.093205,
+      "pillar_back": 3.044189,
+      "pillar_plr_off": 0.0,
+      "pillar_plr_on": 0.0,
+      "pillar_undel": 15.573775,
+      "pillar_plr_total": 0.0,
+      "mean_rb": 0.0,
+      "mean_mu_rb": 0.0,
+      "p_rb_eq0": 1.0,
+      "mean_node_age_final": 8.043224,
+      "worst_node_age_final": 25.862,
+      "worst_node_age_max": 243.417857
+     },
+     "delta_overall": {
+      "n": 80,
+      "slaV3": 0.0,
+      "pillar_fresh": 0.0,
+      "pillar_back": 0.0,
+      "pillar_plr_off": 0.0,
+      "pillar_plr_on": 0.0,
+      "pillar_undel": 0.0,
+      "pillar_plr_total": 0.0
+     }
+    },
+    "every_rb_only": {
+     "slaV3": 40.711168
+    },
+    "every_node_only": {
+     "slaV3": 40.711168
+    }
+   },
+   "knockout_overall": {
+    "cadence_matched": {
+     "full_sla": 40.71116836056768,
+     "rb_only_sla": 40.71116836056768,
+     "node_only_sla": 40.71116836056768,
+     "rb_head_removed_delta": 0.0,
+     "node_head_removed_delta": 0.0
+    },
+    "every_step": {
+     "full_sla": 40.71116836056768,
+     "rb_only_sla": 40.71116836056768,
+     "node_only_sla": 40.71116836056768,
+     "rb_head_removed_delta": 0.0,
+     "node_head_removed_delta": 0.0
+    }
+   }
+  },
+  "trackB": {
+   "receipt": "v2\\reports\\v22_eval_trackB.json",
+   "ckpt": "v2\\checkpoints\\v22_pilot_best.pt",
+   "ckpt_update": 0,
+   "status": "COMPLETE",
+   "n_nan_fields": 0,
+   "wall_time_s": 510.113841,
+   "ckpt_json_parity_max_abs_diff": 4.2860175873682405e-08,
+   "step0_zero_init_check_pass": true,
+   "arm_invariant_checks_pass": true,
+   "results": {
+    "cadence_full": {
+     "slaV3": 48.077927,
+     "pillars": {
+      "pillar_fresh": 25.771348,
+      "pillar_back": 1.288224,
+      "pillar_plr_off": 3.018966,
+      "pillar_plr_on": 3.69419,
+      "pillar_undel": 14.305199,
+      "pillar_plr_total": 6.713155,
+      "mean_rb": 0.171259,
+      "mean_mu_rb": 0.0,
+      "p_rb_eq0": 0.113626,
+      "mean_node_age_final": 4.717707,
+      "worst_node_age_final": 21.348852,
+      "worst_node_age_max": 156.090909
+     },
+     "delta_overall": {
+      "n": 80,
+      "slaV3": 0.000540677589172489,
+      "pillar_fresh": 0.001672325380873918,
+      "pillar_back": -0.0002687977962165744,
+      "pillar_plr_off": -0.00018217976639238776,
+      "pillar_plr_on": 5.305161489572094e-05,
+      "pillar_undel": -0.0007337218439880556,
+      "pillar_plr_total": -0.00012912815149667689
+     }
+    },
+    "cadence_rb_only": {
+     "slaV3": 48.077927
+    },
+    "cadence_node_only": {
+     "slaV3": 48.077927
+    },
+    "every_full": {
+     "slaV3": 48.077927,
+     "pillars": {
+      "pillar_fresh": 25.771348,
+      "pillar_back": 1.288224,
+      "pillar_plr_off": 3.018966,
+      "pillar_plr_on": 3.69419,
+      "pillar_undel": 14.305199,
+      "pillar_plr_total": 6.713155,
+      "mean_rb": 0.171259,
+      "mean_mu_rb": 0.0,
+      "p_rb_eq0": 0.113626,
+      "mean_node_age_final": 4.717707,
+      "worst_node_age_final": 21.348852,
+      "worst_node_age_max": 156.090909
+     },
+     "delta_overall": {
+      "n": 80,
+      "slaV3": 0.000540677589172489,
+      "pillar_fresh": 0.001672325380873918,
+      "pillar_back": -0.0002687977962165744,
+      "pillar_plr_off": -0.00018217976639238776,
+      "pillar_plr_on": 5.305161489572094e-05,
+      "pillar_undel": -0.0007337218439880556,
+      "pillar_plr_total": -0.00012912815149667689
+     }
+    },
+    "every_rb_only": {
+     "slaV3": 48.077927
+    },
+    "every_node_only": {
+     "slaV3": 48.077927
+    }
+   },
+   "knockout_overall": {
+    "cadence_matched": {
+     "full_sla": 48.077926877198294,
+     "rb_only_sla": 48.077926877198294,
+     "node_only_sla": 48.077926877198294,
+     "rb_head_removed_delta": 0.0,
+     "node_head_removed_delta": 0.0
+    },
+    "every_step": {
+     "full_sla": 48.077926877198294,
+     "rb_only_sla": 48.077926877198294,
+     "node_only_sla": 48.077926877198294,
+     "rb_head_removed_delta": 0.0,
+     "node_head_removed_delta": 0.0
+    }
+   },
+   "module_d": {
+    "params": {
+     "T_P": 2400,
+     "PH": 600,
+     "PHASE_MACROS": 120,
+     "CAP_TOT": 120.0,
+     "BACK_FRAC": 0.5,
+     "BETA_P3": 15.0,
+     "probe_seeds": {
+      "N6": 506,
+      "N24": 524
+     },
+     "probe_source": "run_module_d_v21.make_probe_v2 (reused verbatim)"
+    },
+    "rpq_totals": {
+     "N6": 58.130958,
+     "N24": 63.948673
+    },
+    "results_total": {
+     "cadence_matched": {
+      "full": {
+       "N6": 58.130958,
+       "N24": 63.948324
+      },
+      "rb_only": {
+       "N6": 58.130958,
+       "N24": 63.948324
+      },
+      "node_only": {
+       "N6": 58.130958,
+       "N24": 63.948324
+      }
+     },
+     "every_step": {
+      "full": {
+       "N6": 58.130958,
+       "N24": 63.948324
+      },
+      "rb_only": {
+       "N6": 58.130958,
+       "N24": 63.948324
+      },
+      "node_only": {
+       "N6": 58.130958,
+       "N24": 63.948324
+      }
+     }
+    },
+    "deltas_total": {
+     "cadence_matched": {
+      "full": {
+       "N6": 0.0,
+       "N24": -0.000349
+      },
+      "rb_only": {
+       "N6": 0.0,
+       "N24": -0.000349
+      },
+      "node_only": {
+       "N6": 0.0,
+       "N24": -0.000349
+      }
+     },
+     "every_step": {
+      "full": {
+       "N6": 0.0,
+       "N24": -0.000349
+      },
+      "rb_only": {
+       "N6": 0.0,
+       "N24": -0.000349
+      },
+      "node_only": {
+       "N6": 0.0,
+       "N24": -0.000349
+      }
+     }
+    },
+    "overall_mean": {
+     "note": "Module D has two node counts N6 and N24; overall = mean of the two totals.",
+     "rpq_total_mean": 61.03981505268727,
+     "results_total_mean": {
+      "cadence_matched": {
+       "full": 61.03964060514316,
+       "rb_only": 61.03964060514316,
+       "node_only": 61.03964060514316
+      },
+      "every_step": {
+       "full": 61.03964060514316,
+       "rb_only": 61.03964060514316,
+       "node_only": 61.03964060514316
+      }
+     }
+    },
+    "full_cadence_phases": {
+     "N6": {
+      "rpq_phase_sla": [
+       0.177323,
+       53.828,
+       5.063206,
+       -0.937573
+      ],
+      "final_phase_sla": [
+       0.177323,
+       53.828,
+       5.063206,
+       -0.937573
+      ],
+      "phase_delta": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cum_delta": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "worst_age_rpq": [
+       0.099206,
+       0.571278,
+       0.401833,
+       0.098333
+      ],
+      "worst_age_final": [
+       0.099206,
+       0.571278,
+       0.401833,
+       0.098333
+      ]
+     },
+     "N24": {
+      "rpq_phase_sla": [
+       0.189098,
+       62.255942,
+       3.772664,
+       -2.269032
+      ],
+      "final_phase_sla": [
+       0.189098,
+       62.255942,
+       3.772321,
+       -2.269037
+      ],
+      "phase_delta": [
+       0.0,
+       0.0,
+       -0.000343,
+       -6e-06
+      ],
+      "cum_delta": [
+       0.0,
+       0.0,
+       -0.000343,
+       -0.000349
+      ],
+      "worst_age_rpq": [
+       0.0935,
+       1.039205,
+       0.8935,
+       0.0875
+      ],
+      "worst_age_final": [
+       0.0935,
+       1.039205,
+       0.8935,
+       0.0875
+      ]
+     }
+    },
+    "every_step_full_phase_delta": {
+     "N6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "N24": [
+      0.0,
+      0.0,
+      -0.000343,
+      -6e-06
+     ]
+    },
+    "every_step_full_cum_delta": {
+     "N6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "N24": [
+      0.0,
+      0.0,
+      -0.000343,
+      -0.000349
+     ]
+    },
+    "ages_rpq": {
+     "N6": {
+      "worst_node_age_final": 0.098333,
+      "mean_node_age_final": 0.094167
+     },
+     "N24": {
+      "worst_node_age_final": 0.0875,
+      "mean_node_age_final": 0.080208
+     }
+    },
+    "ages_final_cad_full": {
+     "N6": {
+      "worst_node_age_final": 0.098333,
+      "mean_node_age_final": 0.094167
+     },
+     "N24": {
+      "worst_node_age_final": 0.0875,
+      "mean_node_age_final": 0.080208
+     }
+    }
+   }
+  },
+  "combined_160": {
+   "rows": {
+    "cadence_matched": {
+     "full": {
+      "overall160": 44.394548,
+      "CondA80": 40.711168,
+      "CondB80": 48.077927,
+      "N6_80": 44.057439,
+      "N32_80": 44.731657,
+      "by_stratum": {
+       "N6_derated_CondA": 13.725131,
+       "N6_faulty_CondA": 69.447727,
+       "N32_derated_CondA": 9.098632,
+       "N32_faulty_CondA": 70.573184,
+       "N6_derated_CondB": 26.845573,
+       "N6_faulty_CondB": 66.211324,
+       "N32_derated_CondB": 29.753461,
+       "N32_faulty_CondB": 69.501349
+      }
+     },
+     "rb_only": {
+      "overall160": 44.394548,
+      "CondA80": 40.711168,
+      "CondB80": 48.077927,
+      "N6_80": 44.057439,
+      "N32_80": 44.731657,
+      "by_stratum": {
+       "N6_derated_CondA": 13.725131,
+       "N6_faulty_CondA": 69.447727,
+       "N32_derated_CondA": 9.098632,
+       "N32_faulty_CondA": 70.573184,
+       "N6_derated_CondB": 26.845573,
+       "N6_faulty_CondB": 66.211324,
+       "N32_derated_CondB": 29.753461,
+       "N32_faulty_CondB": 69.501349
+      }
+     },
+     "node_only": {
+      "overall160": 44.394548,
+      "CondA80": 40.711168,
+      "CondB80": 48.077927,
+      "N6_80": 44.057439,
+      "N32_80": 44.731657,
+      "by_stratum": {
+       "N6_derated_CondA": 13.725131,
+       "N6_faulty_CondA": 69.447727,
+       "N32_derated_CondA": 9.098632,
+       "N32_faulty_CondA": 70.573184,
+       "N6_derated_CondB": 26.845573,
+       "N6_faulty_CondB": 66.211324,
+       "N32_derated_CondB": 29.753461,
+       "N32_faulty_CondB": 69.501349
+      }
+     }
+    },
+    "every_step": {
+     "full": {
+      "overall160": 44.394548,
+      "CondA80": 40.711168,
+      "CondB80": 48.077927,
+      "N6_80": 44.057439,
+      "N32_80": 44.731657,
+      "by_stratum": {
+       "N6_derated_CondA": 13.725131,
+       "N6_faulty_CondA": 69.447727,
+       "N32_derated_CondA": 9.098632,
+       "N32_faulty_CondA": 70.573184,
+       "N6_derated_CondB": 26.845573,
+       "N6_faulty_CondB": 66.211324,
+       "N32_derated_CondB": 29.753461,
+       "N32_faulty_CondB": 69.501349
+      }
+     },
+     "rb_only": {
+      "overall160": 44.394548,
+      "CondA80": 40.711168,
+      "CondB80": 48.077927,
+      "N6_80": 44.057439,
+      "N32_80": 44.731657,
+      "by_stratum": {
+       "N6_derated_CondA": 13.725131,
+       "N6_faulty_CondA": 69.447727,
+       "N32_derated_CondA": 9.098632,
+       "N32_faulty_CondA": 70.573184,
+       "N6_derated_CondB": 26.845573,
+       "N6_faulty_CondB": 66.211324,
+       "N32_derated_CondB": 29.753461,
+       "N32_faulty_CondB": 69.501349
+      }
+     },
+     "node_only": {
+      "overall160": 44.394548,
+      "CondA80": 40.711168,
+      "CondB80": 48.077927,
+      "N6_80": 44.057439,
+      "N32_80": 44.731657,
+      "by_stratum": {
+       "N6_derated_CondA": 13.725131,
+       "N6_faulty_CondA": 69.447727,
+       "N32_derated_CondA": 9.098632,
+       "N32_faulty_CondA": 70.573184,
+       "N6_derated_CondB": 26.845573,
+       "N6_faulty_CondB": 66.211324,
+       "N32_derated_CondB": 29.753461,
+       "N32_faulty_CondB": 69.501349
+      }
+     }
+    }
+   },
+   "note": "Combined by mean of 8 stratum aggregates (4 CondA blocks from trackA + 4 CondB blocks from trackB)."
+  }
+ },
+ "eval_final_u20": {
+  "trackA": {
+   "receipt": "v2\\reports\\v22_eval_trackA_final.json",
+   "ckpt": "v2\\checkpoints\\v22_pilot_final.pt",
+   "ckpt_update": 20,
+   "status": "COMPLETE",
+   "n_nan_fields": 0,
+   "wall_time_s": 476.434907,
+   "ckpt_json_parity_max_abs_diff": 5.479374765027245e-08,
+   "step0_zero_init_check_pass": true,
+   "arm_invariant_checks_pass": true,
+   "results": {
+    "cadence_full": {
+     "slaV3": 42.333487,
+     "pillars": {
+      "pillar_fresh": 24.232119,
+      "pillar_back": 3.083084,
+      "pillar_plr_off": 0.0,
+      "pillar_plr_on": 0.0,
+      "pillar_undel": 15.018285,
+      "pillar_plr_total": 0.0,
+      "mean_rb": 0.051026,
+      "mean_mu_rb": -0.025251,
+      "p_rb_eq0": 0.424905,
+      "mean_node_age_final": 8.145501,
+      "worst_node_age_final": 26.066625,
+      "worst_node_age_max": 243.142857
+     },
+     "delta_overall": {
+      "n": 80,
+      "slaV3": 1.6223191049190742,
+      "pillar_fresh": 2.13891415681912,
+      "pillar_back": 0.03889524892857623,
+      "pillar_plr_off": 0.0,
+      "pillar_plr_on": 0.0,
+      "pillar_undel": -0.5554903008286225,
+      "pillar_plr_total": 0.0
+     }
+    },
+    "cadence_rb_only": {
+     "slaV3": 42.31694
+    },
+    "cadence_node_only": {
+     "slaV3": 40.719656
+    },
+    "every_full": {
+     "slaV3": 41.708744,
+     "pillars": {
+      "pillar_fresh": 22.928786,
+      "pillar_back": 3.580091,
+      "pillar_plr_off": 0.0,
+      "pillar_plr_on": 0.0,
+      "pillar_undel": 15.199866,
+      "pillar_plr_total": 0.0,
+      "mean_rb": 0.050821,
+      "mean_mu_rb": -0.025498,
+      "p_rb_eq0": 0.435229,
+      "mean_node_age_final": 8.190566,
+      "worst_node_age_final": 25.911996,
+      "worst_node_age_max": 238.098739
+     },
+     "delta_overall": {
+      "n": 80,
+      "slaV3": 0.9975751760816894,
+      "pillar_fresh": 0.8355814495714572,
+      "pillar_back": 0.5359021565301013,
+      "pillar_plr_off": 0.0,
+      "pillar_plr_on": 0.0,
+      "pillar_undel": -0.3739084300198702,
+      "pillar_plr_total": 0.0
+     }
+    },
+    "every_rb_only": {
+     "slaV3": 41.730931
+    },
+    "every_node_only": {
+     "slaV3": 40.691831
+    }
+   },
+   "knockout_overall": {
+    "cadence_matched": {
+     "full_sla": 42.333487465486755,
+     "rb_only_sla": 42.31693959736428,
+     "node_only_sla": 40.71965619968233,
+     "rb_head_removed_delta": -0.016547868122472664,
+     "node_head_removed_delta": -1.6138312658044214
+    },
+    "every_step": {
+     "full_sla": 41.70874353664938,
+     "rb_only_sla": 41.73093112651676,
+     "node_only_sla": 40.6918306893392,
+     "rb_head_removed_delta": 0.022187589867378676,
+     "node_head_removed_delta": -1.0169128473101807
+    }
+   }
+  },
+  "trackB": {
+   "receipt": "v2\\reports\\v22_eval_trackB_final.json",
+   "ckpt": "v2\\checkpoints\\v22_pilot_final.pt",
+   "ckpt_update": 20,
+   "status": "COMPLETE",
+   "n_nan_fields": 0,
+   "wall_time_s": 509.443264,
+   "ckpt_json_parity_max_abs_diff": 5.479374765027245e-08,
+   "step0_zero_init_check_pass": true,
+   "arm_invariant_checks_pass": true,
+   "results": {
+    "cadence_full": {
+     "slaV3": 49.288079,
+     "pillars": {
+      "pillar_fresh": 27.250108,
+      "pillar_back": 1.286045,
+      "pillar_plr_off": 2.989884,
+      "pillar_plr_on": 3.824773,
+      "pillar_undel": 13.937269,
+      "pillar_plr_total": 6.814658,
+      "mean_rb": 0.248821,
+      "mean_mu_rb": 0.066082,
+      "p_rb_eq0": 0.020248,
+      "mean_node_age_final": 5.117871,
+      "worst_node_age_final": 23.934843,
+      "worst_node_age_max": 158.590909
+     },
+     "delta_overall": {
+      "n": 80,
+      "slaV3": 1.2106931102181342,
+      "pillar_fresh": 1.4804316874749066,
+      "pillar_back": -0.0024478553959339207,
+      "pillar_plr_off": -0.029263604772152663,
+      "pillar_plr_on": 0.130636792718406,
+      "pillar_undel": -0.3686639098070913,
+      "pillar_plr_total": 0.1013731879462533
+     }
+    },
+    "cadence_rb_only": {
+     "slaV3": 49.251748
+    },
+    "cadence_node_only": {
+     "slaV3": 48.115053
+    },
+    "every_full": {
+     "slaV3": 48.723195,
+     "pillars": {
+      "pillar_fresh": 26.369784,
+      "pillar_back": 1.298084,
+      "pillar_plr_off": 3.028394,
+      "pillar_plr_on": 3.733579,
+      "pillar_undel": 14.293354,
+      "pillar_plr_total": 6.761973,
+      "mean_rb": 0.233168,
+      "mean_mu_rb": 0.063445,
+      "p_rb_eq0": 0.045162,
+      "mean_node_age_final": 4.912671,
+      "worst_node_age_final": 22.842879,
+      "worst_node_age_max": 157.140909
+     },
+     "delta_overall": {
+      "n": 80,
+      "slaV3": 0.6458092624773409,
+      "pillar_fresh": 0.6001081218133507,
+      "pillar_back": 0.00959147199081989,
+      "pillar_plr_off": 0.009245817272297152,
+      "pillar_plr_on": 0.03944294257481542,
+      "pillar_undel": -0.012579091173943546,
+      "pillar_plr_total": 0.048688759847112476
+     }
+    },
+    "every_rb_only": {
+     "slaV3": 48.65212
+    },
+    "every_node_only": {
+     "slaV3": 48.190648
+    }
+   },
+   "knockout_overall": {
+    "cadence_matched": {
+     "full_sla": 49.28807930982727,
+     "rb_only_sla": 49.25174788719859,
+     "node_only_sla": 48.115052666111794,
+     "rb_head_removed_delta": -0.0363314226286775,
+     "node_head_removed_delta": -1.173026643715474
+    },
+    "every_step": {
+     "full_sla": 48.72319546208647,
+     "rb_only_sla": 48.65212023105025,
+     "node_only_sla": 48.19064755207379,
+     "rb_head_removed_delta": -0.07107523103622526,
+     "node_head_removed_delta": -0.5325479100126813
+    }
+   },
+   "module_d": {
+    "params": {
+     "T_P": 2400,
+     "PH": 600,
+     "PHASE_MACROS": 120,
+     "CAP_TOT": 120.0,
+     "BACK_FRAC": 0.5,
+     "BETA_P3": 15.0,
+     "probe_seeds": {
+      "N6": 506,
+      "N24": 524
+     },
+     "probe_source": "run_module_d_v21.make_probe_v2 (reused verbatim)"
+    },
+    "rpq_totals": {
+     "N6": 58.130958,
+     "N24": 63.948673
+    },
+    "results_total": {
+     "cadence_matched": {
+      "full": {
+       "N6": 56.28961,
+       "N24": 63.892882
+      },
+      "rb_only": {
+       "N6": 58.230158,
+       "N24": 63.865004
+      },
+      "node_only": {
+       "N6": 58.123843,
+       "N24": 63.976262
+      }
+     },
+     "every_step": {
+      "full": {
+       "N6": 55.707846,
+       "N24": 63.856728
+      },
+      "rb_only": {
+       "N6": 55.723832,
+       "N24": 63.865004
+      },
+      "node_only": {
+       "N6": 58.062981,
+       "N24": 63.953112
+      }
+     }
+    },
+    "deltas_total": {
+     "cadence_matched": {
+      "full": {
+       "N6": -1.841347,
+       "N24": -0.055791
+      },
+      "rb_only": {
+       "N6": 0.0992,
+       "N24": -0.083669
+      },
+      "node_only": {
+       "N6": -0.007114,
+       "N24": 0.027589
+      }
+     },
+     "every_step": {
+      "full": {
+       "N6": -2.423112,
+       "N24": -0.091945
+      },
+      "rb_only": {
+       "N6": -2.407126,
+       "N24": -0.083669
+      },
+      "node_only": {
+       "N6": -0.067976,
+       "N24": 0.00444
+      }
+     }
+    },
+    "overall_mean": {
+     "note": "Module D has two node counts N6 and N24; overall = mean of the two totals.",
+     "rpq_total_mean": 61.03981505268727,
+     "results_total_mean": {
+      "cadence_matched": {
+       "full": 60.091245914140345,
+       "rb_only": 61.0475806160084,
+       "node_only": 61.05005256402163
+      },
+      "every_step": {
+       "full": 59.78228668917262,
+       "rb_only": 59.79441776025001,
+       "node_only": 61.00804679901333
+      }
+     }
+    },
+    "full_cadence_phases": {
+     "N6": {
+      "rpq_phase_sla": [
+       0.177323,
+       53.828,
+       5.063206,
+       -0.937573
+      ],
+      "final_phase_sla": [
+       0.177323,
+       52.917257,
+       3.928448,
+       -0.733419
+      ],
+      "phase_delta": [
+       -0.0,
+       -0.910743,
+       -1.134758,
+       0.204154
+      ],
+      "cum_delta": [
+       -0.0,
+       -0.910743,
+       -2.045501,
+       -1.841347
+      ],
+      "worst_age_rpq": [
+       0.099206,
+       0.571278,
+       0.401833,
+       0.098333
+      ],
+      "worst_age_final": [
+       0.099206,
+       0.8335,
+       0.401833,
+       0.098333
+      ]
+     },
+     "N24": {
+      "rpq_phase_sla": [
+       0.189098,
+       62.255942,
+       3.772664,
+       -2.269032
+      ],
+      "final_phase_sla": [
+       0.189098,
+       62.568219,
+       3.569983,
+       -2.434419
+      ],
+      "phase_delta": [
+       0.0,
+       0.312277,
+       -0.202681,
+       -0.165387
+      ],
+      "cum_delta": [
+       0.0,
+       0.312277,
+       0.109596,
+       -0.055791
+      ],
+      "worst_age_rpq": [
+       0.0935,
+       1.039205,
+       0.8935,
+       0.0875
+      ],
+      "worst_age_final": [
+       0.0935,
+       1.048295,
+       0.8935,
+       0.0875
+      ]
+     }
+    },
+    "every_step_full_phase_delta": {
+     "N6": [
+      0.0,
+      -2.132452,
+      -0.515221,
+      0.224561
+     ],
+     "N24": [
+      0.0,
+      0.292253,
+      -0.221796,
+      -0.162402
+     ]
+    },
+    "every_step_full_cum_delta": {
+     "N6": [
+      0.0,
+      -2.132452,
+      -2.647673,
+      -2.423112
+     ],
+     "N24": [
+      0.0,
+      0.292253,
+      0.070457,
+      -0.091945
+     ]
+    },
+    "ages_rpq": {
+     "N6": {
+      "worst_node_age_final": 0.098333,
+      "mean_node_age_final": 0.094167
+     },
+     "N24": {
+      "worst_node_age_final": 0.0875,
+      "mean_node_age_final": 0.080208
+     }
+    },
+    "ages_final_cad_full": {
+     "N6": {
+      "worst_node_age_final": 0.098333,
+      "mean_node_age_final": 0.094167
+     },
+     "N24": {
+      "worst_node_age_final": 0.0875,
+      "mean_node_age_final": 0.080208
+     }
+    }
+   }
+  },
+  "combined_160": {
+   "rows": {
+    "cadence_matched": {
+     "full": {
+      "overall160": 45.810783,
+      "CondA80": 42.333487,
+      "CondB80": 49.288079,
+      "N6_80": 45.569681,
+      "N32_80": 46.051886,
+      "by_stratum": {
+       "N6_derated_CondA": 15.636017,
+       "N6_faulty_CondA": 71.601062,
+       "N32_derated_CondA": 9.947449,
+       "N32_faulty_CondA": 72.149422,
+       "N6_derated_CondB": 27.763293,
+       "N6_faulty_CondB": 67.278353,
+       "N32_derated_CondB": 31.324273,
+       "N32_faulty_CondB": 70.786398
+      }
+     },
+     "rb_only": {
+      "overall160": 45.784344,
+      "CondA80": 42.31694,
+      "CondB80": 49.251748,
+      "N6_80": 45.557311,
+      "N32_80": 46.011377,
+      "by_stratum": {
+       "N6_derated_CondA": 15.618969,
+       "N6_faulty_CondA": 71.450998,
+       "N32_derated_CondA": 9.948035,
+       "N32_faulty_CondA": 72.249757,
+       "N6_derated_CondB": 27.786391,
+       "N6_faulty_CondB": 67.372886,
+       "N32_derated_CondB": 31.119916,
+       "N32_faulty_CondB": 70.727799
+      }
+     },
+     "node_only": {
+      "overall160": 44.417354,
+      "CondA80": 40.719656,
+      "CondB80": 48.115053,
+      "N6_80": 44.0939,
+      "N32_80": 44.740809,
+      "by_stratum": {
+       "N6_derated_CondA": 13.722981,
+       "N6_faulty_CondA": 69.579667,
+       "N32_derated_CondA": 9.100751,
+       "N32_faulty_CondA": 70.475226,
+       "N6_derated_CondB": 26.880238,
+       "N6_faulty_CondB": 66.192714,
+       "N32_derated_CondB": 29.921731,
+       "N32_faulty_CondB": 69.465528
+      }
+     }
+    },
+    "every_step": {
+     "full": {
+      "overall160": 45.215969,
+      "CondA80": 41.708744,
+      "CondB80": 48.723195,
+      "N6_80": 45.024642,
+      "N32_80": 45.407297,
+      "by_stratum": {
+       "N6_derated_CondA": 14.524195,
+       "N6_faulty_CondA": 71.036399,
+       "N32_derated_CondA": 9.473986,
+       "N32_faulty_CondA": 71.800394,
+       "N6_derated_CondB": 27.793103,
+       "N6_faulty_CondB": 66.744872,
+       "N32_derated_CondB": 30.413361,
+       "N32_faulty_CondB": 69.941445
+      }
+     },
+     "rb_only": {
+      "overall160": 45.191526,
+      "CondA80": 41.730931,
+      "CondB80": 48.65212,
+      "N6_80": 44.972263,
+      "N32_80": 45.410789,
+      "by_stratum": {
+       "N6_derated_CondA": 14.47009,
+       "N6_faulty_CondA": 70.94939,
+       "N32_derated_CondA": 9.463914,
+       "N32_faulty_CondA": 72.040331,
+       "N6_derated_CondB": 27.730171,
+       "N6_faulty_CondB": 66.7394,
+       "N32_derated_CondB": 30.246636,
+       "N32_faulty_CondB": 69.892274
+      }
+     },
+     "node_only": {
+      "overall160": 44.441239,
+      "CondA80": 40.691831,
+      "CondB80": 48.190648,
+      "N6_80": 44.104416,
+      "N32_80": 44.778062,
+      "by_stratum": {
+       "N6_derated_CondA": 13.724339,
+       "N6_faulty_CondA": 69.49852,
+       "N32_derated_CondA": 9.09832,
+       "N32_faulty_CondA": 70.446144,
+       "N6_derated_CondB": 26.981008,
+       "N6_faulty_CondB": 66.213799,
+       "N32_derated_CondB": 29.971425,
+       "N32_faulty_CondB": 69.596359
+      }
+     }
+    }
+   },
+   "note": "Combined by mean of 8 stratum aggregates (4 CondA blocks from trackA_final + 4 CondB blocks from trackB_final)."
+  }
+ },
+ "rpq_constants": {
+  "overall160": 44.394277,
+  "oracle_overall160": 42.728954,
+  "headroom_overall160": 1.665324,
+  "CondA80": 40.711168,
+  "oracle_CondA80": 38.217992,
+  "headroom_CondA80": 2.493177,
+  "CondB80": 48.077386,
+  "oracle_CondB80": 47.239916,
+  "headroom_CondB80": 0.83747,
+  "N32_80": 44.731505,
+  "oracle_N32_80": 43.894712,
+  "headroom_N32_80": 0.836793,
+  "N6_80_computed": 44.05705,
+  "oracle_N6_80_computed": 41.563196,
+  "by_stratum_rpq": {
+   "N6_derated_CondA": 13.725131,
+   "N6_faulty_CondA": 69.447727,
+   "N32_derated_CondA": 9.098632,
+   "N32_faulty_CondA": 70.573184,
+   "N6_derated_CondB": 26.845573,
+   "N6_faulty_CondB": 66.209768,
+   "N32_derated_CondB": 29.753461,
+   "N32_faulty_CondB": 69.500743
+  },
+  "by_stratum_oracle": {
+   "N6_derated_CondA": 11.03022,
+   "N6_faulty_CondA": 64.750762,
+   "N32_derated_CondA": 7.971182,
+   "N32_faulty_CondA": 69.119802,
+   "N6_derated_CondB": 25.997434,
+   "N6_faulty_CondB": 64.474367,
+   "N32_derated_CondB": 30.135738,
+   "N32_faulty_CondB": 68.352124
+  },
+  "by_stratum_headroom_pts": {
+   "N6_derated_CondA": 2.694911,
+   "N6_faulty_CondA": 4.696964,
+   "N32_derated_CondA": 1.12745,
+   "N32_faulty_CondA": 1.453382,
+   "N6_derated_CondB": 0.848139,
+   "N6_faulty_CondB": 1.735401,
+   "N32_derated_CondB": -0.382277,
+   "N32_faulty_CondB": 1.148619
+  }
+ },
+ "pilot_ruling": {
+  "verdict": "NO-GO (STRUCTURAL GENERALIZATION BLOCK)",
+  "criteria_source": "Exact criteria against RPQ (Overall 44.394 | Cond A 40.711 | Cond B 48.077 | N=32 44.731).",
+  "criteria": {
+   "GO_FOR_3_SEED_FINAL": "cadence-matched full-160 overall beats RPQ by >=0.50, BOTH CondA<=40.711 and CondB<=48.077, N32<=44.731 with fairness intact, Module D matches/beats RPQ cleanly.",
+   "ITERATE": "overall beats RPQ OR one condition gains >=1.0 pt cleanly while other minor regression (<1.0 pt) or Module D specific fixable gap.",
+   "NO-GO_STRUCTURAL_GENERALIZATION_BLOCK": "fails to beat RPQ overall or regresses >1.0 pt on CondA or CondB despite clean training; diagnose exact cause from 8-stratum breakdown and knockout."
+  },
+  "evaluation_on_both": {
+   "best_u00_zero_init_fallback": {
+    "why_u00": "Selector guards_pass=False at all 5 evaluated updates (u0,u5,u10,u15,u20); lowest J_sel is u0=43.829753; trained u5=44.475668, u10=44.812749, u15=44.940870, u20=44.906160 are worse; best_trained=u5; best checkpoint=u00 zero-init with guard_violation_flagged=true.",
+    "cadence_full_overall160": 44.394548,
+    "overall_delta_vs_rpq": 0.00027,
+    "CondA80": 40.711168,
+    "CondA_delta": 0.0,
+    "CondB80": 48.077927,
+    "CondB_delta": 0.000541,
+    "N32_80": 44.731657,
+    "N32_delta": 0.000152,
+    "module_d_mean_delta": -0.000174,
+    "meets_GO": false,
+    "meets_ITERATE": false
+   },
+   "final_u20": {
+    "cadence_full_overall160": 45.810783,
+    "overall_delta_vs_rpq": 1.416506,
+    "CondA80": 42.333487,
+    "CondA_delta": 1.622319,
+    "CondB80": 49.288079,
+    "CondB_delta": 1.210693,
+    "N32_80": 46.051886,
+    "N32_delta": 1.320381,
+    "every_step_full_overall160": 45.215969,
+    "every_overall_delta": 0.821692,
+    "every_step_CondA_delta": 0.997575,
+    "every_step_CondB_delta": 0.645809,
+    "every_step_N32_delta": 0.675792,
+    "module_d_mean_delta": -0.948569,
+    "meets_GO": false,
+    "meets_ITERATE": false
+   }
+  },
+  "proof_statement": "NO-GO because (i) neither evaluated checkpoint beats RPQ overall: best-u00 overall160 44.394548 is +0.000270 worse than RPQ 44.394277 (zero-init RPQ policy + float32/64 drift on 4/80 CondB slots), final-u20 45.810783 is +1.416506 worse; (ii) final-u20 regresses >1.0 pt on both CondA (+1.622319) and CondB (+1.210693) and N32 (+1.320381) despite clean training (COMPLETE, 0 NaN, 0 B stderr, 0 sampler fallbacks, 0 locked-split access); (iii) ITERATE does not apply: overall does not beat RPQ and no condition gains >=1.0 cleanly. Module D final improves (mean -0.948569) but real Full-Val is NO-GO.",
+  "honest_summary": "No trained checkpoint beat RPQ on real Full-Val. Best fallback = u00 zero-init (RPQ parity); final u20 regressed on all 8 strata; Module D synthetic probe improved on final only and did not transfer."
+ },
+ "diagnosis": {
+  "stratum_delta_final_cad_full": {
+   "N6_derated_CondA": 1.910886,
+   "N6_faulty_CondA": 2.153335,
+   "N32_derated_CondA": 0.848817,
+   "N32_faulty_CondA": 1.576238,
+   "N6_derated_CondB": 0.91772,
+   "N6_faulty_CondB": 1.068585,
+   "N32_derated_CondB": 1.570812,
+   "N32_faulty_CondB": 1.285655
+  },
+  "stratum_delta_final_every_full": {
+   "N6_derated_CondA": 0.799064,
+   "N6_faulty_CondA": 1.588672,
+   "N32_derated_CondA": 0.375354,
+   "N32_faulty_CondA": 1.22721,
+   "N6_derated_CondB": 0.94753,
+   "N6_faulty_CondB": 0.535104,
+   "N32_derated_CondB": 0.6599,
+   "N32_faulty_CondB": 0.440702
+  },
+  "pillar_deltas_final_cad_full": {
+   "CondA": {
+    "n": 80,
+    "slaV3": 1.6223191049190742,
+    "pillar_fresh": 2.13891415681912,
+    "pillar_back": 0.03889524892857623,
+    "pillar_plr_off": 0.0,
+    "pillar_plr_on": 0.0,
+    "pillar_undel": -0.5554903008286225,
+    "pillar_plr_total": 0.0
+   },
+   "CondB": {
+    "n": 80,
+    "slaV3": 1.2106931102181342,
+    "pillar_fresh": 1.4804316874749066,
+    "pillar_back": -0.0024478553959339207,
+    "pillar_plr_off": -0.029263604772152663,
+    "pillar_plr_on": 0.130636792718406,
+    "pillar_undel": -0.3686639098070913,
+    "pillar_plr_total": 0.1013731879462533
+   }
+  },
+  "knockout_final": {
+   "trackA": {
+    "cadence_matched": {
+     "full_sla": 42.333487465486755,
+     "rb_only_sla": 42.31693959736428,
+     "node_only_sla": 40.71965619968233,
+     "rb_head_removed_delta": -0.016547868122472664,
+     "node_head_removed_delta": -1.6138312658044214
+    },
+    "every_step": {
+     "full_sla": 41.70874353664938,
+     "rb_only_sla": 41.73093112651676,
+     "node_only_sla": 40.6918306893392,
+     "rb_head_removed_delta": 0.022187589867378676,
+     "node_head_removed_delta": -1.0169128473101807
+    }
+   },
+   "trackB": {
+    "cadence_matched": {
+     "full_sla": 49.28807930982727,
+     "rb_only_sla": 49.25174788719859,
+     "node_only_sla": 48.115052666111794,
+     "rb_head_removed_delta": -0.0363314226286775,
+     "node_head_removed_delta": -1.173026643715474
+    },
+    "every_step": {
+     "full_sla": 48.72319546208647,
+     "rb_only_sla": 48.65212023105025,
+     "node_only_sla": 48.19064755207379,
+     "rb_head_removed_delta": -0.07107523103622526,
+     "node_head_removed_delta": -0.5325479100126813
+    }
+   }
+  },
+  "module_d_knockout_final": {
+   "cadence_matched": {
+    "N6": {
+     "full": 56.28961,
+     "rb_only": 58.230158,
+     "node_only": 58.123843,
+     "rpq": 58.130958
+    },
+    "N24": {
+     "full": 63.892882,
+     "rb_only": 63.865004,
+     "node_only": 63.976262,
+     "rpq": 63.948673
+    }
+   },
+   "every_step": {
+    "N6": {
+     "full": 55.707846,
+     "rb_only": 55.723832,
+     "node_only": 58.062981,
+     "rpq": 58.130958
+    },
+    "N24": {
+     "full": 63.856728,
+     "rb_only": 63.865004,
+     "node_only": 63.953112,
+     "rpq": 63.948673
+    }
+   }
+  },
+  "group_std": {
+   "sigma_floor": 0.5,
+   "mean_A_range": [
+    0.020915,
+    9.791763
+   ],
+   "mean_B_range": [
+    0.005166,
+    0.348898
+   ],
+   "mean_B_all_below_floor": true,
+   "frac_lt_floor_counts": {
+    "0.5": 16,
+    "1.0": 4
+   },
+   "updates_frac_eq_1": [
+    11,
+    14,
+    18,
+    19
+   ]
+  },
+  "selector_degradation": {
+   "J_sel": {
+    "0": 43.829753,
+    "5": 44.475668,
+    "10": 44.812749,
+    "15": 44.94087,
+    "20": 44.90616
+   },
+   "all_guards_pass": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "condB_guard_threshold": 48.577386,
+   "selector_rpq_CondB": 48.718061,
+   "age_ratio_max": {
+    "0": 1.025776,
+    "5": 8.857143,
+    "10": 20.642857,
+    "15": 22.495536,
+    "20": 23.5
+   },
+   "age_violations": {
+    "0": 0,
+    "5": 10,
+    "10": 10,
+    "15": 11,
+    "20": 12
+   }
+  },
+  "ev_outliers": {
+   "ev_global_negative": {
+    "2": -186.098,
+    "4": -172.525,
+    "7": -244.022,
+    "12": -468.627
+   },
+   "ev_A_extreme_negative": {
+    "5": -28615.7,
+    "11": -149542.6,
+    "14": -39683.7,
+    "17": -88614.9,
+    "18": -93181523.0,
+    "19": -11795020.9
+   }
+  },
+  "sampler": {
+   "by_cond": {
+    "A": 140,
+    "B": 115
+   },
+   "by_regime": {
+    "faulty_outage": 207,
+    "derated_no_outage": 36,
+    "nominal_no_outage": 12
+   },
+   "B_real_trace_frac": 0.0,
+   "excluded_real_train_aug_B": 97,
+   "pool_size": 255
+  }
+ },
+ "honesty": {
+  "verified": [
+   "All 7 receipt files exist and parse; 5 stderr logs 0 B; stdout logs exist; hashes in provenance.sha256.",
+   "Smoke wall 101.080066 s, 2 updates, 0 NaN, smoke_gate pass true, dec 264/264, step0 pass.",
+   "Train wall 739.978620 s, 20 updates, 0 NaN, steps 24/update, dec 264/264 all, finite all, selector points and guard failures verified.",
+   "All four eval receipts: status COMPLETE, n_nan_fields 0, step0 PASS, arm invariant PASS, walls 494.378/510.114/476.435/509.443 s.",
+   "All evaluated slots v35_val_* only; no locked split scores; no commits by audit.",
+   "Ruling NO-GO follows exact criteria on both checkpoints."
+  ],
+  "unverified_or_pending": [
+   "W1 wall ~457.5 s not on disk (no wall_time_s in v22_w1_blueprint.json); primary-reported only.",
+   "W1 raw probe artifacts not rerun.",
+   "No standalone fairness metric; only arm_invariant_checks PASS.",
+   "best_trained u05 not evaluated on Wave4."
+  ],
+  "not_done_or_blocked": [
+   "Audit edit:deny: target files v2/reports/v22_pilot_receipt.json and docs/V2_PHASE2_V22_MULTIEP_PILOT.md NOT written by audit; verbatim contents returned for primary fallback write.",
+   "No training/eval/build rerun.",
+   "Locked splits test/crossnode/ghent_unseen/test_N32 not evaluated (correct).",
+   "No 3-seed final (NO-GO).",
+   "No git commit/push."
+  ]
+ },
+ "wave5_qa_code": {
+  "verdict": "PASS (0 defects)",
+  "notes": [
+   "Gates 1/2/5/7 in-memory PASS; 11/11 SHA; Gate2 7.105427357601002e-15; Gate5 1.5893328164651166e-07; Gate7 0 leaks",
+   "tests 9 passed; identity v22 PASS 0.0/0.0/0.0; censored PASS; parity 6.694e-08 6023 params",
+   "all eval receipts coverage 80/80 each; n_nan_fields 0; step0/arm invariants PASS; Module D verified; stderr all 0B; hygiene OK",
+   "disclosures: pilot receipt no n_updates_done key (trajectory len 20); u00 float drift 4/80 B slots +0.000541; selector u0 J_sel 43.8298 vs cache 43.8306"
+  ]
+ }
+}

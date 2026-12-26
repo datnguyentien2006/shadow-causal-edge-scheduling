@@ -1,0 +1,9147 @@
+{
+ "module": "train_pool_v22b",
+ "version": "v22b",
+ "wall_s": 6.8601,
+ "wall_breakdown_s": {
+  "restored_97": 3.7187,
+  "rt8_new_128": 0.342
+ },
+ "T_ticks": 6550,
+ "strata_order": [
+  "N6_derated_A",
+  "N6_faulty_A",
+  "N32_derated_A",
+  "N32_faulty_A",
+  "N6_derated_B",
+  "N6_faulty_B",
+  "N32_derated_B",
+  "N32_faulty_B"
+ ],
+ "total": 225,
+ "total_new_rt8": 128,
+ "restored_real_train_aug_B_count": 97,
+ "strata_counts": {
+  "N6_derated_A": 16,
+  "N6_faulty_A": 16,
+  "N32_derated_A": 16,
+  "N32_faulty_A": 16,
+  "N6_derated_B": 47,
+  "N6_faulty_B": 68,
+  "N32_derated_B": 20,
+  "N32_faulty_B": 26
+ },
+ "strata_min_count": 16,
+ "real_trace_frac_by_stratum": {
+  "N6_derated_A": 1.0,
+  "N6_faulty_A": 1.0,
+  "N32_derated_A": 1.0,
+  "N32_faulty_A": 1.0,
+  "N6_derated_B": 1.0,
+  "N6_faulty_B": 1.0,
+  "N32_derated_B": 1.0,
+  "N32_faulty_B": 1.0
+ },
+ "real_trace_frac_by_cond": {
+  "A": 1.0,
+  "B": 1.0
+ },
+ "real_trace_frac": {
+  "overall": 1.0,
+  "A": 1.0,
+  "B": 1.0
+ },
+ "strata": {
+  "N6_derated_A": {
+   "count": 16,
+   "new_rt8": 16,
+   "restored": 0,
+   "real_trace_frac": 1.0,
+   "cond": "A",
+   "mode": "derated",
+   "ncls": "N6",
+   "T_ticks": 6550,
+   "distinct_seeds": 16,
+   "distinct_train_trace_paths": 14,
+   "episode_ids": [
+    "rt8_N6_derated_A_j00",
+    "rt8_N6_derated_A_j01",
+    "rt8_N6_derated_A_j02",
+    "rt8_N6_derated_A_j03",
+    "rt8_N6_derated_A_j04",
+    "rt8_N6_derated_A_j05",
+    "rt8_N6_derated_A_j06",
+    "rt8_N6_derated_A_j07",
+    "rt8_N6_derated_A_j08",
+    "rt8_N6_derated_A_j09",
+    "rt8_N6_derated_A_j10",
+    "rt8_N6_derated_A_j11",
+    "rt8_N6_derated_A_j12",
+    "rt8_N6_derated_A_j13",
+    "rt8_N6_derated_A_j14",
+    "rt8_N6_derated_A_j15"
+   ],
+   "seeds": [
+    22317717,
+    22317718,
+    22317719,
+    22317720,
+    22317721,
+    22317722,
+    22317723,
+    22317724,
+    22317725,
+    22317726,
+    22317727,
+    22317728,
+    22317729,
+    22317730,
+    22317731,
+    22317732
+   ],
+   "rt8_seeds": [
+    22317717,
+    22317718,
+    22317719,
+    22317720,
+    22317721,
+    22317722,
+    22317723,
+    22317724,
+    22317725,
+    22317726,
+    22317727,
+    22317728,
+    22317729,
+    22317730,
+    22317731,
+    22317732
+   ],
+   "restored_v22_ids": [],
+   "restored_ids": []
+  },
+  "N6_faulty_A": {
+   "count": 16,
+   "new_rt8": 16,
+   "restored": 0,
+   "real_trace_frac": 1.0,
+   "cond": "A",
+   "mode": "faulty",
+   "ncls": "N6",
+   "T_ticks": 6550,
+   "distinct_seeds": 16,
+   "distinct_train_trace_paths": 14,
+   "episode_ids": [
+    "rt8_N6_faulty_A_j00",
+    "rt8_N6_faulty_A_j01",
+    "rt8_N6_faulty_A_j02",
+    "rt8_N6_faulty_A_j03",
+    "rt8_N6_faulty_A_j04",
+    "rt8_N6_faulty_A_j05",
+    "rt8_N6_faulty_A_j06",
+    "rt8_N6_faulty_A_j07",
+    "rt8_N6_faulty_A_j08",
+    "rt8_N6_faulty_A_j09",
+    "rt8_N6_faulty_A_j10",
+    "rt8_N6_faulty_A_j11",
+    "rt8_N6_faulty_A_j12",
+    "rt8_N6_faulty_A_j13",
+    "rt8_N6_faulty_A_j14",
+    "rt8_N6_faulty_A_j15"
+   ],
+   "seeds": [
+    22317817,
+    22317818,
+    22317819,
+    22317820,
+    22317821,
+    22317822,
+    22317823,
+    22317824,
+    22317825,
+    22317826,
+    22317827,
+    22317828,
+    22317829,
+    22317830,
+    22317831,
+    22317832
+   ],
+   "rt8_seeds": [
+    22317817,
+    22317818,
+    22317819,
+    22317820,
+    22317821,
+    22317822,
+    22317823,
+    22317824,
+    22317825,
+    22317826,
+    22317827,
+    22317828,
+    22317829,
+    22317830,
+    22317831,
+    22317832
+   ],
+   "restored_v22_ids": [],
+   "restored_ids": []
+  },
+  "N32_derated_A": {
+   "count": 16,
+   "new_rt8": 16,
+   "restored": 0,
+   "real_trace_frac": 1.0,
+   "cond": "A",
+   "mode": "derated",
+   "ncls": "N32",
+   "T_ticks": 6550,
+   "distinct_seeds": 16,
+   "distinct_train_trace_paths": 51,
+   "episode_ids": [
+    "rt8_N32_derated_A_j00",
+    "rt8_N32_derated_A_j01",
+    "rt8_N32_derated_A_j02",
+    "rt8_N32_derated_A_j03",
+    "rt8_N32_derated_A_j04",
+    "rt8_N32_derated_A_j05",
+    "rt8_N32_derated_A_j06",
+    "rt8_N32_derated_A_j07",
+    "rt8_N32_derated_A_j08",
+    "rt8_N32_derated_A_j09",
+    "rt8_N32_derated_A_j10",
+    "rt8_N32_derated_A_j11",
+    "rt8_N32_derated_A_j12",
+    "rt8_N32_derated_A_j13",
+    "rt8_N32_derated_A_j14",
+    "rt8_N32_derated_A_j15"
+   ],
+   "seeds": [
+    22317917,
+    22317918,
+    22317919,
+    22317920,
+    22317921,
+    22317922,
+    22317923,
+    22317924,
+    22317925,
+    22317926,
+    22317927,
+    22317928,
+    22317929,
+    22317930,
+    22317931,
+    22317932
+   ],
+   "rt8_seeds": [
+    22317917,
+    22317918,
+    22317919,
+    22317920,
+    22317921,
+    22317922,
+    22317923,
+    22317924,
+    22317925,
+    22317926,
+    22317927,
+    22317928,
+    22317929,
+    22317930,
+    22317931,
+    22317932
+   ],
+   "restored_v22_ids": [],
+   "restored_ids": []
+  },
+  "N32_faulty_A": {
+   "count": 16,
+   "new_rt8": 16,
+   "restored": 0,
+   "real_trace_frac": 1.0,
+   "cond": "A",
+   "mode": "faulty",
+   "ncls": "N32",
+   "T_ticks": 6550,
+   "distinct_seeds": 16,
+   "distinct_train_trace_paths": 48,
+   "episode_ids": [
+    "rt8_N32_faulty_A_j00",
+    "rt8_N32_faulty_A_j01",
+    "rt8_N32_faulty_A_j02",
+    "rt8_N32_faulty_A_j03",
+    "rt8_N32_faulty_A_j04",
+    "rt8_N32_faulty_A_j05",
+    "rt8_N32_faulty_A_j06",
+    "rt8_N32_faulty_A_j07",
+    "rt8_N32_faulty_A_j08",
+    "rt8_N32_faulty_A_j09",
+    "rt8_N32_faulty_A_j10",
+    "rt8_N32_faulty_A_j11",
+    "rt8_N32_faulty_A_j12",
+    "rt8_N32_faulty_A_j13",
+    "rt8_N32_faulty_A_j14",
+    "rt8_N32_faulty_A_j15"
+   ],
+   "seeds": [
+    22318017,
+    22318018,
+    22318019,
+    22318020,
+    22318021,
+    22318022,
+    22318023,
+    22318024,
+    22318025,
+    22318026,
+    22318027,
+    22318028,
+    22318029,
+    22318030,
+    22318031,
+    22318032
+   ],
+   "rt8_seeds": [
+    22318017,
+    22318018,
+    22318019,
+    22318020,
+    22318021,
+    22318022,
+    22318023,
+    22318024,
+    22318025,
+    22318026,
+    22318027,
+    22318028,
+    22318029,
+    22318030,
+    22318031,
+    22318032
+   ],
+   "restored_v22_ids": [],
+   "restored_ids": []
+  },
+  "N6_derated_B": {
+   "count": 47,
+   "new_rt8": 16,
+   "restored": 31,
+   "real_trace_frac": 1.0,
+   "cond": "B",
+   "mode": "derated",
+   "ncls": "N6",
+   "T_ticks": 6550,
+   "distinct_seeds": 43,
+   "distinct_train_trace_paths": 33,
+   "episode_ids": [
+    "restored_s22261003_e0",
+    "restored_s22261007_e0",
+    "restored_s22261014_e0",
+    "restored_s22261014_e3",
+    "restored_s22261015_e3",
+    "restored_s22261017_e3",
+    "restored_s22261018_e0",
+    "restored_s22261025_e3",
+    "restored_s22261028_e0",
+    "restored_s22261037_e0",
+    "restored_s22261041_e0",
+    "restored_s22261044_e2",
+    "restored_s22261045_e3",
+    "restored_s22261046_e3",
+    "restored_s22261050_e0",
+    "restored_s22261051_e1",
+    "restored_s22261058_e2",
+    "restored_s22261060_e2",
+    "restored_s22261061_e1",
+    "restored_s22261061_e3",
+    "restored_s22261062_e2",
+    "restored_s22261063_e0",
+    "restored_s22261064_e0",
+    "restored_s22261065_e0",
+    "restored_s22261069_e3",
+    "restored_s22261076_e0",
+    "restored_s22261076_e3",
+    "restored_s22261078_e0",
+    "restored_s22261081_e3",
+    "restored_s22261086_e0",
+    "restored_s22261086_e2",
+    "rt8_N6_derated_B_j00",
+    "rt8_N6_derated_B_j01",
+    "rt8_N6_derated_B_j02",
+    "rt8_N6_derated_B_j03",
+    "rt8_N6_derated_B_j04",
+    "rt8_N6_derated_B_j05",
+    "rt8_N6_derated_B_j06",
+    "rt8_N6_derated_B_j07",
+    "rt8_N6_derated_B_j08",
+    "rt8_N6_derated_B_j09",
+    "rt8_N6_derated_B_j10",
+    "rt8_N6_derated_B_j11",
+    "rt8_N6_derated_B_j12",
+    "rt8_N6_derated_B_j13",
+    "rt8_N6_derated_B_j14",
+    "rt8_N6_derated_B_j15"
+   ],
+   "seeds": [
+    22261003,
+    22261007,
+    22261014,
+    22261015,
+    22261017,
+    22261018,
+    22261025,
+    22261028,
+    22261037,
+    22261041,
+    22261044,
+    22261045,
+    22261046,
+    22261050,
+    22261051,
+    22261058,
+    22261060,
+    22261061,
+    22261062,
+    22261063,
+    22261064,
+    22261065,
+    22261069,
+    22261076,
+    22261078,
+    22261081,
+    22261086,
+    22318117,
+    22318118,
+    22318119,
+    22318120,
+    22318121,
+    22318122,
+    22318123,
+    22318124,
+    22318125,
+    22318126,
+    22318127,
+    22318128,
+    22318129,
+    22318130,
+    22318131,
+    22318132
+   ],
+   "rt8_seeds": [
+    22318117,
+    22318118,
+    22318119,
+    22318120,
+    22318121,
+    22318122,
+    22318123,
+    22318124,
+    22318125,
+    22318126,
+    22318127,
+    22318128,
+    22318129,
+    22318130,
+    22318131,
+    22318132
+   ],
+   "restored_v22_ids": [
+    "s22261003_e0",
+    "s22261007_e0",
+    "s22261014_e0",
+    "s22261014_e3",
+    "s22261015_e3",
+    "s22261017_e3",
+    "s22261018_e0",
+    "s22261025_e3",
+    "s22261028_e0",
+    "s22261037_e0",
+    "s22261041_e0",
+    "s22261044_e2",
+    "s22261045_e3",
+    "s22261046_e3",
+    "s22261050_e0",
+    "s22261051_e1",
+    "s22261058_e2",
+    "s22261060_e2",
+    "s22261061_e1",
+    "s22261061_e3",
+    "s22261062_e2",
+    "s22261063_e0",
+    "s22261064_e0",
+    "s22261065_e0",
+    "s22261069_e3",
+    "s22261076_e0",
+    "s22261076_e3",
+    "s22261078_e0",
+    "s22261081_e3",
+    "s22261086_e0",
+    "s22261086_e2"
+   ],
+   "restored_ids": [
+    "restored_s22261003_e0",
+    "restored_s22261007_e0",
+    "restored_s22261014_e0",
+    "restored_s22261014_e3",
+    "restored_s22261015_e3",
+    "restored_s22261017_e3",
+    "restored_s22261018_e0",
+    "restored_s22261025_e3",
+    "restored_s22261028_e0",
+    "restored_s22261037_e0",
+    "restored_s22261041_e0",
+    "restored_s22261044_e2",
+    "restored_s22261045_e3",
+    "restored_s22261046_e3",
+    "restored_s22261050_e0",
+    "restored_s22261051_e1",
+    "restored_s22261058_e2",
+    "restored_s22261060_e2",
+    "restored_s22261061_e1",
+    "restored_s22261061_e3",
+    "restored_s22261062_e2",
+    "restored_s22261063_e0",
+    "restored_s22261064_e0",
+    "restored_s22261065_e0",
+    "restored_s22261069_e3",
+    "restored_s22261076_e0",
+    "restored_s22261076_e3",
+    "restored_s22261078_e0",
+    "restored_s22261081_e3",
+    "restored_s22261086_e0",
+    "restored_s22261086_e2"
+   ]
+  },
+  "N6_faulty_B": {
+   "count": 68,
+   "new_rt8": 16,
+   "restored": 52,
+   "real_trace_frac": 1.0,
+   "cond": "B",
+   "mode": "faulty",
+   "ncls": "N6",
+   "T_ticks": 6550,
+   "distinct_seeds": 62,
+   "distinct_train_trace_paths": 48,
+   "episode_ids": [
+    "restored_s22261002_e3",
+    "restored_s22261004_e0",
+    "restored_s22261005_e3",
+    "restored_s22261007_e1",
+    "restored_s22261008_e1",
+    "restored_s22261009_e1",
+    "restored_s22261010_e1",
+    "restored_s22261012_e2",
+    "restored_s22261013_e1",
+    "restored_s22261016_e1",
+    "restored_s22261021_e0",
+    "restored_s22261021_e2",
+    "restored_s22261022_e2",
+    "restored_s22261024_e1",
+    "restored_s22261025_e2",
+    "restored_s22261026_e0",
+    "restored_s22261027_e1",
+    "restored_s22261029_e1",
+    "restored_s22261030_e3",
+    "restored_s22261033_e0",
+    "restored_s22261035_e0",
+    "restored_s22261038_e2",
+    "restored_s22261039_e3",
+    "restored_s22261040_e0",
+    "restored_s22261040_e3",
+    "restored_s22261041_e2",
+    "restored_s22261042_e2",
+    "restored_s22261047_e0",
+    "restored_s22261048_e1",
+    "restored_s22261052_e1",
+    "restored_s22261052_e3",
+    "restored_s22261053_e1",
+    "restored_s22261054_e0",
+    "restored_s22261057_e3",
+    "restored_s22261058_e0",
+    "restored_s22261059_e1",
+    "restored_s22261063_e2",
+    "restored_s22261065_e2",
+    "restored_s22261066_e0",
+    "restored_s22261067_e1",
+    "restored_s22261068_e0",
+    "restored_s22261068_e3",
+    "restored_s22261071_e2",
+    "restored_s22261072_e3",
+    "restored_s22261074_e2",
+    "restored_s22261080_e3",
+    "restored_s22261082_e0",
+    "restored_s22261082_e3",
+    "restored_s22261084_e1",
+    "restored_s22261084_e3",
+    "restored_s22261085_e2",
+    "restored_s22261087_e1",
+    "rt8_N6_faulty_B_j00",
+    "rt8_N6_faulty_B_j01",
+    "rt8_N6_faulty_B_j02",
+    "rt8_N6_faulty_B_j03",
+    "rt8_N6_faulty_B_j04",
+    "rt8_N6_faulty_B_j05",
+    "rt8_N6_faulty_B_j06",
+    "rt8_N6_faulty_B_j07",
+    "rt8_N6_faulty_B_j08",
+    "rt8_N6_faulty_B_j09",
+    "rt8_N6_faulty_B_j10",
+    "rt8_N6_faulty_B_j11",
+    "rt8_N6_faulty_B_j12",
+    "rt8_N6_faulty_B_j13",
+    "rt8_N6_faulty_B_j14",
+    "rt8_N6_faulty_B_j15"
+   ],
+   "seeds": [
+    22261002,
+    22261004,
+    22261005,
+    22261007,
+    22261008,
+    22261009,
+    22261010,
+    22261012,
+    22261013,
+    22261016,
+    22261021,
+    22261022,
+    22261024,
+    22261025,
+    22261026,
+    22261027,
+    22261029,
+    22261030,
+    22261033,
+    22261035,
+    22261038,
+    22261039,
+    22261040,
+    22261041,
+    22261042,
+    22261047,
+    22261048,
+    22261052,
+    22261053,
+    22261054,
+    22261057,
+    22261058,
+    22261059,
+    22261063,
+    22261065,
+    22261066,
+    22261067,
+    22261068,
+    22261071,
+    22261072,
+    22261074,
+    22261080,
+    22261082,
+    22261084,
+    22261085,
+    22261087,
+    22318217,
+    22318218,
+    22318219,
+    22318220,
+    22318221,
+    22318222,
+    22318223,
+    22318224,
+    22318225,
+    22318226,
+    22318227,
+    22318228,
+    22318229,
+    22318230,
+    22318231,
+    22318232
+   ],
+   "rt8_seeds": [
+    22318217,
+    22318218,
+    22318219,
+    22318220,
+    22318221,
+    22318222,
+    22318223,
+    22318224,
+    22318225,
+    22318226,
+    22318227,
+    22318228,
+    22318229,
+    22318230,
+    22318231,
+    22318232
+   ],
+   "restored_v22_ids": [
+    "s22261002_e3",
+    "s22261004_e0",
+    "s22261005_e3",
+    "s22261007_e1",
+    "s22261008_e1",
+    "s22261009_e1",
+    "s22261010_e1",
+    "s22261012_e2",
+    "s22261013_e1",
+    "s22261016_e1",
+    "s22261021_e0",
+    "s22261021_e2",
+    "s22261022_e2",
+    "s22261024_e1",
+    "s22261025_e2",
+    "s22261026_e0",
+    "s22261027_e1",
+    "s22261029_e1",
+    "s22261030_e3",
+    "s22261033_e0",
+    "s22261035_e0",
+    "s22261038_e2",
+    "s22261039_e3",
+    "s22261040_e0",
+    "s22261040_e3",
+    "s22261041_e2",
+    "s22261042_e2",
+    "s22261047_e0",
+    "s22261048_e1",
+    "s22261052_e1",
+    "s22261052_e3",
+    "s22261053_e1",
+    "s22261054_e0",
+    "s22261057_e3",
+    "s22261058_e0",
+    "s22261059_e1",
+    "s22261063_e2",
+    "s22261065_e2",
+    "s22261066_e0",
+    "s22261067_e1",
+    "s22261068_e0",
+    "s22261068_e3",
+    "s22261071_e2",
+    "s22261072_e3",
+    "s22261074_e2",
+    "s22261080_e3",
+    "s22261082_e0",
+    "s22261082_e3",
+    "s22261084_e1",
+    "s22261084_e3",
+    "s22261085_e2",
+    "s22261087_e1"
+   ],
+   "restored_ids": [
+    "restored_s22261002_e3",
+    "restored_s22261004_e0",
+    "restored_s22261005_e3",
+    "restored_s22261007_e1",
+    "restored_s22261008_e1",
+    "restored_s22261009_e1",
+    "restored_s22261010_e1",
+    "restored_s22261012_e2",
+    "restored_s22261013_e1",
+    "restored_s22261016_e1",
+    "restored_s22261021_e0",
+    "restored_s22261021_e2",
+    "restored_s22261022_e2",
+    "restored_s22261024_e1",
+    "restored_s22261025_e2",
+    "restored_s22261026_e0",
+    "restored_s22261027_e1",
+    "restored_s22261029_e1",
+    "restored_s22261030_e3",
+    "restored_s22261033_e0",
+    "restored_s22261035_e0",
+    "restored_s22261038_e2",
+    "restored_s22261039_e3",
+    "restored_s22261040_e0",
+    "restored_s22261040_e3",
+    "restored_s22261041_e2",
+    "restored_s22261042_e2",
+    "restored_s22261047_e0",
+    "restored_s22261048_e1",
+    "restored_s22261052_e1",
+    "restored_s22261052_e3",
+    "restored_s22261053_e1",
+    "restored_s22261054_e0",
+    "restored_s22261057_e3",
+    "restored_s22261058_e0",
+    "restored_s22261059_e1",
+    "restored_s22261063_e2",
+    "restored_s22261065_e2",
+    "restored_s22261066_e0",
+    "restored_s22261067_e1",
+    "restored_s22261068_e0",
+    "restored_s22261068_e3",
+    "restored_s22261071_e2",
+    "restored_s22261072_e3",
+    "restored_s22261074_e2",
+    "restored_s22261080_e3",
+    "restored_s22261082_e0",
+    "restored_s22261082_e3",
+    "restored_s22261084_e1",
+    "restored_s22261084_e3",
+    "restored_s22261085_e2",
+    "restored_s22261087_e1"
+   ]
+  },
+  "N32_derated_B": {
+   "count": 20,
+   "new_rt8": 16,
+   "restored": 4,
+   "real_trace_frac": 1.0,
+   "cond": "B",
+   "mode": "derated",
+   "ncls": "N32",
+   "T_ticks": 6550,
+   "distinct_seeds": 20,
+   "distinct_train_trace_paths": 56,
+   "episode_ids": [
+    "restored_s22261001_e1",
+    "restored_s22261006_e3",
+    "restored_s22261031_e3",
+    "restored_s22261034_e1",
+    "rt8_N32_derated_B_j00",
+    "rt8_N32_derated_B_j01",
+    "rt8_N32_derated_B_j02",
+    "rt8_N32_derated_B_j03",
+    "rt8_N32_derated_B_j04",
+    "rt8_N32_derated_B_j05",
+    "rt8_N32_derated_B_j06",
+    "rt8_N32_derated_B_j07",
+    "rt8_N32_derated_B_j08",
+    "rt8_N32_derated_B_j09",
+    "rt8_N32_derated_B_j10",
+    "rt8_N32_derated_B_j11",
+    "rt8_N32_derated_B_j12",
+    "rt8_N32_derated_B_j13",
+    "rt8_N32_derated_B_j14",
+    "rt8_N32_derated_B_j15"
+   ],
+   "seeds": [
+    22261001,
+    22261006,
+    22261031,
+    22261034,
+    22318317,
+    22318318,
+    22318319,
+    22318320,
+    22318321,
+    22318322,
+    22318323,
+    22318324,
+    22318325,
+    22318326,
+    22318327,
+    22318328,
+    22318329,
+    22318330,
+    22318331,
+    22318332
+   ],
+   "rt8_seeds": [
+    22318317,
+    22318318,
+    22318319,
+    22318320,
+    22318321,
+    22318322,
+    22318323,
+    22318324,
+    22318325,
+    22318326,
+    22318327,
+    22318328,
+    22318329,
+    22318330,
+    22318331,
+    22318332
+   ],
+   "restored_v22_ids": [
+    "s22261001_e1",
+    "s22261006_e3",
+    "s22261031_e3",
+    "s22261034_e1"
+   ],
+   "restored_ids": [
+    "restored_s22261001_e1",
+    "restored_s22261006_e3",
+    "restored_s22261031_e3",
+    "restored_s22261034_e1"
+   ]
+  },
+  "N32_faulty_B": {
+   "count": 26,
+   "new_rt8": 16,
+   "restored": 10,
+   "real_trace_frac": 1.0,
+   "cond": "B",
+   "mode": "faulty",
+   "ncls": "N32",
+   "T_ticks": 6550,
+   "distinct_seeds": 26,
+   "distinct_train_trace_paths": 54,
+   "episode_ids": [
+    "restored_s22261000_e2",
+    "restored_s22261008_e0",
+    "restored_s22261013_e2",
+    "restored_s22261018_e3",
+    "restored_s22261045_e1",
+    "restored_s22261046_e0",
+    "restored_s22261051_e0",
+    "restored_s22261053_e0",
+    "restored_s22261073_e0",
+    "restored_s22261087_e0",
+    "rt8_N32_faulty_B_j00",
+    "rt8_N32_faulty_B_j01",
+    "rt8_N32_faulty_B_j02",
+    "rt8_N32_faulty_B_j03",
+    "rt8_N32_faulty_B_j04",
+    "rt8_N32_faulty_B_j05",
+    "rt8_N32_faulty_B_j06",
+    "rt8_N32_faulty_B_j07",
+    "rt8_N32_faulty_B_j08",
+    "rt8_N32_faulty_B_j09",
+    "rt8_N32_faulty_B_j10",
+    "rt8_N32_faulty_B_j11",
+    "rt8_N32_faulty_B_j12",
+    "rt8_N32_faulty_B_j13",
+    "rt8_N32_faulty_B_j14",
+    "rt8_N32_faulty_B_j15"
+   ],
+   "seeds": [
+    22261000,
+    22261008,
+    22261013,
+    22261018,
+    22261045,
+    22261046,
+    22261051,
+    22261053,
+    22261073,
+    22261087,
+    22318417,
+    22318418,
+    22318419,
+    22318420,
+    22318421,
+    22318422,
+    22318423,
+    22318424,
+    22318425,
+    22318426,
+    22318427,
+    22318428,
+    22318429,
+    22318430,
+    22318431,
+    22318432
+   ],
+   "rt8_seeds": [
+    22318417,
+    22318418,
+    22318419,
+    22318420,
+    22318421,
+    22318422,
+    22318423,
+    22318424,
+    22318425,
+    22318426,
+    22318427,
+    22318428,
+    22318429,
+    22318430,
+    22318431,
+    22318432
+   ],
+   "restored_v22_ids": [
+    "s22261000_e2",
+    "s22261008_e0",
+    "s22261013_e2",
+    "s22261018_e3",
+    "s22261045_e1",
+    "s22261046_e0",
+    "s22261051_e0",
+    "s22261053_e0",
+    "s22261073_e0",
+    "s22261087_e0"
+   ],
+   "restored_ids": [
+    "restored_s22261000_e2",
+    "restored_s22261008_e0",
+    "restored_s22261013_e2",
+    "restored_s22261018_e3",
+    "restored_s22261045_e1",
+    "restored_s22261046_e0",
+    "restored_s22261051_e0",
+    "restored_s22261053_e0",
+    "restored_s22261073_e0",
+    "restored_s22261087_e0"
+   ]
+  }
+ },
+ "restored_allocation": {
+  "n_rule": "N32 iff n_src == 32 else N6 (crop 12/24 -> 6 via V2.2 materialize_episode)",
+  "band_rule": "faulty iff min(cap)/max(cap) < 0.75 else derated",
+  "by_stratum_counts": {
+   "N6_derated_B": 31,
+   "N6_faulty_B": 52,
+   "N32_derated_B": 4,
+   "N32_faulty_B": 10
+  },
+  "crop_counts": {
+   "n_src=32->n=32": 14,
+   "n_src=6->n=6": 46,
+   "n_src=12->n=6": 19,
+   "n_src=24->n=6": 18
+  },
+  "distinct_ids": 97,
+  "seeds_range": [
+   22261000,
+   22261087
+  ]
+ },
+ "distinct_seeds": {
+  "n_distinct_overall": 201,
+  "all_seeds": [
+   22261000,
+   22261001,
+   22261002,
+   22261003,
+   22261004,
+   22261005,
+   22261006,
+   22261007,
+   22261008,
+   22261009,
+   22261010,
+   22261012,
+   22261013,
+   22261014,
+   22261015,
+   22261016,
+   22261017,
+   22261018,
+   22261021,
+   22261022,
+   22261024,
+   22261025,
+   22261026,
+   22261027,
+   22261028,
+   22261029,
+   22261030,
+   22261031,
+   22261033,
+   22261034,
+   22261035,
+   22261037,
+   22261038,
+   22261039,
+   22261040,
+   22261041,
+   22261042,
+   22261044,
+   22261045,
+   22261046,
+   22261047,
+   22261048,
+   22261050,
+   22261051,
+   22261052,
+   22261053,
+   22261054,
+   22261057,
+   22261058,
+   22261059,
+   22261060,
+   22261061,
+   22261062,
+   22261063,
+   22261064,
+   22261065,
+   22261066,
+   22261067,
+   22261068,
+   22261069,
+   22261071,
+   22261072,
+   22261073,
+   22261074,
+   22261076,
+   22261078,
+   22261080,
+   22261081,
+   22261082,
+   22261084,
+   22261085,
+   22261086,
+   22261087,
+   22317717,
+   22317718,
+   22317719,
+   22317720,
+   22317721,
+   22317722,
+   22317723,
+   22317724,
+   22317725,
+   22317726,
+   22317727,
+   22317728,
+   22317729,
+   22317730,
+   22317731,
+   22317732,
+   22317817,
+   22317818,
+   22317819,
+   22317820,
+   22317821,
+   22317822,
+   22317823,
+   22317824,
+   22317825,
+   22317826,
+   22317827,
+   22317828,
+   22317829,
+   22317830,
+   22317831,
+   22317832,
+   22317917,
+   22317918,
+   22317919,
+   22317920,
+   22317921,
+   22317922,
+   22317923,
+   22317924,
+   22317925,
+   22317926,
+   22317927,
+   22317928,
+   22317929,
+   22317930,
+   22317931,
+   22317932,
+   22318017,
+   22318018,
+   22318019,
+   22318020,
+   22318021,
+   22318022,
+   22318023,
+   22318024,
+   22318025,
+   22318026,
+   22318027,
+   22318028,
+   22318029,
+   22318030,
+   22318031,
+   22318032,
+   22318117,
+   22318118,
+   22318119,
+   22318120,
+   22318121,
+   22318122,
+   22318123,
+   22318124,
+   22318125,
+   22318126,
+   22318127,
+   22318128,
+   22318129,
+   22318130,
+   22318131,
+   22318132,
+   22318217,
+   22318218,
+   22318219,
+   22318220,
+   22318221,
+   22318222,
+   22318223,
+   22318224,
+   22318225,
+   22318226,
+   22318227,
+   22318228,
+   22318229,
+   22318230,
+   22318231,
+   22318232,
+   22318317,
+   22318318,
+   22318319,
+   22318320,
+   22318321,
+   22318322,
+   22318323,
+   22318324,
+   22318325,
+   22318326,
+   22318327,
+   22318328,
+   22318329,
+   22318330,
+   22318331,
+   22318332,
+   22318417,
+   22318418,
+   22318419,
+   22318420,
+   22318421,
+   22318422,
+   22318423,
+   22318424,
+   22318425,
+   22318426,
+   22318427,
+   22318428,
+   22318429,
+   22318430,
+   22318431,
+   22318432
+  ],
+  "rt8_new": {
+   "n": 128,
+   "seeds": [
+    22317717,
+    22317718,
+    22317719,
+    22317720,
+    22317721,
+    22317722,
+    22317723,
+    22317724,
+    22317725,
+    22317726,
+    22317727,
+    22317728,
+    22317729,
+    22317730,
+    22317731,
+    22317732,
+    22317817,
+    22317818,
+    22317819,
+    22317820,
+    22317821,
+    22317822,
+    22317823,
+    22317824,
+    22317825,
+    22317826,
+    22317827,
+    22317828,
+    22317829,
+    22317830,
+    22317831,
+    22317832,
+    22317917,
+    22317918,
+    22317919,
+    22317920,
+    22317921,
+    22317922,
+    22317923,
+    22317924,
+    22317925,
+    22317926,
+    22317927,
+    22317928,
+    22317929,
+    22317930,
+    22317931,
+    22317932,
+    22318017,
+    22318018,
+    22318019,
+    22318020,
+    22318021,
+    22318022,
+    22318023,
+    22318024,
+    22318025,
+    22318026,
+    22318027,
+    22318028,
+    22318029,
+    22318030,
+    22318031,
+    22318032,
+    22318117,
+    22318118,
+    22318119,
+    22318120,
+    22318121,
+    22318122,
+    22318123,
+    22318124,
+    22318125,
+    22318126,
+    22318127,
+    22318128,
+    22318129,
+    22318130,
+    22318131,
+    22318132,
+    22318217,
+    22318218,
+    22318219,
+    22318220,
+    22318221,
+    22318222,
+    22318223,
+    22318224,
+    22318225,
+    22318226,
+    22318227,
+    22318228,
+    22318229,
+    22318230,
+    22318231,
+    22318232,
+    22318317,
+    22318318,
+    22318319,
+    22318320,
+    22318321,
+    22318322,
+    22318323,
+    22318324,
+    22318325,
+    22318326,
+    22318327,
+    22318328,
+    22318329,
+    22318330,
+    22318331,
+    22318332,
+    22318417,
+    22318418,
+    22318419,
+    22318420,
+    22318421,
+    22318422,
+    22318423,
+    22318424,
+    22318425,
+    22318426,
+    22318427,
+    22318428,
+    22318429,
+    22318430,
+    22318431,
+    22318432
+   ]
+  },
+  "restored_v22": {
+   "n": 73,
+   "seeds": [
+    22261000,
+    22261001,
+    22261002,
+    22261003,
+    22261004,
+    22261005,
+    22261006,
+    22261007,
+    22261008,
+    22261009,
+    22261010,
+    22261012,
+    22261013,
+    22261014,
+    22261015,
+    22261016,
+    22261017,
+    22261018,
+    22261021,
+    22261022,
+    22261024,
+    22261025,
+    22261026,
+    22261027,
+    22261028,
+    22261029,
+    22261030,
+    22261031,
+    22261033,
+    22261034,
+    22261035,
+    22261037,
+    22261038,
+    22261039,
+    22261040,
+    22261041,
+    22261042,
+    22261044,
+    22261045,
+    22261046,
+    22261047,
+    22261048,
+    22261050,
+    22261051,
+    22261052,
+    22261053,
+    22261054,
+    22261057,
+    22261058,
+    22261059,
+    22261060,
+    22261061,
+    22261062,
+    22261063,
+    22261064,
+    22261065,
+    22261066,
+    22261067,
+    22261068,
+    22261069,
+    22261071,
+    22261072,
+    22261073,
+    22261074,
+    22261076,
+    22261078,
+    22261080,
+    22261081,
+    22261082,
+    22261084,
+    22261085,
+    22261086,
+    22261087
+   ]
+  },
+  "overlap_rt8_restored": []
+ },
+ "rt8_seeds": [
+  22317717,
+  22317718,
+  22317719,
+  22317720,
+  22317721,
+  22317722,
+  22317723,
+  22317724,
+  22317725,
+  22317726,
+  22317727,
+  22317728,
+  22317729,
+  22317730,
+  22317731,
+  22317732,
+  22317817,
+  22317818,
+  22317819,
+  22317820,
+  22317821,
+  22317822,
+  22317823,
+  22317824,
+  22317825,
+  22317826,
+  22317827,
+  22317828,
+  22317829,
+  22317830,
+  22317831,
+  22317832,
+  22317917,
+  22317918,
+  22317919,
+  22317920,
+  22317921,
+  22317922,
+  22317923,
+  22317924,
+  22317925,
+  22317926,
+  22317927,
+  22317928,
+  22317929,
+  22317930,
+  22317931,
+  22317932,
+  22318017,
+  22318018,
+  22318019,
+  22318020,
+  22318021,
+  22318022,
+  22318023,
+  22318024,
+  22318025,
+  22318026,
+  22318027,
+  22318028,
+  22318029,
+  22318030,
+  22318031,
+  22318032,
+  22318117,
+  22318118,
+  22318119,
+  22318120,
+  22318121,
+  22318122,
+  22318123,
+  22318124,
+  22318125,
+  22318126,
+  22318127,
+  22318128,
+  22318129,
+  22318130,
+  22318131,
+  22318132,
+  22318217,
+  22318218,
+  22318219,
+  22318220,
+  22318221,
+  22318222,
+  22318223,
+  22318224,
+  22318225,
+  22318226,
+  22318227,
+  22318228,
+  22318229,
+  22318230,
+  22318231,
+  22318232,
+  22318317,
+  22318318,
+  22318319,
+  22318320,
+  22318321,
+  22318322,
+  22318323,
+  22318324,
+  22318325,
+  22318326,
+  22318327,
+  22318328,
+  22318329,
+  22318330,
+  22318331,
+  22318332,
+  22318417,
+  22318418,
+  22318419,
+  22318420,
+  22318421,
+  22318422,
+  22318423,
+  22318424,
+  22318425,
+  22318426,
+  22318427,
+  22318428,
+  22318429,
+  22318430,
+  22318431,
+  22318432
+ ],
+ "restored_seeds": [
+  22261000,
+  22261001,
+  22261002,
+  22261003,
+  22261004,
+  22261005,
+  22261006,
+  22261007,
+  22261008,
+  22261009,
+  22261010,
+  22261012,
+  22261013,
+  22261014,
+  22261015,
+  22261016,
+  22261017,
+  22261018,
+  22261021,
+  22261022,
+  22261024,
+  22261025,
+  22261026,
+  22261027,
+  22261028,
+  22261029,
+  22261030,
+  22261031,
+  22261033,
+  22261034,
+  22261035,
+  22261037,
+  22261038,
+  22261039,
+  22261040,
+  22261041,
+  22261042,
+  22261044,
+  22261045,
+  22261046,
+  22261047,
+  22261048,
+  22261050,
+  22261051,
+  22261052,
+  22261053,
+  22261054,
+  22261057,
+  22261058,
+  22261059,
+  22261060,
+  22261061,
+  22261062,
+  22261063,
+  22261064,
+  22261065,
+  22261066,
+  22261067,
+  22261068,
+  22261069,
+  22261071,
+  22261072,
+  22261073,
+  22261074,
+  22261076,
+  22261078,
+  22261080,
+  22261081,
+  22261082,
+  22261084,
+  22261085,
+  22261086,
+  22261087
+ ],
+ "rt8_new_distinct_trace_roll_identities": 128,
+ "trace_files": {
+  "allowlist_dir": "data/traces/v1_v2_train_nominal",
+  "allowlist_rule": "procedural_gen.train_episode_dirs + PG.assert_no_test_paths + _assert_train_only",
+  "allowlist_n": 67,
+  "allowlist_paths": [
+   "data/traces/v1_v2_train_nominal/c0_ep000",
+   "data/traces/v1_v2_train_nominal/c0_ep001",
+   "data/traces/v1_v2_train_nominal/c0_ep002",
+   "data/traces/v1_v2_train_nominal/c0_ep003",
+   "data/traces/v1_v2_train_nominal/c0_ep004",
+   "data/traces/v1_v2_train_nominal/c0_ep005",
+   "data/traces/v1_v2_train_nominal/c0_ep006",
+   "data/traces/v1_v2_train_nominal/c0_ep007",
+   "data/traces/v1_v2_train_nominal/c0_ep008",
+   "data/traces/v1_v2_train_nominal/c0_ep009",
+   "data/traces/v1_v2_train_nominal/c0_ep010",
+   "data/traces/v1_v2_train_nominal/c0_ep011",
+   "data/traces/v1_v2_train_nominal/c0_ep012",
+   "data/traces/v1_v2_train_nominal/c0_ep013",
+   "data/traces/v1_v2_train_nominal/c0_ep014",
+   "data/traces/v1_v2_train_nominal/c0_ep015",
+   "data/traces/v1_v2_train_nominal/c0_ep016",
+   "data/traces/v1_v2_train_nominal/c1_ep000",
+   "data/traces/v1_v2_train_nominal/c1_ep001",
+   "data/traces/v1_v2_train_nominal/c1_ep002",
+   "data/traces/v1_v2_train_nominal/c1_ep003",
+   "data/traces/v1_v2_train_nominal/c1_ep004",
+   "data/traces/v1_v2_train_nominal/c1_ep005",
+   "data/traces/v1_v2_train_nominal/c1_ep006",
+   "data/traces/v1_v2_train_nominal/c1_ep007",
+   "data/traces/v1_v2_train_nominal/c1_ep008",
+   "data/traces/v1_v2_train_nominal/c1_ep009",
+   "data/traces/v1_v2_train_nominal/c1_ep010",
+   "data/traces/v1_v2_train_nominal/c1_ep011",
+   "data/traces/v1_v2_train_nominal/c1_ep012",
+   "data/traces/v1_v2_train_nominal/c1_ep013",
+   "data/traces/v1_v2_train_nominal/c1_ep014",
+   "data/traces/v1_v2_train_nominal/c1_ep015",
+   "data/traces/v1_v2_train_nominal/c1_ep016",
+   "data/traces/v1_v2_train_nominal/c2_ep000",
+   "data/traces/v1_v2_train_nominal/c2_ep001",
+   "data/traces/v1_v2_train_nominal/c2_ep002",
+   "data/traces/v1_v2_train_nominal/c2_ep003",
+   "data/traces/v1_v2_train_nominal/c2_ep004",
+   "data/traces/v1_v2_train_nominal/c2_ep005",
+   "data/traces/v1_v2_train_nominal/c2_ep006",
+   "data/traces/v1_v2_train_nominal/c2_ep007",
+   "data/traces/v1_v2_train_nominal/c2_ep008",
+   "data/traces/v1_v2_train_nominal/c2_ep009",
+   "data/traces/v1_v2_train_nominal/c2_ep010",
+   "data/traces/v1_v2_train_nominal/c2_ep011",
+   "data/traces/v1_v2_train_nominal/c2_ep012",
+   "data/traces/v1_v2_train_nominal/c2_ep014",
+   "data/traces/v1_v2_train_nominal/c2_ep015",
+   "data/traces/v1_v2_train_nominal/c2_ep016",
+   "data/traces/v1_v2_train_nominal/c3_ep000",
+   "data/traces/v1_v2_train_nominal/c3_ep001",
+   "data/traces/v1_v2_train_nominal/c3_ep002",
+   "data/traces/v1_v2_train_nominal/c3_ep003",
+   "data/traces/v1_v2_train_nominal/c3_ep004",
+   "data/traces/v1_v2_train_nominal/c3_ep005",
+   "data/traces/v1_v2_train_nominal/c3_ep006",
+   "data/traces/v1_v2_train_nominal/c3_ep007",
+   "data/traces/v1_v2_train_nominal/c3_ep008",
+   "data/traces/v1_v2_train_nominal/c3_ep009",
+   "data/traces/v1_v2_train_nominal/c3_ep010",
+   "data/traces/v1_v2_train_nominal/c3_ep011",
+   "data/traces/v1_v2_train_nominal/c3_ep012",
+   "data/traces/v1_v2_train_nominal/c3_ep013",
+   "data/traces/v1_v2_train_nominal/c3_ep014",
+   "data/traces/v1_v2_train_nominal/c3_ep015",
+   "data/traces/v1_v2_train_nominal/c3_ep016"
+  ],
+  "trace_ids": [
+   "c0_ep000",
+   "c0_ep001",
+   "c0_ep002",
+   "c0_ep003",
+   "c0_ep004",
+   "c0_ep005",
+   "c0_ep006",
+   "c0_ep007",
+   "c0_ep008",
+   "c0_ep009",
+   "c0_ep010",
+   "c0_ep011",
+   "c0_ep012",
+   "c0_ep013",
+   "c0_ep014",
+   "c0_ep015",
+   "c0_ep016",
+   "c1_ep000",
+   "c1_ep001",
+   "c1_ep002",
+   "c1_ep003",
+   "c1_ep004",
+   "c1_ep005",
+   "c1_ep006",
+   "c1_ep007",
+   "c1_ep008",
+   "c1_ep009",
+   "c1_ep010",
+   "c1_ep011",
+   "c1_ep012",
+   "c1_ep013",
+   "c1_ep014",
+   "c1_ep015",
+   "c1_ep016",
+   "c2_ep000",
+   "c2_ep001",
+   "c2_ep002",
+   "c2_ep003",
+   "c2_ep004",
+   "c2_ep005",
+   "c2_ep006",
+   "c2_ep007",
+   "c2_ep008",
+   "c2_ep009",
+   "c2_ep010",
+   "c2_ep011",
+   "c2_ep012",
+   "c2_ep014",
+   "c2_ep015",
+   "c2_ep016",
+   "c3_ep000",
+   "c3_ep001",
+   "c3_ep002",
+   "c3_ep003",
+   "c3_ep004",
+   "c3_ep005",
+   "c3_ep006",
+   "c3_ep007",
+   "c3_ep008",
+   "c3_ep009",
+   "c3_ep010",
+   "c3_ep011",
+   "c3_ep012",
+   "c3_ep013",
+   "c3_ep014",
+   "c3_ep015",
+   "c3_ep016"
+  ],
+  "distinct_paths_referenced": [
+   "data/traces/v1_v2_train_nominal/c0_ep000",
+   "data/traces/v1_v2_train_nominal/c0_ep001",
+   "data/traces/v1_v2_train_nominal/c0_ep002",
+   "data/traces/v1_v2_train_nominal/c0_ep003",
+   "data/traces/v1_v2_train_nominal/c0_ep004",
+   "data/traces/v1_v2_train_nominal/c0_ep005",
+   "data/traces/v1_v2_train_nominal/c0_ep006",
+   "data/traces/v1_v2_train_nominal/c0_ep007",
+   "data/traces/v1_v2_train_nominal/c0_ep008",
+   "data/traces/v1_v2_train_nominal/c0_ep009",
+   "data/traces/v1_v2_train_nominal/c0_ep010",
+   "data/traces/v1_v2_train_nominal/c0_ep011",
+   "data/traces/v1_v2_train_nominal/c0_ep012",
+   "data/traces/v1_v2_train_nominal/c0_ep013",
+   "data/traces/v1_v2_train_nominal/c0_ep014",
+   "data/traces/v1_v2_train_nominal/c0_ep015",
+   "data/traces/v1_v2_train_nominal/c0_ep016",
+   "data/traces/v1_v2_train_nominal/c1_ep000",
+   "data/traces/v1_v2_train_nominal/c1_ep001",
+   "data/traces/v1_v2_train_nominal/c1_ep002",
+   "data/traces/v1_v2_train_nominal/c1_ep003",
+   "data/traces/v1_v2_train_nominal/c1_ep004",
+   "data/traces/v1_v2_train_nominal/c1_ep005",
+   "data/traces/v1_v2_train_nominal/c1_ep006",
+   "data/traces/v1_v2_train_nominal/c1_ep007",
+   "data/traces/v1_v2_train_nominal/c1_ep008",
+   "data/traces/v1_v2_train_nominal/c1_ep009",
+   "data/traces/v1_v2_train_nominal/c1_ep010",
+   "data/traces/v1_v2_train_nominal/c1_ep011",
+   "data/traces/v1_v2_train_nominal/c1_ep012",
+   "data/traces/v1_v2_train_nominal/c1_ep013",
+   "data/traces/v1_v2_train_nominal/c1_ep014",
+   "data/traces/v1_v2_train_nominal/c1_ep015",
+   "data/traces/v1_v2_train_nominal/c1_ep016",
+   "data/traces/v1_v2_train_nominal/c2_ep000",
+   "data/traces/v1_v2_train_nominal/c2_ep001",
+   "data/traces/v1_v2_train_nominal/c2_ep002",
+   "data/traces/v1_v2_train_nominal/c2_ep003",
+   "data/traces/v1_v2_train_nominal/c2_ep004",
+   "data/traces/v1_v2_train_nominal/c2_ep005",
+   "data/traces/v1_v2_train_nominal/c2_ep006",
+   "data/traces/v1_v2_train_nominal/c2_ep007",
+   "data/traces/v1_v2_train_nominal/c2_ep008",
+   "data/traces/v1_v2_train_nominal/c2_ep009",
+   "data/traces/v1_v2_train_nominal/c2_ep010",
+   "data/traces/v1_v2_train_nominal/c2_ep011",
+   "data/traces/v1_v2_train_nominal/c2_ep012",
+   "data/traces/v1_v2_train_nominal/c2_ep014",
+   "data/traces/v1_v2_train_nominal/c2_ep015",
+   "data/traces/v1_v2_train_nominal/c2_ep016",
+   "data/traces/v1_v2_train_nominal/c3_ep000",
+   "data/traces/v1_v2_train_nominal/c3_ep001",
+   "data/traces/v1_v2_train_nominal/c3_ep002",
+   "data/traces/v1_v2_train_nominal/c3_ep003",
+   "data/traces/v1_v2_train_nominal/c3_ep004",
+   "data/traces/v1_v2_train_nominal/c3_ep005",
+   "data/traces/v1_v2_train_nominal/c3_ep006",
+   "data/traces/v1_v2_train_nominal/c3_ep007",
+   "data/traces/v1_v2_train_nominal/c3_ep008",
+   "data/traces/v1_v2_train_nominal/c3_ep009",
+   "data/traces/v1_v2_train_nominal/c3_ep010",
+   "data/traces/v1_v2_train_nominal/c3_ep011",
+   "data/traces/v1_v2_train_nominal/c3_ep012",
+   "data/traces/v1_v2_train_nominal/c3_ep013",
+   "data/traces/v1_v2_train_nominal/c3_ep014",
+   "data/traces/v1_v2_train_nominal/c3_ep015",
+   "data/traces/v1_v2_train_nominal/c3_ep016"
+  ],
+  "n_distinct_paths_referenced": 67,
+  "rt8_new_paths": [
+   "data/traces/v1_v2_train_nominal/c0_ep000",
+   "data/traces/v1_v2_train_nominal/c0_ep001",
+   "data/traces/v1_v2_train_nominal/c0_ep002",
+   "data/traces/v1_v2_train_nominal/c0_ep003",
+   "data/traces/v1_v2_train_nominal/c0_ep004",
+   "data/traces/v1_v2_train_nominal/c0_ep005",
+   "data/traces/v1_v2_train_nominal/c0_ep006",
+   "data/traces/v1_v2_train_nominal/c0_ep007",
+   "data/traces/v1_v2_train_nominal/c0_ep008",
+   "data/traces/v1_v2_train_nominal/c0_ep009",
+   "data/traces/v1_v2_train_nominal/c0_ep010",
+   "data/traces/v1_v2_train_nominal/c0_ep011",
+   "data/traces/v1_v2_train_nominal/c0_ep012",
+   "data/traces/v1_v2_train_nominal/c0_ep013",
+   "data/traces/v1_v2_train_nominal/c0_ep014",
+   "data/traces/v1_v2_train_nominal/c0_ep015",
+   "data/traces/v1_v2_train_nominal/c0_ep016",
+   "data/traces/v1_v2_train_nominal/c1_ep000",
+   "data/traces/v1_v2_train_nominal/c1_ep001",
+   "data/traces/v1_v2_train_nominal/c1_ep002",
+   "data/traces/v1_v2_train_nominal/c1_ep003",
+   "data/traces/v1_v2_train_nominal/c1_ep004",
+   "data/traces/v1_v2_train_nominal/c1_ep005",
+   "data/traces/v1_v2_train_nominal/c1_ep006",
+   "data/traces/v1_v2_train_nominal/c1_ep007",
+   "data/traces/v1_v2_train_nominal/c1_ep008",
+   "data/traces/v1_v2_train_nominal/c1_ep009",
+   "data/traces/v1_v2_train_nominal/c1_ep010",
+   "data/traces/v1_v2_train_nominal/c1_ep011",
+   "data/traces/v1_v2_train_nominal/c1_ep012",
+   "data/traces/v1_v2_train_nominal/c1_ep013",
+   "data/traces/v1_v2_train_nominal/c1_ep014",
+   "data/traces/v1_v2_train_nominal/c1_ep015",
+   "data/traces/v1_v2_train_nominal/c1_ep016",
+   "data/traces/v1_v2_train_nominal/c2_ep000",
+   "data/traces/v1_v2_train_nominal/c2_ep001",
+   "data/traces/v1_v2_train_nominal/c2_ep002",
+   "data/traces/v1_v2_train_nominal/c2_ep003",
+   "data/traces/v1_v2_train_nominal/c2_ep004",
+   "data/traces/v1_v2_train_nominal/c2_ep005",
+   "data/traces/v1_v2_train_nominal/c2_ep006",
+   "data/traces/v1_v2_train_nominal/c2_ep007",
+   "data/traces/v1_v2_train_nominal/c2_ep008",
+   "data/traces/v1_v2_train_nominal/c2_ep009",
+   "data/traces/v1_v2_train_nominal/c2_ep010",
+   "data/traces/v1_v2_train_nominal/c2_ep011",
+   "data/traces/v1_v2_train_nominal/c2_ep012",
+   "data/traces/v1_v2_train_nominal/c2_ep014",
+   "data/traces/v1_v2_train_nominal/c2_ep015",
+   "data/traces/v1_v2_train_nominal/c2_ep016",
+   "data/traces/v1_v2_train_nominal/c3_ep000",
+   "data/traces/v1_v2_train_nominal/c3_ep001",
+   "data/traces/v1_v2_train_nominal/c3_ep002",
+   "data/traces/v1_v2_train_nominal/c3_ep003",
+   "data/traces/v1_v2_train_nominal/c3_ep004",
+   "data/traces/v1_v2_train_nominal/c3_ep005",
+   "data/traces/v1_v2_train_nominal/c3_ep006",
+   "data/traces/v1_v2_train_nominal/c3_ep007",
+   "data/traces/v1_v2_train_nominal/c3_ep008",
+   "data/traces/v1_v2_train_nominal/c3_ep009",
+   "data/traces/v1_v2_train_nominal/c3_ep010",
+   "data/traces/v1_v2_train_nominal/c3_ep011",
+   "data/traces/v1_v2_train_nominal/c3_ep012",
+   "data/traces/v1_v2_train_nominal/c3_ep013",
+   "data/traces/v1_v2_train_nominal/c3_ep014",
+   "data/traces/v1_v2_train_nominal/c3_ep015",
+   "data/traces/v1_v2_train_nominal/c3_ep016"
+  ],
+  "n_rt8_new_paths": 67,
+  "restored_paths": [
+   "data/traces/v1_v2_train_nominal/c0_ep002",
+   "data/traces/v1_v2_train_nominal/c0_ep003",
+   "data/traces/v1_v2_train_nominal/c0_ep004",
+   "data/traces/v1_v2_train_nominal/c0_ep005",
+   "data/traces/v1_v2_train_nominal/c0_ep006",
+   "data/traces/v1_v2_train_nominal/c0_ep007",
+   "data/traces/v1_v2_train_nominal/c0_ep009",
+   "data/traces/v1_v2_train_nominal/c0_ep010",
+   "data/traces/v1_v2_train_nominal/c0_ep011",
+   "data/traces/v1_v2_train_nominal/c0_ep012",
+   "data/traces/v1_v2_train_nominal/c0_ep013",
+   "data/traces/v1_v2_train_nominal/c0_ep014",
+   "data/traces/v1_v2_train_nominal/c0_ep015",
+   "data/traces/v1_v2_train_nominal/c0_ep016",
+   "data/traces/v1_v2_train_nominal/c1_ep000",
+   "data/traces/v1_v2_train_nominal/c1_ep002",
+   "data/traces/v1_v2_train_nominal/c1_ep003",
+   "data/traces/v1_v2_train_nominal/c1_ep007",
+   "data/traces/v1_v2_train_nominal/c1_ep008",
+   "data/traces/v1_v2_train_nominal/c1_ep011",
+   "data/traces/v1_v2_train_nominal/c1_ep012",
+   "data/traces/v1_v2_train_nominal/c1_ep013",
+   "data/traces/v1_v2_train_nominal/c1_ep014",
+   "data/traces/v1_v2_train_nominal/c1_ep015",
+   "data/traces/v1_v2_train_nominal/c2_ep000",
+   "data/traces/v1_v2_train_nominal/c2_ep001",
+   "data/traces/v1_v2_train_nominal/c2_ep002",
+   "data/traces/v1_v2_train_nominal/c2_ep004",
+   "data/traces/v1_v2_train_nominal/c2_ep005",
+   "data/traces/v1_v2_train_nominal/c2_ep006",
+   "data/traces/v1_v2_train_nominal/c2_ep007",
+   "data/traces/v1_v2_train_nominal/c2_ep008",
+   "data/traces/v1_v2_train_nominal/c2_ep009",
+   "data/traces/v1_v2_train_nominal/c2_ep010",
+   "data/traces/v1_v2_train_nominal/c2_ep011",
+   "data/traces/v1_v2_train_nominal/c2_ep012",
+   "data/traces/v1_v2_train_nominal/c2_ep014",
+   "data/traces/v1_v2_train_nominal/c2_ep015",
+   "data/traces/v1_v2_train_nominal/c2_ep016",
+   "data/traces/v1_v2_train_nominal/c3_ep000",
+   "data/traces/v1_v2_train_nominal/c3_ep001",
+   "data/traces/v1_v2_train_nominal/c3_ep002",
+   "data/traces/v1_v2_train_nominal/c3_ep003",
+   "data/traces/v1_v2_train_nominal/c3_ep004",
+   "data/traces/v1_v2_train_nominal/c3_ep005",
+   "data/traces/v1_v2_train_nominal/c3_ep006",
+   "data/traces/v1_v2_train_nominal/c3_ep007",
+   "data/traces/v1_v2_train_nominal/c3_ep008",
+   "data/traces/v1_v2_train_nominal/c3_ep009",
+   "data/traces/v1_v2_train_nominal/c3_ep010",
+   "data/traces/v1_v2_train_nominal/c3_ep011",
+   "data/traces/v1_v2_train_nominal/c3_ep012",
+   "data/traces/v1_v2_train_nominal/c3_ep013",
+   "data/traces/v1_v2_train_nominal/c3_ep014",
+   "data/traces/v1_v2_train_nominal/c3_ep015",
+   "data/traces/v1_v2_train_nominal/c3_ep016"
+  ],
+  "n_restored_paths": 56
+ },
+ "disjointness_proof": {
+  "traffic_and_outage_source": "Gate7 allowlisted V1 TRAIN traces only (data/traces/v1_v2_train_nominal)",
+  "allowlist_size": 67,
+  "train_nominal_only": true,
+  "forbidden_paths_referenced": [],
+  "val_paths_referenced": 0,
+  "locked_split_paths_referenced": 0,
+  "seed_namespaces": {
+   "rt8_new": [
+    22317717,
+    22318432
+   ],
+   "restored_v22": [
+    22261000,
+    22261087
+   ],
+   "rt8_restored_overlap": [],
+   "module_d_seeds_500_plus_n": [
+    506,
+    524
+   ],
+   "v214_snr_probe_seed_base": 8512,
+   "disjoint_from_module_d_and_v214_probe": true
+  },
+  "assertion": "PG.assert_no_test_paths + _assert_train_only on allowlist, restored trace episodes and RT-8 picks"
+ },
+ "episodes": [
+  {
+   "episode_id": "rt8_N6_derated_A_j00",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317717,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep015"
+   ],
+   "trace_names": [
+    "c2_ep015"
+   ],
+   "rolls": [
+    4079
+   ],
+   "j": 0,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.1650059884903363,
+   "cap_node": 9.424276382149198,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_derated_A_j01",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317718,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep014"
+   ],
+   "trace_names": [
+    "c3_ep014"
+   ],
+   "rolls": [
+    4909
+   ],
+   "j": 1,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.2982222179629264,
+   "cap_node": 9.354542420492693,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_derated_A_j02",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317719,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep011"
+   ],
+   "trace_names": [
+    "c3_ep011"
+   ],
+   "rolls": [
+    2708
+   ],
+   "j": 2,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.5906386870867838,
+   "cap_node": 28.286625881085,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_derated_A_j03",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317720,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep013"
+   ],
+   "trace_names": [
+    "c3_ep013"
+   ],
+   "rolls": [
+    5154
+   ],
+   "j": 3,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.8795050977829709,
+   "cap_node": 16.83247703871845,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_derated_A_j04",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317721,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep010"
+   ],
+   "trace_names": [
+    "c0_ep010"
+   ],
+   "rolls": [
+    2411
+   ],
+   "j": 4,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.8614044693346863,
+   "cap_node": 17.82750456799948,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_derated_A_j05",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317722,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep008"
+   ],
+   "trace_names": [
+    "c0_ep008"
+   ],
+   "rolls": [
+    5754
+   ],
+   "j": 5,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.1245836357213936,
+   "cap_node": 11.968534747508274,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_derated_A_j06",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317723,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep007"
+   ],
+   "trace_names": [
+    "c1_ep007"
+   ],
+   "rolls": [
+    2381
+   ],
+   "j": 6,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.7940317998868183,
+   "cap_node": 20.521319366547278,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_derated_A_j07",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317724,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep006"
+   ],
+   "trace_names": [
+    "c2_ep006"
+   ],
+   "rolls": [
+    5176
+   ],
+   "j": 7,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.6346078525829921,
+   "cap_node": 24.401517155841514,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_derated_A_j08",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317725,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep003"
+   ],
+   "trace_names": [
+    "c2_ep003"
+   ],
+   "rolls": [
+    3383
+   ],
+   "j": 8,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.6079315705372657,
+   "cap_node": 25.68865859538083,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_derated_A_j09",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317726,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep015"
+   ],
+   "trace_names": [
+    "c2_ep015"
+   ],
+   "rolls": [
+    3882
+   ],
+   "j": 9,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.346069952276083,
+   "cap_node": 8.156588299015802,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_derated_A_j10",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317727,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep008"
+   ],
+   "trace_names": [
+    "c0_ep008"
+   ],
+   "rolls": [
+    443
+   ],
+   "j": 10,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.5760470953107216,
+   "cap_node": 23.365482492973126,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_derated_A_j11",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317728,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep007"
+   ],
+   "trace_names": [
+    "c2_ep007"
+   ],
+   "rolls": [
+    1275
+   ],
+   "j": 11,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.1002037703816399,
+   "cap_node": 13.851493749715727,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_derated_A_j12",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317729,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep002"
+   ],
+   "trace_names": [
+    "c2_ep002"
+   ],
+   "rolls": [
+    2572
+   ],
+   "j": 12,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.7838902417708161,
+   "cap_node": 17.767034002988126,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_derated_A_j13",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317730,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep000"
+   ],
+   "trace_names": [
+    "c2_ep000"
+   ],
+   "rolls": [
+    3908
+   ],
+   "j": 13,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.2823483350179201,
+   "cap_node": 10.528533044143384,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_derated_A_j14",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317731,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep005"
+   ],
+   "trace_names": [
+    "c1_ep005"
+   ],
+   "rolls": [
+    1782
+   ],
+   "j": 14,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.278658252400988,
+   "cap_node": 12.590667033285454,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_derated_A_j15",
+   "stratum": "N6_derated_A",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317732,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep002"
+   ],
+   "trace_names": [
+    "c0_ep002"
+   ],
+   "rolls": [
+    2774
+   ],
+   "j": 15,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.7303752408934048,
+   "cap_node": 16.712661261599955,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j00",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317817,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep009"
+   ],
+   "trace_names": [
+    "c1_ep009"
+   ],
+   "rolls": [
+    4601
+   ],
+   "j": 0,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.7984485377305169,
+   "cap_node": 16.229980341726826,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j01",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317818,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep011"
+   ],
+   "trace_names": [
+    "c0_ep011"
+   ],
+   "rolls": [
+    5293
+   ],
+   "j": 1,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.8460684835396423,
+   "cap_node": 16.07464965014144,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j02",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317819,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep002"
+   ],
+   "trace_names": [
+    "c1_ep002"
+   ],
+   "rolls": [
+    6179
+   ],
+   "j": 2,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.1287948879563832,
+   "cap_node": 12.212375625238643,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j03",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317820,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep010"
+   ],
+   "trace_names": [
+    "c0_ep010"
+   ],
+   "rolls": [
+    6270
+   ],
+   "j": 3,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.638576591902795,
+   "cap_node": 24.048316688527947,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j04",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317821,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep000"
+   ],
+   "trace_names": [
+    "c2_ep000"
+   ],
+   "rolls": [
+    3437
+   ],
+   "j": 4,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.0432071882657155,
+   "cap_node": 12.942056929058966,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j05",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317822,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep001"
+   ],
+   "trace_names": [
+    "c0_ep001"
+   ],
+   "rolls": [
+    4729
+   ],
+   "j": 5,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.1205287410374134,
+   "cap_node": 12.681717556372007,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j06",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317823,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep007"
+   ],
+   "trace_names": [
+    "c0_ep007"
+   ],
+   "rolls": [
+    3228
+   ],
+   "j": 6,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.8705113095340636,
+   "cap_node": 17.130670888208684,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j07",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317824,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep007"
+   ],
+   "trace_names": [
+    "c0_ep007"
+   ],
+   "rolls": [
+    6348
+   ],
+   "j": 7,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.300589461499629,
+   "cap_node": 11.465910796245414,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j08",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317825,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep000"
+   ],
+   "trace_names": [
+    "c3_ep000"
+   ],
+   "rolls": [
+    2868
+   ],
+   "j": 8,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.0737439735291219,
+   "cap_node": 11.83120919009794,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j09",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317826,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep004"
+   ],
+   "trace_names": [
+    "c1_ep004"
+   ],
+   "rolls": [
+    5864
+   ],
+   "j": 9,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.8137964019364312,
+   "cap_node": 17.26275941727454,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j10",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317827,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep009"
+   ],
+   "trace_names": [
+    "c2_ep009"
+   ],
+   "rolls": [
+    3041
+   ],
+   "j": 10,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.0534950697068837,
+   "cap_node": 13.239488033709975,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j11",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317828,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep015"
+   ],
+   "trace_names": [
+    "c0_ep015"
+   ],
+   "rolls": [
+    909
+   ],
+   "j": 11,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.2422152870507408,
+   "cap_node": 9.896011768155377,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j12",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317829,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep011"
+   ],
+   "trace_names": [
+    "c2_ep011"
+   ],
+   "rolls": [
+    4472
+   ],
+   "j": 12,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.073938690192334,
+   "cap_node": 10.94570186361484,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j13",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317830,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep004"
+   ],
+   "trace_names": [
+    "c1_ep004"
+   ],
+   "rolls": [
+    5051
+   ],
+   "j": 13,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.3194652267222455,
+   "cap_node": 10.647019123172027,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j14",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317831,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep003"
+   ],
+   "trace_names": [
+    "c3_ep003"
+   ],
+   "rolls": [
+    3771
+   ],
+   "j": 14,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.6440532543905209,
+   "cap_node": 21.57183365583453,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N6_faulty_A_j15",
+   "stratum": "N6_faulty_A",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317832,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep014"
+   ],
+   "trace_names": [
+    "c3_ep014"
+   ],
+   "rolls": [
+    5976
+   ],
+   "j": 15,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.9180954404002811,
+   "cap_node": 13.227682302686869,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j00",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317917,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep016",
+    "data/traces/v1_v2_train_nominal/c3_ep000",
+    "data/traces/v1_v2_train_nominal/c1_ep002",
+    "data/traces/v1_v2_train_nominal/c2_ep009",
+    "data/traces/v1_v2_train_nominal/c1_ep011",
+    "data/traces/v1_v2_train_nominal/c0_ep016"
+   ],
+   "trace_names": [
+    "c3_ep016",
+    "c3_ep000",
+    "c1_ep002",
+    "c2_ep009",
+    "c1_ep011",
+    "c0_ep016"
+   ],
+   "rolls": [
+    2944,
+    719,
+    3589,
+    3128,
+    4194,
+    2016
+   ],
+   "j": 0,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.7888225423001738,
+   "cap_node": 18.392103594967633,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j01",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317918,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep006",
+    "data/traces/v1_v2_train_nominal/c0_ep000",
+    "data/traces/v1_v2_train_nominal/c2_ep016",
+    "data/traces/v1_v2_train_nominal/c1_ep011",
+    "data/traces/v1_v2_train_nominal/c1_ep016",
+    "data/traces/v1_v2_train_nominal/c1_ep003"
+   ],
+   "trace_names": [
+    "c3_ep006",
+    "c0_ep000",
+    "c2_ep016",
+    "c1_ep011",
+    "c1_ep016",
+    "c1_ep003"
+   ],
+   "rolls": [
+    3995,
+    6018,
+    1940,
+    2478,
+    4279,
+    4751
+   ],
+   "j": 1,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.8479723089704743,
+   "cap_node": 16.41238960420055,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j02",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317919,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep014",
+    "data/traces/v1_v2_train_nominal/c3_ep001",
+    "data/traces/v1_v2_train_nominal/c1_ep001",
+    "data/traces/v1_v2_train_nominal/c1_ep014",
+    "data/traces/v1_v2_train_nominal/c1_ep005",
+    "data/traces/v1_v2_train_nominal/c1_ep007"
+   ],
+   "trace_names": [
+    "c2_ep014",
+    "c3_ep001",
+    "c1_ep001",
+    "c1_ep014",
+    "c1_ep005",
+    "c1_ep007"
+   ],
+   "rolls": [
+    1663,
+    6332,
+    4558,
+    5866,
+    3250,
+    3970
+   ],
+   "j": 2,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.7560663851247007,
+   "cap_node": 19.79052836981625,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j03",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317920,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep000",
+    "data/traces/v1_v2_train_nominal/c0_ep007",
+    "data/traces/v1_v2_train_nominal/c3_ep016",
+    "data/traces/v1_v2_train_nominal/c2_ep010",
+    "data/traces/v1_v2_train_nominal/c0_ep005",
+    "data/traces/v1_v2_train_nominal/c1_ep005"
+   ],
+   "trace_names": [
+    "c0_ep000",
+    "c0_ep007",
+    "c3_ep016",
+    "c2_ep010",
+    "c0_ep005",
+    "c1_ep005"
+   ],
+   "rolls": [
+    3527,
+    6051,
+    1017,
+    2467,
+    3991,
+    5801
+   ],
+   "j": 3,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.9329142655045903,
+   "cap_node": 15.9893510624173,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j04",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317921,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep006",
+    "data/traces/v1_v2_train_nominal/c1_ep005",
+    "data/traces/v1_v2_train_nominal/c3_ep014",
+    "data/traces/v1_v2_train_nominal/c3_ep001",
+    "data/traces/v1_v2_train_nominal/c0_ep010",
+    "data/traces/v1_v2_train_nominal/c0_ep000"
+   ],
+   "trace_names": [
+    "c1_ep006",
+    "c1_ep005",
+    "c3_ep014",
+    "c3_ep001",
+    "c0_ep010",
+    "c0_ep000"
+   ],
+   "rolls": [
+    995,
+    4156,
+    1854,
+    6274,
+    3959,
+    4966
+   ],
+   "j": 4,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.8364007049915605,
+   "cap_node": 18.66322339633176,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j05",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317922,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep005",
+    "data/traces/v1_v2_train_nominal/c3_ep002",
+    "data/traces/v1_v2_train_nominal/c1_ep015",
+    "data/traces/v1_v2_train_nominal/c0_ep008",
+    "data/traces/v1_v2_train_nominal/c3_ep013",
+    "data/traces/v1_v2_train_nominal/c0_ep000"
+   ],
+   "trace_names": [
+    "c3_ep005",
+    "c3_ep002",
+    "c1_ep015",
+    "c0_ep008",
+    "c3_ep013",
+    "c0_ep000"
+   ],
+   "rolls": [
+    5397,
+    5886,
+    5346,
+    3037,
+    2149,
+    1666
+   ],
+   "j": 5,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.5621601908832342,
+   "cap_node": 25.090067979413032,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j06",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317923,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep009",
+    "data/traces/v1_v2_train_nominal/c1_ep012",
+    "data/traces/v1_v2_train_nominal/c1_ep003",
+    "data/traces/v1_v2_train_nominal/c0_ep006",
+    "data/traces/v1_v2_train_nominal/c0_ep007",
+    "data/traces/v1_v2_train_nominal/c1_ep010"
+   ],
+   "trace_names": [
+    "c0_ep009",
+    "c1_ep012",
+    "c1_ep003",
+    "c0_ep006",
+    "c0_ep007",
+    "c1_ep010"
+   ],
+   "rolls": [
+    3808,
+    2936,
+    4531,
+    1966,
+    2902,
+    5513
+   ],
+   "j": 6,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.7983802726551477,
+   "cap_node": 18.468935523153903,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j07",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317924,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep012",
+    "data/traces/v1_v2_train_nominal/c3_ep000",
+    "data/traces/v1_v2_train_nominal/c2_ep003",
+    "data/traces/v1_v2_train_nominal/c3_ep002",
+    "data/traces/v1_v2_train_nominal/c0_ep000",
+    "data/traces/v1_v2_train_nominal/c2_ep016"
+   ],
+   "trace_names": [
+    "c3_ep012",
+    "c3_ep000",
+    "c2_ep003",
+    "c3_ep002",
+    "c0_ep000",
+    "c2_ep016"
+   ],
+   "rolls": [
+    5489,
+    700,
+    986,
+    780,
+    4291,
+    1064
+   ],
+   "j": 7,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.998492716095239,
+   "cap_node": 13.923477090932737,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j08",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317925,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep005",
+    "data/traces/v1_v2_train_nominal/c0_ep010",
+    "data/traces/v1_v2_train_nominal/c0_ep004",
+    "data/traces/v1_v2_train_nominal/c1_ep013",
+    "data/traces/v1_v2_train_nominal/c1_ep014",
+    "data/traces/v1_v2_train_nominal/c1_ep001"
+   ],
+   "trace_names": [
+    "c3_ep005",
+    "c0_ep010",
+    "c0_ep004",
+    "c1_ep013",
+    "c1_ep014",
+    "c1_ep001"
+   ],
+   "rolls": [
+    3333,
+    5179,
+    5839,
+    3820,
+    3091,
+    6100
+   ],
+   "j": 8,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.7367340984710719,
+   "cap_node": 18.881984609190948,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j09",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317926,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep003",
+    "data/traces/v1_v2_train_nominal/c0_ep010",
+    "data/traces/v1_v2_train_nominal/c3_ep001",
+    "data/traces/v1_v2_train_nominal/c2_ep006",
+    "data/traces/v1_v2_train_nominal/c1_ep014",
+    "data/traces/v1_v2_train_nominal/c3_ep000"
+   ],
+   "trace_names": [
+    "c3_ep003",
+    "c0_ep010",
+    "c3_ep001",
+    "c2_ep006",
+    "c1_ep014",
+    "c3_ep000"
+   ],
+   "rolls": [
+    1311,
+    5189,
+    6279,
+    5935,
+    3651,
+    290
+   ],
+   "j": 9,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.2249763798769129,
+   "cap_node": 11.724396498215807,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j10",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317927,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep006",
+    "data/traces/v1_v2_train_nominal/c0_ep007",
+    "data/traces/v1_v2_train_nominal/c3_ep007",
+    "data/traces/v1_v2_train_nominal/c1_ep012",
+    "data/traces/v1_v2_train_nominal/c3_ep011",
+    "data/traces/v1_v2_train_nominal/c2_ep005"
+   ],
+   "trace_names": [
+    "c1_ep006",
+    "c0_ep007",
+    "c3_ep007",
+    "c1_ep012",
+    "c3_ep011",
+    "c2_ep005"
+   ],
+   "rolls": [
+    2178,
+    4534,
+    2382,
+    2455,
+    778,
+    2966
+   ],
+   "j": 10,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.9252726217443626,
+   "cap_node": 15.910552129694462,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j11",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317928,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep006",
+    "data/traces/v1_v2_train_nominal/c1_ep008",
+    "data/traces/v1_v2_train_nominal/c0_ep007",
+    "data/traces/v1_v2_train_nominal/c1_ep005",
+    "data/traces/v1_v2_train_nominal/c2_ep004",
+    "data/traces/v1_v2_train_nominal/c3_ep010"
+   ],
+   "trace_names": [
+    "c0_ep006",
+    "c1_ep008",
+    "c0_ep007",
+    "c1_ep005",
+    "c2_ep004",
+    "c3_ep010"
+   ],
+   "rolls": [
+    1275,
+    2537,
+    2784,
+    2860,
+    515,
+    1823
+   ],
+   "j": 11,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.147268575405591,
+   "cap_node": 12.916639816961071,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j12",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317929,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep007",
+    "data/traces/v1_v2_train_nominal/c0_ep005",
+    "data/traces/v1_v2_train_nominal/c0_ep007",
+    "data/traces/v1_v2_train_nominal/c2_ep015",
+    "data/traces/v1_v2_train_nominal/c0_ep006",
+    "data/traces/v1_v2_train_nominal/c1_ep008"
+   ],
+   "trace_names": [
+    "c2_ep007",
+    "c0_ep005",
+    "c0_ep007",
+    "c2_ep015",
+    "c0_ep006",
+    "c1_ep008"
+   ],
+   "rolls": [
+    4743,
+    4458,
+    4639,
+    5822,
+    6358,
+    2915
+   ],
+   "j": 12,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.6955082378250624,
+   "cap_node": 20.422081828182108,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j13",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317930,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep015",
+    "data/traces/v1_v2_train_nominal/c3_ep014",
+    "data/traces/v1_v2_train_nominal/c1_ep013",
+    "data/traces/v1_v2_train_nominal/c2_ep001",
+    "data/traces/v1_v2_train_nominal/c1_ep004",
+    "data/traces/v1_v2_train_nominal/c1_ep007"
+   ],
+   "trace_names": [
+    "c2_ep015",
+    "c3_ep014",
+    "c1_ep013",
+    "c2_ep001",
+    "c1_ep004",
+    "c1_ep007"
+   ],
+   "rolls": [
+    3468,
+    2227,
+    1298,
+    5066,
+    70,
+    6434
+   ],
+   "j": 13,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.022558046064173,
+   "cap_node": 13.21760479201469,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j14",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317931,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep008",
+    "data/traces/v1_v2_train_nominal/c2_ep006",
+    "data/traces/v1_v2_train_nominal/c0_ep001",
+    "data/traces/v1_v2_train_nominal/c3_ep015",
+    "data/traces/v1_v2_train_nominal/c3_ep001",
+    "data/traces/v1_v2_train_nominal/c1_ep015"
+   ],
+   "trace_names": [
+    "c1_ep008",
+    "c2_ep006",
+    "c0_ep001",
+    "c3_ep015",
+    "c3_ep001",
+    "c1_ep015"
+   ],
+   "rolls": [
+    6544,
+    541,
+    2606,
+    628,
+    5578,
+    5348
+   ],
+   "j": 14,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.9875779691240549,
+   "cap_node": 14.76651696168934,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_derated_A_j15",
+   "stratum": "N32_derated_A",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22317932,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep004",
+    "data/traces/v1_v2_train_nominal/c2_ep004",
+    "data/traces/v1_v2_train_nominal/c0_ep000",
+    "data/traces/v1_v2_train_nominal/c2_ep014",
+    "data/traces/v1_v2_train_nominal/c1_ep006",
+    "data/traces/v1_v2_train_nominal/c0_ep001"
+   ],
+   "trace_names": [
+    "c3_ep004",
+    "c2_ep004",
+    "c0_ep000",
+    "c2_ep014",
+    "c1_ep006",
+    "c0_ep001"
+   ],
+   "rolls": [
+    4270,
+    6503,
+    2381,
+    188,
+    6259,
+    5514
+   ],
+   "j": 15,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.699643719858421,
+   "cap_node": 21.266883400632373,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j00",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318017,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep005",
+    "data/traces/v1_v2_train_nominal/c1_ep010",
+    "data/traces/v1_v2_train_nominal/c2_ep003",
+    "data/traces/v1_v2_train_nominal/c0_ep007",
+    "data/traces/v1_v2_train_nominal/c2_ep011",
+    "data/traces/v1_v2_train_nominal/c0_ep008"
+   ],
+   "trace_names": [
+    "c3_ep005",
+    "c1_ep010",
+    "c2_ep003",
+    "c0_ep007",
+    "c2_ep011",
+    "c0_ep008"
+   ],
+   "rolls": [
+    3375,
+    6217,
+    568,
+    3655,
+    5560,
+    21
+   ],
+   "j": 0,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.2561649320518216,
+   "cap_node": 11.686705316103629,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j01",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318018,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep003",
+    "data/traces/v1_v2_train_nominal/c1_ep004",
+    "data/traces/v1_v2_train_nominal/c1_ep013",
+    "data/traces/v1_v2_train_nominal/c1_ep000",
+    "data/traces/v1_v2_train_nominal/c2_ep014",
+    "data/traces/v1_v2_train_nominal/c0_ep003"
+   ],
+   "trace_names": [
+    "c1_ep003",
+    "c1_ep004",
+    "c1_ep013",
+    "c1_ep000",
+    "c2_ep014",
+    "c0_ep003"
+   ],
+   "rolls": [
+    1073,
+    4476,
+    718,
+    4300,
+    5525,
+    3900
+   ],
+   "j": 1,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.2268430538837867,
+   "cap_node": 11.955621959379487,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j02",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318019,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep016",
+    "data/traces/v1_v2_train_nominal/c0_ep010",
+    "data/traces/v1_v2_train_nominal/c3_ep012",
+    "data/traces/v1_v2_train_nominal/c3_ep001",
+    "data/traces/v1_v2_train_nominal/c1_ep008",
+    "data/traces/v1_v2_train_nominal/c0_ep007"
+   ],
+   "trace_names": [
+    "c1_ep016",
+    "c0_ep010",
+    "c3_ep012",
+    "c3_ep001",
+    "c1_ep008",
+    "c0_ep007"
+   ],
+   "rolls": [
+    4490,
+    703,
+    794,
+    270,
+    6227,
+    952
+   ],
+   "j": 2,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.9560830335466985,
+   "cap_node": 16.51911443254005,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j03",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318020,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep016",
+    "data/traces/v1_v2_train_nominal/c1_ep007",
+    "data/traces/v1_v2_train_nominal/c1_ep001",
+    "data/traces/v1_v2_train_nominal/c1_ep005",
+    "data/traces/v1_v2_train_nominal/c0_ep006",
+    "data/traces/v1_v2_train_nominal/c0_ep007"
+   ],
+   "trace_names": [
+    "c0_ep016",
+    "c1_ep007",
+    "c1_ep001",
+    "c1_ep005",
+    "c0_ep006",
+    "c0_ep007"
+   ],
+   "rolls": [
+    5166,
+    5689,
+    860,
+    6069,
+    5669,
+    3749
+   ],
+   "j": 3,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.2805875115425525,
+   "cap_node": 12.80795189429723,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j04",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318021,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep007",
+    "data/traces/v1_v2_train_nominal/c1_ep006",
+    "data/traces/v1_v2_train_nominal/c0_ep011",
+    "data/traces/v1_v2_train_nominal/c0_ep008",
+    "data/traces/v1_v2_train_nominal/c2_ep012",
+    "data/traces/v1_v2_train_nominal/c2_ep011"
+   ],
+   "trace_names": [
+    "c3_ep007",
+    "c1_ep006",
+    "c0_ep011",
+    "c0_ep008",
+    "c2_ep012",
+    "c2_ep011"
+   ],
+   "rolls": [
+    1809,
+    877,
+    3603,
+    5195,
+    5169,
+    2778
+   ],
+   "j": 4,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.8557877266779033,
+   "cap_node": 16.019491661049337,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j05",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318022,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep015",
+    "data/traces/v1_v2_train_nominal/c2_ep008",
+    "data/traces/v1_v2_train_nominal/c3_ep008",
+    "data/traces/v1_v2_train_nominal/c2_ep002",
+    "data/traces/v1_v2_train_nominal/c1_ep010",
+    "data/traces/v1_v2_train_nominal/c1_ep004"
+   ],
+   "trace_names": [
+    "c3_ep015",
+    "c2_ep008",
+    "c3_ep008",
+    "c2_ep002",
+    "c1_ep010",
+    "c1_ep004"
+   ],
+   "rolls": [
+    1838,
+    6288,
+    1404,
+    2724,
+    2213,
+    840
+   ],
+   "j": 5,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.3359483962504548,
+   "cap_node": 10.594747745696967,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j06",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318023,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep010",
+    "data/traces/v1_v2_train_nominal/c2_ep016",
+    "data/traces/v1_v2_train_nominal/c0_ep012",
+    "data/traces/v1_v2_train_nominal/c2_ep008",
+    "data/traces/v1_v2_train_nominal/c1_ep005",
+    "data/traces/v1_v2_train_nominal/c3_ep013"
+   ],
+   "trace_names": [
+    "c0_ep010",
+    "c2_ep016",
+    "c0_ep012",
+    "c2_ep008",
+    "c1_ep005",
+    "c3_ep013"
+   ],
+   "rolls": [
+    3243,
+    6224,
+    2672,
+    1907,
+    5923,
+    3977
+   ],
+   "j": 6,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.5981827341831394,
+   "cap_node": 24.156139051849614,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j07",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318024,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep001",
+    "data/traces/v1_v2_train_nominal/c2_ep003",
+    "data/traces/v1_v2_train_nominal/c3_ep009",
+    "data/traces/v1_v2_train_nominal/c1_ep010",
+    "data/traces/v1_v2_train_nominal/c2_ep007",
+    "data/traces/v1_v2_train_nominal/c3_ep012"
+   ],
+   "trace_names": [
+    "c3_ep001",
+    "c2_ep003",
+    "c3_ep009",
+    "c1_ep010",
+    "c2_ep007",
+    "c3_ep012"
+   ],
+   "rolls": [
+    5227,
+    2253,
+    6356,
+    4659,
+    760,
+    5716
+   ],
+   "j": 7,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.9736279922118145,
+   "cap_node": 15.216283959075994,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j08",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318025,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep006",
+    "data/traces/v1_v2_train_nominal/c0_ep009",
+    "data/traces/v1_v2_train_nominal/c2_ep003",
+    "data/traces/v1_v2_train_nominal/c1_ep006",
+    "data/traces/v1_v2_train_nominal/c2_ep012",
+    "data/traces/v1_v2_train_nominal/c3_ep006"
+   ],
+   "trace_names": [
+    "c0_ep006",
+    "c0_ep009",
+    "c2_ep003",
+    "c1_ep006",
+    "c2_ep012",
+    "c3_ep006"
+   ],
+   "rolls": [
+    4402,
+    3568,
+    4391,
+    6007,
+    2577,
+    4031
+   ],
+   "j": 8,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.257272173514698,
+   "cap_node": 11.386477820102563,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j09",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318026,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep005",
+    "data/traces/v1_v2_train_nominal/c2_ep016",
+    "data/traces/v1_v2_train_nominal/c0_ep006",
+    "data/traces/v1_v2_train_nominal/c3_ep012",
+    "data/traces/v1_v2_train_nominal/c0_ep014",
+    "data/traces/v1_v2_train_nominal/c3_ep013"
+   ],
+   "trace_names": [
+    "c1_ep005",
+    "c2_ep016",
+    "c0_ep006",
+    "c3_ep012",
+    "c0_ep014",
+    "c3_ep013"
+   ],
+   "rolls": [
+    596,
+    1010,
+    5212,
+    1417,
+    4726,
+    3147
+   ],
+   "j": 9,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.0144570886976279,
+   "cap_node": 14.296628217477574,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j10",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318027,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep014",
+    "data/traces/v1_v2_train_nominal/c3_ep002",
+    "data/traces/v1_v2_train_nominal/c3_ep009",
+    "data/traces/v1_v2_train_nominal/c1_ep005",
+    "data/traces/v1_v2_train_nominal/c2_ep002",
+    "data/traces/v1_v2_train_nominal/c0_ep012"
+   ],
+   "trace_names": [
+    "c0_ep014",
+    "c3_ep002",
+    "c3_ep009",
+    "c1_ep005",
+    "c2_ep002",
+    "c0_ep012"
+   ],
+   "rolls": [
+    1787,
+    5843,
+    993,
+    472,
+    4698,
+    5795
+   ],
+   "j": 10,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.6805263506801803,
+   "cap_node": 22.293742178344488,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j11",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318028,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep016",
+    "data/traces/v1_v2_train_nominal/c0_ep014",
+    "data/traces/v1_v2_train_nominal/c2_ep002",
+    "data/traces/v1_v2_train_nominal/c1_ep004",
+    "data/traces/v1_v2_train_nominal/c2_ep015",
+    "data/traces/v1_v2_train_nominal/c0_ep013"
+   ],
+   "trace_names": [
+    "c1_ep016",
+    "c0_ep014",
+    "c2_ep002",
+    "c1_ep004",
+    "c2_ep015",
+    "c0_ep013"
+   ],
+   "rolls": [
+    5875,
+    3961,
+    4846,
+    6471,
+    3209,
+    1296
+   ],
+   "j": 11,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 0.5928390220412827,
+   "cap_node": 24.313116676002796,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j12",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318029,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep008",
+    "data/traces/v1_v2_train_nominal/c0_ep016",
+    "data/traces/v1_v2_train_nominal/c2_ep002",
+    "data/traces/v1_v2_train_nominal/c0_ep002",
+    "data/traces/v1_v2_train_nominal/c2_ep009",
+    "data/traces/v1_v2_train_nominal/c3_ep002"
+   ],
+   "trace_names": [
+    "c2_ep008",
+    "c0_ep016",
+    "c2_ep002",
+    "c0_ep002",
+    "c2_ep009",
+    "c3_ep002"
+   ],
+   "rolls": [
+    920,
+    4738,
+    74,
+    4019,
+    2740,
+    6035
+   ],
+   "j": 12,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.0844898955244004,
+   "cap_node": 12.784728938798198,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j13",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318030,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep014",
+    "data/traces/v1_v2_train_nominal/c3_ep004",
+    "data/traces/v1_v2_train_nominal/c3_ep015",
+    "data/traces/v1_v2_train_nominal/c1_ep012",
+    "data/traces/v1_v2_train_nominal/c1_ep011",
+    "data/traces/v1_v2_train_nominal/c0_ep016"
+   ],
+   "trace_names": [
+    "c0_ep014",
+    "c3_ep004",
+    "c3_ep015",
+    "c1_ep012",
+    "c1_ep011",
+    "c0_ep016"
+   ],
+   "rolls": [
+    2858,
+    5233,
+    5471,
+    5497,
+    5310,
+    4759
+   ],
+   "j": 13,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.2803337415163474,
+   "cap_node": 10.677756989408651,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j14",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318031,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep013",
+    "data/traces/v1_v2_train_nominal/c1_ep001",
+    "data/traces/v1_v2_train_nominal/c3_ep007",
+    "data/traces/v1_v2_train_nominal/c1_ep016",
+    "data/traces/v1_v2_train_nominal/c3_ep008",
+    "data/traces/v1_v2_train_nominal/c3_ep016"
+   ],
+   "trace_names": [
+    "c3_ep013",
+    "c1_ep001",
+    "c3_ep007",
+    "c1_ep016",
+    "c3_ep008",
+    "c3_ep016"
+   ],
+   "rolls": [
+    2173,
+    6176,
+    2962,
+    4008,
+    2216,
+    233
+   ],
+   "j": 14,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.1651485134041044,
+   "cap_node": 12.411172148670584,
+   "beta": null
+  },
+  {
+   "episode_id": "rt8_N32_faulty_A_j15",
+   "stratum": "N32_faulty_A",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "A",
+   "source": "RT8_NEW",
+   "seed": 22318032,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep012",
+    "data/traces/v1_v2_train_nominal/c1_ep004",
+    "data/traces/v1_v2_train_nominal/c1_ep005",
+    "data/traces/v1_v2_train_nominal/c1_ep000",
+    "data/traces/v1_v2_train_nominal/c0_ep001",
+    "data/traces/v1_v2_train_nominal/c1_ep011"
+   ],
+   "trace_names": [
+    "c1_ep012",
+    "c1_ep004",
+    "c1_ep005",
+    "c1_ep000",
+    "c0_ep001",
+    "c1_ep011"
+   ],
+   "rolls": [
+    5053,
+    1740,
+    2671,
+    5842,
+    4693,
+    4912
+   ],
+   "j": 15,
+   "b_cap": 0,
+   "condB": 0,
+   "rho": 1.0789117317480725,
+   "cap_node": 13.510291699325103,
+   "beta": null
+  },
+  {
+   "episode_id": "restored_s22261003_e0",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261003,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep002"
+   ],
+   "trace_names": [
+    "c2_ep002"
+   ],
+   "rolls": [
+    6470
+   ],
+   "v22_id": "s22261003_e0",
+   "env": 0,
+   "n_src": 6,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": false,
+   "b_cap": 235
+  },
+  {
+   "episode_id": "restored_s22261007_e0",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261007,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep003"
+   ],
+   "trace_names": [
+    "c0_ep003"
+   ],
+   "rolls": [
+    2816,
+    3901
+   ],
+   "v22_id": "s22261007_e0",
+   "env": 0,
+   "n_src": 12,
+   "band": "derated",
+   "min_ratio": 0.781108,
+   "cap_ratio_src": 1.280233,
+   "crop": true,
+   "b_cap": 283
+  },
+  {
+   "episode_id": "restored_s22261014_e0",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261014,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep010"
+   ],
+   "trace_names": [
+    "c2_ep010"
+   ],
+   "rolls": [
+    5432,
+    2550,
+    3664,
+    964
+   ],
+   "v22_id": "s22261014_e0",
+   "env": 0,
+   "n_src": 24,
+   "band": "derated",
+   "min_ratio": 0.802211,
+   "cap_ratio_src": 1.246554,
+   "crop": true,
+   "b_cap": 361
+  },
+  {
+   "episode_id": "restored_s22261014_e3",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261014,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep001"
+   ],
+   "trace_names": [
+    "c3_ep001"
+   ],
+   "rolls": [
+    2733
+   ],
+   "v22_id": "s22261014_e3",
+   "env": 3,
+   "n_src": 6,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": false,
+   "b_cap": 38
+  },
+  {
+   "episode_id": "restored_s22261015_e3",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261015,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep014"
+   ],
+   "trace_names": [
+    "c1_ep014"
+   ],
+   "rolls": [
+    2715,
+    3513,
+    2966,
+    5524
+   ],
+   "v22_id": "s22261015_e3",
+   "env": 3,
+   "n_src": 24,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": true,
+   "b_cap": 136
+  },
+  {
+   "episode_id": "restored_s22261017_e3",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261017,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep000"
+   ],
+   "trace_names": [
+    "c2_ep000"
+   ],
+   "rolls": [
+    6494,
+    5400
+   ],
+   "v22_id": "s22261017_e3",
+   "env": 3,
+   "n_src": 12,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": true,
+   "b_cap": 70
+  },
+  {
+   "episode_id": "restored_s22261018_e0",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261018,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep006"
+   ],
+   "trace_names": [
+    "c2_ep006"
+   ],
+   "rolls": [
+    3282
+   ],
+   "v22_id": "s22261018_e0",
+   "env": 0,
+   "n_src": 6,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": false,
+   "b_cap": 150
+  },
+  {
+   "episode_id": "restored_s22261025_e3",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261025,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep002"
+   ],
+   "trace_names": [
+    "c0_ep002"
+   ],
+   "rolls": [
+    3041,
+    1534,
+    4652,
+    333
+   ],
+   "v22_id": "s22261025_e3",
+   "env": 3,
+   "n_src": 24,
+   "band": "derated",
+   "min_ratio": 0.845121,
+   "cap_ratio_src": 1.183263,
+   "crop": true,
+   "b_cap": 201
+  },
+  {
+   "episode_id": "restored_s22261028_e0",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261028,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep011"
+   ],
+   "trace_names": [
+    "c0_ep011"
+   ],
+   "rolls": [
+    809
+   ],
+   "v22_id": "s22261028_e0",
+   "env": 0,
+   "n_src": 6,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": false,
+   "b_cap": 155
+  },
+  {
+   "episode_id": "restored_s22261037_e0",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261037,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep010"
+   ],
+   "trace_names": [
+    "c2_ep010"
+   ],
+   "rolls": [
+    5594
+   ],
+   "v22_id": "s22261037_e0",
+   "env": 0,
+   "n_src": 6,
+   "band": "derated",
+   "min_ratio": 0.804878,
+   "cap_ratio_src": 1.242425,
+   "crop": false,
+   "b_cap": 399
+  },
+  {
+   "episode_id": "restored_s22261041_e0",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261041,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep005"
+   ],
+   "trace_names": [
+    "c2_ep005"
+   ],
+   "rolls": [
+    4628
+   ],
+   "v22_id": "s22261041_e0",
+   "env": 0,
+   "n_src": 6,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": false,
+   "b_cap": 242
+  },
+  {
+   "episode_id": "restored_s22261044_e2",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261044,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep015"
+   ],
+   "trace_names": [
+    "c0_ep015"
+   ],
+   "rolls": [
+    2739
+   ],
+   "v22_id": "s22261044_e2",
+   "env": 2,
+   "n_src": 6,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": false,
+   "b_cap": 242
+  },
+  {
+   "episode_id": "restored_s22261045_e3",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261045,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep016"
+   ],
+   "trace_names": [
+    "c3_ep016"
+   ],
+   "rolls": [
+    3792
+   ],
+   "v22_id": "s22261045_e3",
+   "env": 3,
+   "n_src": 6,
+   "band": "derated",
+   "min_ratio": 0.771334,
+   "cap_ratio_src": 1.296455,
+   "crop": false,
+   "b_cap": 702
+  },
+  {
+   "episode_id": "restored_s22261046_e3",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261046,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep010"
+   ],
+   "trace_names": [
+    "c3_ep010"
+   ],
+   "rolls": [
+    409,
+    555,
+    1304,
+    3288
+   ],
+   "v22_id": "s22261046_e3",
+   "env": 3,
+   "n_src": 24,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": true,
+   "b_cap": 552
+  },
+  {
+   "episode_id": "restored_s22261050_e0",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261050,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep000"
+   ],
+   "trace_names": [
+    "c2_ep000"
+   ],
+   "rolls": [
+    5173
+   ],
+   "v22_id": "s22261050_e0",
+   "env": 0,
+   "n_src": 6,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": false,
+   "b_cap": 271
+  },
+  {
+   "episode_id": "restored_s22261051_e1",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261051,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep000"
+   ],
+   "trace_names": [
+    "c3_ep000"
+   ],
+   "rolls": [
+    1323
+   ],
+   "v22_id": "s22261051_e1",
+   "env": 1,
+   "n_src": 6,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": false,
+   "b_cap": 312
+  },
+  {
+   "episode_id": "restored_s22261058_e2",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261058,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep016"
+   ],
+   "trace_names": [
+    "c2_ep016"
+   ],
+   "rolls": [
+    5042
+   ],
+   "v22_id": "s22261058_e2",
+   "env": 2,
+   "n_src": 6,
+   "band": "derated",
+   "min_ratio": 0.783991,
+   "cap_ratio_src": 1.275524,
+   "crop": false,
+   "b_cap": 723
+  },
+  {
+   "episode_id": "restored_s22261060_e2",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261060,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep004"
+   ],
+   "trace_names": [
+    "c0_ep004"
+   ],
+   "rolls": [
+    5688
+   ],
+   "v22_id": "s22261060_e2",
+   "env": 2,
+   "n_src": 6,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": false,
+   "b_cap": 286
+  },
+  {
+   "episode_id": "restored_s22261061_e1",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261061,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep014"
+   ],
+   "trace_names": [
+    "c1_ep014"
+   ],
+   "rolls": [
+    1852,
+    4690
+   ],
+   "v22_id": "s22261061_e1",
+   "env": 1,
+   "n_src": 12,
+   "band": "derated",
+   "min_ratio": 0.767658,
+   "cap_ratio_src": 1.302663,
+   "crop": true,
+   "b_cap": 163
+  },
+  {
+   "episode_id": "restored_s22261061_e3",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261061,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep011"
+   ],
+   "trace_names": [
+    "c1_ep011"
+   ],
+   "rolls": [
+    4852
+   ],
+   "v22_id": "s22261061_e3",
+   "env": 3,
+   "n_src": 6,
+   "band": "derated",
+   "min_ratio": 0.843387,
+   "cap_ratio_src": 1.185695,
+   "crop": false,
+   "b_cap": 300
+  },
+  {
+   "episode_id": "restored_s22261062_e2",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261062,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep014"
+   ],
+   "trace_names": [
+    "c2_ep014"
+   ],
+   "rolls": [
+    4299,
+    3950,
+    4093,
+    6265
+   ],
+   "v22_id": "s22261062_e2",
+   "env": 2,
+   "n_src": 24,
+   "band": "derated",
+   "min_ratio": 0.763953,
+   "cap_ratio_src": 1.308981,
+   "crop": true,
+   "b_cap": 163
+  },
+  {
+   "episode_id": "restored_s22261063_e0",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261063,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep004"
+   ],
+   "trace_names": [
+    "c3_ep004"
+   ],
+   "rolls": [
+    5650,
+    5490
+   ],
+   "v22_id": "s22261063_e0",
+   "env": 0,
+   "n_src": 12,
+   "band": "derated",
+   "min_ratio": 0.776497,
+   "cap_ratio_src": 1.287835,
+   "crop": true,
+   "b_cap": 276
+  },
+  {
+   "episode_id": "restored_s22261064_e0",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261064,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep010"
+   ],
+   "trace_names": [
+    "c3_ep010"
+   ],
+   "rolls": [
+    3086,
+    6051,
+    1201,
+    941
+   ],
+   "v22_id": "s22261064_e0",
+   "env": 0,
+   "n_src": 24,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": true,
+   "b_cap": 371
+  },
+  {
+   "episode_id": "restored_s22261065_e0",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261065,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep015"
+   ],
+   "trace_names": [
+    "c1_ep015"
+   ],
+   "rolls": [
+    3522,
+    3234
+   ],
+   "v22_id": "s22261065_e0",
+   "env": 0,
+   "n_src": 12,
+   "band": "derated",
+   "min_ratio": 0.841852,
+   "cap_ratio_src": 1.187858,
+   "crop": true,
+   "b_cap": 79
+  },
+  {
+   "episode_id": "restored_s22261069_e3",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261069,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep015"
+   ],
+   "trace_names": [
+    "c1_ep015"
+   ],
+   "rolls": [
+    380
+   ],
+   "v22_id": "s22261069_e3",
+   "env": 3,
+   "n_src": 6,
+   "band": "derated",
+   "min_ratio": 0.788026,
+   "cap_ratio_src": 1.268993,
+   "crop": false,
+   "b_cap": 238
+  },
+  {
+   "episode_id": "restored_s22261076_e0",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261076,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep008"
+   ],
+   "trace_names": [
+    "c1_ep008"
+   ],
+   "rolls": [
+    1456,
+    4939
+   ],
+   "v22_id": "s22261076_e0",
+   "env": 0,
+   "n_src": 12,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": true,
+   "b_cap": 116
+  },
+  {
+   "episode_id": "restored_s22261076_e3",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261076,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep003"
+   ],
+   "trace_names": [
+    "c3_ep003"
+   ],
+   "rolls": [
+    5416,
+    2384
+   ],
+   "v22_id": "s22261076_e3",
+   "env": 3,
+   "n_src": 12,
+   "band": "derated",
+   "min_ratio": 0.759572,
+   "cap_ratio_src": 1.316531,
+   "crop": true,
+   "b_cap": 184
+  },
+  {
+   "episode_id": "restored_s22261078_e0",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261078,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep004"
+   ],
+   "trace_names": [
+    "c3_ep004"
+   ],
+   "rolls": [
+    2466,
+    1140
+   ],
+   "v22_id": "s22261078_e0",
+   "env": 0,
+   "n_src": 12,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": true,
+   "b_cap": 125
+  },
+  {
+   "episode_id": "restored_s22261081_e3",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261081,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep016"
+   ],
+   "trace_names": [
+    "c0_ep016"
+   ],
+   "rolls": [
+    401,
+    4992
+   ],
+   "v22_id": "s22261081_e3",
+   "env": 3,
+   "n_src": 12,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": true,
+   "b_cap": 250
+  },
+  {
+   "episode_id": "restored_s22261086_e0",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261086,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep008"
+   ],
+   "trace_names": [
+    "c1_ep008"
+   ],
+   "rolls": [
+    3803
+   ],
+   "v22_id": "s22261086_e0",
+   "env": 0,
+   "n_src": 6,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": false,
+   "b_cap": 158
+  },
+  {
+   "episode_id": "restored_s22261086_e2",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261086,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep014"
+   ],
+   "trace_names": [
+    "c0_ep014"
+   ],
+   "rolls": [
+    2789,
+    5083,
+    2044,
+    4688
+   ],
+   "v22_id": "s22261086_e2",
+   "env": 2,
+   "n_src": 24,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": true,
+   "b_cap": 118
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j00",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318117,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep012"
+   ],
+   "trace_names": [
+    "c0_ep012"
+   ],
+   "rolls": [
+    2860
+   ],
+   "j": 0,
+   "b_cap": 141,
+   "condB": 1,
+   "rho": 1.2681897421533115,
+   "cap_node": 10.512931475749633,
+   "beta": 13.45888157120896
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j01",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318118,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep000"
+   ],
+   "trace_names": [
+    "c2_ep000"
+   ],
+   "rolls": [
+    1678
+   ],
+   "j": 1,
+   "b_cap": 147,
+   "condB": 1,
+   "rho": 1.263770851819106,
+   "cap_node": 10.683302910416364,
+   "beta": 13.727671615754907
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j02",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318119,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep014"
+   ],
+   "trace_names": [
+    "c0_ep014"
+   ],
+   "rolls": [
+    5130
+   ],
+   "j": 2,
+   "b_cap": 176,
+   "condB": 1,
+   "rho": 1.3030562472485465,
+   "cap_node": 10.461820812191595,
+   "beta": 16.803679360173412
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j03",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318120,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep002"
+   ],
+   "trace_names": [
+    "c2_ep002"
+   ],
+   "rolls": [
+    1230
+   ],
+   "j": 3,
+   "b_cap": 220,
+   "condB": 1,
+   "rho": 1.0765305958590292,
+   "cap_node": 12.937304925401724,
+   "beta": 17.029683439412427
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j04",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318121,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep014"
+   ],
+   "trace_names": [
+    "c2_ep014"
+   ],
+   "rolls": [
+    3683
+   ],
+   "j": 4,
+   "b_cap": 427,
+   "condB": 1,
+   "rho": 1.1966535955200195,
+   "cap_node": 11.160065765418128,
+   "beta": 38.28050925283632
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j05",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318122,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep008"
+   ],
+   "trace_names": [
+    "c2_ep008"
+   ],
+   "rolls": [
+    6131
+   ],
+   "j": 5,
+   "b_cap": 208,
+   "condB": 1,
+   "rho": 1.2554340438195877,
+   "cap_node": 11.561829612056219,
+   "beta": 17.982680504197383
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j06",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318123,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep010"
+   ],
+   "trace_names": [
+    "c3_ep010"
+   ],
+   "rolls": [
+    1487
+   ],
+   "j": 6,
+   "b_cap": 329,
+   "condB": 1,
+   "rho": 0.7379775352487484,
+   "cap_node": 19.2383991154116,
+   "beta": 17.087904635969547
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j07",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318124,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep015"
+   ],
+   "trace_names": [
+    "c3_ep015"
+   ],
+   "rolls": [
+    5459
+   ],
+   "j": 7,
+   "b_cap": 192,
+   "condB": 1,
+   "rho": 1.2956104171291003,
+   "cap_node": 9.216793789187044,
+   "beta": 20.812534100992597
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j08",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318125,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep013"
+   ],
+   "trace_names": [
+    "c1_ep013"
+   ],
+   "rolls": [
+    2793
+   ],
+   "j": 8,
+   "b_cap": 460,
+   "condB": 1,
+   "rho": 0.822035358084223,
+   "cap_node": 13.807501515966784,
+   "beta": 33.281567248339044
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j09",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318126,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep012"
+   ],
+   "trace_names": [
+    "c1_ep012"
+   ],
+   "rolls": [
+    4664
+   ],
+   "j": 9,
+   "b_cap": 178,
+   "condB": 1,
+   "rho": 1.0610830665647584,
+   "cap_node": 11.624734715858878,
+   "beta": 15.272221928198107
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j10",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318127,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep007"
+   ],
+   "trace_names": [
+    "c2_ep007"
+   ],
+   "rolls": [
+    815
+   ],
+   "j": 10,
+   "b_cap": 365,
+   "condB": 1,
+   "rho": 1.0174137621977042,
+   "cap_node": 14.978631324915796,
+   "beta": 24.389345841245813
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j11",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318128,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep002"
+   ],
+   "trace_names": [
+    "c3_ep002"
+   ],
+   "rolls": [
+    1986
+   ],
+   "j": 11,
+   "b_cap": 379,
+   "condB": 1,
+   "rho": 0.9861599112863173,
+   "cap_node": 12.520640464346107,
+   "beta": 30.305688020901684
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j12",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318129,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep002"
+   ],
+   "trace_names": [
+    "c0_ep002"
+   ],
+   "rolls": [
+    2695
+   ],
+   "j": 12,
+   "b_cap": 826,
+   "condB": 1,
+   "rho": 0.5554681908463494,
+   "cap_node": 21.975180930364818,
+   "beta": 37.58556934986799
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j13",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318130,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep004"
+   ],
+   "trace_names": [
+    "c1_ep004"
+   ],
+   "rolls": [
+    6545
+   ],
+   "j": 13,
+   "b_cap": 675,
+   "condB": 1,
+   "rho": 0.5839160176066848,
+   "cap_node": 24.058890452864734,
+   "beta": 28.047137290293296
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j14",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318131,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep005"
+   ],
+   "trace_names": [
+    "c0_ep005"
+   ],
+   "rolls": [
+    947
+   ],
+   "j": 14,
+   "b_cap": 306,
+   "condB": 1,
+   "rho": 0.9328363677613488,
+   "cap_node": 13.96970661955718,
+   "beta": 21.939495652512637
+  },
+  {
+   "episode_id": "rt8_N6_derated_B_j15",
+   "stratum": "N6_derated_B",
+   "ncls": "N6",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318132,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep004"
+   ],
+   "trace_names": [
+    "c1_ep004"
+   ],
+   "rolls": [
+    250
+   ],
+   "j": 15,
+   "b_cap": 238,
+   "condB": 1,
+   "rho": 0.970000925606813,
+   "cap_node": 14.482843397787365,
+   "beta": 16.44269813809987
+  },
+  {
+   "episode_id": "restored_s22261002_e3",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261002,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep000"
+   ],
+   "trace_names": [
+    "c2_ep000"
+   ],
+   "rolls": [
+    4679
+   ],
+   "v22_id": "s22261002_e3",
+   "env": 3,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 361
+  },
+  {
+   "episode_id": "restored_s22261004_e0",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261004,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep011"
+   ],
+   "trace_names": [
+    "c1_ep011"
+   ],
+   "rolls": [
+    5522
+   ],
+   "v22_id": "s22261004_e0",
+   "env": 0,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 274
+  },
+  {
+   "episode_id": "restored_s22261005_e3",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261005,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep004"
+   ],
+   "trace_names": [
+    "c2_ep004"
+   ],
+   "rolls": [
+    2250
+   ],
+   "v22_id": "s22261005_e3",
+   "env": 3,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.70344,
+   "cap_ratio_src": 1.421585,
+   "crop": false,
+   "b_cap": 387
+  },
+  {
+   "episode_id": "restored_s22261007_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261007,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep002"
+   ],
+   "trace_names": [
+    "c0_ep002"
+   ],
+   "rolls": [
+    3921,
+    4673,
+    1218,
+    1275
+   ],
+   "v22_id": "s22261007_e1",
+   "env": 1,
+   "n_src": 24,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": true,
+   "b_cap": 42
+  },
+  {
+   "episode_id": "restored_s22261008_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261008,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep014"
+   ],
+   "trace_names": [
+    "c1_ep014"
+   ],
+   "rolls": [
+    6232,
+    4743
+   ],
+   "v22_id": "s22261008_e1",
+   "env": 1,
+   "n_src": 12,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": true,
+   "b_cap": 148
+  },
+  {
+   "episode_id": "restored_s22261009_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261009,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep005"
+   ],
+   "trace_names": [
+    "c3_ep005"
+   ],
+   "rolls": [
+    2568,
+    2564,
+    4362,
+    486
+   ],
+   "v22_id": "s22261009_e1",
+   "env": 1,
+   "n_src": 24,
+   "band": "faulty",
+   "min_ratio": 0.722392,
+   "cap_ratio_src": 1.38429,
+   "crop": true,
+   "b_cap": 244
+  },
+  {
+   "episode_id": "restored_s22261010_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261010,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep007"
+   ],
+   "trace_names": [
+    "c3_ep007"
+   ],
+   "rolls": [
+    233
+   ],
+   "v22_id": "s22261010_e1",
+   "env": 1,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 55
+  },
+  {
+   "episode_id": "restored_s22261012_e2",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261012,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep000"
+   ],
+   "trace_names": [
+    "c3_ep000"
+   ],
+   "rolls": [
+    5365
+   ],
+   "v22_id": "s22261012_e2",
+   "env": 2,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538461,
+   "crop": false,
+   "b_cap": 309
+  },
+  {
+   "episode_id": "restored_s22261013_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261013,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep005"
+   ],
+   "trace_names": [
+    "c2_ep005"
+   ],
+   "rolls": [
+    3961
+   ],
+   "v22_id": "s22261013_e1",
+   "env": 1,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.736651,
+   "cap_ratio_src": 1.357495,
+   "crop": false,
+   "b_cap": 102
+  },
+  {
+   "episode_id": "restored_s22261016_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261016,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep010"
+   ],
+   "trace_names": [
+    "c2_ep010"
+   ],
+   "rolls": [
+    1043,
+    4210
+   ],
+   "v22_id": "s22261016_e1",
+   "env": 1,
+   "n_src": 12,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": true,
+   "b_cap": 651
+  },
+  {
+   "episode_id": "restored_s22261021_e0",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261021,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep003"
+   ],
+   "trace_names": [
+    "c1_ep003"
+   ],
+   "rolls": [
+    5435
+   ],
+   "v22_id": "s22261021_e0",
+   "env": 0,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 415
+  },
+  {
+   "episode_id": "restored_s22261021_e2",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261021,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep007"
+   ],
+   "trace_names": [
+    "c0_ep007"
+   ],
+   "rolls": [
+    5710,
+    6194
+   ],
+   "v22_id": "s22261021_e2",
+   "env": 2,
+   "n_src": 12,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": true,
+   "b_cap": 117
+  },
+  {
+   "episode_id": "restored_s22261022_e2",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261022,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep004"
+   ],
+   "trace_names": [
+    "c3_ep004"
+   ],
+   "rolls": [
+    4886
+   ],
+   "v22_id": "s22261022_e2",
+   "env": 2,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 448
+  },
+  {
+   "episode_id": "restored_s22261024_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261024,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep001"
+   ],
+   "trace_names": [
+    "c3_ep001"
+   ],
+   "rolls": [
+    304,
+    5626,
+    2442,
+    5842
+   ],
+   "v22_id": "s22261024_e1",
+   "env": 1,
+   "n_src": 24,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538461,
+   "crop": true,
+   "b_cap": 301
+  },
+  {
+   "episode_id": "restored_s22261025_e2",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261025,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep005"
+   ],
+   "trace_names": [
+    "c2_ep005"
+   ],
+   "rolls": [
+    5551
+   ],
+   "v22_id": "s22261025_e2",
+   "env": 2,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 123
+  },
+  {
+   "episode_id": "restored_s22261026_e0",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261026,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep003"
+   ],
+   "trace_names": [
+    "c0_ep003"
+   ],
+   "rolls": [
+    4782,
+    662,
+    2025,
+    5795
+   ],
+   "v22_id": "s22261026_e0",
+   "env": 0,
+   "n_src": 24,
+   "band": "faulty",
+   "min_ratio": 0.695332,
+   "cap_ratio_src": 1.438162,
+   "crop": true,
+   "b_cap": 128
+  },
+  {
+   "episode_id": "restored_s22261027_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261027,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep014"
+   ],
+   "trace_names": [
+    "c3_ep014"
+   ],
+   "rolls": [
+    489,
+    2859
+   ],
+   "v22_id": "s22261027_e1",
+   "env": 1,
+   "n_src": 12,
+   "band": "faulty",
+   "min_ratio": 0.70576,
+   "cap_ratio_src": 1.416913,
+   "crop": true,
+   "b_cap": 133
+  },
+  {
+   "episode_id": "restored_s22261029_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261029,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep008"
+   ],
+   "trace_names": [
+    "c3_ep008"
+   ],
+   "rolls": [
+    1276
+   ],
+   "v22_id": "s22261029_e1",
+   "env": 1,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 180
+  },
+  {
+   "episode_id": "restored_s22261030_e3",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261030,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep009"
+   ],
+   "trace_names": [
+    "c0_ep009"
+   ],
+   "rolls": [
+    4890
+   ],
+   "v22_id": "s22261030_e3",
+   "env": 3,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 190
+  },
+  {
+   "episode_id": "restored_s22261033_e0",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261033,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep008"
+   ],
+   "trace_names": [
+    "c2_ep008"
+   ],
+   "rolls": [
+    1715,
+    2036,
+    5204,
+    2221
+   ],
+   "v22_id": "s22261033_e0",
+   "env": 0,
+   "n_src": 24,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": true,
+   "b_cap": 569
+  },
+  {
+   "episode_id": "restored_s22261035_e0",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261035,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep006"
+   ],
+   "trace_names": [
+    "c3_ep006"
+   ],
+   "rolls": [
+    4223,
+    2539,
+    5274,
+    5732
+   ],
+   "v22_id": "s22261035_e0",
+   "env": 0,
+   "n_src": 24,
+   "band": "faulty",
+   "min_ratio": 0.739039,
+   "cap_ratio_src": 1.353108,
+   "crop": true,
+   "b_cap": 351
+  },
+  {
+   "episode_id": "restored_s22261038_e2",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261038,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep015"
+   ],
+   "trace_names": [
+    "c1_ep015"
+   ],
+   "rolls": [
+    6116
+   ],
+   "v22_id": "s22261038_e2",
+   "env": 2,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538461,
+   "crop": false,
+   "b_cap": 516
+  },
+  {
+   "episode_id": "restored_s22261039_e3",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261039,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep012"
+   ],
+   "trace_names": [
+    "c3_ep012"
+   ],
+   "rolls": [
+    1473
+   ],
+   "v22_id": "s22261039_e3",
+   "env": 3,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 280
+  },
+  {
+   "episode_id": "restored_s22261040_e0",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261040,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep013"
+   ],
+   "trace_names": [
+    "c3_ep013"
+   ],
+   "rolls": [
+    4422,
+    5250,
+    1662,
+    3208
+   ],
+   "v22_id": "s22261040_e0",
+   "env": 0,
+   "n_src": 24,
+   "band": "faulty",
+   "min_ratio": 0.737825,
+   "cap_ratio_src": 1.355334,
+   "crop": true,
+   "b_cap": 104
+  },
+  {
+   "episode_id": "restored_s22261040_e3",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261040,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep012"
+   ],
+   "trace_names": [
+    "c2_ep012"
+   ],
+   "rolls": [
+    6177
+   ],
+   "v22_id": "s22261040_e3",
+   "env": 3,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538461,
+   "crop": false,
+   "b_cap": 247
+  },
+  {
+   "episode_id": "restored_s22261041_e2",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261041,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep002"
+   ],
+   "trace_names": [
+    "c1_ep002"
+   ],
+   "rolls": [
+    5349,
+    296,
+    6116,
+    4144
+   ],
+   "v22_id": "s22261041_e2",
+   "env": 2,
+   "n_src": 24,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": true,
+   "b_cap": 283
+  },
+  {
+   "episode_id": "restored_s22261042_e2",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261042,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep002"
+   ],
+   "trace_names": [
+    "c0_ep002"
+   ],
+   "rolls": [
+    3147,
+    1008
+   ],
+   "v22_id": "s22261042_e2",
+   "env": 2,
+   "n_src": 12,
+   "band": "faulty",
+   "min_ratio": 0.73529,
+   "cap_ratio_src": 1.360007,
+   "crop": true,
+   "b_cap": 485
+  },
+  {
+   "episode_id": "restored_s22261047_e0",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261047,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep012"
+   ],
+   "trace_names": [
+    "c1_ep012"
+   ],
+   "rolls": [
+    5630
+   ],
+   "v22_id": "s22261047_e0",
+   "env": 0,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.748397,
+   "cap_ratio_src": 1.336189,
+   "crop": false,
+   "b_cap": 197
+  },
+  {
+   "episode_id": "restored_s22261048_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261048,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep005"
+   ],
+   "trace_names": [
+    "c0_ep005"
+   ],
+   "rolls": [
+    832
+   ],
+   "v22_id": "s22261048_e1",
+   "env": 1,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538461,
+   "crop": false,
+   "b_cap": 82
+  },
+  {
+   "episode_id": "restored_s22261052_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261052,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep001"
+   ],
+   "trace_names": [
+    "c2_ep001"
+   ],
+   "rolls": [
+    4892
+   ],
+   "v22_id": "s22261052_e1",
+   "env": 1,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538461,
+   "crop": false,
+   "b_cap": 66
+  },
+  {
+   "episode_id": "restored_s22261052_e3",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261052,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep013"
+   ],
+   "trace_names": [
+    "c3_ep013"
+   ],
+   "rolls": [
+    1870
+   ],
+   "v22_id": "s22261052_e3",
+   "env": 3,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 54
+  },
+  {
+   "episode_id": "restored_s22261053_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261053,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep013"
+   ],
+   "trace_names": [
+    "c1_ep013"
+   ],
+   "rolls": [
+    5027
+   ],
+   "v22_id": "s22261053_e1",
+   "env": 1,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 49
+  },
+  {
+   "episode_id": "restored_s22261054_e0",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261054,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep015"
+   ],
+   "trace_names": [
+    "c1_ep015"
+   ],
+   "rolls": [
+    5460,
+    5656
+   ],
+   "v22_id": "s22261054_e0",
+   "env": 0,
+   "n_src": 12,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538461,
+   "crop": true,
+   "b_cap": 582
+  },
+  {
+   "episode_id": "restored_s22261057_e3",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261057,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep010"
+   ],
+   "trace_names": [
+    "c0_ep010"
+   ],
+   "rolls": [
+    1399,
+    1846
+   ],
+   "v22_id": "s22261057_e3",
+   "env": 3,
+   "n_src": 12,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": true,
+   "b_cap": 89
+  },
+  {
+   "episode_id": "restored_s22261058_e0",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261058,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep003"
+   ],
+   "trace_names": [
+    "c3_ep003"
+   ],
+   "rolls": [
+    5445
+   ],
+   "v22_id": "s22261058_e0",
+   "env": 0,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.745597,
+   "cap_ratio_src": 1.341207,
+   "crop": false,
+   "b_cap": 426
+  },
+  {
+   "episode_id": "restored_s22261059_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261059,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep000"
+   ],
+   "trace_names": [
+    "c3_ep000"
+   ],
+   "rolls": [
+    3005
+   ],
+   "v22_id": "s22261059_e1",
+   "env": 1,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.743979,
+   "cap_ratio_src": 1.344124,
+   "crop": false,
+   "b_cap": 472
+  },
+  {
+   "episode_id": "restored_s22261063_e2",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261063,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep003"
+   ],
+   "trace_names": [
+    "c1_ep003"
+   ],
+   "rolls": [
+    524
+   ],
+   "v22_id": "s22261063_e2",
+   "env": 2,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.74091,
+   "cap_ratio_src": 1.349691,
+   "crop": false,
+   "b_cap": 72
+  },
+  {
+   "episode_id": "restored_s22261065_e2",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261065,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep012"
+   ],
+   "trace_names": [
+    "c0_ep012"
+   ],
+   "rolls": [
+    130
+   ],
+   "v22_id": "s22261065_e2",
+   "env": 2,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.717508,
+   "cap_ratio_src": 1.393712,
+   "crop": false,
+   "b_cap": 103
+  },
+  {
+   "episode_id": "restored_s22261066_e0",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261066,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep014"
+   ],
+   "trace_names": [
+    "c1_ep014"
+   ],
+   "rolls": [
+    5228
+   ],
+   "v22_id": "s22261066_e0",
+   "env": 0,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 147
+  },
+  {
+   "episode_id": "restored_s22261067_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261067,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep004"
+   ],
+   "trace_names": [
+    "c3_ep004"
+   ],
+   "rolls": [
+    5045
+   ],
+   "v22_id": "s22261067_e1",
+   "env": 1,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.704697,
+   "cap_ratio_src": 1.41905,
+   "crop": false,
+   "b_cap": 278
+  },
+  {
+   "episode_id": "restored_s22261068_e0",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261068,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep011"
+   ],
+   "trace_names": [
+    "c2_ep011"
+   ],
+   "rolls": [
+    791,
+    6136
+   ],
+   "v22_id": "s22261068_e0",
+   "env": 0,
+   "n_src": 12,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": true,
+   "b_cap": 505
+  },
+  {
+   "episode_id": "restored_s22261068_e3",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261068,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep014"
+   ],
+   "trace_names": [
+    "c0_ep014"
+   ],
+   "rolls": [
+    5011
+   ],
+   "v22_id": "s22261068_e3",
+   "env": 3,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 444
+  },
+  {
+   "episode_id": "restored_s22261071_e2",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261071,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep001"
+   ],
+   "trace_names": [
+    "c2_ep001"
+   ],
+   "rolls": [
+    1701,
+    3740
+   ],
+   "v22_id": "s22261071_e2",
+   "env": 2,
+   "n_src": 12,
+   "band": "faulty",
+   "min_ratio": 0.682382,
+   "cap_ratio_src": 1.465455,
+   "crop": true,
+   "b_cap": 437
+  },
+  {
+   "episode_id": "restored_s22261072_e3",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261072,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep013"
+   ],
+   "trace_names": [
+    "c0_ep013"
+   ],
+   "rolls": [
+    824
+   ],
+   "v22_id": "s22261072_e3",
+   "env": 3,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 756
+  },
+  {
+   "episode_id": "restored_s22261074_e2",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261074,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep015"
+   ],
+   "trace_names": [
+    "c2_ep015"
+   ],
+   "rolls": [
+    255
+   ],
+   "v22_id": "s22261074_e2",
+   "env": 2,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 69
+  },
+  {
+   "episode_id": "restored_s22261080_e3",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261080,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep013"
+   ],
+   "trace_names": [
+    "c1_ep013"
+   ],
+   "rolls": [
+    639,
+    5658,
+    3036,
+    5201
+   ],
+   "v22_id": "s22261080_e3",
+   "env": 3,
+   "n_src": 24,
+   "band": "faulty",
+   "min_ratio": 0.742637,
+   "cap_ratio_src": 1.346553,
+   "crop": true,
+   "b_cap": 1814
+  },
+  {
+   "episode_id": "restored_s22261082_e0",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261082,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep002"
+   ],
+   "trace_names": [
+    "c3_ep002"
+   ],
+   "rolls": [
+    3760,
+    4667,
+    4427,
+    2752
+   ],
+   "v22_id": "s22261082_e0",
+   "env": 0,
+   "n_src": 24,
+   "band": "faulty",
+   "min_ratio": 0.725915,
+   "cap_ratio_src": 1.377571,
+   "crop": true,
+   "b_cap": 477
+  },
+  {
+   "episode_id": "restored_s22261082_e3",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261082,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep014"
+   ],
+   "trace_names": [
+    "c2_ep014"
+   ],
+   "rolls": [
+    5757,
+    2185
+   ],
+   "v22_id": "s22261082_e3",
+   "env": 3,
+   "n_src": 12,
+   "band": "faulty",
+   "min_ratio": 0.711512,
+   "cap_ratio_src": 1.405457,
+   "crop": true,
+   "b_cap": 137
+  },
+  {
+   "episode_id": "restored_s22261084_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261084,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep004"
+   ],
+   "trace_names": [
+    "c2_ep004"
+   ],
+   "rolls": [
+    49
+   ],
+   "v22_id": "s22261084_e1",
+   "env": 1,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538461,
+   "crop": false,
+   "b_cap": 247
+  },
+  {
+   "episode_id": "restored_s22261084_e3",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261084,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep011"
+   ],
+   "trace_names": [
+    "c3_ep011"
+   ],
+   "rolls": [
+    2734
+   ],
+   "v22_id": "s22261084_e3",
+   "env": 3,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538461,
+   "crop": false,
+   "b_cap": 452
+  },
+  {
+   "episode_id": "restored_s22261085_e2",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261085,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep007"
+   ],
+   "trace_names": [
+    "c1_ep007"
+   ],
+   "rolls": [
+    6056
+   ],
+   "v22_id": "s22261085_e2",
+   "env": 2,
+   "n_src": 6,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 325
+  },
+  {
+   "episode_id": "restored_s22261087_e1",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261087,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep009"
+   ],
+   "trace_names": [
+    "c2_ep009"
+   ],
+   "rolls": [
+    4933,
+    4559,
+    138,
+    5023
+   ],
+   "v22_id": "s22261087_e1",
+   "env": 1,
+   "n_src": 24,
+   "band": "faulty",
+   "min_ratio": 0.735925,
+   "cap_ratio_src": 1.358834,
+   "crop": true,
+   "b_cap": 471
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j00",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318217,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep016"
+   ],
+   "trace_names": [
+    "c3_ep016"
+   ],
+   "rolls": [
+    2631
+   ],
+   "j": 0,
+   "b_cap": 216,
+   "condB": 1,
+   "rho": 1.0956803682068004,
+   "cap_node": 13.572219308539374,
+   "beta": 15.929789660616699
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j01",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318218,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep010"
+   ],
+   "trace_names": [
+    "c1_ep010"
+   ],
+   "rolls": [
+    6460
+   ],
+   "j": 1,
+   "b_cap": 145,
+   "condB": 1,
+   "rho": 1.062727723225295,
+   "cap_node": 12.79890928591811,
+   "beta": 11.359705909405738
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j02",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318219,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep013"
+   ],
+   "trace_names": [
+    "c3_ep013"
+   ],
+   "rolls": [
+    3932
+   ],
+   "j": 2,
+   "b_cap": 112,
+   "condB": 1,
+   "rho": 0.8941085945973043,
+   "cap_node": 16.55755179328674,
+   "beta": 6.771864061220353
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j03",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318220,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep013"
+   ],
+   "trace_names": [
+    "c0_ep013"
+   ],
+   "rolls": [
+    4593
+   ],
+   "j": 3,
+   "b_cap": 266,
+   "condB": 1,
+   "rho": 1.0261916137101432,
+   "cap_node": 13.533351392946912,
+   "beta": 19.636229273050827
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j04",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318221,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep015"
+   ],
+   "trace_names": [
+    "c1_ep015"
+   ],
+   "rolls": [
+    1579
+   ],
+   "j": 4,
+   "b_cap": 201,
+   "condB": 1,
+   "rho": 0.6111023143156902,
+   "cap_node": 18.884158022995447,
+   "beta": 10.660772218307502
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j05",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318222,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep016"
+   ],
+   "trace_names": [
+    "c2_ep016"
+   ],
+   "rolls": [
+    4084
+   ],
+   "j": 5,
+   "b_cap": 69,
+   "condB": 1,
+   "rho": 1.24477704647366,
+   "cap_node": 10.558846426711739,
+   "beta": 6.574083539125966
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j06",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318223,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep009"
+   ],
+   "trace_names": [
+    "c3_ep009"
+   ],
+   "rolls": [
+    2165
+   ],
+   "j": 6,
+   "b_cap": 204,
+   "condB": 1,
+   "rho": 1.2633113192332024,
+   "cap_node": 12.148794750750582,
+   "beta": 16.78323884896794
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j07",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318224,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep014"
+   ],
+   "trace_names": [
+    "c1_ep014"
+   ],
+   "rolls": [
+    2307
+   ],
+   "j": 7,
+   "b_cap": 509,
+   "condB": 1,
+   "rho": 0.9087553916867233,
+   "cap_node": 13.417142693071424,
+   "beta": 37.92575755513798
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j08",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318225,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep010"
+   ],
+   "trace_names": [
+    "c0_ep010"
+   ],
+   "rolls": [
+    5078
+   ],
+   "j": 8,
+   "b_cap": 391,
+   "condB": 1,
+   "rho": 0.6902108612456421,
+   "cap_node": 22.249276234576563,
+   "beta": 17.562718410961796
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j09",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318226,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep004"
+   ],
+   "trace_names": [
+    "c1_ep004"
+   ],
+   "rolls": [
+    374
+   ],
+   "j": 9,
+   "b_cap": 411,
+   "condB": 1,
+   "rho": 0.7264359405159708,
+   "cap_node": 19.338761641245377,
+   "beta": 21.2289637260962
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j10",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318227,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep007"
+   ],
+   "trace_names": [
+    "c2_ep007"
+   ],
+   "rolls": [
+    3274
+   ],
+   "j": 10,
+   "b_cap": 743,
+   "condB": 1,
+   "rho": 0.6532935216846365,
+   "cap_node": 23.32713419468361,
+   "beta": 31.858248539364496
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j11",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318228,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep012"
+   ],
+   "trace_names": [
+    "c1_ep012"
+   ],
+   "rolls": [
+    1644
+   ],
+   "j": 11,
+   "b_cap": 446,
+   "condB": 1,
+   "rho": 0.8877469155216176,
+   "cap_node": 13.894510861868469,
+   "beta": 32.12237045368427
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j12",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318229,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep005"
+   ],
+   "trace_names": [
+    "c0_ep005"
+   ],
+   "rolls": [
+    4972
+   ],
+   "j": 12,
+   "b_cap": 396,
+   "condB": 1,
+   "rho": 0.7308138484545449,
+   "cap_node": 17.831422337216313,
+   "beta": 22.191899482643834
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j13",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318230,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep001"
+   ],
+   "trace_names": [
+    "c3_ep001"
+   ],
+   "rolls": [
+    6143
+   ],
+   "j": 13,
+   "b_cap": 229,
+   "condB": 1,
+   "rho": 1.2725269755691935,
+   "cap_node": 11.580971971183093,
+   "beta": 19.756865182847516
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j14",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318231,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep000"
+   ],
+   "trace_names": [
+    "c1_ep000"
+   ],
+   "rolls": [
+    4522
+   ],
+   "j": 14,
+   "b_cap": 124,
+   "condB": 1,
+   "rho": 1.2850945688263056,
+   "cap_node": 11.042761140429565,
+   "beta": 11.222734756340715
+  },
+  {
+   "episode_id": "rt8_N6_faulty_B_j15",
+   "stratum": "N6_faulty_B",
+   "ncls": "N6",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318232,
+   "n_active": 6,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep002"
+   ],
+   "trace_names": [
+    "c1_ep002"
+   ],
+   "rolls": [
+    4427
+   ],
+   "j": 15,
+   "b_cap": 424,
+   "condB": 1,
+   "rho": 1.0844077808752757,
+   "cap_node": 12.712254023524059,
+   "beta": 33.375887443513754
+  },
+  {
+   "episode_id": "restored_s22261001_e1",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261001,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep000"
+   ],
+   "trace_names": [
+    "c1_ep000"
+   ],
+   "rolls": [
+    4156,
+    526,
+    4350,
+    1764,
+    4587,
+    3869
+   ],
+   "v22_id": "s22261001_e1",
+   "env": 1,
+   "n_src": 32,
+   "band": "derated",
+   "min_ratio": 0.791962,
+   "cap_ratio_src": 1.262686,
+   "crop": false,
+   "b_cap": 937
+  },
+  {
+   "episode_id": "restored_s22261006_e3",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261006,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep007"
+   ],
+   "trace_names": [
+    "c2_ep007"
+   ],
+   "rolls": [
+    18,
+    5807,
+    2813,
+    3307,
+    5910,
+    51
+   ],
+   "v22_id": "s22261006_e3",
+   "env": 3,
+   "n_src": 32,
+   "band": "derated",
+   "min_ratio": 0.78362,
+   "cap_ratio_src": 1.276129,
+   "crop": false,
+   "b_cap": 352
+  },
+  {
+   "episode_id": "restored_s22261031_e3",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261031,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep015"
+   ],
+   "trace_names": [
+    "c3_ep015"
+   ],
+   "rolls": [
+    5210,
+    5061,
+    6507,
+    3202,
+    3831,
+    1182
+   ],
+   "v22_id": "s22261031_e3",
+   "env": 3,
+   "n_src": 32,
+   "band": "derated",
+   "min_ratio": 0.764323,
+   "cap_ratio_src": 1.308347,
+   "crop": false,
+   "b_cap": 582
+  },
+  {
+   "episode_id": "restored_s22261034_e1",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261034,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep016"
+   ],
+   "trace_names": [
+    "c3_ep016"
+   ],
+   "rolls": [
+    3921,
+    4563,
+    4750,
+    6238,
+    6246,
+    3968
+   ],
+   "v22_id": "s22261034_e1",
+   "env": 1,
+   "n_src": 32,
+   "band": "derated",
+   "min_ratio": 1.0,
+   "cap_ratio_src": 1.0,
+   "crop": false,
+   "b_cap": 158
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j00",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318317,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep011",
+    "data/traces/v1_v2_train_nominal/c3_ep015",
+    "data/traces/v1_v2_train_nominal/c1_ep016",
+    "data/traces/v1_v2_train_nominal/c3_ep012",
+    "data/traces/v1_v2_train_nominal/c1_ep010",
+    "data/traces/v1_v2_train_nominal/c2_ep002"
+   ],
+   "trace_names": [
+    "c1_ep011",
+    "c3_ep015",
+    "c1_ep016",
+    "c3_ep012",
+    "c1_ep010",
+    "c2_ep002"
+   ],
+   "rolls": [
+    939,
+    4641,
+    6362,
+    3025,
+    6327,
+    2222
+   ],
+   "j": 0,
+   "b_cap": 194,
+   "condB": 1,
+   "rho": 0.68545423830331,
+   "cap_node": 19.61638683490547,
+   "beta": 9.875866255122626
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j01",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318318,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep008",
+    "data/traces/v1_v2_train_nominal/c3_ep002",
+    "data/traces/v1_v2_train_nominal/c2_ep014",
+    "data/traces/v1_v2_train_nominal/c0_ep000",
+    "data/traces/v1_v2_train_nominal/c2_ep010",
+    "data/traces/v1_v2_train_nominal/c2_ep004"
+   ],
+   "trace_names": [
+    "c0_ep008",
+    "c3_ep002",
+    "c2_ep014",
+    "c0_ep000",
+    "c2_ep010",
+    "c2_ep004"
+   ],
+   "rolls": [
+    3008,
+    3418,
+    2889,
+    6379,
+    2081,
+    5476
+   ],
+   "j": 1,
+   "b_cap": 444,
+   "condB": 1,
+   "rho": 1.007630046332363,
+   "cap_node": 13.52205510070643,
+   "beta": 32.85901424103297
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j02",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318319,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep003",
+    "data/traces/v1_v2_train_nominal/c3_ep015",
+    "data/traces/v1_v2_train_nominal/c0_ep007",
+    "data/traces/v1_v2_train_nominal/c2_ep012",
+    "data/traces/v1_v2_train_nominal/c0_ep015",
+    "data/traces/v1_v2_train_nominal/c0_ep003"
+   ],
+   "trace_names": [
+    "c1_ep003",
+    "c3_ep015",
+    "c0_ep007",
+    "c2_ep012",
+    "c0_ep015",
+    "c0_ep003"
+   ],
+   "rolls": [
+    2568,
+    5330,
+    1893,
+    74,
+    1901,
+    1655
+   ],
+   "j": 2,
+   "b_cap": 189,
+   "condB": 1,
+   "rho": 0.9946542318071585,
+   "cap_node": 14.410887454625248,
+   "beta": 13.108274520520677
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j03",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318320,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep012",
+    "data/traces/v1_v2_train_nominal/c0_ep002",
+    "data/traces/v1_v2_train_nominal/c2_ep015",
+    "data/traces/v1_v2_train_nominal/c1_ep009",
+    "data/traces/v1_v2_train_nominal/c3_ep013",
+    "data/traces/v1_v2_train_nominal/c0_ep003"
+   ],
+   "trace_names": [
+    "c3_ep012",
+    "c0_ep002",
+    "c2_ep015",
+    "c1_ep009",
+    "c3_ep013",
+    "c0_ep003"
+   ],
+   "rolls": [
+    2101,
+    5997,
+    3443,
+    4722,
+    4660,
+    426
+   ],
+   "j": 3,
+   "b_cap": 211,
+   "condB": 1,
+   "rho": 1.1606082935968844,
+   "cap_node": 12.23656249432531,
+   "beta": 17.26062728173223
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j04",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318321,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep010",
+    "data/traces/v1_v2_train_nominal/c1_ep000",
+    "data/traces/v1_v2_train_nominal/c1_ep011",
+    "data/traces/v1_v2_train_nominal/c0_ep003",
+    "data/traces/v1_v2_train_nominal/c3_ep012",
+    "data/traces/v1_v2_train_nominal/c2_ep009"
+   ],
+   "trace_names": [
+    "c2_ep010",
+    "c1_ep000",
+    "c1_ep011",
+    "c0_ep003",
+    "c3_ep012",
+    "c2_ep009"
+   ],
+   "rolls": [
+    1329,
+    4634,
+    5713,
+    622,
+    6173,
+    2351
+   ],
+   "j": 4,
+   "b_cap": 156,
+   "condB": 1,
+   "rho": 0.7685570110545457,
+   "cap_node": 18.326328485311528,
+   "beta": 8.51465885825885
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j05",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318322,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep004",
+    "data/traces/v1_v2_train_nominal/c2_ep003",
+    "data/traces/v1_v2_train_nominal/c3_ep001",
+    "data/traces/v1_v2_train_nominal/c1_ep002",
+    "data/traces/v1_v2_train_nominal/c1_ep001",
+    "data/traces/v1_v2_train_nominal/c0_ep004"
+   ],
+   "trace_names": [
+    "c3_ep004",
+    "c2_ep003",
+    "c3_ep001",
+    "c1_ep002",
+    "c1_ep001",
+    "c0_ep004"
+   ],
+   "rolls": [
+    6315,
+    536,
+    1436,
+    5489,
+    677,
+    4388
+   ],
+   "j": 5,
+   "b_cap": 779,
+   "condB": 1,
+   "rho": 0.9057404681387373,
+   "cap_node": 17.155636670672475,
+   "beta": 45.390631279605735
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j06",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318323,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep012",
+    "data/traces/v1_v2_train_nominal/c0_ep009",
+    "data/traces/v1_v2_train_nominal/c0_ep001",
+    "data/traces/v1_v2_train_nominal/c1_ep013",
+    "data/traces/v1_v2_train_nominal/c2_ep004",
+    "data/traces/v1_v2_train_nominal/c0_ep011"
+   ],
+   "trace_names": [
+    "c1_ep012",
+    "c0_ep009",
+    "c0_ep001",
+    "c1_ep013",
+    "c2_ep004",
+    "c0_ep011"
+   ],
+   "rolls": [
+    2173,
+    1869,
+    2217,
+    4409,
+    2953,
+    3943
+   ],
+   "j": 6,
+   "b_cap": 150,
+   "condB": 1,
+   "rho": 0.6150017898019087,
+   "cap_node": 23.267456955474564,
+   "beta": 6.446937603917095
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j07",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318324,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep007",
+    "data/traces/v1_v2_train_nominal/c3_ep004",
+    "data/traces/v1_v2_train_nominal/c0_ep008",
+    "data/traces/v1_v2_train_nominal/c1_ep007",
+    "data/traces/v1_v2_train_nominal/c2_ep002",
+    "data/traces/v1_v2_train_nominal/c1_ep004"
+   ],
+   "trace_names": [
+    "c0_ep007",
+    "c3_ep004",
+    "c0_ep008",
+    "c1_ep007",
+    "c2_ep002",
+    "c1_ep004"
+   ],
+   "rolls": [
+    582,
+    2790,
+    4711,
+    6034,
+    4034,
+    4558
+   ],
+   "j": 7,
+   "b_cap": 488,
+   "condB": 1,
+   "rho": 1.1247669945520264,
+   "cap_node": 13.247022719787422,
+   "beta": 36.838745418713216
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j08",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318325,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep004",
+    "data/traces/v1_v2_train_nominal/c0_ep015",
+    "data/traces/v1_v2_train_nominal/c3_ep005",
+    "data/traces/v1_v2_train_nominal/c3_ep016",
+    "data/traces/v1_v2_train_nominal/c2_ep008",
+    "data/traces/v1_v2_train_nominal/c0_ep014"
+   ],
+   "trace_names": [
+    "c0_ep004",
+    "c0_ep015",
+    "c3_ep005",
+    "c3_ep016",
+    "c2_ep008",
+    "c0_ep014"
+   ],
+   "rolls": [
+    2802,
+    4974,
+    2773,
+    5381,
+    3212,
+    1463
+   ],
+   "j": 8,
+   "b_cap": 212,
+   "condB": 1,
+   "rho": 0.5605710159117903,
+   "cap_node": 26.47797663138117,
+   "beta": 8.02244027657689
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j09",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318326,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep013",
+    "data/traces/v1_v2_train_nominal/c1_ep003",
+    "data/traces/v1_v2_train_nominal/c3_ep002",
+    "data/traces/v1_v2_train_nominal/c1_ep008",
+    "data/traces/v1_v2_train_nominal/c1_ep007",
+    "data/traces/v1_v2_train_nominal/c2_ep002"
+   ],
+   "trace_names": [
+    "c0_ep013",
+    "c1_ep003",
+    "c3_ep002",
+    "c1_ep008",
+    "c1_ep007",
+    "c2_ep002"
+   ],
+   "rolls": [
+    1139,
+    4393,
+    2995,
+    5402,
+    5938,
+    606
+   ],
+   "j": 9,
+   "b_cap": 159,
+   "condB": 1,
+   "rho": 1.311526518368332,
+   "cap_node": 11.062272502509497,
+   "beta": 14.35532834879212
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j10",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318327,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep002",
+    "data/traces/v1_v2_train_nominal/c0_ep002",
+    "data/traces/v1_v2_train_nominal/c2_ep006",
+    "data/traces/v1_v2_train_nominal/c3_ep002",
+    "data/traces/v1_v2_train_nominal/c1_ep002",
+    "data/traces/v1_v2_train_nominal/c2_ep009"
+   ],
+   "trace_names": [
+    "c2_ep002",
+    "c0_ep002",
+    "c2_ep006",
+    "c3_ep002",
+    "c1_ep002",
+    "c2_ep009"
+   ],
+   "rolls": [
+    5649,
+    5970,
+    924,
+    3594,
+    6387,
+    2036
+   ],
+   "j": 10,
+   "b_cap": 534,
+   "condB": 1,
+   "rho": 0.7329156683898544,
+   "cap_node": 18.4983478896264,
+   "beta": 28.86328334879095
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j11",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318328,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep000",
+    "data/traces/v1_v2_train_nominal/c1_ep005",
+    "data/traces/v1_v2_train_nominal/c1_ep013",
+    "data/traces/v1_v2_train_nominal/c1_ep016",
+    "data/traces/v1_v2_train_nominal/c0_ep016",
+    "data/traces/v1_v2_train_nominal/c0_ep014"
+   ],
+   "trace_names": [
+    "c0_ep000",
+    "c1_ep005",
+    "c1_ep013",
+    "c1_ep016",
+    "c0_ep016",
+    "c0_ep014"
+   ],
+   "rolls": [
+    5714,
+    234,
+    4377,
+    2002,
+    1738,
+    3056
+   ],
+   "j": 11,
+   "b_cap": 347,
+   "condB": 1,
+   "rho": 1.2759302681730638,
+   "cap_node": 11.743635595351689,
+   "beta": 29.572845382558715
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j12",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318329,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep013",
+    "data/traces/v1_v2_train_nominal/c3_ep011",
+    "data/traces/v1_v2_train_nominal/c1_ep009",
+    "data/traces/v1_v2_train_nominal/c0_ep009",
+    "data/traces/v1_v2_train_nominal/c0_ep005",
+    "data/traces/v1_v2_train_nominal/c2_ep016"
+   ],
+   "trace_names": [
+    "c1_ep013",
+    "c3_ep011",
+    "c1_ep009",
+    "c0_ep009",
+    "c0_ep005",
+    "c2_ep016"
+   ],
+   "rolls": [
+    137,
+    37,
+    9,
+    5218,
+    2687,
+    913
+   ],
+   "j": 12,
+   "b_cap": 386,
+   "condB": 1,
+   "rho": 1.2899139232193464,
+   "cap_node": 10.543128350373282,
+   "beta": 36.59721428323394
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j13",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318330,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep000",
+    "data/traces/v1_v2_train_nominal/c2_ep000",
+    "data/traces/v1_v2_train_nominal/c2_ep004",
+    "data/traces/v1_v2_train_nominal/c3_ep009",
+    "data/traces/v1_v2_train_nominal/c2_ep008",
+    "data/traces/v1_v2_train_nominal/c0_ep000"
+   ],
+   "trace_names": [
+    "c1_ep000",
+    "c2_ep000",
+    "c2_ep004",
+    "c3_ep009",
+    "c2_ep008",
+    "c0_ep000"
+   ],
+   "rolls": [
+    5893,
+    6190,
+    1855,
+    4139,
+    2015,
+    3004
+   ],
+   "j": 13,
+   "b_cap": 340,
+   "condB": 1,
+   "rho": 1.3386286622013555,
+   "cap_node": 11.424489320146836,
+   "beta": 29.79467421463249
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j14",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318331,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep006",
+    "data/traces/v1_v2_train_nominal/c0_ep016",
+    "data/traces/v1_v2_train_nominal/c0_ep015",
+    "data/traces/v1_v2_train_nominal/c0_ep006",
+    "data/traces/v1_v2_train_nominal/c3_ep016",
+    "data/traces/v1_v2_train_nominal/c3_ep007"
+   ],
+   "trace_names": [
+    "c2_ep006",
+    "c0_ep016",
+    "c0_ep015",
+    "c0_ep006",
+    "c3_ep016",
+    "c3_ep007"
+   ],
+   "rolls": [
+    183,
+    2628,
+    3610,
+    255,
+    3031,
+    4847
+   ],
+   "j": 14,
+   "b_cap": 251,
+   "condB": 1,
+   "rho": 1.0132378108807059,
+   "cap_node": 14.236642974558722,
+   "beta": 17.597339593383857
+  },
+  {
+   "episode_id": "rt8_N32_derated_B_j15",
+   "stratum": "N32_derated_B",
+   "ncls": "N32",
+   "mode": "derated",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318332,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep015",
+    "data/traces/v1_v2_train_nominal/c0_ep012",
+    "data/traces/v1_v2_train_nominal/c2_ep002",
+    "data/traces/v1_v2_train_nominal/c2_ep012",
+    "data/traces/v1_v2_train_nominal/c1_ep006",
+    "data/traces/v1_v2_train_nominal/c1_ep015"
+   ],
+   "trace_names": [
+    "c0_ep015",
+    "c0_ep012",
+    "c2_ep002",
+    "c2_ep012",
+    "c1_ep006",
+    "c1_ep015"
+   ],
+   "rolls": [
+    3367,
+    5938,
+    5766,
+    6193,
+    4196,
+    3403
+   ],
+   "j": 15,
+   "b_cap": 891,
+   "condB": 1,
+   "rho": 0.7331572514004188,
+   "cap_node": 18.83499396371416,
+   "beta": 47.284155244448776
+  },
+  {
+   "episode_id": "restored_s22261000_e2",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261000,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep009"
+   ],
+   "trace_names": [
+    "c3_ep009"
+   ],
+   "rolls": [
+    287,
+    3000,
+    3246,
+    5795,
+    2859,
+    1839
+   ],
+   "v22_id": "s22261000_e2",
+   "env": 2,
+   "n_src": 32,
+   "band": "faulty",
+   "min_ratio": 0.725701,
+   "cap_ratio_src": 1.377978,
+   "crop": false,
+   "b_cap": 174
+  },
+  {
+   "episode_id": "restored_s22261008_e0",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261008,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep010"
+   ],
+   "trace_names": [
+    "c3_ep010"
+   ],
+   "rolls": [
+    1236,
+    5064,
+    1385,
+    3132,
+    6194,
+    5875
+   ],
+   "v22_id": "s22261008_e0",
+   "env": 0,
+   "n_src": 32,
+   "band": "faulty",
+   "min_ratio": 0.744299,
+   "cap_ratio_src": 1.343546,
+   "crop": false,
+   "b_cap": 104
+  },
+  {
+   "episode_id": "restored_s22261013_e2",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261013,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep015"
+   ],
+   "trace_names": [
+    "c2_ep015"
+   ],
+   "rolls": [
+    1634,
+    3500,
+    2660,
+    4763,
+    3164,
+    5442
+   ],
+   "v22_id": "s22261013_e2",
+   "env": 2,
+   "n_src": 32,
+   "band": "faulty",
+   "min_ratio": 0.709673,
+   "cap_ratio_src": 1.409099,
+   "crop": false,
+   "b_cap": 97
+  },
+  {
+   "episode_id": "restored_s22261018_e3",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261018,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep003"
+   ],
+   "trace_names": [
+    "c1_ep003"
+   ],
+   "rolls": [
+    3370,
+    3615,
+    1775,
+    1179,
+    6002,
+    3341
+   ],
+   "v22_id": "s22261018_e3",
+   "env": 3,
+   "n_src": 32,
+   "band": "faulty",
+   "min_ratio": 0.709708,
+   "cap_ratio_src": 1.409031,
+   "crop": false,
+   "b_cap": 73
+  },
+  {
+   "episode_id": "restored_s22261045_e1",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261045,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep006"
+   ],
+   "trace_names": [
+    "c0_ep006"
+   ],
+   "rolls": [
+    547,
+    3105,
+    1162,
+    6112,
+    2890,
+    5245
+   ],
+   "v22_id": "s22261045_e1",
+   "env": 1,
+   "n_src": 32,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538461,
+   "crop": false,
+   "b_cap": 193
+  },
+  {
+   "episode_id": "restored_s22261046_e0",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261046,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep014"
+   ],
+   "trace_names": [
+    "c1_ep014"
+   ],
+   "rolls": [
+    5929,
+    803,
+    155,
+    2997,
+    4075,
+    336
+   ],
+   "v22_id": "s22261046_e0",
+   "env": 0,
+   "n_src": 32,
+   "band": "faulty",
+   "min_ratio": 0.729111,
+   "cap_ratio_src": 1.371534,
+   "crop": false,
+   "b_cap": 89
+  },
+  {
+   "episode_id": "restored_s22261051_e0",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261051,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep015"
+   ],
+   "trace_names": [
+    "c0_ep015"
+   ],
+   "rolls": [
+    3380,
+    6482,
+    1473,
+    6536,
+    6152,
+    974
+   ],
+   "v22_id": "s22261051_e0",
+   "env": 0,
+   "n_src": 32,
+   "band": "faulty",
+   "min_ratio": 0.739872,
+   "cap_ratio_src": 1.351585,
+   "crop": false,
+   "b_cap": 192
+  },
+  {
+   "episode_id": "restored_s22261053_e0",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261053,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep013"
+   ],
+   "trace_names": [
+    "c1_ep013"
+   ],
+   "rolls": [
+    4110,
+    6407,
+    3375,
+    2720,
+    1655,
+    6140
+   ],
+   "v22_id": "s22261053_e0",
+   "env": 0,
+   "n_src": 32,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 191
+  },
+  {
+   "episode_id": "restored_s22261073_e0",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261073,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep004"
+   ],
+   "trace_names": [
+    "c3_ep004"
+   ],
+   "rolls": [
+    3616,
+    3588,
+    462,
+    3782,
+    6074,
+    4070
+   ],
+   "v22_id": "s22261073_e0",
+   "env": 0,
+   "n_src": 32,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538462,
+   "crop": false,
+   "b_cap": 104
+  },
+  {
+   "episode_id": "restored_s22261087_e0",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RESTORED_V22",
+   "seed": 22261087,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep004"
+   ],
+   "trace_names": [
+    "c0_ep004"
+   ],
+   "rolls": [
+    1973,
+    3903,
+    3077,
+    5749,
+    1535,
+    1768
+   ],
+   "v22_id": "s22261087_e0",
+   "env": 0,
+   "n_src": 32,
+   "band": "faulty",
+   "min_ratio": 0.65,
+   "cap_ratio_src": 1.538461,
+   "crop": false,
+   "b_cap": 230
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j00",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318417,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep012",
+    "data/traces/v1_v2_train_nominal/c3_ep006",
+    "data/traces/v1_v2_train_nominal/c0_ep006",
+    "data/traces/v1_v2_train_nominal/c0_ep014",
+    "data/traces/v1_v2_train_nominal/c0_ep009",
+    "data/traces/v1_v2_train_nominal/c1_ep008"
+   ],
+   "trace_names": [
+    "c2_ep012",
+    "c3_ep006",
+    "c0_ep006",
+    "c0_ep014",
+    "c0_ep009",
+    "c1_ep008"
+   ],
+   "rolls": [
+    3120,
+    2567,
+    2379,
+    6446,
+    6541,
+    3275
+   ],
+   "j": 0,
+   "b_cap": 775,
+   "condB": 1,
+   "rho": 0.7606481862927486,
+   "cap_node": 18.31390540637711,
+   "beta": 42.30588110236563
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j01",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318418,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep013",
+    "data/traces/v1_v2_train_nominal/c0_ep008",
+    "data/traces/v1_v2_train_nominal/c1_ep012",
+    "data/traces/v1_v2_train_nominal/c2_ep004",
+    "data/traces/v1_v2_train_nominal/c1_ep001",
+    "data/traces/v1_v2_train_nominal/c1_ep006"
+   ],
+   "trace_names": [
+    "c3_ep013",
+    "c0_ep008",
+    "c1_ep012",
+    "c2_ep004",
+    "c1_ep001",
+    "c1_ep006"
+   ],
+   "rolls": [
+    4854,
+    4627,
+    5369,
+    4818,
+    2496,
+    2294
+   ],
+   "j": 1,
+   "b_cap": 388,
+   "condB": 1,
+   "rho": 0.6646712085477806,
+   "cap_node": 22.0789442372294,
+   "beta": 17.577917419858395
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j02",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318419,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep015",
+    "data/traces/v1_v2_train_nominal/c0_ep016",
+    "data/traces/v1_v2_train_nominal/c1_ep010",
+    "data/traces/v1_v2_train_nominal/c0_ep001",
+    "data/traces/v1_v2_train_nominal/c2_ep005",
+    "data/traces/v1_v2_train_nominal/c2_ep002"
+   ],
+   "trace_names": [
+    "c1_ep015",
+    "c0_ep016",
+    "c1_ep010",
+    "c0_ep001",
+    "c2_ep005",
+    "c2_ep002"
+   ],
+   "rolls": [
+    4275,
+    330,
+    5316,
+    4587,
+    5695,
+    1956
+   ],
+   "j": 2,
+   "b_cap": 240,
+   "condB": 1,
+   "rho": 0.9059504429028524,
+   "cap_node": 15.450671776350458,
+   "beta": 15.556423861812304
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j03",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318420,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep012",
+    "data/traces/v1_v2_train_nominal/c2_ep014",
+    "data/traces/v1_v2_train_nominal/c1_ep014",
+    "data/traces/v1_v2_train_nominal/c2_ep015",
+    "data/traces/v1_v2_train_nominal/c0_ep000",
+    "data/traces/v1_v2_train_nominal/c3_ep009"
+   ],
+   "trace_names": [
+    "c2_ep012",
+    "c2_ep014",
+    "c1_ep014",
+    "c2_ep015",
+    "c0_ep000",
+    "c3_ep009"
+   ],
+   "rolls": [
+    4048,
+    2691,
+    6209,
+    1361,
+    2058,
+    966
+   ],
+   "j": 3,
+   "b_cap": 338,
+   "condB": 1,
+   "rho": 1.041109823601147,
+   "cap_node": 12.129520711137607,
+   "beta": 27.82713189489731
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j04",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318421,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep007",
+    "data/traces/v1_v2_train_nominal/c0_ep005",
+    "data/traces/v1_v2_train_nominal/c1_ep016",
+    "data/traces/v1_v2_train_nominal/c3_ep016",
+    "data/traces/v1_v2_train_nominal/c3_ep000",
+    "data/traces/v1_v2_train_nominal/c3_ep013"
+   ],
+   "trace_names": [
+    "c2_ep007",
+    "c0_ep005",
+    "c1_ep016",
+    "c3_ep016",
+    "c3_ep000",
+    "c3_ep013"
+   ],
+   "rolls": [
+    2260,
+    1490,
+    1168,
+    2035,
+    420,
+    669
+   ],
+   "j": 4,
+   "b_cap": 324,
+   "condB": 1,
+   "rho": 1.2150431237892734,
+   "cap_node": 11.484588295639824,
+   "beta": 28.242672639064523
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j05",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318422,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c1_ep003",
+    "data/traces/v1_v2_train_nominal/c0_ep003",
+    "data/traces/v1_v2_train_nominal/c2_ep000",
+    "data/traces/v1_v2_train_nominal/c2_ep001",
+    "data/traces/v1_v2_train_nominal/c1_ep016",
+    "data/traces/v1_v2_train_nominal/c2_ep008"
+   ],
+   "trace_names": [
+    "c1_ep003",
+    "c0_ep003",
+    "c2_ep000",
+    "c2_ep001",
+    "c1_ep016",
+    "c2_ep008"
+   ],
+   "rolls": [
+    2786,
+    4261,
+    1880,
+    4890,
+    1136,
+    1121
+   ],
+   "j": 5,
+   "b_cap": 466,
+   "condB": 1,
+   "rho": 0.5660666072060846,
+   "cap_node": 25.590294294516696,
+   "beta": 18.19142686369715
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j06",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318423,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep007",
+    "data/traces/v1_v2_train_nominal/c3_ep010",
+    "data/traces/v1_v2_train_nominal/c2_ep008",
+    "data/traces/v1_v2_train_nominal/c2_ep000",
+    "data/traces/v1_v2_train_nominal/c3_ep002",
+    "data/traces/v1_v2_train_nominal/c0_ep004"
+   ],
+   "trace_names": [
+    "c3_ep007",
+    "c3_ep010",
+    "c2_ep008",
+    "c2_ep000",
+    "c3_ep002",
+    "c0_ep004"
+   ],
+   "rolls": [
+    4856,
+    4162,
+    139,
+    4553,
+    4788,
+    562
+   ],
+   "j": 6,
+   "b_cap": 132,
+   "condB": 1,
+   "rho": 0.6800013618062453,
+   "cap_node": 21.86534406484693,
+   "beta": 6.050896334184619
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j07",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318424,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep005",
+    "data/traces/v1_v2_train_nominal/c2_ep008",
+    "data/traces/v1_v2_train_nominal/c3_ep003",
+    "data/traces/v1_v2_train_nominal/c0_ep001",
+    "data/traces/v1_v2_train_nominal/c0_ep009",
+    "data/traces/v1_v2_train_nominal/c3_ep002"
+   ],
+   "trace_names": [
+    "c3_ep005",
+    "c2_ep008",
+    "c3_ep003",
+    "c0_ep001",
+    "c0_ep009",
+    "c3_ep002"
+   ],
+   "rolls": [
+    3298,
+    2644,
+    65,
+    2281,
+    3628,
+    4666
+   ],
+   "j": 7,
+   "b_cap": 422,
+   "condB": 1,
+   "rho": 0.8874628431799139,
+   "cap_node": 15.810827522973035,
+   "beta": 26.6645178332447
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j08",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318425,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep015",
+    "data/traces/v1_v2_train_nominal/c3_ep006",
+    "data/traces/v1_v2_train_nominal/c2_ep004",
+    "data/traces/v1_v2_train_nominal/c0_ep012",
+    "data/traces/v1_v2_train_nominal/c1_ep003",
+    "data/traces/v1_v2_train_nominal/c1_ep016"
+   ],
+   "trace_names": [
+    "c3_ep015",
+    "c3_ep006",
+    "c2_ep004",
+    "c0_ep012",
+    "c1_ep003",
+    "c1_ep016"
+   ],
+   "rolls": [
+    2991,
+    1912,
+    1910,
+    4473,
+    765,
+    5852
+   ],
+   "j": 8,
+   "b_cap": 523,
+   "condB": 1,
+   "rho": 1.2284883909984559,
+   "cap_node": 11.460731011513236,
+   "beta": 45.62369985318344
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j09",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318426,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep008",
+    "data/traces/v1_v2_train_nominal/c1_ep016",
+    "data/traces/v1_v2_train_nominal/c1_ep009",
+    "data/traces/v1_v2_train_nominal/c3_ep000",
+    "data/traces/v1_v2_train_nominal/c2_ep005",
+    "data/traces/v1_v2_train_nominal/c0_ep003"
+   ],
+   "trace_names": [
+    "c2_ep008",
+    "c1_ep016",
+    "c1_ep009",
+    "c3_ep000",
+    "c2_ep005",
+    "c0_ep003"
+   ],
+   "rolls": [
+    5587,
+    3705,
+    1158,
+    1349,
+    4428,
+    1676
+   ],
+   "j": 9,
+   "b_cap": 170,
+   "condB": 1,
+   "rho": 1.0817333510974276,
+   "cap_node": 13.835588012100457,
+   "beta": 12.256187672644533
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j10",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318427,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep008",
+    "data/traces/v1_v2_train_nominal/c2_ep005",
+    "data/traces/v1_v2_train_nominal/c0_ep010",
+    "data/traces/v1_v2_train_nominal/c3_ep012",
+    "data/traces/v1_v2_train_nominal/c2_ep004",
+    "data/traces/v1_v2_train_nominal/c0_ep015"
+   ],
+   "trace_names": [
+    "c3_ep008",
+    "c2_ep005",
+    "c0_ep010",
+    "c3_ep012",
+    "c2_ep004",
+    "c0_ep015"
+   ],
+   "rolls": [
+    5388,
+    4954,
+    1319,
+    5420,
+    4638,
+    687
+   ],
+   "j": 10,
+   "b_cap": 302,
+   "condB": 1,
+   "rho": 0.7206874676371995,
+   "cap_node": 21.67230682513664,
+   "beta": 13.921775594056395
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j11",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318428,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c3_ep004",
+    "data/traces/v1_v2_train_nominal/c2_ep011",
+    "data/traces/v1_v2_train_nominal/c3_ep016",
+    "data/traces/v1_v2_train_nominal/c1_ep006",
+    "data/traces/v1_v2_train_nominal/c3_ep005",
+    "data/traces/v1_v2_train_nominal/c0_ep013"
+   ],
+   "trace_names": [
+    "c3_ep004",
+    "c2_ep011",
+    "c3_ep016",
+    "c1_ep006",
+    "c3_ep005",
+    "c0_ep013"
+   ],
+   "rolls": [
+    2012,
+    1226,
+    1061,
+    5818,
+    2126,
+    3957
+   ],
+   "j": 11,
+   "b_cap": 119,
+   "condB": 1,
+   "rho": 1.1560340118594779,
+   "cap_node": 12.70802272064585,
+   "beta": 9.374822329644008
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j12",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318429,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep008",
+    "data/traces/v1_v2_train_nominal/c0_ep015",
+    "data/traces/v1_v2_train_nominal/c0_ep004",
+    "data/traces/v1_v2_train_nominal/c1_ep014",
+    "data/traces/v1_v2_train_nominal/c2_ep000",
+    "data/traces/v1_v2_train_nominal/c2_ep014"
+   ],
+   "trace_names": [
+    "c2_ep008",
+    "c0_ep015",
+    "c0_ep004",
+    "c1_ep014",
+    "c2_ep000",
+    "c2_ep014"
+   ],
+   "rolls": [
+    5478,
+    1848,
+    3643,
+    5741,
+    6136,
+    382
+   ],
+   "j": 12,
+   "b_cap": 176,
+   "condB": 1,
+   "rho": 1.2591506347852996,
+   "cap_node": 10.871991652669829,
+   "beta": 16.165222895978122
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j13",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318430,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep003",
+    "data/traces/v1_v2_train_nominal/c2_ep014",
+    "data/traces/v1_v2_train_nominal/c3_ep006",
+    "data/traces/v1_v2_train_nominal/c0_ep008",
+    "data/traces/v1_v2_train_nominal/c3_ep013",
+    "data/traces/v1_v2_train_nominal/c3_ep011"
+   ],
+   "trace_names": [
+    "c2_ep003",
+    "c2_ep014",
+    "c3_ep006",
+    "c0_ep008",
+    "c3_ep013",
+    "c3_ep011"
+   ],
+   "rolls": [
+    5263,
+    3006,
+    4070,
+    987,
+    2606,
+    3211
+   ],
+   "j": 13,
+   "b_cap": 549,
+   "condB": 1,
+   "rho": 1.1657906031476604,
+   "cap_node": 11.89792283774698,
+   "beta": 46.12681149296133
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j14",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318431,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c0_ep015",
+    "data/traces/v1_v2_train_nominal/c3_ep010",
+    "data/traces/v1_v2_train_nominal/c3_ep005",
+    "data/traces/v1_v2_train_nominal/c3_ep002",
+    "data/traces/v1_v2_train_nominal/c3_ep007",
+    "data/traces/v1_v2_train_nominal/c2_ep014"
+   ],
+   "trace_names": [
+    "c0_ep015",
+    "c3_ep010",
+    "c3_ep005",
+    "c3_ep002",
+    "c3_ep007",
+    "c2_ep014"
+   ],
+   "rolls": [
+    1932,
+    6175,
+    2953,
+    4276,
+    537,
+    1866
+   ],
+   "j": 14,
+   "b_cap": 92,
+   "condB": 1,
+   "rho": 1.3206960185499772,
+   "cap_node": 10.352416336636782,
+   "beta": 8.846832483176572
+  },
+  {
+   "episode_id": "rt8_N32_faulty_B_j15",
+   "stratum": "N32_faulty_B",
+   "ncls": "N32",
+   "mode": "faulty",
+   "cond": "B",
+   "source": "RT8_NEW",
+   "seed": 22318432,
+   "n_active": 32,
+   "real_trace": true,
+   "trace_paths": [
+    "data/traces/v1_v2_train_nominal/c2_ep012",
+    "data/traces/v1_v2_train_nominal/c0_ep004",
+    "data/traces/v1_v2_train_nominal/c0_ep014",
+    "data/traces/v1_v2_train_nominal/c1_ep002",
+    "data/traces/v1_v2_train_nominal/c1_ep000",
+    "data/traces/v1_v2_train_nominal/c1_ep010"
+   ],
+   "trace_names": [
+    "c2_ep012",
+    "c0_ep004",
+    "c0_ep014",
+    "c1_ep002",
+    "c1_ep000",
+    "c1_ep010"
+   ],
+   "rolls": [
+    4339,
+    1459,
+    3262,
+    4180,
+    4599,
+    4598
+   ],
+   "j": 15,
+   "b_cap": 156,
+   "condB": 1,
+   "rho": 0.6139248872999348,
+   "cap_node": 22.802196437140726,
+   "beta": 6.844508627969785
+  }
+ ]
+}

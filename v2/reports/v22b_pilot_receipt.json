@@ -1,0 +1,684 @@
+{
+ "module": "v22b_pilot_receipt",
+ "version": "v22b",
+ "title": "V2.2b Wave5 domain-aligned real-trace pilot \u2014 merged audit receipt and ruling",
+ "date": "2026-12-26",
+ "provenance": {
+  "auditor": "bf-qa-audit (read-only, edit:deny; session ses_d4fdeca44ffe0aI4jnofLxnYQm; verdict PASS)",
+  "write": "PRIMARY fallback write from bf-qa-audit returned contents (auditor could not write files)",
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "numbers_source": "All numbers read directly from on-disk JSON receipts via .venv_rl\\Scripts\\python.exe; eval aggregates recomputed from per_slot arrays; zero dispatch-supplied values trusted.",
+  "locked_splits": "test, crossnode, ghent_unseen, test_N32, iot_sensor not evaluated; only v35_val_* and Module D synthetic probes."
+ },
+ "dispatch_claim_corrections": [
+  {
+   "id": "D1",
+   "claim": "manifest wall_s 11.254",
+   "disk": "current manifest wall_s=6.8601 (restored_97 3.7187 + rt8_new_128 0.342; sha 98048d1f...); 11.254 was smoke-embedded manifest summary wall (sha 0a6d84dd...; smoke pool_build_s 11.33)."
+  },
+  {
+   "id": "D2",
+   "claim": "stdout logs 0 B",
+   "disk": "all 7 stderr logs 0 B; stdout logs non-zero: train 34221 B, evalA 1841/1856/1843 B, evalB 4631/4647/4641 B."
+  },
+  {
+   "id": "D3",
+   "claim": "rounded combined deltas",
+   "disk": "u60 cadence delta +6.504145293695, every +9.949268918803; u30 cadence +1.200739685118, every +1.707392686616; Module D u60 phase deltas reported per N/phase in source receipts."
+  },
+  {
+   "id": "A4",
+   "claim": "KO key naming",
+   "disk": "eval_v22_pilot.py:8 rb_only = only rb head active (node zeroed), node_only = only node head active (mu_rb=0). Raw fields: rb_head_removed_delta = rb_only - full = -(node-head contribution); node_head_removed_delta = node_only - full = -(rb-head contribution). Raw values reported plus semantic mapping."
+  }
+ ],
+ "walls_s": {
+  "w1_domain_audit": 267.24,
+  "train_pool_manifest": 6.8601,
+  "smoke": 267.7274227142334,
+  "train": 1779.9579985141754,
+  "eval_trackA_best": 456.99289727211,
+  "eval_trackA_best_trained": 597.1569364070892,
+  "eval_trackA_final": 506.98079919815063,
+  "eval_trackB_best": 490.2428777217865,
+  "eval_trackB_best_trained": 627.8167221546173,
+  "eval_trackB_final": 538.9015691280365,
+  "sum_six_eval_walls_s": 3218.09180188179
+ },
+ "w1_pool": {
+  "total": 225,
+  "total_new_rt8": 128,
+  "restored_real_train_aug_B_count": 97,
+  "strata_counts": {
+   "N6_derated_A": 16,
+   "N6_faulty_A": 16,
+   "N32_derated_A": 16,
+   "N32_faulty_A": 16,
+   "N6_derated_B": 47,
+   "N6_faulty_B": 68,
+   "N32_derated_B": 20,
+   "N32_faulty_B": 26
+  },
+  "real_trace_frac": {
+   "overall": 1.0,
+   "A": 1.0,
+   "B": 1.0
+  },
+  "episodes_real_trace_true": "225/225",
+  "allowlist_n": 67,
+  "distinct_seeds": {
+   "overall": 201,
+   "rt8_new": 128,
+   "restored_v22": 73
+  },
+  "disjointness": "traffic+outages only from 67 Gate-7 allowlisted v1_v2_train_nominal traces; val/locked paths referenced 0; Module D seeds 506/524 disjoint.",
+  "capacity_caveat": "train traces carry no capacity column: RT-8 capacity profiles structural/synthetic; restored 97 keep V2.2 phase modulation/u-branch capacity; real_trace_frac=1.0 refers to traffic+outage provenance."
+ },
+ "cadence_probe": {
+  "M_rb_recommended": 131,
+  "M_node": 64,
+  "sigma_floor": 0.08,
+  "deadband": 0.08,
+  "M131": {
+   "condA_std_range": [
+    0.6233,
+    30.2702
+   ],
+   "condB_std_range": [
+    0.141,
+    0.8864
+   ],
+   "frac_below_0.08": 0.0
+  },
+  "M100": {
+   "condA_std_range": [
+    0.4092,
+    19.8869
+   ],
+   "condB_std_range": [
+    0.0745,
+    0.7963
+   ],
+   "frac_below_0.08": 0.0625
+  },
+  "pooled_B_frac_lt": {
+   "0.05": 0.0,
+   "0.08": 0.0625,
+   "0.10": 0.0625,
+   "0.50": 0.6875
+  },
+  "deadband_formula": "std_k=sqrt(var_k); w_k=min(1, std_k/0.08); A_i=w_k*clip((G_i-mean_k)/sqrt(var_k+sigma_floor^2), -3, 3)",
+  "module_d_decisions": {
+   "M131": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "M64": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "M100": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "M40": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "flag": "M_rb=131 gives <=1 decision per 600-tick phase (structural under-power)"
+  },
+  "srr_schedule": "60 updates = 15 sweeps x 4; each update 1 CondA + 1 CondB; all 8 strata once per sweep; 120 distinct episodes, 480 rollouts"
+ },
+ "selector_guards": {
+  "thresholds": {
+   "condA": 39.441444607074764,
+   "condB": 49.21984202239512,
+   "age_max_floored": 1.15,
+   "age_mean_floored": 1.05,
+   "age_floor": 10.0
+  },
+  "rpq_selector": {
+   "CondA": 38.941444607074764,
+   "CondB": 48.71984202239512,
+   "N32": 45.31752803942777,
+   "N6": 42.343758590042114
+  },
+  "u00": {
+   "J_sel": 43.829752800895434,
+   "CondA": 38.941444607074764,
+   "CondB": 48.7180609947161,
+   "marginA": 0.5,
+   "marginB": 0.501781,
+   "floored_max": 1.0118005218903983,
+   "floored_wmean": 1.00029501304726,
+   "raw_max": 1.0257758074730738,
+   "guards_pass": true,
+   "old_guards_pass": false
+  }
+ },
+ "smoke": {
+  "status": "COMPLETE",
+  "wall_s": 267.7274227142334,
+  "n_updates_done": 4,
+  "n_nan_updates": 0,
+  "smoke_gate_pass": true,
+  "strata_visits_all_1": true,
+  "dec_rb_rows": 80,
+  "dec_node_rows": 168,
+  "kl_rb": [
+   0.020310500636696815,
+   0.015667110681533813,
+   0.02656666561961174,
+   0.00438793795183301
+  ],
+  "kl_node": [
+   0.003290734253823757,
+   0.003088427474722266,
+   0.0022427747026085854,
+   0.0034580372739583254
+  ],
+  "u00_guards_pass": true
+ },
+ "train": {
+  "status": "COMPLETE",
+  "wall_s": 1779.9579985141754,
+  "n_updates_done": 60,
+  "n_nan_updates": 0,
+  "config": {
+   "seed": 101,
+   "E": 8,
+   "K_ep": 2,
+   "G": 4,
+   "T": 1312,
+   "M_rb": 131,
+   "M_node": 64,
+   "EPOCHS": 4,
+   "MB": 64,
+   "gamma": 1.0,
+   "gae_lambda": 1.0,
+   "reward_mode": "terminal_sla",
+   "adv_mode": "grouped_mc_floored",
+   "sigma_floor": 0.08,
+   "deadband": 0.08,
+   "group_adv_clip": 3.0,
+   "antithetic": false
+  },
+  "srr": {
+   "sweeps": 15,
+   "episode_uses": 120,
+   "distinct_episodes_used": 120,
+   "max_uses_per_episode": 1,
+   "strata_visits": "15 each (8 strata)",
+   "restored_exercised": 44,
+   "rt8_exercised": 76
+  },
+  "selector_evals": [
+   {
+    "update": 0,
+    "J_sel": 43.8297528008954,
+    "CondA": 38.941444607074764,
+    "CondB": 48.71806099471608,
+    "N32": 45.31574701174873,
+    "guards_pass": true,
+    "mu_rb_det": 0.0
+   },
+   {
+    "update": 10,
+    "J_sel": 45.16421837387596,
+    "CondA": 41.604982,
+    "CondB": 48.723455,
+    "N32": 46.081278,
+    "guards_pass": false,
+    "mu_rb_det": -0.07799968029611164
+   },
+   {
+    "update": 20,
+    "J_sel": 45.475999634325184,
+    "CondA": 39.927158,
+    "CondB": 51.024841,
+    "N32": 46.703537,
+    "guards_pass": false,
+    "mu_rb_det": -0.21803022434126174
+   },
+   {
+    "update": 30,
+    "J_sel": 44.79261787876231,
+    "CondA": 38.985321,
+    "CondB": 50.599915,
+    "N32": 46.434236,
+    "guards_pass": false,
+    "mu_rb_det": -0.22238868056057115
+   },
+   {
+    "update": 40,
+    "J_sel": 49.838978581596855,
+    "CondA": 39.059329,
+    "CondB": 60.618628,
+    "N32": 55.724427,
+    "guards_pass": false,
+    "mu_rb_det": -0.320053835769845
+   },
+   {
+    "update": 50,
+    "J_sel": 50.15515743906093,
+    "CondA": 39.026511,
+    "CondB": 61.283804,
+    "N32": 56.142337,
+    "guards_pass": false,
+    "mu_rb_det": -0.3601734275889816
+   },
+   {
+    "update": 60,
+    "J_sel": 49.996735532982456,
+    "CondA": 39.021873,
+    "CondB": 60.971598,
+    "N32": 55.987353,
+    "guards_pass": false,
+    "mu_rb_det": -0.3688402861584232
+   }
+  ],
+  "best_selection": {
+   "selected_update": 0,
+   "selected_is_trained": false,
+   "best_fallback_u00": true,
+   "guard_violation_flagged": true,
+   "trained_guard_pass_updates": [],
+   "best_trained": {
+    "update": 30,
+    "J_sel": 44.79261787876231,
+    "guards_pass": false,
+    "guard_violation_flagged": true
+   },
+   "final_update": 60
+  },
+  "telemetry": {
+   "kl_rb": {
+    "min": 1.5908188970570336e-06,
+    "max": 0.08803751319646835,
+    "mean": 0.0127598271222098,
+    "last": 6.39305744698504e-06
+   },
+   "kl_node": {
+    "min": 0.0005990774952806532,
+    "max": 0.009329049848020077,
+    "mean": 0.003587731575438132,
+    "last": 0.0016133136814460158
+   },
+   "clipfrac_mean": 0.115625,
+   "group_std_A": {
+    "min": 0.0015538137752396373,
+    "max": 38.80304899029934,
+    "mean": 6.223495085808021,
+    "last": 10.378671142622466
+   },
+   "group_std_B": {
+    "min": 0.009683260179735744,
+    "max": 2.5739407092197544,
+    "mean": 0.42299645326441737,
+    "last": 0.1817150944704594
+   },
+   "frac_below_floor_B": {
+    "mean": 0.08333333333333333,
+    "updates_eq_1.0": [
+     14,
+     15,
+     28,
+     48,
+     49
+    ]
+   },
+   "frac_below_floor_A_mean": 0.18333333333333332,
+   "w_mean_B_mean": 0.9635243408628871,
+   "mean_rb_A_last": 0.005187612771987915,
+   "mean_rb_B_last": 0.04948267329498443,
+   "P0_A_last": 0.95,
+   "P0_B_last": 0.5374045801526718,
+   "mu_rb_det_overall": [
+    0.0,
+    -0.078,
+    -0.218,
+    -0.2224,
+    -0.3201,
+    -0.3602,
+    -0.3688
+   ],
+   "ev_global": {
+    "min": -92.56869374368256,
+    "max": 0.9161022280640922,
+    "mean": -10.476743614459501,
+    "last": 0.29977389040616387
+   },
+   "ev_node": {
+    "min": -18.00181704105363,
+    "max": 0.5768139286176086
+   },
+   "ev_A_min": -21957716521.71018,
+   "ev_A_min_update": 23,
+   "ev_B_min": -3772244.382953812,
+   "ev_B_min_update": 14,
+   "all_finite": true
+  }
+ },
+ "master_tables": {
+  "rpq_oracle": {
+   "overall160": {
+    "rpq": 44.39427728008841,
+    "oracle": 42.72895369446402
+   },
+   "CondA80": {
+    "rpq": 40.71116836056768,
+    "oracle": 38.217991624586304
+   },
+   "CondB80": {
+    "rpq": 48.07738619960913,
+    "oracle": 47.23991576434173
+   },
+   "N6_80": {
+    "rpq": 44.057049529,
+    "oracle": 41.56319585469251
+   },
+   "N32_80": {
+    "rpq": 44.731505031176816,
+    "oracle": 43.894711534235526
+   }
+  },
+  "combined_160": {
+   "u00_best_fallback": {
+    "cadence": 44.394547618883,
+    "d_cadence": 0.000270338795,
+    "every": 44.394547618883,
+    "d_every": 0.000270338795,
+    "trained": false
+   },
+   "u30_best_trained": {
+    "cadence": 45.595016965206,
+    "d_cadence": 1.200739685118,
+    "every": 46.101669966704,
+    "d_every": 1.707392686616,
+    "CondA": 40.733330163214,
+    "d_A": 0.022161803,
+    "CondB": 50.456703767198,
+    "d_B": 2.379317568,
+    "N32": 46.367269,
+    "d_N32": 1.635764,
+    "N6": 44.822765,
+    "d_N6": 0.765715
+   },
+   "u60_final": {
+    "cadence": 50.898422573783,
+    "d_cadence": 6.504145293695,
+    "every": 54.343546198891,
+    "d_every": 9.949268918803,
+    "CondA": 40.842540640168,
+    "d_A": 0.13137228,
+    "CondB": 60.954304507398,
+    "d_B": 12.876917999,
+    "N32": 56.088747,
+    "d_N32": 11.357242,
+    "N6": 45.708098,
+    "d_N6": 1.651049
+   }
+  },
+  "v22_old_reference": {
+   "u20_final": {
+    "combined_cad": 45.81078338765702,
+    "d_cad": 1.41650610756861,
+    "combined_every": 45.21596949936792,
+    "d_every": 0.821692219279514,
+    "A_cad": 42.333487465486755,
+    "B_cad": 49.28807930982727,
+    "module_d_cad_mean_d": -0.948569138547
+   }
+  }
+ },
+ "eval_details": {
+  "trackA": {
+   "best_u00": {
+    "wall_s": 456.99289727211,
+    "full_cad": 40.71116836056768,
+    "d": 0.0,
+    "arms_identical": true
+   },
+   "best_trained_u30": {
+    "wall_s": 597.1569364070892,
+    "full_cad": 40.733330163214,
+    "d": 0.022161803,
+    "full_every": 40.758564980102,
+    "d_every": 0.04739662,
+    "rb_only_cad": 40.711168360568,
+    "node_only_cad": 40.733330163214,
+    "ko_raw_cad": {
+     "rb_head_removed_delta": -0.022161803,
+     "node_head_removed_delta": 0.0
+    },
+    "ko_raw_every": {
+     "rb_head_removed_delta": -0.04739662,
+     "node_head_removed_delta": 0.0
+    },
+    "strata_d_cad": {
+     "N6_derated_CondA": -0.000194,
+     "N6_faulty_CondA": 0.132941,
+     "N32_derated_CondA": -0.000749,
+     "N32_faulty_CondA": -0.043351
+    }
+   },
+   "final_u60": {
+    "wall_s": 506.98079919815063,
+    "full_cad": 40.842540640168,
+    "d": 0.13137228,
+    "full_every": 40.766499726406,
+    "d_every": 0.055331366,
+    "rb_only_cad": 40.711168360568,
+    "node_only_cad": 40.842540640168,
+    "ko_raw_cad": {
+     "rb_head_removed_delta": -0.13137228,
+     "node_head_removed_delta": 0.0
+    },
+    "ko_raw_every": {
+     "rb_head_removed_delta": -0.055331366,
+     "node_head_removed_delta": 0.0
+    },
+    "strata_d_cad": {
+     "N6_derated_CondA": -0.001795,
+     "N6_faulty_CondA": 0.190904,
+     "N32_derated_CondA": 0.001681,
+     "N32_faulty_CondA": 0.334699
+    }
+   }
+  },
+  "trackB": {
+   "best_u00": {
+    "wall_s": 490.2428777217865,
+    "full_cad": 48.077926877198,
+    "d": 0.000540678,
+    "full_every": 48.077926877198,
+    "arms_identical": true,
+    "module_d": {
+     "N6": 58.13095753266677,
+     "N6_d": 0.0,
+     "N24": 63.948323677619555,
+     "N24_d": -0.0003488950882086783,
+     "mean_d": -0.00017444754411
+    }
+   },
+   "best_trained_u30": {
+    "wall_s": 627.8167221546173,
+    "full_cad": 50.456703767198,
+    "d": 2.379317568,
+    "full_every": 51.444774953307,
+    "d_every": 3.367388754,
+    "rb_only_cad": 50.380635884583,
+    "node_only_cad": 48.085870685559,
+    "ko_raw_cad": {
+     "rb_head_removed_delta": -0.076067883,
+     "node_head_removed_delta": -2.370833082
+    },
+    "ko_raw_every": {
+     "rb_head_removed_delta": -0.171305214,
+     "node_head_removed_delta": -3.322881251
+    },
+    "strata_d_cad": {
+     "N6_derated_CondB": 1.634148,
+     "N6_faulty_CondB": 1.295966,
+     "N32_derated_CondB": 3.92791,
+     "N32_faulty_CondB": 2.659246
+    },
+    "pillars_cad": {
+     "fresh": 21.423792500598626,
+     "back": 2.8295741611187766,
+     "plr_off": 4.088018836993956,
+     "plr_on": 3.373398019746509,
+     "plr_total": 7.461416856740466,
+     "undel": 18.74192024874042
+    },
+    "mean_rb": 0.08052695539872383,
+    "mu_rb": -0.21878961684755477,
+    "P0": 0.15537213740458014,
+    "module_d": {
+     "mean_cad": 61.44033502419839,
+     "mean_d_cad": 0.40051997151112,
+     "N6_d": 0.29710883166767843,
+     "N24_d": 0.5039311113545608,
+     "mean_d_every": 0.30274828184021
+    }
+   },
+   "final_u60": {
+    "wall_s": 538.9015691280365,
+    "full_cad": 60.954304507398,
+    "d": 12.876917999,
+    "full_every": 67.920592671376,
+    "d_every": 19.843206472,
+    "rb_only_cad": 61.152745469269,
+    "node_only_cad": 48.027067623133,
+    "ko_raw_cad": {
+     "rb_head_removed_delta": 0.198440962,
+     "node_head_removed_delta": -12.927236884
+    },
+    "ko_raw_every": {
+     "rb_head_removed_delta": 0.072659782,
+     "node_head_removed_delta": -19.834183627
+    },
+    "strata_d_cad": {
+     "N6_derated_CondB": 3.577363,
+     "N6_faulty_CondB": 2.837723,
+     "N32_derated_CondB": 27.335596,
+     "N32_faulty_CondB": 17.756991
+    },
+    "pillars_cad": {
+     "fresh": 15.835782199337036,
+     "back": 6.252048993442674,
+     "plr_off": 5.536557247839662,
+     "plr_on": 3.7473735349821906,
+     "plr_total": 9.283930782821852,
+     "undel": 29.582542531796367
+    },
+    "mean_rb": 0.04291230826368485,
+    "mu_rb": -0.3698695747917589,
+    "P0": 0.5388454198473284,
+    "module_d": {
+     "mean_cad": 61.75940488851634,
+     "mean_d_cad": 0.71958983582907,
+     "N6_d": 0.4229248079931196,
+     "N24_d": 1.0162548636650257,
+     "mean_d_every": 0.732129751572654
+    }
+   }
+  }
+ },
+ "ruling": {
+  "verdict": "NO-GO",
+  "label": "NO-GO (STRUCTURAL GENERALIZATION BLOCK \u2014 behavioral/learning gap persists on real Val-B despite domain-aligned 8-stratum real-trace pool)",
+  "against_RPQ": {
+   "Overall": 44.394277,
+   "CondA": 40.711168,
+   "CondB": 48.077386,
+   "N32": 44.731505
+  },
+  "best_u00": "not trained (zero-init fallback, flagged); Overall 44.394548 (+0.000270); fails to beat RPQ",
+  "u30_best_trained": "Overall 45.595017 (+1.200740); CondB 50.456704 (+2.379318); CondA 40.733330 (+0.022162); N32 46.367269 (+1.635764); Module D +0.400520 \u2192 GO/ITERATE fail, NO-GO met",
+  "u60_final": "Overall 50.898423 (+6.504145); CondB 60.954305 (+12.876918); CondA 40.842541 (+0.131372); N32 56.088747 (+11.357242); Module D +0.719590 \u2192 NO-GO met",
+  "verdict_line": "NO-GO: no trained checkpoint beat RPQ on real Full-Val; u30 regressed CondB by +2.38 and u60 by +12.88 (cadence full); best is flagged zero-init u00 fallback (+0.000541 TrackB float32 drift on 4/80 slots)."
+ },
+ "diagnosis": {
+  "rb_head_negative_mu_rb_condB": "Val-B full: u00 mean_rb 0.171259/mu_rb 0/P0 0.113626 -> u30 mean_rb 0.080527/mu_rb -0.218790/P0 0.155372 -> u60 mean_rb 0.042912/mu_rb -0.369870/P0 0.538845. rb_only arm reproduces; node_only keeps mean_rb 0.171 and mu_rb 0.",
+  "removes_RPQ_beneficial_rb": "Val-B RPQ 48.077386 vs static rb0 68.227877 (rb0 is 20.150 pts worse); audit rb_star mean 0.22. Learned negative mu_rb destroys this benefit.",
+  "condB_N32_concentration": "u60 cadence deltas: N32_derated +27.335596, N32_faulty +17.756991, N6_derated +3.577363, N6_faulty +2.837723; combined N32-80 +11.357242 at u60, +1.635764 at u30.",
+  "condA_stuck_at_RPQ": "rb head clipped to 0 (mean_rb 0.0, P0 1.0, mu_rb -0.225/-0.367); rb_only == RPQ exact; node_only==full; node head tiny harm +0.0222 u30 cad/+0.0474 every, +0.1314 u60 cad/+0.0553 every.",
+  "module_d_inversion": "V2.2-old u20 improved Module D mean -0.9486 (synthetic-trained) while real Val regressed; V2.2b u30 worsens +0.4005 and u60 +0.7196; component: rb head contributes ~+0.389 u30 / +0.713 u60 cad, node head ~+0.006/+0.001.",
+  "persistent_train_env_mismatch": "Even with 225/225 real_trace traffic+outages (97 restored real_train_aug B), rb head learns negative mu_rb on train B pool too (mu_rb_proxy_B mean -0.0517 last -0.1521; mu_rb_proxy_rb_B last -0.3151; train mean_rb_B falls max 0.2238 -> last 0.0495, P0_B 0.0284 -> 0.5374). Train-env dynamics/capacity profiles differ from Val-B; data trace alignment necessary but not sufficient.",
+  "selector_degradation": "J_sel u0 43.8298 pass -> u10 45.164 fail -> u20 45.476 fail -> u30 44.793 fail (B 50.600 > 49.220) -> u40 49.839 -> u50 50.155 -> u60 49.997 (CondB 60.972). No trained checkpoint passed guards; best fallback u00 flagged; best_trained u30 flagged.",
+  "critic_ev_outliers_remain": "ev_global -92.569..+0.916 mean -10.477; ev_node -18.002..+0.577; ev_A min -2.1958e10 at u23 (13 updates < -1e6); ev_B min -3.772e6 at u14 (6 updates < -1e5); all finite 0 NaN."
+ },
+ "next_recipe": [
+  "Diagnose rb-head gradient sign read-only: roll out saved u30/u60 on (a) restored real_train_aug B, (b) RT8-new B, (c) (diagnosis only) Val-B; measure deterministic static rb grid to see which train-B dynamics prefer rb down vs Val-B needing rb up.",
+  "Fix train-B dynamics to match Val-B structure without touching locked data: compare restored materialization (phase modulation, u-branch capacity, crop 12/24->6) and RT-8-B capacity profiles against Val-B capacity/outage/queue statistics; rebuild training B episodes with Val-consistent capacity profile structure (derated band / faulty spike shape / b_cap range).",
+  "If sign flip persists, constrain rb head: one-sided structural bound rb_eff = rb_base + softplus(delta_rb) (never below RPQ base) with trust region; or reduced rb LR / condition-gated advantage; or freeze rb (diagnostic node_only u60 gives combined 44.435, no beat).",
+  "Restore B advantage signal & critic: per-condition variance floor/temperature or CRN G=4 rollouts for B to raise group_std_B (mean 0.423); fix ev_A/ev_B outliers (value target scale/clip); target zero all-floored updates.",
+  "Short \u226430-update pilot and re-gate unchanged criteria: trained checkpoint cadence full Overall \u226443.894, CondA \u226440.7112, CondB \u226448.0774, N32 \u226444.7315, Module D clean; only then 3-seed final."
+ ],
+ "honesty": {
+  "verified": [
+   "All 10 v22b receipts parse; walls recorded; 7 stderr logs 0 B; 7 stdout logs non-zero sizes",
+   "Pool 225=128+97, strata 16/16/16/16/47/68/20/26, real_trace_frac 1.0, 67 allowlist only, zero Val/locked refs",
+   "u00 selector passes all new guards; smoke 4 updates 0 NaN 8/8 strata u00 pass",
+   "Train 60 updates 0 NaN 15 sweeps/120 distinct episodes, selector evals 7, best fallback u00 flagged, best_trained u30, final u60",
+   "6 eval receipts 80/80 coverage, 0 NaN, step0 pass, arm invariant pass, recomputed aggregates/strata/KO/Module D",
+   "Ruling NO-GO follows exact criteria on trained checkpoints u30/u60",
+   "Wave5 bf-qa-code PASS 0 defects"
+  ],
+  "unverified_or_pending": [
+   "No standalone fairness receipt beyond arm_invariant_checks PASS and conservation 0.0",
+   "W1 probe temp scripts not rerun by audit",
+   "Smoke-time manifest bytes not preserved (sha 0a6d84dd vs current 98048d1f; counts identical, wall 11.254 vs 6.8601)",
+   "RPQ ages are u00 zero-init eval values, not audit column",
+   "Module D M_rb=131 <=1 decision/phase partial-credit"
+  ],
+  "not_done": [
+   "bf-qa-audit edit:deny; Primary fallback wrote receipt + MD",
+   "No training/eval/build rerun by auditor",
+   "Locked splits not evaluated",
+   "No 3-seed final authorized (NO-GO); no post-NO-GO fix implemented"
+  ]
+ },
+ "sha256": {
+  "v22b_w1_domain_audit.json": "ca7deeb75762bf0e6f2077419c3d93c1e0c620285098d71968b64caf27db7ae9",
+  "v22b_train_pool_manifest.json": "98048d1fa933d157724b533aa1f6b2256ce82da0afa30b901fc5d538a7a701b6",
+  "v22b_smoke_receipt.json": "feb4acc727c1dd43faf541ce43b0cd58dde2f82310720cce61283a05236da723",
+  "v22b_train_receipt.json": "f07e65c4f734797d70e1b018fc6267f7ea2a41858896d4eb1c700532fc1b4957",
+  "v22b_eval_trackA_best.json": "a1d88da63e06a0176f60ec9e19bda79c1c11216cc609a5b3145b98c1586ee806",
+  "v22b_eval_trackA_best_trained.json": "e0d07b6c816272321e332a675f162e0f8d7b7ebf1e7b64bbebfb520d6cc5d9b1",
+  "v22b_eval_trackA_final.json": "454e03966f7d1bf9095d3d79d4cbbbc6a28491452ba2457ec4ffd8f1a5792eb0",
+  "v22b_eval_trackB_best.json": "86e01f4ab70d17ad29e583ce9d9c63393c766d677e6c40f0985020635116c974",
+  "v22b_eval_trackB_best_trained.json": "1d1dc6a1349e0d52edc2f26e77f16722b2a19e2898b4c3da967d267eb971f2db",
+  "v22b_eval_trackB_final.json": "09d59373c38044fdfbe3f66354f70134c7dbaf48661e8261d36cc48d54bea547"
+ },
+ "wave5_qa_code": {
+  "verdict": "PASS (0 defects)",
+  "session": "ses_d4fdecaa4ffeDQ8vrILTtbCAV8",
+  "checks": {
+   "gates_1257": "PASS Gate1 11/11 SHA; Gate2 7.105427357601002e-15; Gate5 1.5893328164651166e-07; Gate7 67 allowlist 0 leaks; v1_unified_njit blob unchanged",
+   "tests": "PASS identity v214/v22/v22b_deadband 0.0 diffs; censored+parity 9 passed; 6023 params 6.694e-08",
+   "pool": "PASS 225=128+97 strata recount matches; real_trace 1.0; 201 seeds; 67 allowlist; zero Val/locked; SRR 15 sweeps/120 distinct/15 each",
+   "train": "PASS 60 updates wall 1779.958 0 NaN dec 80/168 all; selector evals 7; best u00 fallback flagged; best_trained u30 flagged; final u60; EV finite outliers; kl_rb<1e-4 at u49,59,60 (3/60) disclosed",
+   "evals": "PASS 6 receipts walls 456.993/597.157/506.981/490.243/627.817/538.902; 0 NaN; step0/arm invariants PASS; coverage 480 evals each (6x80); recompute exact; KO identities exact; Module D exact",
+   "locks": "PASS zero locked tokens; HEAD unchanged cbf426a; protected paths untouched"
+  },
+  "disclosures": [
+   "receipt rewrites phase1_gate_receipts/_gate5_shadownet/ppo_identity_receipt",
+   "smoke manifest sha stale vs pilot regenerated manifest (counts identical, wall 11.254 vs 6.8601)",
+   "TrackB u00 +0.000541 float drift",
+   "kl_rb<1e-4 at u49,59,60",
+   "trajectory mu_rb_det null; metrics_summary has 7 eval points",
+   "ev_A/ev_B finite outliers",
+   "w1 citation line drift cosmetic"
+  ]
+ }
+}

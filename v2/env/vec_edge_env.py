@@ -131,11 +131,20 @@ class VecEdgeEnv:
                 coupled_stall=imperfect,
                 ttl_s=0.0))
         self._n_eff = max(1, min(N, int(max(int(x) for x in self.active_n))))
-        self._ub = UnifiedBatch(E, self._n_eff, ticks=T, k_macro=K_MACRO)
+        self._ub = self._reuse_ub(E, T)
         self._ub.configure(specs)
         self.tick = 0
         self.done_flag[:] = 0
         self._sync_compat()
+
+    def _reuse_ub(self, E, T):
+        """V2.1.1: reuse the UnifiedBatch workspace across resets when the
+        shape contract matches, so configure() can grow-only reuse buffers
+        instead of freeing/reallocating gigabytes every episode."""
+        ub = getattr(self, "_ub", None)
+        if ub is None or ub.E != E or ub.n_max != self._n_eff or ub.ticks != T:
+            return UnifiedBatch(E, self._n_eff, ticks=T, k_macro=K_MACRO)
+        return ub
 
     def reset_from_v1_paths(self, ep_specs):
         """Configure slots directly from V1 episodes for exact-parity gates.
@@ -169,7 +178,7 @@ class VecEdgeEnv:
                 coupled_stall=bool(kw.get("coupled_stall", False)),
                 ttl_s=float(kw.get("packet_ttl_s", 0.0))))
         self._n_eff = max(1, min(N, int(max(int(x) for x in self.active_n))))
-        self._ub = UnifiedBatch(E, self._n_eff, ticks=T, k_macro=K_MACRO)
+        self._ub = self._reuse_ub(E, T)
         self._ub.configure(specs)
         self.tick = 0
         self.done_flag[:] = 0

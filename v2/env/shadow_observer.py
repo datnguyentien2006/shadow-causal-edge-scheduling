@@ -127,6 +127,11 @@ def observe(tick, dt, active_n, node_mask,
             if node_mask[e, i] == 0:
                 continue
             expected += 1
+            # causal loss proxy: a stale last-received heartbeat (shadow-side
+            # counter only). Previously `missing` was never incremented, so
+            # g[14] was identically 0 and Cond-B drop pressure was invisible.
+            if tick - last_recv_tick[e, i] > 10:
+                missing += 1
         if expected > 0:
             ema_state[e, 2] = EMA_ALPHA * (missing / expected) + (1 - EMA_ALPHA) * ema_state[e, 2]
         tok_d = tokens_cum[e] - tokens_prev[e]

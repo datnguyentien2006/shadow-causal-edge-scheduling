@@ -1,0 +1,1268 @@
+{
+  "module": "v2_paperlock_w1_manifest",
+  "title": "Wave-1 pre-unlock manifest for V2-Final-PaperLock-OneShotTest",
+  "status": "PRE_UNLOCK_MANIFEST_COMPLETE_REV1",
+  "date_local": "2026-12-26",
+  "agent": "bf-work-research (read-only)",
+  "wall_s": 248.04,
+  "measurement": {
+    "start_utc": "2026-12-26T08:00:30.4975376Z",
+    "end_utc": "2026-12-26T08:04:38.5366760Z",
+    "wall_s": 248.04,
+    "method": "start = CreationTimeUtc of the first shell output file of the original research turn; end = Get-Date().ToUniversalTime() taken immediately after the last read-only hash command of that turn. Includes tool latency; no sub-step timing breakdown recorded."
+  },
+  "revision": {
+    "revised_utc": "2026-12-26T08:12:49.2395258Z",
+    "reason": "task 5-split conceptual mapping + primary 440-slot track balance; original raw inventory unchanged",
+    "wall_s": 14.67,
+    "original_wall_s": 248.04,
+    "cumulative_wall_s": 262.71,
+    "start_utc": "2026-12-26T08:12:34.5734398Z",
+    "end_utc": "2026-12-26T08:12:49.2395258Z",
+    "changed_blocks": [
+      "revision",
+      "locked_split_inventory.splits (test / test_N32 reclassified; crossnode / ghent_unseen / iot_sensor_test unchanged)",
+      "locked_split_inventory.totals_primary_5_splits",
+      "locked_split_inventory.auxiliary_locked_by_token.aux_totals (files figure corrected)",
+      "parallel_track_split",
+      "caveats"
+    ],
+    "unchanged_blocks": [
+      "measurement",
+      "provenance",
+      "pre_unlock_immutability (all hashes, items, freeze guard 11/11)",
+      "locked_split_inventory.condition_contract",
+      "locked_split_inventory.definition_sources",
+      "locked_split_inventory.auxiliary_locked_by_token (tree facts)",
+      "baseline_contracts (all)"
+    ],
+    "evidence_for_reclassification": [
+      "docs/AI_PAPER_PHASE4_TRAIN_C_REPORT.md:7 'held-out test splits (`test`, `crossnode`, `ghent_unseen`, `test_N32`-family)'",
+      "paper/verified_metrics_manifest.json:513 test_master.group_mapping_raw_to_group: v35_test_N6_{derated,faulty}->'test_N6'; v35_crossnode_N6_*->'crossnode'; v35_ghent_unseen_N6_*->'ghent'; iot_sensor_test->'iot'; v35_test_N64_*->'N64'; v35_test_N100_*->'N100'",
+      "paper/verified_metrics_manifest.json test_master.counts.episodes_pooled_per_cond_RLens = 220 (matches the 220 primary episodes)",
+      "data/traces listing: no directory matching v35_test_N32* exists (only v35_val_N32_derated/faulty, locked=false)"
+    ],
+    "rewrite_correction": "original manifest had totals_primary_5_splits.on_disk_files = 860 (arithmetic slip); correct is 880 files = 220 primary episodes x 4 files (11 suites x 20 eps x 4). Auxiliary = 400 files (4 legacy suites x 60 + 2 iot variants x 80). All locked on-disk total = 1280 files."
+  },
+  "provenance": {
+    "agent": "bf-work-research",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "python": "C:\\MMT_261\\.venv_rl\\Scripts\\python.exe (CPython 3.12)",
+    "cwd": "C:\\MMT_261",
+    "mode": "read-only: file reads, os.listdir/stat, json/hashlib, subprocess git read-only; NO writes, NO eval, NO training, NO build, NO git mutation",
+    "json_validation": "authored by hand as strict JSON (shell command-length limit forbade piping the payload for machine validation inside the worker); primary must json.load it before use",
+    "commands_run": [
+      "git branch --show-current; git rev-parse HEAD; git status --porcelain",
+      "python: subprocess.run(['git','diff'],capture_output=True,cwd=r'C:\\MMT_261').stdout -> len + hashlib.sha256 (same for ['git','diff','--binary'])",
+      "Get-FileHash -Algorithm SHA256 v2/checkpoints/v22c_pilot_best.pt,v2/checkpoints/v22c_pilot_best.json,v2/env/v1_unified_njit.py,v2/v1_freeze_guard.json",
+      "python sha256 over models/*.json vs v2/v1_freeze_guard.json 'models' map (11 entries)",
+      "python inventory of data/traces/<suite>/ep* : listdir + os.path.getsize + meta.json keys",
+      "python reads of v2/reports/{v22c_pilot_receipt,v22c_eval_trackA_best,v22c_eval_trackB_best,v22_w1_blueprint,v22c_w1_blueprint,v212_audit_m2a_m3}.json and data/traces/manifest*.json",
+      "Get-Content / Select-String on v2/eval/*.py, v2/models/rb_base.py, v2/env/{vec_edge_env,unified_batch,v1_unified_njit}.py, docs/*.md",
+      "follow-up: python os.path.isdir/os.listdir on the 11 primary suites (ep000-ep019 and both halves ep000-009 / ep010-019 present); python read of paper/verified_metrics_manifest.json test_master.{group_mapping_raw_to_group,counts}; Select-String for test_N32/test_master"
+    ]
+  },
+  "pre_unlock_immutability": {
+    "git": {
+      "branch": "v2-adapter-ai",
+      "head": "cbf426acf325e97ee2917a4c592d6dfdcf83ded1",
+      "tracked_modified_files": 22,
+      "tracked_diff_stat_tail": "22 files changed, 16452 insertions(+), 13418 deletions(-)",
+      "untracked_paths_relevant": [
+        "v2/checkpoints/ (all .pt/.json checkpoints incl. v22c_pilot_best.pt/.json)",
+        "v2/eval/eval_v22_pilot.py",
+        "v2/eval/val_selector_v22.py",
+        "v2/models/rb_base.py",
+        "v2/reports/_probe_selftest_module_d.json",
+        "docs/V2_PHASE2_*.md (11 files)"
+      ],
+      "note": "git diff covers ONLY tracked-modified files; untracked v2 code/checkpoints are fingerprinted explicitly below."
+    },
+    "git_diff_raw": {
+      "command": ".venv_rl\\Scripts\\python.exe -c \"import subprocess,hashlib; b=subprocess.run(['git','diff'],capture_output=True,cwd=r'C:\\MMT_261').stdout; print(len(b), hashlib.sha256(b).hexdigest())\"",
+      "method": "raw stdout bytes of git diff captured by subprocess (NO PowerShell text pipeline)",
+      "bytes": 914053,
+      "sha256": "ae7a1482b3d4add42d2097a3f7ac5db95aaa7954db6912cee6d0d77dbb76a4e2",
+      "recomputed_at_end_of_turn": {
+        "bytes": 914053,
+        "sha256": "ae7a1482b3d4add42d2097a3f7ac5db95aaa7954db6912cee6d0d77dbb76a4e2",
+        "unchanged": true
+      }
+    },
+    "git_diff_binary": {
+      "command": "subprocess.run(['git','diff','--binary'],capture_output=True,cwd=r'C:\\MMT_261').stdout",
+      "bytes": 914053,
+      "sha256": "ae7a1482b3d4add42d2097a3f7ac5db95aaa7954db6912cee6d0d77dbb76a4e2",
+      "note": "identical to plain git diff (no binary tracked changes present)"
+    },
+    "pinned_files": [
+      {
+        "path": "v2/checkpoints/v22c_pilot_best.pt",
+        "bytes": 100866,
+        "sha256": "b799af3749d994c3664c27a6786f8c3939be211ea98d0474001a6eb680e472ed",
+        "cross_check": "byte-identical to v2/checkpoints/v22c_pilot_u40.pt (same sha256); matches v22c_pilot_receipt.json checkpoints_all.u40"
+      },
+      {
+        "path": "v2/checkpoints/v22c_pilot_best.json",
+        "bytes": 164059,
+        "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a"
+      },
+      {
+        "path": "v2/env/v1_unified_njit.py",
+        "bytes": 108713,
+        "sha256": "1a64014f34286dc4654947dad41c1e34a5689253ecdf82465280e9cbc1fc3ee3"
+      },
+      {
+        "path": "v2/v1_freeze_guard.json",
+        "bytes": 1622,
+        "sha256": "1f7d6e73253c750254416c400029458502e9c4ddc9d414622a3c514cea3897ac"
+      },
+      {
+        "path": "v2/eval/eval_v22_pilot.py",
+        "bytes": 30843,
+        "sha256": "598af599aba22d907fa3096aebeeb2780ee17bf9597bc51c54bee1b11a8bfb72"
+      },
+      {
+        "path": "v2/eval/val_selector_v22.py",
+        "bytes": 52179,
+        "sha256": "d68777e4015f50f1b8336643dac9b4129838b0916e2405e3d598aa0d0b340601"
+      },
+      {
+        "path": "v2/eval/eval_val_v2.py",
+        "bytes": 17310,
+        "sha256": "518c4f9afc8a564d594be25af5430eec7954069130b6d2a630d8b3970c6f0484"
+      },
+      {
+        "path": "v2/models/rb_base.py",
+        "bytes": 2342,
+        "sha256": "26bf3a1b2a16f516e911706b46137c1f42467220e85b341a7036756a98346fe0"
+      },
+      {
+        "path": "v2/env/vec_edge_env.py",
+        "bytes": 14536,
+        "sha256": "e71451f19ef7c4ed7d77855e0a0c4293a7ad8035fc1b0f0e6a52488cf9d0cd9f"
+      },
+      {
+        "path": "v2/env/unified_batch.py",
+        "bytes": 25686,
+        "sha256": "cdd06cb80d9bcea4ce29213bb7f90da87dc011ce3446179bd01cb95fb931d95b"
+      },
+      {
+        "path": "v2/reports/v22c_eval_trackA_best.json",
+        "bytes": 388039,
+        "sha256": "5917fe7cff27cc4092cb4bcb134c02179bb5c9b4a918a40e57888f0989585dd1"
+      },
+      {
+        "path": "v2/reports/v22c_eval_trackB_best.json",
+        "bytes": 502168,
+        "sha256": "34529df3c4f1207ad773a7efb45bc8d464a8b206785333a9775c041eaba9dd5a"
+      },
+      {
+        "path": "v2/reports/v22c_pilot_receipt.json",
+        "bytes": 56945,
+        "sha256": "b81cdf34c13b40053cccf7cb5c2f49f75eb330a494ea0dbfa01d1f3fd1aad229"
+      },
+      {
+        "path": "v2/reports/v212_audit_m2a_m3.json",
+        "bytes": 719857,
+        "sha256": "c620833a776c70fb701a3b4e219e35a2a290d1fccaf40efeb9b86526ae7b497a"
+      },
+      {
+        "path": "v2/reports/v22_w1_blueprint.json",
+        "bytes": 19122,
+        "sha256": "1eddd2cc80587419ad761704e74dfdd00e8f76984a26efa7b5df892d60b71206"
+      },
+      {
+        "path": "v2/reports/v22c_w1_blueprint.json",
+        "bytes": 38929,
+        "sha256": "a04de00051744546555835b61d0b5ce3579414e448005627dbaaa4873ab01f39"
+      },
+      {
+        "path": "data/traces/manifest.json",
+        "bytes": 302410,
+        "sha256": "90f266f61dc8152bde330e49623dc2e6e5c1804a4e740d34790bdcc94f8033e1"
+      },
+      {
+        "path": "data/traces/manifest_iot.json",
+        "bytes": 19735,
+        "sha256": "cc316cb619b8dc9040a3c4639e24c9d93bf939cfb1fd64dd59373272c1cd3bee"
+      },
+      {
+        "path": "data/traces/manifest_v35.json",
+        "bytes": 103854,
+        "sha256": "296be06f00e59a4d6f31305704dec1fab449b05270667cc31530ac86807d2453"
+      }
+    ],
+    "v1_freeze_guard": {
+      "guard_file": "v2/v1_freeze_guard.json",
+      "guard_sha256": "1f7d6e73253c750254416c400029458502e9c4ddc9d414622a3c514cea3897ac",
+      "guard_listed_dir": "guard key 'models' entries resolve to repo-root models/<name> (NOT v2/models/): v2/models/*.json contains only _gate5_shadownet.json and _smoke_shadownet.json and matches 0 of the 11 guard entries. Verified against C:\\MMT_261\\models\\<name>.",
+      "entries": 11,
+      "matched": 11,
+      "count_matches_11_of_11": true,
+      "drift": [],
+      "items": [
+        {
+          "path": "models/param_edge_backfill_s202.json",
+          "sha256": "67DE8C74781167E14D78B5843C9309DD492ECDCFAA8DA086EA8FFF50956CBAF8",
+          "match": true
+        },
+        {
+          "path": "models/param_edge_balanced_s202.json",
+          "sha256": "72BC2CC42D07EC7A8018B95C26D69AABE915A118AEE4363D4EC1F2AE4D49936C",
+          "match": true
+        },
+        {
+          "path": "models/param_edge_backfill_s303.json",
+          "sha256": "331F00DE0185858C96629EE31CEB02F164DF4FF6C3BE84D3F2E70F551A97EB1C",
+          "match": true
+        },
+        {
+          "path": "models/param_edge_backfill_s101.json",
+          "sha256": "1A943EFDFA5C288A9FD25B9A2F9D483A7CF8F52977DEE7E445B2760ED46E2216",
+          "match": true
+        },
+        {
+          "path": "models/param_edge_balanced_s101.json",
+          "sha256": "84DD7DF324A4723020CDD0A09661BFE9AB50DC1CD9495B575283A63BB7251724",
+          "match": true
+        },
+        {
+          "path": "models/param_edge_balanced_s303.json",
+          "sha256": "6F06AEB72A93827DD8235DF2E78FCCBCB95A050817A58DAC45E6CCCC640ED2A3",
+          "match": true
+        },
+        {
+          "path": "models/param_edge_fresh_s101.json",
+          "sha256": "54E5DD5CDE0D83F5757CC68F9738024244B2FD9B03DC51ADC940FCA252C0A405",
+          "match": true
+        },
+        {
+          "path": "models/param_edge_fresh_s202.json",
+          "sha256": "AFD8521D468AB9E16920E4BC35691984CD77E73B015FCB48DD32E0C7DACE12A2",
+          "match": true
+        },
+        {
+          "path": "models/param_edge_balanced_s404.json",
+          "sha256": "59DEF4C803AA77254502BEA027D1CEF58C1C1FCDA3DD824D4BBBB087D3BFAF82",
+          "match": true
+        },
+        {
+          "path": "models/param_edge_balanced_s505.json",
+          "sha256": "B3AAD3CA846F9BAFE39C12805367F515DB7896A2742A3D0B29231AD3086E89BB",
+          "match": true
+        },
+        {
+          "path": "models/param_edge_fresh_s303.json",
+          "sha256": "CAA91C3A35D7FA63534658EA8B845168715D6305EF673F246039B7B6A420B4F7",
+          "match": true
+        }
+      ],
+      "repo_root_models_extra_json_not_in_guard": [
+        "cont_ppo_balanced.json",
+        "meta_ppo_backfill.json",
+        "meta_ppo_balanced.json",
+        "meta_ppo_fresh.json",
+        "meta_ppo_k5_balanced.json"
+      ],
+      "paper_manifest_sha256_recorded_in_guard": "99D2C63410AFA2EFB21905E9DC7ABD2AC41A37ED01300F4B4A3B274803AD41A4"
+    }
+  },
+  "locked_split_inventory": {
+    "access_note": "READ-ONLY INVENTORY ONLY: os.listdir + stat + meta.json labels were read; NO traffic.csv parsing, NO policy/episode execution on any locked split.",
+    "classification": "REV1: the five named splits of the task 5-split paper table. 'test' = the N6 test suites; 'test_N32' = the large-N locked test family (N=64 and N=100 suites, alias of the docs' 'test_N32-family' and of the paper test_master groups N64 + N100). No literal N=32 test directory exists on disk.",
+    "definition_sources": [
+      "docs/V2_PHASE0_1_FOUNDATION_REPORT.md:45-47 (FORBIDDEN held-out Test splits list)",
+      "docs/AI_PAPER_PHASE4_TRAIN_C_REPORT.md:7 ('test_N32'-family)",
+      "paper/verified_metrics_manifest.json:513 test_master.group_mapping_raw_to_group and counts.episodes_pooled_per_cond_RLens=220",
+      "v2/eval/eval_val_v2.py:34 FORBIDDEN_TOKENS = (test_n6, test_n32, crossnode, ghent, iot_sensor_test, test_n64, test_n100)",
+      "v2/eval/val_selector_v22.py:96-97 ALLOWED_SUITE_PREFIX='v35_val_', FORBIDDEN_TOKENS=('test','crossnode','ghent','iot_sensor','test_n32')",
+      "v2/kaggle/prepare_trainval_dataset.py:14-16 FORBIDDEN_PREFIXES (v35_test_N6, v35_crossnode_N6, v35_ghent_unseen_N6, iot_sensor_test, v35_test_N64, v35_test_N100)",
+      "v2/gen/procedural_gen.py:47-57 FORBIDDEN_TEST_PREFIXES / FORBIDDEN_SPLIT_TOKENS",
+      "v2/reports/v22c_pilot_receipt.json provenance.locked_splits = 'test, crossnode, ghent_unseen, test_N32, iot_sensor'",
+      "data/traces/manifest_v35.json episodes + data/traces/manifest_iot.json episodes + data/traces/manifest.json episodes (locked=true / dc_pool=test)"
+    ],
+    "condition_contract": {
+      "source": "v2/eval/eval_val_v2.py:119-122 _cond_kw; v2/env/vec_edge_env.py:166-179 reset_from_v1_paths",
+      "Cond_A": {
+        "control_plane_mode": "ideal",
+        "telemetry_delay_ticks": 0,
+        "telemetry_loss_pct": 0,
+        "grant_delay_ticks": 0,
+        "edge_buffer_capacity": 0,
+        "coupled_stall": false,
+        "condB": 0,
+        "b_cap": 0
+      },
+      "Cond_B": {
+        "control_plane_mode": "imperfect",
+        "telemetry_delay_ticks": 3,
+        "telemetry_loss_pct": 2,
+        "grant_delay_ticks": 1,
+        "edge_buffer_capacity": 2000,
+        "coupled_stall": true,
+        "condB": 1,
+        "b_cap": 2000
+      },
+      "episode_horizon": {
+        "ticks": 6550,
+        "k_macro": 5,
+        "macros_alive": 1310,
+        "dt_s": 0.1,
+        "warmup_s": 50,
+        "measure_s": 600,
+        "tail_s": 5,
+        "n_max_env": 64
+      },
+      "applies_to": "EVERY locked split is DUAL-CONDITION by construction: one trace episode directory yields two eval slots (cond A and cond B) via _cond_kw(cond). No split is Cond-A-only or Cond-B-only."
+    },
+    "splits": {
+      "test": {
+        "paper_group": "test_N6",
+        "family": "v35_test_N6_*",
+        "N_values_present": [
+          6
+        ],
+        "regimes_present": [
+          "derated",
+          "faulty"
+        ],
+        "episodes": 40,
+        "episode_ids_rule": "ep000..ep019 per suite",
+        "slots_both_conditions": 80,
+        "slots_by_N": {
+          "N6": 80
+        },
+        "stratum_label_proposal": [
+          "N6_derated_CondA",
+          "N6_derated_CondB",
+          "N6_faulty_CondA",
+          "N6_faulty_CondB"
+        ],
+        "meta_labels": {
+          "split": "test_N6",
+          "locked": true,
+          "pairing": "v1_v2",
+          "capacity_mode": "derated|faulty",
+          "ticks": 6550
+        },
+        "note": "REV1: the v35_test_N64_* and v35_test_N100_* suites previously grouped here are reclassified under split 'test_N32' (task 5-split table / paper test_master groups N64, N100).",
+        "suites": [
+          {
+            "path": "data/traces/v35_test_N6_derated",
+            "exists": true,
+            "episodes": 20,
+            "ep_ids": "ep000-ep019",
+            "files_per_ep": [
+              "traffic.csv",
+              "capacity.csv",
+              "outages.csv",
+              "meta.json"
+            ],
+            "n_files": 80,
+            "bytes_total": 13302365,
+            "ep000_bytes": 665115,
+            "n_edges": 6,
+            "capacity_mode": "derated",
+            "dc_pool": "test",
+            "outages_total_manifest": 729
+          },
+          {
+            "path": "data/traces/v35_test_N6_faulty",
+            "exists": true,
+            "episodes": 20,
+            "ep_ids": "ep000-ep019",
+            "files_per_ep": [
+              "traffic.csv",
+              "capacity.csv",
+              "outages.csv",
+              "meta.json"
+            ],
+            "n_files": 80,
+            "bytes_total": 13302076,
+            "ep000_bytes": 665100,
+            "n_edges": 6,
+            "capacity_mode": "faulty",
+            "dc_pool": "test",
+            "outages_total_manifest": 729
+          }
+        ]
+      },
+      "crossnode": {
+        "paper_group": "crossnode",
+        "family": "v35_crossnode_N6_*",
+        "N_values_present": [
+          6
+        ],
+        "regimes_present": [
+          "derated",
+          "faulty"
+        ],
+        "episodes": 40,
+        "episode_ids_rule": "ep000..ep019 per suite",
+        "slots_both_conditions": 80,
+        "slots_by_N": {
+          "N6": 80
+        },
+        "stratum_label_proposal": [
+          "N6_derated_CondA",
+          "N6_derated_CondB",
+          "N6_faulty_CondA",
+          "N6_faulty_CondB"
+        ],
+        "meta_labels": {
+          "split": "crossnode_N6",
+          "locked": true,
+          "pairing": "v1_v2_crossnode",
+          "scale_family": "cross",
+          "ticks": 6550
+        },
+        "suites": [
+          {
+            "path": "data/traces/v35_crossnode_N6_derated",
+            "exists": true,
+            "episodes": 20,
+            "ep_ids": "ep000-ep019",
+            "files_per_ep": [
+              "traffic.csv",
+              "capacity.csv",
+              "outages.csv",
+              "meta.json"
+            ],
+            "n_files": 80,
+            "bytes_total": 13139191,
+            "ep000_bytes": 658040,
+            "n_edges": 6,
+            "capacity_mode": "derated",
+            "dc_pool": "test",
+            "outages_total_manifest": 1538
+          },
+          {
+            "path": "data/traces/v35_crossnode_N6_faulty",
+            "exists": true,
+            "episodes": 20,
+            "ep_ids": "ep000-ep019",
+            "files_per_ep": [
+              "traffic.csv",
+              "capacity.csv",
+              "outages.csv",
+              "meta.json"
+            ],
+            "n_files": 80,
+            "bytes_total": 13138902,
+            "ep000_bytes": 658025,
+            "n_edges": 6,
+            "capacity_mode": "faulty",
+            "dc_pool": "test",
+            "outages_total_manifest": 1538
+          }
+        ]
+      },
+      "ghent_unseen": {
+        "paper_group": "ghent",
+        "family": "v35_ghent_unseen_N6_*",
+        "N_values_present": [
+          6
+        ],
+        "regimes_present": [
+          "derated",
+          "faulty"
+        ],
+        "episodes": 40,
+        "episode_ids_rule": "ep000..ep019 per suite",
+        "slots_both_conditions": 80,
+        "slots_by_N": {
+          "N6": 80
+        },
+        "stratum_label_proposal": [
+          "N6_derated_CondA",
+          "N6_derated_CondB",
+          "N6_faulty_CondA",
+          "N6_faulty_CondB"
+        ],
+        "meta_labels": {
+          "split": "ghent_unseen_N6",
+          "locked": true,
+          "pairing": "v1_v3_ghent",
+          "ticks": 6550
+        },
+        "suites": [
+          {
+            "path": "data/traces/v35_ghent_unseen_N6_derated",
+            "exists": true,
+            "episodes": 20,
+            "ep_ids": "ep000-ep019",
+            "files_per_ep": [
+              "traffic.csv",
+              "capacity.csv",
+              "outages.csv",
+              "meta.json"
+            ],
+            "n_files": 80,
+            "bytes_total": 13296120,
+            "ep000_bytes": 665104,
+            "n_edges": 6,
+            "capacity_mode": "derated",
+            "dc_pool": "test",
+            "outages_total_manifest": 165
+          },
+          {
+            "path": "data/traces/v35_ghent_unseen_N6_faulty",
+            "exists": true,
+            "episodes": 20,
+            "ep_ids": "ep000-ep019",
+            "files_per_ep": [
+              "traffic.csv",
+              "capacity.csv",
+              "outages.csv",
+              "meta.json"
+            ],
+            "n_files": 80,
+            "bytes_total": 13295831,
+            "ep000_bytes": 665089,
+            "n_edges": 6,
+            "capacity_mode": "faulty",
+            "dc_pool": "test",
+            "outages_total_manifest": 165
+          }
+        ]
+      },
+      "iot_sensor_test": {
+        "paper_group": "iot",
+        "family": "iot_sensor_test",
+        "N_values_present": [
+          6
+        ],
+        "regimes_present": [
+          "iot_sensor (single regime; outages.csv EMPTY; no derated/faulty split)"
+        ],
+        "episodes": 20,
+        "episode_ids_rule": "ep000..ep019",
+        "slots_both_conditions": 40,
+        "slots_by_N": {
+          "N6": 40
+        },
+        "stratum_label_proposal": [
+          "N6_iot_sensor_CondA",
+          "N6_iot_sensor_CondB"
+        ],
+        "meta_labels": {
+          "split": "iot_sensor_test",
+          "locked": true,
+          "pairing": "iot_sensor",
+          "regime": "iot_sensor",
+          "time_scale": "60x",
+          "sim_seconds_per_sample": 5.0,
+          "ticks_per_sample": 50,
+          "degenerate_low_information": false,
+          "capacity_source": "v35_val_N6_derated/epXXX/capacity.csv (rotation idx mod 20)"
+        },
+        "suites": [
+          {
+            "path": "data/traces/iot_sensor_test",
+            "exists": true,
+            "episodes": 20,
+            "ep_ids": "ep000-ep019",
+            "files_per_ep": [
+              "traffic.csv",
+              "capacity.csv",
+              "outages.csv",
+              "meta.json"
+            ],
+            "n_files": 80,
+            "bytes_total": 12026273,
+            "ep000_bytes": 538053,
+            "n_edges": 6
+          }
+        ]
+      },
+      "test_N32": {
+        "paper_groups": [
+          "N64",
+          "N100"
+        ],
+        "alias_of": "docs 'test_N32-family'; task 5-split 'large-N locked test family'",
+        "literal_N32_on_disk": false,
+        "honesty_note": "HONEST: no literal N=32 test directory exists. data/traces has NO v35_test_N32* entry; the only N32 suites are v35_val_N32_derated and v35_val_N32_faulty (VALIDATION, locked=false). The split name 'test_N32' is the N>=32-family alias and on disk it materialises as the v35_test_N64_{derated,faulty} and v35_test_N100_{derated,faulty} suites (N=64 and N=100 only). The 'test_n32'/'test_N32' literal string is a forbidden token in eval_val_v2.py:34, val_selector_v22.py:97, procedural_gen.py:56.",
+        "family": "v35_test_N64_* + v35_test_N100_*",
+        "N_values_present": [
+          64,
+          100
+        ],
+        "regimes_present": [
+          "derated",
+          "faulty"
+        ],
+        "episodes": 80,
+        "episode_ids_rule": "ep000..ep019 per suite",
+        "slots_both_conditions": 160,
+        "slots_by_N": {
+          "N64": 80,
+          "N100": 80
+        },
+        "stratum_label_proposal": [
+          "N64_derated_CondA",
+          "N64_derated_CondB",
+          "N64_faulty_CondA",
+          "N64_faulty_CondB",
+          "N100_derated_CondA",
+          "N100_derated_CondB",
+          "N100_faulty_CondA",
+          "N100_faulty_CondB"
+        ],
+        "meta_labels": {
+          "split": "test_N64|test_N100",
+          "locked": true,
+          "pairing": "v1_v2",
+          "capacity_mode": "derated|faulty",
+          "ticks": 6550
+        },
+        "suites": [
+          {
+            "path": "data/traces/v35_test_N64_derated",
+            "exists": true,
+            "episodes": 20,
+            "ep_ids": "ep000-ep019",
+            "files_per_ep": [
+              "traffic.csv",
+              "capacity.csv",
+              "outages.csv",
+              "meta.json"
+            ],
+            "n_files": 80,
+            "bytes_total": 131149859,
+            "ep000_bytes": 6554135,
+            "n_edges": 64,
+            "capacity_mode": "derated",
+            "dc_pool": "test",
+            "outages_total_manifest": 7889
+          },
+          {
+            "path": "data/traces/v35_test_N64_faulty",
+            "exists": true,
+            "episodes": 20,
+            "ep_ids": "ep000-ep019",
+            "files_per_ep": [
+              "traffic.csv",
+              "capacity.csv",
+              "outages.csv",
+              "meta.json"
+            ],
+            "n_files": 80,
+            "bytes_total": 131149570,
+            "ep000_bytes": 6554120,
+            "n_edges": 64,
+            "capacity_mode": "faulty",
+            "dc_pool": "test",
+            "outages_total_manifest": 7889
+          },
+          {
+            "path": "data/traces/v35_test_N100_derated",
+            "exists": true,
+            "episodes": 20,
+            "ep_ids": "ep000-ep019",
+            "files_per_ep": [
+              "traffic.csv",
+              "capacity.csv",
+              "outages.csv",
+              "meta.json"
+            ],
+            "n_files": 80,
+            "bytes_total": 204822504,
+            "ep000_bytes": 10237705,
+            "n_edges": 100,
+            "capacity_mode": "derated",
+            "dc_pool": "test",
+            "outages_total_manifest": 12355
+          },
+          {
+            "path": "data/traces/v35_test_N100_faulty",
+            "exists": true,
+            "episodes": 20,
+            "ep_ids": "ep000-ep019",
+            "files_per_ep": [
+              "traffic.csv",
+              "capacity.csv",
+              "outages.csv",
+              "meta.json"
+            ],
+            "n_files": 80,
+            "bytes_total": 204822215,
+            "ep000_bytes": 10237690,
+            "n_edges": 100,
+            "capacity_mode": "faulty",
+            "dc_pool": "test",
+            "outages_total_manifest": 12355
+          }
+        ]
+      }
+    },
+    "totals_primary_5_splits": {
+      "episodes": 220,
+      "slots_both_conditions": 440,
+      "slots_by_N": {
+        "N6": 280,
+        "N64": 80,
+        "N100": 80
+      },
+      "slots_by_split": {
+        "test": 80,
+        "crossnode": 80,
+        "ghent_unseen": 80,
+        "iot_sensor_test": 40,
+        "test_N32": 160
+      },
+      "episodes_by_split": {
+        "test": 40,
+        "crossnode": 40,
+        "ghent_unseen": 40,
+        "iot_sensor_test": 20,
+        "test_N32": 80
+      },
+      "on_disk_suites": 11,
+      "on_disk_episode_dirs": 220,
+      "on_disk_files": 880,
+      "arithmetic_check": "episodes 40+40+40+20+80=220; slots 80+80+80+40+160=440; N6 slots 80+80+80+40=280, N64 80, N100 80; files = 11 suites x 20 eps x 4 files = 880"
+    },
+    "auxiliary_locked_by_token": {
+      "note": "Also blocked by the same forbidden tokens (test/crossnode/iot_sensor) but NOT part of the primary 5-split table and NOT in the 2-track assignment. Include only if the OneShotTest contract wants them.",
+      "iot_sensor_variants": [
+        {
+          "path": "data/traces/iot_sensor_test_1x",
+          "episodes": 20,
+          "ep_ids": "ep000-ep019",
+          "n_files": 80,
+          "bytes_total": 11924253,
+          "n_edges": 6,
+          "meta_time_scale": "1x",
+          "degenerate_low_information": true,
+          "split": "iot_sensor_test_1x",
+          "locked": true,
+          "slots_both_conditions": 40
+        },
+        {
+          "path": "data/traces/iot_sensor_test_10x",
+          "episodes": 20,
+          "ep_ids": "ep000-ep019",
+          "n_files": 80,
+          "bytes_total": 11942608,
+          "n_edges": 6,
+          "meta_time_scale": "10x",
+          "degenerate_low_information": false,
+          "split": "iot_sensor_test_10x",
+          "locked": true,
+          "slots_both_conditions": 40
+        }
+      ],
+      "legacy_v1_v2_test_splits": [
+        {
+          "path": "data/traces/v1_v2_test_nominal",
+          "episodes": 20,
+          "ep_ids": "c0_ep000..c3_ep004",
+          "files_per_ep": [
+            "traffic.csv",
+            "outages.csv",
+            "meta.json"
+          ],
+          "n_files": 60,
+          "bytes_total": 12724043,
+          "n_edges": 6,
+          "meta_split": "test",
+          "regime": "nominal",
+          "locked_flag_in_meta": "absent (pre-v35 dirs carry no 'locked' key)",
+          "slots_both_conditions": 40,
+          "caveat": "no capacity.csv -> load_capacity() returns None (constant-1200 budget)"
+        },
+        {
+          "path": "data/traces/v1_v2_test_stress",
+          "episodes": 20,
+          "ep_ids": "c0_ep000..c3_ep004",
+          "files_per_ep": [
+            "traffic.csv",
+            "outages.csv",
+            "meta.json"
+          ],
+          "n_files": 60,
+          "bytes_total": 12819621,
+          "n_edges": 6,
+          "meta_split": "test",
+          "regime": "stress",
+          "slots_both_conditions": 40,
+          "caveat": "no capacity.csv -> constant-1200 budget"
+        },
+        {
+          "path": "data/traces/v1_v2_crossnode_test_nominal",
+          "episodes": 20,
+          "ep_ids": "c0_ep000..c3_ep004",
+          "files_per_ep": [
+            "traffic.csv",
+            "outages.csv",
+            "meta.json"
+          ],
+          "n_files": 60,
+          "bytes_total": 12352095,
+          "n_edges": 6,
+          "meta_split": "crossnode_test",
+          "regime": "nominal",
+          "slots_both_conditions": 40,
+          "caveat": "no capacity.csv -> constant-1200 budget"
+        },
+        {
+          "path": "data/traces/v1_v2_crossnode_test_stress",
+          "episodes": 20,
+          "ep_ids": "c0_ep000..c3_ep004",
+          "files_per_ep": [
+            "traffic.csv",
+            "outages.csv",
+            "meta.json"
+          ],
+          "n_files": 60,
+          "bytes_total": 12389098,
+          "n_edges": 6,
+          "meta_split": "crossnode_test",
+          "regime": "stress",
+          "slots_both_conditions": 40,
+          "caveat": "no capacity.csv -> constant-1200 budget"
+        }
+      ],
+      "aux_totals": {
+        "episodes": 120,
+        "slots": 240,
+        "files": 400,
+        "files_breakdown": "4 legacy suites x 60 + 2 iot variants x 80 = 400"
+      }
+    },
+    "grand_total_locked_on_disk": {
+      "episodes": 340,
+      "slots_both_conditions": 680,
+      "files": 1280
+    }
+  },
+  "baseline_contracts": {
+    "fixed_c2": {
+      "name": "Fixed-C2 = V1 ParamEdgePolicy(rb=0.20, beta_occ=0.00, beta_age=0.75)",
+      "authoritative_defs": [
+        "v2/env/unified_batch.py:324-331 step(delta_rb,delta_n,delta_b) = step_code(8, ...); docstring: 'Zero deltas reproduce V1 ParamEdgePolicy(0.2, 0.0, 0.75) exactly.'",
+        "v2/env/unified_batch.py:340 rb = clip(0.20 + delta_rb, 0.0, 0.85); :341-342 code==8 -> frac_v = rb; :349 seg_p2 = 0.0 (beta_occ); :350 seg_p3 = 0.75 if code==8 else 0.0 (beta_age); :353-354 seg_dn/seg_db = delta_n/delta_b",
+        "v2/env/v1_unified_njit.py:6-8 residual hook contract; code==8 allocator branch at v1_unified_njit.py:950",
+        "v2/env/vec_edge_env.py:223-256 step_baseline(): name=='fixed_c2' -> self._ub.step(z, zn, zn) with z=np.zeros(E), zn=np.zeros((E, n_eff))",
+        "v2/env/vec_edge_env.py:204-221 step_mode(1) identical (comment: code 8, rb = 0.20, bo = 0, ba = 0.75)",
+        "v2/eval/eval_val_v2.py:135-137 run_group(baseline=...) builds VecEdgeEnv(n_envs=len(slots), n_max=64, ticks=6550) + reset_from_v1_paths(specs); :194-198 loop over range(ticks//5+5) calling env.step_baseline(baseline), break on done.all()",
+        "V1 twin reference: ml/env/backfill_twin.py ParamEdgePolicy(0.2, 0.0, 0.75); ml/run_p5a_twin_fast.py:19; ml/tests/test_java_parity.py:278-296; docs/V2_PHASE0_1_FOUNDATION_REPORT.md:43 ('Fixed-C2 canonical (0.20, 0.00, 0.75)')"
+      ],
+      "bit_exact_recipe": [
+        "env = VecEdgeEnv(n_envs=E, n_max=64, ticks=6550); env.reset_from_v1_paths([(ep_dir, _cond_kw(cond))]) with _cond_kw from eval_val_v2.py:119-122",
+        "every macro: delta_rb=0.0 (E,), delta_n=0.0 (E, n_eff), delta_b=0.0 (E, n_eff) -> env.step_baseline('fixed_c2') -> UnifiedBatch.step(z, zn, zn) -> step_code(8, 0, 0, 0): rb=0.20, frac=0.20, p2=0.0, p3=0.75, dn=db=0",
+        "loop max ticks//5+5 iterations, break when env.done_flag.all(); metrics = env._ub.metrics(e) -> slaV3, pillar_*"
+      ],
+      "no_config_file": "Fixed-C2 takes NO config: it is the constant (0.20, 0.00, 0.75) plus the condition kwargs. No learned weights, no cadence hold (applied every macro)."
+    },
+    "rpq": {
+      "name": "RPQ = V2.1 Rule-Proactive-Queue (rb_base from causal obs, delta_n=delta_b=0, every macro)",
+      "authoritative_defs": [
+        "v2/models/rb_base.py:8-15 formula; :24-36 BASE_POLICY (ratio_threshold 0.35, g14_threshold 0.001, rb_lo 0.15, rb_slope 0.20, rb_min 0.0, rb_max 0.45); :39-56 rb_base_components (float64): qb_i = 1200*expm1(clip(x[...,1],-10,10))*mask; qb=sum; bcap = expm1(clip(g[:,10],0,1)*log1p(8000)); finite = g[:,10]>1e-6; ratio = where(finite, qb/max(bcap,1.0), 0.0); active = (ratio>0.35)|(g[:,14]>0.001); rb_base = where(active, 0.15+0.20*min(1,ratio), 0.0)",
+        "v2/eval/eval_val_v2.py:178-192 baseline=='rule_proactive': per macro g,x = obs_from_env(env, ema, prev); delta_rb = rb_base_np(g, x, mask) - 0.20; env.step(delta_rb, zeros, zeros)",
+        "v2/eval/val_selector_v22.py:275-326 run_env_eval(policy=None) -> mode='rpq', is_rpq=True: rb_base = rb_base_np(g, x, mask); mu_rb=0; delta_n=delta_b=0; :368 rb_det = clip(rb_base+0, low, high); :378 delta_rb = rb_det-0.20; :379 rb_c = clip(delta_rb,-0.20,0.65); :387 env._ub.step(rb_c, dn_c, db_c)",
+        "obs pipeline (MUST be identical): v2/eval/eval_val_v2.py:47-89 obs_from_env -> v2/env/shadow_observer.observe(...); Cond-A b_cap==0 -> g[10]=0, x[...,2]=x[...,9]=0; finite b_cap -> g[10]=clip(log1p(b_cap)/log1p(8000),0,1), x[e,:n,2]=clip(sh_qb/b_cap,0,2)"
+      ],
+      "bit_exact_recipe": [
+        "RPQ is INDEPENDENT of rb_trust_region: val_selector_v22.py:336 'if rb_trust_region and not is_rpq' -> the rpq branch never applies the trust region; rb_base in [0,0.35] already inside [0,0.45]",
+        "no cadence: RPQ executes every macro (M=1) regardless of cadence_rb/cadence_node (is_rpq branch sets zeros each iteration, lines 343-348)",
+        "Cond A implies g[10]==0 and g[14]==0 -> rb_base == 0.0 identically -> RPQ rollout equals static rb=0.0 rollout (v2/tests/audit_v22c_m2_physics_8strata.py:1334)"
+      ],
+      "reference_values_EXIST_ONLY_FOR_VAL": {
+        "v2/reports/v212_audit_m2a_m3.json part1_per_slot[key].rpq": "160 Val slots only (keys epNNN|suite|cond with suite in v35_val_N6/N32_{derated,faulty})",
+        "aggregates": {
+          "CondA80": 40.71116836056768,
+          "CondB80": 48.07738619960913,
+          "overall160": 44.39427728008841,
+          "N6_80": 44.057049529,
+          "N32_80": 44.731505031176816
+        },
+        "selector40": {
+          "CondA": 38.941444607074764,
+          "CondB": 48.71984202239512,
+          "source": "v2/checkpoints/v22_rpq_ref.json weighted_rpq"
+        },
+        "IMPLICATION": "There is NO precomputed RPQ / Fixed-C2 / static value for any locked-test slot on disk. The standalone locked evaluator must COMPUTE Fixed-C2 and RPQ fresh through the exact kernel; the Val constants above are the bit-exact regression anchors."
+      }
+    },
+    "v22c_policy": {
+      "checkpoint": {
+        "pt": "v2/checkpoints/v22c_pilot_best.pt",
+        "pt_sha256": "b799af3749d994c3664c27a6786f8c3939be211ea98d0474001a6eb680e472ed",
+        "pt_bytes": 100866,
+        "equals": "v2/checkpoints/v22c_pilot_u40.pt (same sha256); selected_update=40 (v22c_pilot_receipt best_selection)",
+        "json": "v2/checkpoints/v22c_pilot_best.json",
+        "json_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+        "json_bytes": 164059
+      },
+      "loader": [
+        "v2/eval/val_selector_v22.py:230-271 load_policy(ckpt_path): torch.load(map_location='cpu', weights_only=False); schema key 'net_state_dict' (fallback 'model', then raw); actor = ShadowNetV2ActorCritic(); keys 'actor.<k>' stripped, critic keys ignored; asserts not unexpected and no non-critic missing keys; returns TorchActorPolicy + info{format:'pt', state_schema:'net_state_dict', update, config}",
+        "v2/eval/val_selector_v22.py:182-207 TorchActorPolicy.__call__ (deterministic, no_grad): returns dict mu_rb = out.get('mu_rb', out.get('resid_rb')), rb_base (None if absent -> run_env_eval:331-333 falls back to rb_base_np(g, x, mask)), delta_n, delta_b, h; forward inputs g, x, mask, h as float32",
+        "v2/eval/eval_v22_pilot.py:158-180 check_json_parity(policy, ckpt): loads sibling .json via json_codec.load_from_json, compares on randn(g 18, x N6x10, mask, h 32) -> observed max_abs_diff 7.011217717511897e-08 < 1e-5 (ok=true, asserted at line 472)"
+      ],
+      "eval_config_from_receipts": {
+        "source": "v2/reports/v22c_eval_trackA_best.json config + v22c_eval_trackB_best.json config (identical except track/cond)",
+        "version": "v22c",
+        "arms": [
+          "full",
+          "rb_only",
+          "node_only"
+        ],
+        "modes": [
+          "cadence_matched",
+          "every_step"
+        ],
+        "cadence_matched": {
+          "M_rb": 64,
+          "M_node": 64
+        },
+        "every_step": {
+          "M_rb": 1,
+          "M_node": 1
+        },
+        "E_batch": 8,
+        "rb_trust_region_finite_buffer": true,
+        "debug_limit": 0,
+        "n_slots": 80,
+        "n_slots_available": 80,
+        "objective": "lower SLA_v3 is better; deltas are policy - RPQ"
+      },
+      "code_paths": {
+        "trust_region_bounds": "v2/eval/val_selector_v22.py:336-341: if rb_trust_region and not is_rpq: low = where(b_cap>0, 0.65*rb_base, 0.0); high = where(b_cap>0, min(0.45, rb_base+0.10), 0.45); else low,high = 0.0,0.45",
+        "rb_decision": "v2/eval/val_selector_v22.py:350 dec_rb_now = alive & ((t % cadence_rb)==0); :351 new_off = clip(rb_base+mu_rb, low, high) - rb_base; :354 held_rb_offset = where(dec_rb_now, new_off, held_rb_offset); :355 used_off = held_rb_offset; :368 rb_det = clip(rb_base + used_off, low, high); :378 delta_rb = rb_det - 0.20; :379 rb_c = where(alive, clip(delta_rb,-0.20,0.65), 0.0); :387 env._ub.step(rb_c, dn_c, db_c)",
+        "node_decision": "v2/eval/val_selector_v22.py:358 dec_node_now = alive & ((t % cadence_node)==0); :359-360 held_dn/held_db = where(dec_node_now, delta_n/delta_b, held); :361-362 dn = held_dn.copy(); db = held_db.copy(); :382-386 per-env clip dn[:n], db[:n] to [-2,2]",
+        "knockout_arm_rb_only": "v2/eval/val_selector_v22.py:363-365 dn=zeros, db=zeros (node head disabled; rb head active); invariant max std_dn==0.0 and max mean_abs_dn==0.0 (eval_v22_pilot.py:276-281)",
+        "knockout_arm_node_only": "v2/eval/val_selector_v22.py:352-353 new_off=0 (held offset stays 0); :355-356 used_off=0, mu_raw=0; invariant max_abs(mean_mu_rb)==0.0 (eval_v22_pilot.py:273-275)",
+        "arm_invariant_gate": "v2/eval/eval_v22_pilot.py:264-283 arm_invariant_checks; hard assert at :492",
+        "macro_loop_and_metrics": "v2/eval/val_selector_v22.py:314-396 (max_iter = ticks//5+5; break done_flag.all()); per-slot fields :403-437 (slaV3, pillar_fresh/back/plr_off/plr_on/undel, pillar_plr_total, mean_rb, p_rb_eq0, mean_mu_rb, mean_held_rb_offset, std_dn, mean_abs_dn, worst_node_age_final, mean_node_age_final, decision_rb_steps, decision_node_steps, conservation_err)",
+        "cadence_resolution_v22c": "v2/eval/eval_v22_pilot.py:436-447: version 'v22c' -> base (M_rb, M_node) = (64, 64); every_step fixed (1, 1). (Docstring lines 10-11 still say M=40 — STALE DOC, code is authoritative.)",
+        "step0_zero_init_equivalence": "v2/eval/eval_v22_pilot.py:474-484 + val_selector_v22.zero_init_rpq_equivalence (:959): observed diffs all 0.0 on slot ep000|v35_val_N6_derated|A for all 6 (mode x arm) combos"
+      },
+      "how_v22c_receipts_were_produced": {
+        "runner": "v2/eval/eval_v22_pilot.py (version=v22c) run by primary as 4 detached parallel processes (v2/reports/v22c_eval_pids.txt: A_best=27064, A_final=27312, B_best=1960, B_final=24316)",
+        "reconstructed_command_trackA": ".venv_rl\\Scripts\\python.exe v2/eval/eval_v22_pilot.py --version v22c --track A --ckpt v2/checkpoints/v22c_pilot_best.pt --out v2/reports/v22c_eval_trackA_best.json --rb-trust-region-finite-buffer",
+        "reconstructed_command_trackB": ".venv_rl\\Scripts\\python.exe v2/eval/eval_v22_pilot.py --version v22c --track B --ckpt v2/checkpoints/v22c_pilot_best.pt --out v2/reports/v22c_eval_trackB_best.json --rb-trust-region-finite-buffer",
+        "defaults_used": "--arms full,rb_only,node_only ; --modes cadence_matched,every_step ; --E-batch 8 ; --cadence-rb 0 --cadence-node 0 (auto -> 64/64 for v22c) ; module D NOT skipped on track B (module_d present in B receipt)",
+        "stdout_logs": [
+          "v2/reports/v22c_evalA_best_stdout.log",
+          "v2/reports/v22c_evalB_best_stdout.log"
+        ],
+        "receipts": [
+          {
+            "path": "v2/reports/v22c_eval_trackA_best.json",
+            "bytes": 388039,
+            "sha256": "5917fe7cff27cc4092cb4bcb134c02179bb5c9b4a918a40e57888f0989585dd1",
+            "status": "COMPLETE",
+            "n_nan_fields": 0,
+            "wall_s": 908.4334464073181
+          },
+          {
+            "path": "v2/reports/v22c_eval_trackB_best.json",
+            "bytes": 502168,
+            "sha256": "34529df3c4f1207ad773a7efb45bc8d464a8b206785333a9775c041eaba9dd5a",
+            "status": "COMPLETE",
+            "n_nan_fields": 0,
+            "wall_s": 943.4563875198364
+          }
+        ],
+        "aliases": {
+          "v22c_eval_trackA_best_trained.json": "byte-identical copy of trackA_best (v22c_pilot_receipt W4_evals.best_trained_aliases)",
+          "v22c_eval_trackB_best_trained.json": "byte-identical copy of trackB_best"
+        },
+        "selector_panel_contract": "eval_v22_pilot.load_val_slots(cond) (lines 57-81) builds 80 Full-Val slots from v2/reports/v212_audit_m2a_m3.json part1_per_slot keys f'{ep}|{suite}|{cond}' over SUITE_ORDER (line 46-47); row fields {key, suite, ep, cond, kind, stratum:f'{kind}_{suf}_Cond{cond}', weight:1/80, rpq, static}"
+      },
+      "locked_test_extension_requirements": [
+        "A NEW standalone evaluator must NOT weaken val_selector_v22._assert_val_path / slot_path (lines 96-97, 108-126) and eval_val_v2.assert_no_test_path (lines 34-44): those guards stay intact for training/val code paths.",
+        "Reuse run_env_eval (val_selector_v22.py:275-479) directly on VecEdgeEnv.reset_from_v1_paths((path, _cond_kw(cond))) with n_max=64, ticks=6550, so Fixed-C2/RPQ/policy share one kernel — do not fork the kernel.",
+        "Slot rows for test suites need kind from N in the suite name: 'N6'/'N64'/'N100' (eval_v22_pilot._slot_kind / VS._slot_kind only know N6/N32 -> must be generalized; val_selector_v22.py:174-178 and eval_v22_pilot.py:65-66).",
+        "For N64/N100 reduce E_batch (N100 traffic.csv is ~10.2 MB/episode; v22b audit recorded E=32/N_pad=32 MemoryError at the ring buffer, use E_batch 4-8)."
+      ]
+    },
+    "dryrun_2slot_sources": {
+      "purpose": "2-slot zero-locked-access dryrun before/after unlock (slot0 for step0 zero-init check; 1 Cond-A + 1 Cond-B slot)",
+      "confirmed": "REV1 CONFIRMED UNCHANGED: recommended keys are still ep000|v35_val_N6_derated|A and ep001|v35_val_N6_faulty|B (both Val, locked=false, in the 80-slot Full-Val and present in v212_audit_m2a_m3 part1_per_slot)",
+      "recommended": [
+        {
+          "key": "ep000|v35_val_N6_derated|A",
+          "path": "data/traces/v35_val_N6_derated/ep000",
+          "exists": true,
+          "cond": "A",
+          "meta_locked": false,
+          "meta_split": "val_N6",
+          "n_edges": 6,
+          "in_eval_v22_pilot_80": true,
+          "in_selector40_blueprint": true,
+          "rpq_slaV3_from_audit": 25.07552108169637,
+          "note": "slots_all[0] = the step0 slot used by eval_v22_pilot.py:475-484"
+        },
+        {
+          "key": "ep001|v35_val_N6_faulty|B",
+          "path": "data/traces/v35_val_N6_faulty/ep001",
+          "exists": true,
+          "cond": "B",
+          "meta_locked": false,
+          "meta_split": "val_N6",
+          "n_edges": 6,
+          "in_eval_v22_pilot_80": true,
+          "in_selector40_blueprint": false,
+          "rpq_slaV3_from_audit": 149.85848168718587,
+          "note": "distinct trace content (traffic sha starts 6dd594689f4ea416) — recommended Cond-B dryrun slot"
+        }
+      ],
+      "alternative_requested_in_task": {
+        "key": "ep000|v35_val_N6_faulty|B",
+        "path": "data/traces/v35_val_N6_faulty/ep000",
+        "exists": true,
+        "cond": "B",
+        "meta_locked": false,
+        "meta_split": "val_N6",
+        "n_edges": 6,
+        "in_eval_v22_pilot_80": true,
+        "in_selector40_blueprint": false,
+        "rpq_slaV3_from_audit": 31.744867988408522,
+        "duplicate_content_warning": "v35_val_N6_derated/ep000 and v35_val_N6_faulty/ep000 are byte-identical in traffic.csv (7f72a4c5fa2c8ffc), capacity.csv (dfc22624967092a0) and outages.csv (92c650426cbbc777); only meta.json differs. A dryrun on (derated/ep000 A + faulty/ep000 B) exercises only ONE distinct trace (its audit RPQ equals the derated/ep000 B value 31.744867988408522)."
+      },
+      "selector_panel_alt": {
+        "note": "If the dryrun must use the 40-slot selector panel keys (v2/reports/v22_w1_blueprint.json val_selector.slots), the N6 Cond-B key on disk is ep013|v35_val_N6_faulty|B (rpq 14.38459760456924); ep013|v35_val_N6_derated|B has the same value.",
+        "blueprint_sha256": "1eddd2cc80587419ad761704e74dfdd00e8f76984a26efa7b5df892d60b71206"
+      },
+      "all_val_slots_locked_false": true
+    }
+  },
+  "parallel_track_split": {
+    "covers": "primary 5-split table only: 220 episodes / 440 slots (auxiliary legacy and iot_*x variants NOT assigned)",
+    "passes_per_slot": 6,
+    "pass_list": [
+      "Fixed-C2 (single pass)",
+      "RPQ (single pass)",
+      "V2.2c cadence_matched(64/64) full",
+      "V2.2c every_step(1/1) full",
+      "V2.2c cadence_matched(64/64) rb_only",
+      "V2.2c cadence_matched(64/64) node_only"
+    ],
+    "pass_list_note": "Per the task, the 6-pass budget is Fixed-C2 + RPQ + 4 policy arm-modes (cm64 full, m1 full, cm64 rb_only, cm64 node_only). The every_step rb_only and every_step node_only arms that the Val receipts also contain are NOT in this 6-pass budget; adding both makes 8 passes -> 476.96*8 = 3815.68 s per track.",
+    "cost_model": {
+      "basis": "per slot-pass seconds fitted from measured v2/reports/v22c_eval_trackA_best.json timing.evaluations batch walls (8-slot batches): N6 ~10.91 s/batch -> 1.364 s per slot-pass; N32 ~16.96 s/batch -> 2.12 s per slot-pass; linear fit c(N) = 1.19 + 0.0291*N; N64 = 3.05 s and N100 = 4.10 s per slot-pass (EXTRAPOLATED, no N64/N100 timing exists on disk)",
+      "per_slot_pass_seconds": {
+        "N6": 1.364,
+        "N64": 3.05,
+        "N100": 4.1
+      },
+      "per_track_one_pass": "40*4.10 + 40*3.05 + 140*1.364 = 164.0 + 122.0 + 190.96 = 476.96 s",
+      "per_track_six_passes": "476.96 * 6 = 2861.76 s (47.70 min)",
+      "serial_total_both_tracks": 5723.52,
+      "eight_pass_variant_per_track": 3815.68,
+      "caveat": "CONSERVATIVE EXTRAPOLATED ESTIMATE for 6 passes, NOT a measured locked timing. N64/N100 per-pass cost is extrapolated from N6/N32 Val batch timings; an evaluator implementation may use a larger E_batch for N6 suites, batch slots differently, or reuse baselines, so actual wall may differ. The real wall_s MUST be measured on the actual run and written to the receipt; do not reuse 2861.76 as a measured number."
+    },
+    "trackA": {
+      "worker": "detached worker A",
+      "slots": 220,
+      "episodes": 110,
+      "slots_by_N": {
+        "N100": 40,
+        "N64": 40,
+        "N6": 140
+      },
+      "est_wall_s": 2861.76,
+      "est_wall_min": 47.7,
+      "suites": [
+        {
+          "suite": "v35_test_N100_derated",
+          "split": "test_N32",
+          "episode_range": "ep000-ep019",
+          "episodes": 20,
+          "slots": 40,
+          "N": 100,
+          "cond": "A+B",
+          "est_s_6pass": 984.0
+        },
+        {
+          "suite": "v35_test_N64_faulty",
+          "split": "test_N32",
+          "episode_range": "ep000-ep019",
+          "episodes": 20,
+          "slots": 40,
+          "N": 64,
+          "cond": "A+B",
+          "est_s_6pass": 732.0
+        },
+        {
+          "suite": "v35_test_N6_derated",
+          "split": "test",
+          "episode_range": "ep000-ep019",
+          "episodes": 20,
+          "slots": 40,
+          "N": 6,
+          "cond": "A+B",
+          "est_s_6pass": 327.36
+        },
+        {
+          "suite": "v35_crossnode_N6_faulty",
+          "split": "crossnode",
+          "episode_range": "ep000-ep019",
+          "episodes": 20,
+          "slots": 40,
+          "N": 6,
+          "cond": "A+B",
+          "est_s_6pass": 327.36
+        },
+        {
+          "suite": "v35_ghent_unseen_N6_faulty",
+          "split": "ghent_unseen",
+          "episode_range": "ep000-ep019",
+          "episodes": 20,
+          "slots": 40,
+          "N": 6,
+          "cond": "A+B",
+          "est_s_6pass": 327.36
+        },
+        {
+          "suite": "v35_crossnode_N6_derated",
+          "split": "crossnode",
+          "episode_range": "ep000-ep009 (FIRST HALF)",
+          "episodes": 10,
+          "slots": 20,
+          "N": 6,
+          "cond": "A+B",
+          "est_s_6pass": 163.68
+        }
+      ]
+    },
+    "trackB": {
+      "worker": "detached worker B",
+      "slots": 220,
+      "episodes": 110,
+      "slots_by_N": {
+        "N100": 40,
+        "N64": 40,
+        "N6": 140
+      },
+      "est_wall_s": 2861.76,
+      "est_wall_min": 47.7,
+      "suites": [
+        {
+          "suite": "v35_test_N100_faulty",
+          "split": "test_N32",
+          "episode_range": "ep000-ep019",
+          "episodes": 20,
+          "slots": 40,
+          "N": 100,
+          "cond": "A+B",
+          "est_s_6pass": 984.0
+        },
+        {
+          "suite": "v35_test_N64_derated",
+          "split": "test_N32",
+          "episode_range": "ep000-ep019",
+          "episodes": 20,
+          "slots": 40,
+          "N": 64,
+          "cond": "A+B",
+          "est_s_6pass": 732.0
+        },
+        {
+          "suite": "v35_test_N6_faulty",
+          "split": "test",
+          "episode_range": "ep000-ep019",
+          "episodes": 20,
+          "slots": 40,
+          "N": 6,
+          "cond": "A+B",
+          "est_s_6pass": 327.36
+        },
+        {
+          "suite": "v35_crossnode_N6_derated",
+          "split": "crossnode",
+          "episode_range": "ep010-ep019 (SECOND HALF)",
+          "episodes": 10,
+          "slots": 20,
+          "N": 6,
+          "cond": "A+B",
+          "est_s_6pass": 163.68
+        },
+        {
+          "suite": "v35_ghent_unseen_N6_derated",
+          "split": "ghent_unseen",
+          "episode_range": "ep000-ep019",
+          "episodes": 20,
+          "slots": 40,
+          "N": 6,
+          "cond": "A+B",
+          "est_s_6pass": 327.36
+        },
+        {
+          "suite": "iot_sensor_test",
+          "split": "iot_sensor_test",
+          "episode_range": "ep000-ep019",
+          "episodes": 20,
+          "slots": 40,
+          "N": 6,
+          "cond": "A+B",
+          "est_s_6pass": 327.36
+        }
+      ]
+    },
+    "balance": {
+      "trackA": {
+        "slots": 220,
+        "episodes": 110,
+        "est_wall_s": 2861.76,
+        "N100_slots": 40,
+        "N64_slots": 40,
+        "N6_slots": 140
+      },
+      "trackB": {
+        "slots": 220,
+        "episodes": 110,
+        "est_wall_s": 2861.76,
+        "N100_slots": 40,
+        "N64_slots": 40,
+        "N6_slots": 140
+      },
+      "imbalance_ratio": 1.0,
+      "sum_check": "220 + 220 = 440 slots = 220 primary episodes x 2 conditions; 110 + 110 = 220 episodes; N100 40+40=80, N64 40+40=80, N6 140+140=280 (matches totals_primary_5_splits)",
+      "disjointness": "The two suite lists share only one suite directory, v35_crossnode_N6_derated, and the episode ranges are disjoint (A: ep000-ep009, B: ep010-ep019). Every other suite appears in exactly one track. Slot keys f'{ep}|{suite}|{cond}' are therefore a disjoint partition of the 440 primary slot keys.",
+      "only_split_suite": "v35_crossnode_N6_derated is split by episode index (A: ep000-ep009, B: ep010-ep019). Per-slot evaluation is deterministic and independent, so merging per-slot records is exact.",
+      "design_choice": "Each track gets one N100 suite, one N64 suite, 140 N6 slots; A gets N100_derated + N64_faulty, B gets N100_faulty + N64_derated, so both tracks exercise both capacity regimes at the heavy node counts; derated/faulty are cross-paired for test_N6, crossnode and ghent too.",
+      "not_assigned_by_default": [
+        "data/traces/v1_v2_test_nominal",
+        "data/traces/v1_v2_test_stress",
+        "data/traces/v1_v2_crossnode_test_nominal",
+        "data/traces/v1_v2_crossnode_test_stress",
+        "data/traces/iot_sensor_test_1x",
+        "data/traces/iot_sensor_test_10x"
+      ]
+    },
+    "merge_rule": "Each worker writes its own receipt with per-slot dict keyed f'{ep}|{suite}|{cond}' plus per-slot Fixed-C2/RPQ and the 4 policy arm-mode values; master receipt = disjoint union of per_slot maps (no averaging across workers); aggregates recomputed from the merged map with equal weight w=1/440."
+  },
+  "caveats": [
+    "REV1 classification: 'test' is now the N6 test suites only (v35_test_N6_derated + v35_test_N6_faulty, 40 eps / 80 slots) and 'test_N32' is the large-N locked test family alias (v35_test_N64_{derated,faulty} + v35_test_N100_{derated,faulty}, 80 eps / 160 slots, N=64 and N=100). Matches docs/AI_PAPER_PHASE4_TRAIN_C_REPORT.md:7 ('test_N32-family') and paper/verified_metrics_manifest.json test_master groups test_N6 / crossnode / ghent / iot / N64 / N100 (220 episodes pooled per condition). Raw on-disk facts are unchanged.",
+    "REV1 honesty: no literal N=32 test directory exists anywhere in data/traces (no v35_test_N32*); the only N32 dirs are v35_val_N32_derated/faulty (locked=false). Inside 'test_N32' the N counts are {N64: 80 slots, N100: 80 slots}. The literal strings 'test_n32'/'test_N32' remain forbidden tokens (eval_val_v2.py:34, val_selector_v22.py:97, procedural_gen.py:56).",
+    "REV1 arithmetic fix: original manifest had totals_primary_5_splits.on_disk_files = 860 (wrong). Correct: 880 primary files (11 suites x 20 eps x 4 files), auxiliary 400 files, all locked on disk 1280 files. Episode and slot counts were already correct (220 eps / 440 slots) and are unchanged.",
+    "Freeze-guard path: the 11 v2/v1_freeze_guard.json 'models' entries resolve against REPO-ROOT models/ (11/11 MATCH), NOT v2/models/ (which holds only _gate5_shadownet.json and _smoke_shadownet.json and matches 0/11). Verified against the correct dir models/ and recorded both.",
+    "Git immutability fingerprint covers only tracked-modified files (22). Untracked v2 artifacts (v2/checkpoints/*, v2/eval/eval_v22_pilot.py, v2/eval/val_selector_v22.py, v2/models/rb_base.py) are covered by the explicit per-file sha256 list above. The follow-up turn re-checked nothing new on disk and made no repository writes.",
+    "No policy was run and no locked split evaluated in either turn. Read-only contact with locked splits: os.listdir/stat (sizes, episode id presence) and meta.json label reads only; NO traffic.csv/outages.csv/capacity.csv was parsed or hashed for any locked episode.",
+    "crossnode and ghent_unseen exist ONLY at N=6 (no N32/N64/N100 variants on disk). iot_sensor_test is N=6 only with a single capacity regime (outages.csv empty; capacity.csv rotated from v35_val_N6_derated). V2.2c static/critical tables are Val-only.",
+    "Legacy V1-era locked dirs v1_v2_test_{nominal,stress} and v1_v2_crossnode_test_{nominal,stress} have NO capacity.csv (load_capacity -> None -> constant-1200 budget, ml/env/backfill_twin.py load_capacity docstring) and no 'locked' key in meta.json; different contract from v35_* suites, kept under auxiliary_locked_by_token and excluded from both tracks.",
+    "iot_sensor_test_1x / _10x are also token-locked (contain 'iot_sensor') and are variants of the main iot split; kept under auxiliary_locked_by_token and excluded from both tracks.",
+    "Fixed-C2 and RPQ have NO precomputed values for locked-test slots on disk (v212_audit_m2a_m3.json part1_per_slot is Val-only, 160 keys). Both must be computed by the standalone evaluator through the same unified kernel; Val constants (CondA80 40.71116836056768, CondB80 48.07738619960913) are the bit-exact regression anchors (0.0 diff target on Val before unlock).",
+    "eval_v22_pilot.py docstring lines 10-11 state M_rb=40, M_node=40 — stale text; code defaults for version='v22c' are (64,64) (lines 438-445) and the on-disk v22c receipts record cadence_matched {M_rb:64, M_node:64}.",
+    "v22c_eval_trackA_best_trained.json / trackB_best_trained.json are byte-identical aliases of the *_best receipts, not separate runs.",
+    "Slot keys/stratum labels for N64/N100 strata are a PROPOSAL (kind names N6/N32 only are hardcoded in eval_v22_pilot.py:65-66, 75 and val_selector_v22.py:174-178); must be generalized before the locked evaluator can key N64/N100 slots.",
+    "Track wall estimate 2861.76 s per track (47.70 min, 6 passes) is a CONSERVATIVE EXTRAPOLATION: N6 1.364 s and N32 2.12 s per slot-pass are measured (v22c trackA timing.evaluations batch walls), N64 3.05 s and N100 4.10 s are fitted (c(N)=1.19+0.0291*N) with no on-disk N64/N100 timing. A larger E_batch for N6 suites or baseline reuse can change real wall in either direction; wall_s MUST be measured on the real run, never reused from this estimate.",
+    "The 6-pass budget omits every_step rb_only and every_step node_only (present in the Val receipts). An 8-pass variant costs 3815.68 s per track (extrapolated).",
+    "Track split requires one suite (v35_crossnode_N6_derated) to be split by episode index across the two workers (A ep000-ep009, B ep010-ep019); everything else is suite-atomic. Merging per-slot records is exact because per-slot evaluation is deterministic and independent.",
+    "bf-work-research cannot write v2/reports/v2_paperlock_w1_manifest.json (read-only, edit:deny). The primary must write this JSON verbatim and json.load-validate it; this REV1 JSON was hand-authored and not machine-validated inside the worker."
+  ],
+  "primary_verification_commands": [
+    "git -C C:\\MMT_261 rev-parse HEAD; git -C C:\\MMT_261 rev-parse --abbrev-ref HEAD; git -C C:\\MMT_261 status --porcelain",
+    ".venv_rl\\Scripts\\python.exe -c \"import subprocess,hashlib; b=subprocess.run(['git','diff'],capture_output=True,cwd=r'C:\\MMT_261').stdout; print(len(b), hashlib.sha256(b).hexdigest())\"   # expect 914053 ae7a1482b3d4add42d2097a3f7ac5db95aaa7954db6912cee6d0d77dbb76a4e2",
+    "Get-FileHash -Algorithm SHA256 v2/checkpoints/v22c_pilot_best.pt,v2/checkpoints/v22c_pilot_best.json,v2/env/v1_unified_njit.py,v2/v1_freeze_guard.json",
+    ".venv_rl\\Scripts\\python.exe -c \"import json,hashlib,os; g=json.load(open('v2/v1_freeze_guard.json',encoding='utf-8-sig')); r=[hashlib.sha256(open(os.path.join('models',fn),'rb').read()).hexdigest().upper()==h.upper() for fn,h in g['models'].items()]; print(len(r), sum(r))\"   # expect 11 11",
+    ".venv_rl\\Scripts\\python.exe -c \"import os; [print(s, len([d for d in os.listdir('data/traces/'+s) if os.path.isdir('data/traces/'+s+'/'+d)])) for s in ['v35_test_N6_derated','v35_test_N6_faulty','v35_test_N64_derated','v35_test_N64_faulty','v35_test_N100_derated','v35_test_N100_faulty','v35_crossnode_N6_derated','v35_crossnode_N6_faulty','v35_ghent_unseen_N6_derated','v35_ghent_unseen_N6_faulty','iot_sensor_test','iot_sensor_test_1x','iot_sensor_test_10x','v1_v2_test_nominal','v1_v2_test_stress','v1_v2_crossnode_test_nominal','v1_v2_crossnode_test_stress']]\"   # expect 20 each",
+    "After writing the manifest: .venv_rl\\Scripts\\python.exe -c \"import json; d=json.load(open('v2/reports/v2_paperlock_w1_manifest.json',encoding='utf-8')); t=d['locked_split_inventory']['totals_primary_5_splits']; p=d['parallel_track_split']; print(d['module'], d['wall_s'], t['episodes'], t['slots_both_conditions'], p['trackA']['slots'], p['trackB']['slots'], p['trackA']['est_wall_s'])\"   # expect v2_paperlock_w1_manifest 248.04 220 440 220 220 2861.76",
+    ".venv_rl\\Scripts\\python.exe -c \"import json; d=json.load(open('v2/reports/v2_paperlock_w1_manifest.json',encoding='utf-8')); T=d['parallel_track_split']; print(sorted(s['suite']+'|'+s['episode_range'] for s in T['trackA']['suites'])); print(sorted(s['suite']+'|'+s['episode_range'] for s in T['trackB']['suites']))\""
+  ]
+}

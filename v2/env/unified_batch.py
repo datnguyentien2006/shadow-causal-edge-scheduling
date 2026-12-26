@@ -97,40 +97,127 @@ class UnifiedBatch:
                 self.max_tokens = max(self.max_tokens, int(max(int(x) for x in capv)))
             else:
                 self.max_tokens = max(self.max_tokens, TOKENS)
+        # ---- V2.1.1 workspace reuse / safe-free (413 MiB ArrayMemoryError
+        # cure): grow-only capacities. Buffers whose allocated shape already
+        # covers the new need are KEPT (zero-semantics ones re-zeroed via
+        # _buf below); every other old workspace array is freed BEFORE any
+        # new allocation, so peak memory is max(old, new), never old+new.
+        # Shapes/dtypes handed to v1_unified_njit.py are unchanged.
+        import gc as _gc
+        def _alloc_dim(_nm, _ax, _need):
+            _a = vars(self).get(_nm)
+            if isinstance(_a, np.ndarray) and _a.ndim > _ax and _a.shape[0] == E:
+                return max(int(_need), int(_a.shape[_ax]))
+            return int(_need)
+        self.ts_len = _alloc_dim("ts_flat", 1, self.ts_len)
+        self.out_len = _alloc_dim("out_flat", 1, self.out_len)
+        self.heap_cap = _alloc_dim("ht", 1, self.heap_cap)
+        self.m1 = _alloc_dim("u_gen", 1, m1)
+        m1 = self.m1
+        self.cap = _alloc_dim("new_ring", 2, cap)
+        cap = self.cap
+        self.pend_max = _alloc_dim("pend_arr", 1, self.pend_max)
+        self.grant_max = _alloc_dim("grant_edge", 1, self.grant_max)
+        self.drains_max = _alloc_dim("drains_arr", 1, self.drains_max)
+        _gp = vars(self).get("grant_pool")
+        if isinstance(_gp, np.ndarray) and _gp.shape[0] == E and T > 0:
+            self.max_tokens = max(self.max_tokens, int((_gp.shape[1] - 5) // T))
+        _want = {
+            "ts_flat": ((E, self.ts_len), np.float64, True),
+            "out_flat": ((E, self.out_len), np.float64, True),
+            "ht": ((E, self.heap_cap), np.float64, False),
+            "hs": ((E, self.heap_cap), np.int64, False),
+            "hk": ((E, self.heap_cap), np.int64, False),
+            "hp": ((E, self.heap_cap), np.int64, False),
+            "u_gen": ((E, m1), np.float64, False),
+            "u_isnew": ((E, m1), np.int64, False),
+            "u_edge": ((E, m1), np.int64, False),
+            "u_live": ((E, m1), np.bool_, True),
+            "new_ring": ((E, N, cap), np.int64, False),
+            "back_ring": ((E, N, cap), np.int64, False),
+            "inf_ring": ((E, N, cap), np.int64, False),
+            "grant_pool": ((E, T * self.max_tokens + 5), np.int64, False),
+            "cur_grant": ((E, N, self.max_tokens), np.int64, False),
+            "grant_edge": ((E, self.grant_max), np.int64, False),
+            "grant_start": ((E, self.grant_max), np.int64, False),
+            "grant_len": ((E, self.grant_max), np.int64, False),
+            "drains_arr": ((E, self.drains_max), np.float64, False),
+            "d_time": ((E, m1), np.float64, False),
+            "d_delay": ((E, m1), np.float64, False),
+            "d_isnew": ((E, m1), np.int64, False),
+            "pend_arr": ((E, self.pend_max), np.int64, False),
+            "pend_edge": ((E, self.pend_max), np.int64, False),
+            "pend_inflight": ((E, self.pend_max), np.int64, False),
+            "pend_newc": ((E, self.pend_max), np.int64, False),
+            "pend_backc": ((E, self.pend_max), np.int64, False),
+            "pend_headn": ((E, self.pend_max), np.float64, False),
+            "pend_headb": ((E, self.pend_max), np.float64, False),
+            "pend_meann": ((E, self.pend_max), np.float64, False),
+            "pend_meanb": ((E, self.pend_max), np.float64, False),
+            "pend_cumnew": ((E, self.pend_max), np.int64, False),
+            "pend_cumb": ((E, self.pend_max), np.int64, False),
+            "pend_link": ((E, self.pend_max), np.int64, False),
+            "pend_gentick": ((E, self.pend_max), np.int64, False),
+        }
+        _reuse = {}
+        for _nm, (_sh, _dt, _zero) in _want.items():
+            _a = vars(self).get(_nm)
+            if isinstance(_a, np.ndarray) and _a.shape == tuple(_sh) \
+                    and _a.dtype == np.dtype(_dt):
+                _reuse[_nm] = _a
+        _keep = set(_reuse) | {"_edge_mask", "n_edges"}
+        _dropped = False
+        for _nm in list(vars(self).keys()):
+            if _nm in _keep or _nm.startswith("_"):
+                continue
+            if isinstance(vars(self).get(_nm), np.ndarray):
+                setattr(self, _nm, None)
+                _dropped = True
+        if _dropped:
+            _gc.collect()
+        def _buf(_nm, _shape, _dtype, _zero):
+            _a = _reuse.get(_nm)
+            if _a is not None and _a.shape == tuple(_shape) \
+                    and _a.dtype == np.dtype(_dtype):
+                if _zero:
+                    _a.fill(0)
+                return _a
+            return np.zeros(_shape, dtype=_dtype) if _zero \
+                else np.empty(_shape, dtype=_dtype)
         z = np.zeros
         f = np.empty
         i64 = np.int64
         f64 = np.float64
         # episode sources
-        self.ts_flat = z((E, self.ts_len), dtype=f64)
+        self.ts_flat = _buf("ts_flat", (E, self.ts_len), f64, True)
         self.ts_off = z((E, N + 1), dtype=i64)
-        self.out_flat = z((E, self.out_len), dtype=f64)
+        self.out_flat = _buf("out_flat", (E, self.out_len), f64, True)
         self.out_off = z((E, N + 1), dtype=i64)
         self.base_tokens = z((E, T), dtype=i64)
         # heap
-        self.ht = f((E, self.heap_cap), dtype=f64); self.hs = f((E, self.heap_cap), dtype=i64)
-        self.hk = f((E, self.heap_cap), dtype=i64); self.hp = f((E, self.heap_cap), dtype=i64)
+        self.ht = _buf("ht", (E, self.heap_cap), f64, False); self.hs = _buf("hs", (E, self.heap_cap), i64, False)
+        self.hk = _buf("hk", (E, self.heap_cap), i64, False); self.hp = _buf("hp", (E, self.heap_cap), i64, False)
         # units
-        self.u_gen = f((E, m1), dtype=f64); self.u_isnew = f((E, m1), dtype=i64)
-        self.u_edge = f((E, m1), dtype=i64); self.u_live = z((E, m1), dtype=np.bool_)
+        self.u_gen = _buf("u_gen", (E, m1), f64, False); self.u_isnew = _buf("u_isnew", (E, m1), i64, False)
+        self.u_edge = _buf("u_edge", (E, m1), i64, False); self.u_live = _buf("u_live", (E, m1), np.bool_, True)
         # rings
-        self.new_ring = f((E, N, cap), dtype=i64); self.back_ring = f((E, N, cap), dtype=i64)
-        self.inf_ring = f((E, N, cap), dtype=i64)
+        self.new_ring = _buf("new_ring", (E, N, cap), i64, False); self.back_ring = _buf("back_ring", (E, N, cap), i64, False)
+        self.inf_ring = _buf("inf_ring", (E, N, cap), i64, False)
         self.new_head = z((E, N), dtype=i64); self.back_head = z((E, N), dtype=i64); self.inf_head = z((E, N), dtype=i64)
         self.new_len = z((E, N), dtype=i64); self.back_len = z((E, N), dtype=i64); self.inf_len = z((E, N), dtype=i64)
         self.link_up = z((E, N), dtype=i64); self.busy = z((E, N), dtype=i64)
         # grants
-        self.grant_pool = f((E, T * self.max_tokens + 5), dtype=i64)
-        self.grant_edge = f((E, self.grant_max), dtype=i64)
-        self.grant_start = f((E, self.grant_max), dtype=i64)
-        self.grant_len = f((E, self.grant_max), dtype=i64)
-        self.cur_grant = f((E, N, self.max_tokens), dtype=i64)
+        self.grant_pool = _buf("grant_pool", (E, T * self.max_tokens + 5), i64, False)
+        self.grant_edge = _buf("grant_edge", (E, self.grant_max), i64, False)
+        self.grant_start = _buf("grant_start", (E, self.grant_max), i64, False)
+        self.grant_len = _buf("grant_len", (E, self.grant_max), i64, False)
+        self.cur_grant = _buf("cur_grant", (E, N, self.max_tokens), i64, False)
         self.grant_cnt = z((E, N), dtype=i64)
         # reservoir + deliveries
         self.samples_new = f((E, 12000), dtype=f64); self.samples_back = f((E, 12000), dtype=f64)
-        self.drains_arr = f((E, self.drains_max), dtype=f64)
-        self.d_time = f((E, m1), dtype=f64); self.d_delay = f((E, m1), dtype=f64)
-        self.d_isnew = f((E, m1), dtype=i64)
+        self.drains_arr = _buf("drains_arr", (E, self.drains_max), f64, False)
+        self.d_time = _buf("d_time", (E, m1), f64, False); self.d_delay = _buf("d_delay", (E, m1), f64, False)
+        self.d_isnew = _buf("d_isnew", (E, m1), i64, False)
         self.tb_time = f((E, T), dtype=f64); self.tb_new = f((E, T), dtype=i64); self.tb_back = f((E, T), dtype=i64)
         self.gen_new_edge = z((E, N), dtype=i64); self.gen_back_edge = z((E, N), dtype=i64)
         self.deliv_back_edge = z((E, N), dtype=i64)
@@ -154,13 +241,13 @@ class UnifiedBatch:
         self.sh_gentick = np.full((E, N), -1, dtype=i64); self.sh_link = z((E, N), dtype=i64)
         self.sh_inflight = z((E, N), dtype=i64)
         self.sh_belchange = np.full((E, N), np.nan); self.sh_downdur = z((E, N), dtype=f64)
-        self.pend_arr = f((E, self.pend_max), dtype=i64); self.pend_edge = f((E, self.pend_max), dtype=i64)
-        self.pend_inflight = f((E, self.pend_max), dtype=i64)
-        self.pend_newc = f((E, self.pend_max), dtype=i64); self.pend_backc = f((E, self.pend_max), dtype=i64)
-        self.pend_headn = f((E, self.pend_max), dtype=f64); self.pend_headb = f((E, self.pend_max), dtype=f64)
-        self.pend_meann = f((E, self.pend_max), dtype=f64); self.pend_meanb = f((E, self.pend_max), dtype=f64)
-        self.pend_cumnew = f((E, self.pend_max), dtype=i64); self.pend_cumb = f((E, self.pend_max), dtype=i64)
-        self.pend_link = f((E, self.pend_max), dtype=i64); self.pend_gentick = f((E, self.pend_max), dtype=i64)
+        self.pend_arr = _buf("pend_arr", (E, self.pend_max), i64, False); self.pend_edge = _buf("pend_edge", (E, self.pend_max), i64, False)
+        self.pend_inflight = _buf("pend_inflight", (E, self.pend_max), i64, False)
+        self.pend_newc = _buf("pend_newc", (E, self.pend_max), i64, False); self.pend_backc = _buf("pend_backc", (E, self.pend_max), i64, False)
+        self.pend_headn = _buf("pend_headn", (E, self.pend_max), f64, False); self.pend_headb = _buf("pend_headb", (E, self.pend_max), f64, False)
+        self.pend_meann = _buf("pend_meann", (E, self.pend_max), f64, False); self.pend_meanb = _buf("pend_meanb", (E, self.pend_max), f64, False)
+        self.pend_cumnew = _buf("pend_cumnew", (E, self.pend_max), i64, False); self.pend_cumb = _buf("pend_cumb", (E, self.pend_max), i64, False)
+        self.pend_link = _buf("pend_link", (E, self.pend_max), i64, False); self.pend_gentick = _buf("pend_gentick", (E, self.pend_max), i64, False)
         self.led_tick = f((E, T + 5), dtype=i64); self.led_rem = f((E, T + 5), dtype=i64)
         self.ki = z((E, 64), dtype=i64); self.kf = z((E, 8), dtype=f64)
         self.emit_ptr = z((E, N), dtype=i64); self.drop_cum = z((E, T), dtype=i64)

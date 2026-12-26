@@ -28,10 +28,11 @@ sys.path.insert(0, str(ROOT / "v2" / "env"))
 sys.path.insert(0, str(ROOT / "v2" / "models"))
 sys.path.insert(0, str(ROOT / "ml" / "env"))
 
+from rb_base import rb_base_np  # noqa: E402
 from vec_edge_env import VecEdgeEnv  # noqa: E402
 
-FORBIDDEN_TOKENS = ("test_n6", "crossnode", "ghent", "iot_sensor_test", "test_n64", "test_n100")
-CACHE_VERSION = 2
+FORBIDDEN_TOKENS = ("test_n6", "test_n32", "crossnode", "ghent", "iot_sensor_test", "test_n64", "test_n100")
+CACHE_VERSION = 3
 PREBAKED = ROOT / "v2" / "eval" / "val_baselines_v1_exact.json"
 GROUP = 12  # max environments per batched kernel call
 
@@ -54,18 +55,33 @@ def obs_from_env(env, ema_state, prev):
     heart_seq = env.sh_seq[:, :Ne] + 1
     heart_sent = np.maximum(0, env.last_recv[:, :Ne]).astype(np.float64)
     heart_recv = np.full((E, Ne), float(tick), dtype=np.float64)
-    # b_cap=0 means UNBOUNDED (V1 Cond A default). Normalizing by max(b_cap,1)
-    # turned unbounded into cap=1: g[0..2] clipped at 10 and g[10] collapsed to
-    # 0.0771 vs the 0.69-1.0 train range (audit_domain_alignment). Use the
-    # observer's nominal capacity as the reference when the buffer is unbounded.
-    _cap_b = np.where(env.b_cap > 0, env.b_cap.astype(np.float64), 1200.0)
+    # V2.1 Pillar 1: pass the TRUE env.b_cap (0 = unbounded) into observe().
+    # Finite buffer: g[10] = clip(log1p(b_cap)/log1p(8000), 0, 1) (no legacy
+    # 0.10 floor) and x_local[2] = clip(sh_qb/b_cap, 0, 2).
+    # Unbounded (b_cap == 0): g[10] = 0 and x_local[2] = 0 explicitly (the
+    # observer guards already yield 0 for occ-based features g[0..2]/x[...,9]
+    # because occupancy is undefined for unbounded buffers). C_NOM = 1200.0
+    # remains only a fixed feature-scale constant inside log1p(q/C_NOM), so
+    # backfill magnitude stays visible in both conditions via g[4], g[6],
+    # g[8], x[1], x[4], x[6]. All strictly causal on-device telemetry.
     g, x = observe(tick, 0.1, env.active_n, env.node_mask[:, :Ne],
                    env.sh_qn[:, :Ne], env.sh_qb[:, :Ne], env.sh_hn[:, :Ne], env.sh_hb[:, :Ne],
                    env.sh_up[:, :Ne],
                    prev["qn"], prev["qb"],
                    heart_seq, heart_sent, heart_recv, env.last_recv[:, :Ne],
                    deliv_cum, prev["deliv"], tokens_cum, prev["tokens"],
-                   _cap_b, ema_state)
+                   env.b_cap.astype(np.float64), ema_state)
+    _fin = env.b_cap > 0
+    if (~_fin).any():
+        g[~_fin, 10] = 0.0
+        x[~_fin, :, 2] = 0.0
+        x[~_fin, :, 9] = 0.0
+    if _fin.any():
+        g[_fin, 10] = np.clip(np.log1p(env.b_cap[_fin].astype(np.float64)) / np.log1p(8000.0), 0.0, 1.0)
+        _qb = env.sh_qb
+        for e in np.flatnonzero(_fin):
+            na = int(env.active_n[e])
+            x[e, :na, 2] = np.clip(_qb[e, :na] / float(env.b_cap[e]), 0.0, 2.0)
     prev["qn"] = env.sh_qn[:, :Ne].copy()
     prev["qb"] = env.sh_qb[:, :Ne].copy()
     prev["deliv"] = deliv_cum
@@ -159,6 +175,21 @@ def run_group(slots, policy=None, baseline=None, ticks=6550):
                           "std_rb": float(np.nanstd(rb_arr[:, e])),
                           "std_dn": float(np.nanstd(dn_arr[:, e])),
                           "std_db": float(np.nanstd(db_arr[:, e]))})
+    elif baseline == "rule_proactive":
+        # V2.1 Rule-Proactive-Queue (0 learned params): deterministic rb_base
+        # from causal obs each macro, delta_n = delta_b = 0. Executed through
+        # the exact unified kernel so its SLA is directly comparable.
+        ema = np.zeros((E, 5))
+        prev = {"qn": env.sh_qn[:, :Ne].copy(), "qb": env.sh_qb[:, :Ne].copy(),
+                "deliv": np.zeros(E), "tokens": np.zeros(E)}
+        for _ in range(ticks // 5 + 5):
+            g, x = obs_from_env(env, ema, prev)
+            mask = env.node_mask[:, :Ne].astype(np.float64)
+            delta_rb = rb_base_np(g, x, mask) - 0.20
+            _, _, _, _, done, _ = env.step(delta_rb, np.zeros((E, Ne)), np.zeros((E, Ne)))
+            if done.all():
+                break
+        stats = [{} for _ in range(E)]
     else:
         for _ in range(ticks // 5 + 5):
             _, _, _, _, done, _ = env.step_baseline(baseline)
@@ -186,10 +217,43 @@ def _episodes(include_n32, fast_subset, max_episodes):
         for ep in sorted(p for p in d.iterdir() if p.is_dir()):
             eps.append((ep, kind))
     if fast_subset:
-        keep = []
-        for split in sorted({str(p.parent.name) for p, _k in eps}):
-            keep.extend([x for x in eps if x[0].parent.name == split][:2])
-        eps = keep
+        # V2.1 deterministic Stratified 16-slot Val subset: exactly 2 episodes
+        # per stratum {N6,N32} x {derated,faulty} x {Cond A,Cond B}
+        # (8 episodes x 2 conditions), Val-only, zero Test. Sorted order is
+        # the deterministic selection; include_n32 does not shrink it.
+        # V2.1.1 de-duplication: some Val episode dirs are byte-identical
+        # across the derated/faulty suites (traffic+capacity+outages;
+        # only meta.json differs) — e.g. N6 ep000 and N32 ep000. Selecting
+        # both wastes slots on identical traces, so an episode whose
+        # content hash was already selected in an earlier stratum is
+        # skipped in favour of the next sorted distinct episode.
+        import hashlib
+        def _content_hash(p):
+            h = hashlib.sha256()
+            for fn in ("traffic.csv", "capacity.csv", "outages.csv"):
+                fp = p / fn
+                if fp.exists():
+                    h.update(fp.read_bytes())
+            return h.hexdigest()
+        stratified = []
+        seen_hashes = set()
+        for split in ("v35_val_N6_derated", "v35_val_N6_faulty",
+                      "v35_val_N32_derated", "v35_val_N32_faulty"):
+            d = data_root / "traces" / split
+            if not d.exists():
+                continue
+            kind = "N32" if "N32" in split else "N6"
+            picked = 0
+            for p in sorted(q for q in d.iterdir() if q.is_dir()):
+                if picked >= 2:
+                    break
+                ph = _content_hash(p)
+                if ph in seen_hashes:
+                    continue
+                seen_hashes.add(ph)
+                stratified.append((p, kind))
+                picked += 1
+        eps = stratified
     if max_episodes:
         eps = eps[:int(max_episodes)]
     return eps
@@ -208,7 +272,7 @@ def evaluate(policy, run_dir=None, include_n32=False, fast_subset=False, max_epi
     if cache is None:
         cache = {}
     t0 = time.time()
-    baselines = ["fixed_c2", "dpp_c2", "fifo", "rl_25"]
+    baselines = ["fixed_c2", "dpp_c2", "fifo", "rl_25", "rule_proactive"]
     base_res = {}
     for b in baselines:
         missing = [s for s in slots if f"{s[0].name}|{s[0].parent.name}|{s[1]}" not in cache
@@ -232,7 +296,7 @@ def evaluate(policy, run_dir=None, include_n32=False, fast_subset=False, max_epi
         m = pol_res[key]
         per[key] = {"v2": m["slaV3"], **cache[key], "kind": next(k for p, k in eps if p == ep),
                     "stats": {k: m[k] for k in ("mean_rb", "mean_delta_rb", "std_rb", "std_dn", "std_db")}}
-    res = {"per_episode": per, "include_n32": bool(include_n32), "n_slots": len(per),
+    res = {"per_episode": per, "include_n32": bool(include_n32 or fast_subset), "n_slots": len(per),
            "timing": {"baselines_s": round(t_base, 2), "policy_eval_s": round(t_eval, 2),
                       "n_envs_per_call": GROUP}}
 

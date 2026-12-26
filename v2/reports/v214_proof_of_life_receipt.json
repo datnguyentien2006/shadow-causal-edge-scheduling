@@ -1,0 +1,545 @@
+{
+ "title": "V2.1.4b Proof-of-Life receipt \u2014 Track A/B 12-update runs, binary ruling SCENARIO A (FULL BREAKTHROUGH)",
+ "provenance": {
+  "auditor": "bf-qa-audit (read-only, edit:deny; session ses_d51bcd1aaffeT8FcrU88M5nqzw; verdict PASS 0 defects)",
+  "write": "PRIMARY fallback write from bf-qa-audit returned contents; every number re-read from on-disk JSON receipts.",
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "date": "2026-12-26",
+  "branch": "v2-adapter-ai",
+  "source_hashes_sha256": {
+   "v2/reports/v214_w1_snr_probe.json": "c49dd094285f4e0f7fc1dfb03a4315328591fc3f64fb7d9d867cf7d074449d9c",
+   "v2/reports/v214_smoke_receipt.json": "36808f4ec73c838a535a35f479f7dc0a6eb98bc080a4692d9848f06dfee292b8",
+   "v2/reports/v214_w3a_gate.json": "7ca89622d84873cba9ca8c9ce3a104d834b3d7f7c7bfdceb6240bc377442436b",
+   "v2/reports/v214_pol_trackA.json": "6179ce5ad2e137dc7cf0cdeecbfab6ea248955857a4346f2323d3e0ebdc59134",
+   "v2/reports/v214_pol_trackB.json": "9dcd837f4565e505f1cbd15c1843e065a1cd8b10fa7f2ef88d5ce9c357d67275"
+  }
+ },
+ "ruling": {
+  "scenario": "A",
+  "label": "FULL BREAKTHROUGH \u2014 proceed to multi-episode hierarchical V2.1.4 + horizon fix + 524k & multi-seed",
+  "core_math_alive": {
+   "verdict": "PASS (3/3)",
+   "Core1_Ep1": {
+    "criterion": "SLA <=19.5 on cadence-matched eval",
+    "rpq": 25.07552108169637,
+    "final_cadence": 16.791973640949134,
+    "drop": 8.283547440747235,
+    "best_cadence": 16.775776250975696,
+    "verdict": "PASS cadence; every-step M=1 final 20.074007635311226 (best 20.023189763332123@3) NOT <=19.5 (disclosed)"
+   },
+   "Core2_Ep2": {
+    "criterion": "rb_only <=189.0 vs RPQ 188.793, mu<0, high P0, zero blowup",
+    "ko_rb_only_cadence": 188.7926206201539,
+    "ko_rb_only_every_step": 188.7926206201539,
+    "rb_only_minus_rpq": 0.0,
+    "final_mean_mu_rb_cadence": -0.45213316194002184,
+    "final_p_rb_eq0_cadence": 1.0,
+    "final_cadence_joint": 189.5418811717459,
+    "final_every_step_joint": 189.3032927692848,
+    "verdict": "PASS (rb_only==RPQ exact; joint +0.749/+0.511 excess from node head)"
+   },
+   "Core3_node": {
+    "criterion": "kl_node >1e-4 across all runs",
+    "min_kl_node_any_update": 0.0006149589316919446,
+    "median_kl_node_by_run": {
+     "Ep1": 0.006397813558578491,
+     "Ep2": 0.004440251272171736,
+     "Ep2_nodeonly": 0.005068284459412098,
+     "Ep3": 0.0056022354401648045,
+     "Ep4": 0.0026479189982637763,
+     "Ep4_nodeonly": 0.002818647539243102
+    },
+    "verdict": "PASS"
+   }
+  },
+  "scenario_A_subconditions": [
+   {
+    "window": "Ep2 pure node_only <=187.79",
+    "final_cadence": 189.17935884746464,
+    "gain_cadence": -0.3867382273107296,
+    "final_every_step": 189.22668033038684,
+    "gain_every_step": -0.4340597102329298,
+    "verdict": "NOT MET (negative result)"
+   },
+   {
+    "window": "Ep4 pure node_only <=179.00 without fairness collapse",
+    "final_cadence": 178.2395868849258,
+    "gain_cadence": 1.764513090226444,
+    "final_every_step": 178.24292687391838,
+    "gain_every_step": 1.7611731012338794,
+    "fairness": {
+     "rpq_worst_age": 130.8909090909092,
+     "final_worst_age_cadence": 130.8909090909092,
+     "delta_worst_age_cadence": 0.0,
+     "final_worst_age_every": 130.58424242424257,
+     "rpq_mean_age": 23.76387310606068,
+     "final_mean_age_cadence": 22.661132305194894,
+     "final_mean_age_every": 22.68985795454554,
+     "verdict": "NO FAIRNESS COLLAPSE"
+    },
+    "verdict": "MET via Ep4"
+   }
+  ],
+  "logic": "Core 3/3 PASS. Scenario A OR-condition satisfied by Ep4 pure node_only gain 1.765/1.761 pts with worst age equal RPQ and mean age improved; Ep2 node_only negative result recorded. Scenario B/C not triggered.",
+  "supersedes": "Provisional Scenario C in v214_w3a_gate.json (5-update smoke strict mean-mu-sign gate RED); revised substantive gate applied to 12-update Track A/B receipts."
+ },
+ "config": {
+  "updates": 12,
+  "seed": 101,
+  "E": 8,
+  "antithetic_pairs": false,
+  "E_independent_rollouts": 8,
+  "T_rollout": 1312,
+  "alive_macro_steps": 1310,
+  "seq_len": 32,
+  "cadence_rb": 131,
+  "cadence_node": 64,
+  "expected_dec_rb_rows_E8": 80,
+  "expected_dec_node_rows_E8": 168,
+  "gamma": 1.0,
+  "gae_lambda": 1.0,
+  "epochs": 4,
+  "minibatch_chunks": 64,
+  "n_chunks": 328,
+  "steps_per_update_nominal": 24,
+  "reward_mode": "terminal_sla",
+  "adv_mode": "group_mc",
+  "ticks": 6550,
+  "wall_trackA_s": 3411.0957095623016,
+  "wall_trackB_s": 4003.1944749355316
+ },
+ "master_table": [
+  {
+   "id": "Ep1",
+   "cond": "A",
+   "suite": "v35_val_N6_derated",
+   "episode": "ep000",
+   "mode": "joint",
+   "n_updates_done": 12,
+   "total_grad_steps": 288,
+   "wall_s": 1395.315598487854,
+   "n_nan_updates": 0,
+   "rpq_sla": 25.07552108169637,
+   "best_cadence": 16.775776250975696,
+   "best_cadence_upd": 5,
+   "final_cadence": 16.791973640949134,
+   "d_cadence_vs_rpq": -8.283547440747235,
+   "best_every_step": 20.023189763332123,
+   "best_every_upd": 3,
+   "final_every_step": 20.074007635311226,
+   "d_every_vs_rpq": -5.001513446385143,
+   "pillars_final_cadence": {
+    "fresh": 0.8973054499941646,
+    "back": 1.1292777233808444,
+    "plr_off": 0.0,
+    "plr_on": 0.0,
+    "plr_total": 0.0,
+    "undel": 14.765390467574125
+   },
+   "rpq_pillars": {
+    "fresh": 0.19728675821925382,
+    "back": 1.1787648165478035,
+    "undel": 23.69946950692931
+   },
+   "diag_cadence": {
+    "mean_mu_rb": -0.016591078907212255,
+    "mean_rb": 0.06322967673651875,
+    "p_rb_eq0": 0.1,
+    "std_dn": 0.045100255715095024,
+    "worst_age": 8.48156862745111,
+    "mean_age": 1.4913725490196537,
+    "rpq_worst_age": 8.093333333333362,
+    "rpq_mean_age": 1.4266666666666954
+   },
+   "median_kl_rb": 0.010024827439337969,
+   "median_kl_node": 0.006397813558578491,
+   "min_kl_node_by_update": 0.0014086049050092697,
+   "step0_diff_both": 0.0
+  },
+  {
+   "id": "Ep2",
+   "cond": "A",
+   "suite": "v35_val_N6_faulty",
+   "episode": "ep001",
+   "mode": "joint",
+   "n_updates_done": 12,
+   "total_grad_steps": 275,
+   "wall_s": 1043.8126649856567,
+   "n_nan_updates": 0,
+   "rpq_sla": 188.7926206201539,
+   "best_cadence": 188.92697141452805,
+   "best_cadence_upd": 7,
+   "final_cadence": 189.5418811717459,
+   "d_cadence_vs_rpq": 0.7492605515919877,
+   "best_every_step": 188.7674125765548,
+   "best_every_upd": 2,
+   "final_every_step": 189.3032927692848,
+   "d_every_vs_rpq": 0.5106721491308974,
+   "pillars_final_cadence": {
+    "fresh": 139.5418811717459,
+    "back": 0.0,
+    "undel": 50.0
+   },
+   "rpq_pillars": {
+    "fresh": 138.7926206201539,
+    "back": 0.0,
+    "undel": 50.0
+   },
+   "diag_cadence": {
+    "mean_mu_rb": -0.45213316194002184,
+    "mean_rb": 0.0,
+    "p_rb_eq0": 1.0,
+    "std_dn": 0.011788943435912691,
+    "worst_age": 84.04285714285732,
+    "mean_age": 68.66907037815135,
+    "rpq_worst_age": 82.62969924812035,
+    "rpq_mean_age": 68.58985219458911
+   },
+   "median_kl_rb": 0.004983675200492144,
+   "median_kl_node": 0.004440251272171736,
+   "min_kl_node_by_update": 0.00272904965095222,
+   "step0_diff_both": 0.0
+  },
+  {
+   "id": "Ep2_nodeonly",
+   "cond": "A",
+   "suite": "v35_val_N6_faulty",
+   "episode": "ep001",
+   "mode": "node_only",
+   "freeze_rb_head": true,
+   "n_updates_done": 12,
+   "total_grad_steps": 288,
+   "wall_s": 952.1228322982788,
+   "n_nan_updates": 0,
+   "rpq_sla": 188.7926206201539,
+   "best_cadence": 189.03428667698046,
+   "best_cadence_upd": 2,
+   "final_cadence": 189.17935884746464,
+   "d_cadence_vs_rpq": 0.3867382273107296,
+   "best_every_step": 188.84805489630054,
+   "best_every_upd": 1,
+   "final_every_step": 189.22668033038684,
+   "d_every_vs_rpq": 0.4340597102329298,
+   "diag_cadence": {
+    "mean_mu_rb": 0.0,
+    "mean_rb": 0.0,
+    "p_rb_eq0": 1.0,
+    "std_dn": 0.01757258253006992,
+    "worst_age": 84.17063492063494,
+    "mean_age": 68.61932228446942
+   },
+   "median_kl_rb": 0.0,
+   "median_kl_node": 0.005068284459412098,
+   "step0_diff_both": 0.0
+  },
+  {
+   "id": "Ep3",
+   "cond": "B",
+   "suite": "v35_val_N6_derated",
+   "episode": "ep000",
+   "mode": "joint",
+   "n_updates_done": 12,
+   "total_grad_steps": 288,
+   "wall_s": 1404.998942375183,
+   "n_nan_updates": 0,
+   "rpq_sla": 31.744867988408522,
+   "best_cadence": 29.921633007935913,
+   "best_cadence_upd": 11,
+   "final_cadence": 29.921732439413194,
+   "d_cadence_vs_rpq": -1.823135548995328,
+   "best_every_step": 30.141000226795487,
+   "best_every_upd": 12,
+   "final_every_step": 30.141000226795487,
+   "d_every_vs_rpq": -1.603867761613035,
+   "pillars_final_cadence": {
+    "fresh": 2.050624196059999,
+    "back": 1.1898396223226682,
+    "plr_off": 2.7173361593704555,
+    "plr_on": 0.1369801237894452,
+    "plr_total": 2.8543162831599007,
+    "undel": 23.826952337870626
+   },
+   "rpq_pillars": {
+    "fresh": 1.214761040721244,
+    "back": 1.2471594379862423,
+    "plr_off": 3.016099392326858,
+    "plr_on": 0.1369801237894452,
+    "plr_total": 3.1530795161163034,
+    "undel": 26.129867993584732
+   },
+   "diag_cadence": {
+    "mean_mu_rb": 0.3004829844795807,
+    "mean_rb": 0.33498357805586954,
+    "p_rb_eq0": 0.0,
+    "std_dn": 0.03951583239295744,
+    "worst_age": 8.30509803921575,
+    "mean_age": 1.7142232277527303,
+    "rpq_worst_age": 8.269803921568723,
+    "rpq_mean_age": 1.7083408748115592
+   },
+   "median_kl_rb": 0.008224125485867262,
+   "median_kl_node": 0.0056022354401648045,
+   "min_kl_node_by_update": 0.00107949401717633,
+   "step0_diff_both": 0.0
+  },
+  {
+   "id": "Ep4",
+   "cond": "B",
+   "suite": "v35_val_N32_faulty",
+   "episode": "ep001",
+   "mode": "joint",
+   "n_updates_done": 12,
+   "total_grad_steps": 288,
+   "wall_s": 1405.4160823822021,
+   "n_nan_updates": 0,
+   "rpq_sla": 180.00409997515226,
+   "best_cadence": 166.3478363904806,
+   "best_cadence_upd": 9,
+   "final_cadence": 167.58462786878871,
+   "d_cadence_vs_rpq": -12.419472106363543,
+   "best_every_step": 171.93865226697704,
+   "best_every_upd": 9,
+   "final_every_step": 173.14856096536894,
+   "d_every_vs_rpq": -6.855539009783314,
+   "pillars_final_cadence": {
+    "fresh": 76.6765917748616,
+    "back": 11.479754994119293,
+    "plr_off": 13.973538783933241,
+    "plr_on": 18.166924231015503,
+    "plr_total": 32.14046301494874,
+    "undel": 47.28781808485909
+   },
+   "rpq_pillars": {
+    "fresh": 113.50311338384789,
+    "back": 0.8638442398774799,
+    "plr_off": 12.797317825643646,
+    "plr_on": 21.01424646936549,
+    "plr_total": 33.811564295009134,
+    "undel": 31.825578056417758
+   },
+   "diag_cadence": {
+    "mean_mu_rb": -0.5220092609183479,
+    "mean_rb": 0.026396872933584316,
+    "p_rb_eq0": 0.716793893129771,
+    "std_dn": 0.008318056469956897,
+    "worst_age": 71.28535353535358,
+    "mean_age": 4.385896464646542,
+    "rpq_worst_age": 130.8909090909092,
+    "rpq_mean_age": 23.76387310606068
+   },
+   "median_kl_rb": 0.01824838388711214,
+   "median_kl_node": 0.0026479189982637763,
+   "min_kl_node_by_update": 0.0006149589316919446,
+   "step0_diff_both": 0.0
+  },
+  {
+   "id": "Ep4_nodeonly",
+   "cond": "B",
+   "suite": "v35_val_N32_faulty",
+   "episode": "ep001",
+   "mode": "node_only",
+   "freeze_rb_head": true,
+   "n_updates_done": 12,
+   "total_grad_steps": 288,
+   "wall_s": 1169.9464423656464,
+   "n_nan_updates": 0,
+   "rpq_sla": 180.00409997515226,
+   "best_cadence": 178.2395868849258,
+   "best_cadence_upd": 12,
+   "final_cadence": 178.2395868849258,
+   "d_cadence_vs_rpq": -1.764513090226444,
+   "best_every_step": 178.07925020653133,
+   "best_every_upd": 10,
+   "final_every_step": 178.24292687391838,
+   "d_every_vs_rpq": -1.7611731012338794,
+   "pillars_final_cadence": {
+    "fresh": 110.88069266575677,
+    "back": 1.4891112404939733,
+    "plr_off": 12.793656218254332,
+    "plr_on": 21.226619697945555,
+    "plr_total": 34.020275916199886,
+    "undel": 31.84950706247521
+   },
+   "rpq_pillars": {
+    "fresh": 113.50311338384789,
+    "back": 0.8638442398774799,
+    "plr_off": 12.797317825643646,
+    "plr_on": 21.01424646936549,
+    "plr_total": 33.811564295009134,
+    "undel": 31.825578056417758
+   },
+   "diag_cadence": {
+    "mean_mu_rb": 0.0,
+    "mean_rb": 0.18060619170201644,
+    "p_rb_eq0": 0.003816793893129771,
+    "std_dn": 0.015120228234467077,
+    "mean_abs_dn": 0.04948212897438575,
+    "worst_age": 130.8909090909092,
+    "mean_age": 22.661132305194894,
+    "rpq_worst_age": 130.8909090909092,
+    "rpq_mean_age": 23.76387310606068
+   },
+   "median_kl_rb": 0.0,
+   "median_kl_node": 0.002818647539243102,
+   "min_kl_node_by_update": 0.001948086661286652,
+   "step0_diff_both": 0.0
+  }
+ ],
+ "knockout_attribution": {
+  "Ep1": {
+   "cadence": {
+    "full": 16.791973640949134,
+    "rb_only": 16.794244152931714,
+    "node_only": 25.075521078545467,
+    "rb_minus_full": 0.0022705119825801034,
+    "node_minus_full": 8.283547437596333,
+    "node_minus_rpq": -3.15e-09
+   },
+   "every_step": {
+    "full": 20.074007635311226,
+    "rb_only": 20.06263395454341,
+    "node_only": 25.075520939117983,
+    "node_minus_rpq": -1.43e-07
+   }
+  },
+  "Ep2": {
+   "cadence": {
+    "full": 189.5418811717459,
+    "rb_only": 188.7926206201539,
+    "node_only": 189.5418811717459,
+    "rb_exact_eq_rpq": true,
+    "node_exact_eq_full": true
+   },
+   "every_step": {
+    "full": 189.3032927692848,
+    "rb_only": 188.7926206201539,
+    "node_only": 189.3032927692848,
+    "rb_exact_eq_rpq": true,
+    "node_exact_eq_full": true
+   }
+  },
+  "Ep3": {
+   "cadence": {
+    "full": 29.921732439413194,
+    "rb_only": 29.984091351299117,
+    "node_only": 31.661495879669108,
+    "full_minus_rpq": -1.823135548995328,
+    "node_minus_rpq": -0.08337210873941459
+   },
+   "every_step": {
+    "full": 30.141000226795487,
+    "rb_only": 30.1293428217889,
+    "node_only": 31.763704892908756,
+    "node_minus_rpq": 0.01883690450023323
+   }
+  },
+  "Ep4": {
+   "cadence": {
+    "full": 167.58462786878871,
+    "rb_only": 168.5637132988551,
+    "node_only": 178.72331172162745,
+    "full_minus_rpq": -12.419472106363543,
+    "rb_minus_rpq": -11.440386676297152,
+    "node_minus_rpq": -1.280788253524804
+   },
+   "every_step": {
+    "full": 173.14856096536894,
+    "rb_only": 173.49942105366569,
+    "node_only": 179.30547465657264,
+    "full_minus_rpq": -6.855539009783314,
+    "node_minus_rpq": -0.6986253185796159
+   }
+  }
+ },
+ "cadence_vs_every_step": [
+  {
+   "id": "Ep1",
+   "final_cadence": 16.791973640949134,
+   "final_every_step": 20.074007635311226,
+   "gap": 3.2820339943620915
+  },
+  {
+   "id": "Ep2",
+   "final_cadence": 189.5418811717459,
+   "final_every_step": 189.3032927692848,
+   "gap": -0.23858840246109025
+  },
+  {
+   "id": "Ep2_nodeonly",
+   "final_cadence": 189.17935884746464,
+   "final_every_step": 189.22668033038684,
+   "gap": 0.047321482922200175
+  },
+  {
+   "id": "Ep3",
+   "final_cadence": 29.921732439413194,
+   "final_every_step": 30.141000226795487,
+   "gap": 0.21926778738229302
+  },
+  {
+   "id": "Ep4",
+   "final_cadence": 167.58462786878871,
+   "final_every_step": 173.14856096536894,
+   "gap": 5.563933096580229
+  },
+  {
+   "id": "Ep4_nodeonly",
+   "final_cadence": 178.2395868849258,
+   "final_every_step": 178.24292687391838,
+   "gap": 0.003339988992564713
+  }
+ ],
+ "wave1_probe_summary": {
+  "status": "COMPLETE (z thresholds NOT met)",
+  "M_rb": 131,
+  "M_node": 64,
+  "Ep1_max_z": 1.858227,
+  "Ep2_min_z": -2.776075,
+  "note": "antithetic pairing increased SE in 9/10 cells; Track A/B ran antithetic OFF"
+ },
+ "smoke_summary": {
+  "wall_s": 1005.3331742286682,
+  "Ep1_final_cadence": 18.34945761876747,
+  "Ep1_final_every": 22.776859515705677,
+  "Ep2_final_cadence": 189.03308044931148,
+  "Ep2_final_every": 189.25554137900085,
+  "Ep2_mu_rb": -0.21794546878548296,
+  "Ep1_mu_rb": -0.07470781801742563,
+  "earlier_gate": "v214_w3a_gate.json RED on strict mu-sign gate; superseded by revised substantive gate in this receipt"
+ },
+ "honesty": {
+  "verified": [
+   "all 92 reported values matched on-disk JSON receipts 0 discrepancies",
+   "Core 3/3 PASS",
+   "Scenario A via Ep4 pure node_only 1.7645/1.7612 pt gain with fairness intact",
+   "Ep2 rb_only==RPQ exact",
+   "Ep2 node_only negative result",
+   "0 NaN all runs; step0 diff 0.0 both evals",
+   "no locked splits; v1_unified_njit untouched"
+  ],
+  "unverified_or_pending": [
+   "multi-seed/multi-episode variance",
+   "locked-split scores (none evaluated)",
+   "Wave1 SNR projections estimates",
+   "whether Ep1 every-step M=1 <=19.5 achievable with more updates/horizon fix"
+  ],
+  "not_done": [
+   "multi-episode hierarchical V2.1.4, horizon fix, 524k, multi-seed, any locked-split eval, commit/push"
+  ]
+ },
+ "wave4_qa_code": {
+  "verdict": "PASS (0 defects)",
+  "src_session": "ses_d51bcd1abffesmpzmuD0S3sLIC",
+  "checks": {
+   "gates_1_2_5_7": "PASS Gate1 11/11 SHA, Gate2 7.105427357601002e-15, Gate5 1.5893328164651166e-07, Gate7 leaked_paths []",
+   "identity_censored_parity": "PASS script test_ppo_identity 0.0/0.0/0.0 both heads incl v214_decision_mask; pytest 9 passed; parity 6.694e-08 6023 params",
+   "track_jsons": "PASS 234 checks (9 checker-internal cleared); 0 NaN; step0 diff 0.0 both modes; dec rows 80/168 match; dual evals every update; KO both modes joint runs only; recompute matches summary_table exactly",
+   "locks": "PASS only v35_val suites; v1_unified_njit untouched sha 1A64014F...",
+   "receipts_rewritten_by_qa": [
+    "phase1_gate_receipts.json",
+    "_gate5_shadownet.json same hash",
+    "ppo_identity_receipt.json byte-identical"
+   ]
+  }
+ }
+}

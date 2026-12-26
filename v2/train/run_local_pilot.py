@@ -73,7 +73,7 @@ def plot_curves(run_dir):
         p = col(k)
         if p:
             ax.plot([x for x, _ in p], [y for _, y in p], label=k)
-    ax.axhline(0.03, ls="--", c="r", lw=0.8)
+    ax.axhline(0.015, ls="--", c="r", lw=0.8)
     ax.set_title("PPO stability (approx_kl / clipfrac)"); ax.legend(fontsize=7)
     ax = axes[1, 1]
     p = col("joint_gain_score")
@@ -88,6 +88,19 @@ def plot_curves(run_dir):
     plt.savefig(out, dpi=110)
     plt.close(fig)
     return out
+
+
+def regret_guarded_score(joint_gain_score, val_A_v2, val_B_v2, rpq_A, rpq_B):
+    """V2.1 Regret-Guarded Selector score (shared formula).
+
+    Benchmarks against Rule-Proactive-Queue on the stratified 16-slot Val
+    subset -- the same formula train_recurrent_ppo.run_eval applies at every
+    eval: guarded = joint - 2.0 * hinge, where the hinge sums the Cond A/B
+    regression beyond a 0.30-pt tolerance behind Rule-Proactive-Queue.
+    """
+    pen = 2.0 * (max(0.0, float(val_A_v2) - (float(rpq_A) + 0.30))
+                 + max(0.0, float(val_B_v2) - (float(rpq_B) + 0.30)))
+    return float(joint_gain_score) - pen
 
 
 def main():
@@ -105,14 +118,14 @@ def main():
     ap.add_argument("--T", type=int, default=128)  # 4096 steps/update -> 128 updates per 524k
     ap.add_argument("--gamma", type=float, default=0.998)
     ap.add_argument("--gae-lambda", type=float, default=0.95)
-    ap.add_argument("--ent-start", type=float, default=0.004)
-    ap.add_argument("--ent-end", type=float, default=0.002)
-    ap.add_argument("--real-frac", type=float, default=0.5)
-    ap.add_argument("--min-lr-ratio", type=float, default=0.35)
+    ap.add_argument("--ent-start", type=float, default=0.0015)
+    ap.add_argument("--ent-end", type=float, default=0.0005)
+    ap.add_argument("--real-frac", type=float, default=0.6)
+    ap.add_argument("--min-lr-ratio", type=float, default=0.12)
     ap.add_argument("--seq-len", type=int, default=32)
     ap.add_argument("--num-minibatches", type=int, default=4)
     ap.add_argument("--train-episode-ticks", type=int, default=2000)
-    ap.add_argument("--init-gain", type=float, default=0.05)
+    ap.add_argument("--init-gain", type=float, default=0.0)
     ap.add_argument("--log-std-rb", type=float, default=-1.2)
     ap.add_argument("--log-std-node", type=float, default=-1.1)
     ap.add_argument("--no-include-n32-final", action="store_true",
@@ -174,6 +187,12 @@ def main():
               f"{min(ev.get('mean_fifo_A', 1e9), ev.get('mean_rl_25_A', 1e9), ev.get('mean_fixed_c2_A', 1e9)):.3f}")
         print(f"  Cond B v2={ev.get('mean_v2_B'):.3f} fixed={ev.get('mean_fixed_c2_B'):.3f} dpp={ev.get('mean_dpp_c2_B'):.3f}")
         print(f"  joint_gain_score={ev.get('joint_gain_score'):.3f} collapse_flag={ev['action_adaptivity']['collapse_flag']}")
+        if ev.get("mean_rule_proactive_A") is not None:
+            _gs = regret_guarded_score(ev.get("joint_gain_score", 0.0), ev.get("mean_v2_A", 1e9),
+                                       ev.get("mean_v2_B", 1e9), ev["mean_rule_proactive_A"],
+                                       ev["mean_rule_proactive_B"])
+            print(f"  Rule-Proactive-Queue A={ev.get('mean_rule_proactive_A'):.3f} "
+                  f"B={ev.get('mean_rule_proactive_B'):.3f} regret_guarded_score={_gs:.3f}")
         print("=" * 66)
 
 

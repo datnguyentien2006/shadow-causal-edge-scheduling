@@ -1,0 +1,48 @@
+{
+  "title": "V2.1.4 Wave3A hard pre-flight gate — RED (Ep1 mu sign gate fails; Wave3B/4 not launched per stop rule)",
+  "provenance": "Primary consolidated from bf-qa-code reply (session ses_d522cee49ffexsNbr76bQEBVyu) + on-disk receipts v214_w1_snr_probe.json (sha c49dd094...), v214_smoke_receipt.json (102284 B, sha 36808f4ec73c838a535a35f479f7dc0a6eb98bc080a4692d9848f06dfee292b8), v214_smoke_stdout.log/stderr.log (0 B). Tracked diff hash pre ae9b7aa5... -> post 61b3c25e... (trainer + identity test + new runner; v1_unified_njit untouched).",
+  "execution_table": [
+    {"wave": "W1", "agent": "bf-work-research", "status": "DONE", "note": "SNR probe saved; z thresholds NOT met (Ep1 max +1.86, Ep2 min -2.78); M_rb=131, M_node=64 recommended; antithetic pairing increased SE in 9/10 cells"},
+    {"wave": "W2", "agent": "bf-work-impl-a", "status": "DONE", "note": "trainer V2.1.4: cadence hold, antithetic, terminal_sla/group_mc, decision-masked PPO, PopArt fix; identity/censored/parity PASS"},
+    {"wave": "W2", "agent": "bf-work-impl-b", "status": "DONE", "note": "run_v214_proof_of_life.py created; test_ppo_identity extended v214_decision_mask PASS; structural updates 0 COMPLETE"},
+    {"wave": "W3A", "agent": "bf-qa-code", "status": "FAIL (2 defects: 1 HIGH gate, 1 LOW)", "note": "Preflight A1-A5 PASS; detached 5-update smoke COMPLETE wall 1005.3s; Ep2 gate PASS; Ep1 mu sign gate FAIL"},
+    {"wave": "W3B/W4", "agent": "not launched", "status": "NOT RUN", "note": "hard-gate stop rule: if either Hard Gate #1 or #2 fails, STOP before Wave 3B"}
+  ],
+  "preflight_PASS": {
+    "test_censored_gaussian_rb": "PASS mass worst 6.567e-10, 105 stability 0 nonfinite, trainer path max diff 2.779e-06",
+    "test_ppo_identity": "PASS max_logp_diff 0.0 rb/node 0.0; zero_step_kl 0.0; zero_step_clipfrac 0.0; v214_decision_mask dec_rb_rows 12/12 dec_node_rows 20/20; terminal reward true",
+    "parity": "PASS test_v21_rb_base_parity 425 cases 2.22e-16; exported_params 6023; torch-vs-numpy 6.694e-08",
+    "gates_1_2_5_7": "PASS Gate1 11/11 SHA; Gate2 7.105427357601002e-15; Gate5 1.5893328164651166e-07; Gate7 allowlist 67 leaked []",
+    "hygiene": "only train_recurrent_ppo.py + test_ppo_identity.py modified, new run_v214_proof_of_life.py; v1_unified_njit untouched; no locked splits; leak grep 0"
+  },
+  "smoke_config": "T=1312 E=8 (4 antithetic pairs) cadence_rb=131 cadence_node=64 reward_mode=terminal_sla adv_mode=group_mc gamma=1.0 gae_lambda=1.0 EPOCHS=4 MB=64 n_chunks=328 minibatches/epoch=6 steps/update=24 n_steps=24 each update seed=101",
+  "smoke_checks": {"status": "COMPLETE", "wall_s": 1005.333, "stderr_bytes": 0, "n_nan": 0, "step0_diff": {"Ep1_every": 0.0, "Ep1_cadence": 0.0, "Ep2_every": 0.0, "Ep2_cadence": 0.0}, "dec_rb_rows_rollout": 80, "dec_rb_rows_expected_label": 88, "dec_node_rows_rollout": 168, "dec_node_entries": 1008, "n_valid_steps_train": 10480},
+  "hard_gate_1_Ep2": {
+    "requirement": "final det mu_rb < -0.05 AND det SLA <= 190.0 both evals",
+    "verdict": "PASS",
+    "mu_rb_cadence_by_update": [-0.0500452241, -0.1422760227, -0.1653895196, -0.1918874873, -0.2179454688],
+    "sla_cadence_by_update": [188.7700062173, 188.9478771895, 188.7950178415, 188.8972735120, 189.0330804493],
+    "final_every_step": {"mu_rb": -0.2179458423, "sla": 189.2555413790, "mean_rb": 0.0, "p_rb_eq0": 1.0},
+    "final_cadence": {"mu_rb": -0.2179454688, "sla": 189.0330804493, "mean_rb": 0.0, "p_rb_eq0": 1.0},
+    "kl_rb_min": 0.0008281092741526663, "kl_node_min": 0.00399270374327898, "median_kl_rb": 0.020340077579021454, "median_kl_node": 0.005326444748789072,
+    "knockout_every_step": {"full": 189.25554137900085, "rb_only": 188.7926206201539, "node_only": 189.25554137900085},
+    "margin_to_190": {"cadence": 0.9669195507, "every_step": 0.7444586210}
+  },
+  "hard_gate_2_Ep1": {
+    "requirement": "final det mu_rb > +0.05 AND det SLA < 24.5 both evals",
+    "verdict": "FAIL — mu_rb negative both evals (SLA part PASS)",
+    "mu_rb_cadence_by_update": [-0.0152519305, -0.0351502707, -0.0425035680, -0.0742639364, -0.0747078180],
+    "sla_cadence_by_update": [25.0752471394, 25.0733729457, 23.6879493503, 20.4268237120, 18.3494576188],
+    "final_every_step": {"mu_rb": -0.0785373544, "sla": 22.7768595157, "mean_rb": 0.0208982047, "p_rb_eq0": 0.8954},
+    "final_cadence": {"mu_rb": -0.0747078180, "sla": 18.3494576188, "mean_rb": 0.0371061921, "p_rb_eq0": 0.90},
+    "kl_rb_min": 0.0042519597336649895, "kl_node_min": 0.002257432322949171, "median_kl_rb": 0.012138424441218376, "median_kl_node": 0.008756549097597599,
+    "knockout_every_step": {"full": 22.776859515705677, "rb_only": 22.7821, "node_only": 25.07552108169637}
+  },
+  "defects": [
+    {"id": "D1", "severity": "HIGH gate-blocking", "desc": "Hard Gate #2 fails Ep1 mu_rb sign: cadence -0.0747, every-step -0.0785 vs required > +0.05; SLA dropped to 18.35 (cadence) /22.78 (every-step) with p_rb_eq0 0.90 via positive state-dependent residual tail."},
+    {"id": "D2", "severity": "LOW diagnostic", "desc": "runner EXPECTED_DEC_RB_PER_ENV counts t=1310 (post-done ALIVE=0) => 11 vs actual 10 alive decisions/env (80 rows vs expected label 88); only label overstates, masks correct."}
+  ],
+  "observations": ["stop_node fired upd1, stop_rb upd4-5 Ep1; Ep2 stop_rb upd1-3; Ep2 post-update kl_rb upd2 0.110 > 1.5*TARGET_KL; Ep2 every-step SLA 189.256 > core 189.0 threshold and Ep1 every-step 22.78 > 19.5 threshold at 5 updates (cadence Ep1 18.35 passes <=19.5).", "Ep1 negative mean mu still lowers SLA because mu_rb is state-varying: cadence eval holds positive residual blocks on some states while 90% steps clip to 0 (P0=0.90); deterministic mean is negative but distribution tail yields effective rb>0."],
+  "ruling": "Per hard-gate stop rule: Wave 3B (20-update tracks) NOT launched; Wave 4 not dispatched. Provisional Scenario C (core-math pre-registered gate not passed: Ep1 mu sign). Ep2 cure verified (mu -0.218, SLA 189.03/189.26 <=190); Ep1 SLA cadence 18.35 < 19.5 but every-step 22.78 still above 19.5 and mu sign negative.",
+  "next_step": "Re-examine Ep1 gate: the hypothesis 'positive mean mu_rb' is not what produced the Ep1 gain — negative mean mu with state-dependent positive tail at cadence 131 drove SLA 25.08 -> 18.35 (cadence) / 22.78 (every-step). Decide whether to (a) revise gate to SLA-only + deploy every-step <=19.5 target, or (b) continue training 20 updates to see if every-step Ep1 crosses 19.5 and Ep2 stays <=189.0, plus diagnose the cadence vs every-step gap (18.35 vs 22.78) and node_mlp inactivity in Ep1 KO (node_only == RPQ)."
+}

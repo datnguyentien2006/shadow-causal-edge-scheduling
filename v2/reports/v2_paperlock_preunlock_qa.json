@@ -1,0 +1,420 @@
+{
+  "module": "v2_paperlock_preunlock_qa",
+  "version": "1.0",
+  "date": "2026-12-26",
+  "agent": "bf-qa-code",
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "wall_s": 48.645,
+  "status": "PASS",
+  "verdict": "PASS",
+  "hard_gate_open": true,
+  "locked_test_access": "none",
+  "branch": "v2-adapter-ai",
+  "head": "cbf426acf325e97ee2917a4c592d6dfdcf83ded1",
+  "provenance": {
+    "mode": "read-only QA; no tracked/report edits, no git mutation, no locked-test episode opened or evaluated; dryrun wrote only temp JSON",
+    "cwd": "C:/MMT_261",
+    "python": ".venv_rl/Scripts/python.exe (CPython 3.12)",
+    "commands_run": [
+      {
+        "command": "git status --short; git branch --show-current; git rev-parse HEAD",
+        "exit_code": 0,
+        "summary": "branch v2-adapter-ai; head cbf426acf325e97ee2917a4c592d6dfdcf83ded1; 22 modified tracked files, 155 untracked paths"
+      },
+      {
+        "command": "subprocess.run(['git','diff'], capture_output=True) -> raw byte SHA-256",
+        "exit_code": 0,
+        "summary": "bytes=914053 sha256=ae7a1482b3d4add42d2097a3f7ac5db95aaa7954db6912cee6d0d77dbb76a4e2 (also identical for git diff --binary); end-of-run identical unchanged_vs_start=true"
+      },
+      {
+        "command": "Verify all 19 manifest-pinned files bytes+SHA-256; verify v2/v1_freeze_guard.json 11 models/ entries uppercase SHA-256",
+        "exit_code": 0,
+        "summary": "pinned_checked=19 all_match=true drift=[]; freeze_guard 11 11 drift=[]"
+      },
+      {
+        "command": "Python AST parse and top-level statement/import inventory of v2/eval/eval_v2_final_locked_test.py",
+        "exit_code": 0,
+        "summary": "ast_parse_ok=True lines=2015; only sys.path/import/constants + __main__ guard; fresh import leaves torch absent"
+      },
+      {
+        "command": "rg static anti-leakage token scan over v2/eval/eval_v2_final_locked_test.py",
+        "exit_code": 0,
+        "summary": "no SimParams/loadFactor/rateOfEdge/dropRateOfEdge/downMeanOfEdge tokens; no locked traces/CSV access in dryrun path"
+      },
+      {
+        "command": "PYTHONDONTWRITEBYTECODE=1 .venv_rl/Scripts/python.exe v2/eval/eval_v2_final_locked_test.py --mode dryrun --out C:/Users/USER/AppData/Local/Temp/opencode/v2_paperlock_preunlock_qa_dryrun.json",
+        "exit_code": 0,
+        "summary": "status=DRYRUN_OK slots=2 n_nan=0 backend=json_numpy forward=7.011e-08 rollout=0.000e+00 chosen_receipts=6.252e-09; outer stopwatch wall_s=48.645; receipt wall_s=47.464435338974"
+      },
+      {
+        "command": "Parse dryrun receipt strictly; verify keys, checks, parity, receipts, step0, invariants, bootstrap/Wilcoxon, hashes",
+        "exit_code": 0,
+        "summary": "all checks true; receipt 113536 bytes sha256=1ea69c2f61b2c60300f29872b7454b237172ba0ccb37eae0f2dab51cce0af4f6"
+      },
+      {
+        "command": "Fresh-process torch-free loader smoke test; repeated _load_json_policy_torch_free call",
+        "exit_code": 0,
+        "summary": "torch_absent=True torch_nn_absent=True shadownet_v2_absent=True json_codec_absent=True; second_call_forward_diff=0.0"
+      },
+      {
+        "command": "Independent in-memory aggregate/comparison/bootstrap recomputation from receipt per_slot",
+        "exit_code": 0,
+        "summary": "aggregate_groups=18 errors=0; comparison_groups=21 errors=0; bootstrap_errors=0; ci_order_issues=0"
+      }
+    ]
+  },
+  "inputs": {
+    "manifest": {
+      "path": "v2/reports/v2_paperlock_w1_manifest.json",
+      "bytes": 63187,
+      "sha256": "efdb5b3bcc1c97f6733e09c07658f40ad8ceee475122bc996c49b47262a6c975",
+      "module": "v2_paperlock_w1_manifest",
+      "status": "PRE_UNLOCK_MANIFEST_COMPLETE_REV1",
+      "manifest_wall_s": 248.04,
+      "revision_wall_s": 14.67,
+      "cumulative_wall_s": 262.71,
+      "totals_primary_5_splits": {
+        "episodes": 220,
+        "slots_both_conditions": 440,
+        "slots_by_split": {"test": 80, "crossnode": 80, "ghent_unseen": 80, "iot_sensor_test": 40, "test_N32": 160},
+        "slots_by_N": {"N6": 280, "N64": 80, "N100": 80},
+        "on_disk_suites": 11,
+        "on_disk_episode_dirs": 220,
+        "on_disk_files": 880
+      },
+      "tracks": {
+        "trackA": {"slots": 220, "episodes": 110, "slots_by_N": {"N100": 40, "N64": 40, "N6": 140}, "suite_entries": 6},
+        "trackB": {"slots": 220, "episodes": 110, "slots_by_N": {"N100": 40, "N64": 40, "N6": 140}, "suite_entries": 6},
+        "imbalance_ratio": 1.0,
+        "pass_list": [
+          "Fixed-C2 (single pass)",
+          "RPQ (single pass)",
+          "V2.2c cadence_matched(64/64) full",
+          "V2.2c every_step(1/1) full",
+          "V2.2c cadence_matched(64/64) rb_only",
+          "V2.2c cadence_matched(64/64) node_only"
+        ]
+      },
+      "dryrun_recommended": [
+        {"key": "ep000|v35_val_N6_derated|A", "path": "data/traces/v35_val_N6_derated/ep000", "cond": "A", "meta_locked": false, "n_edges": 6},
+        {"key": "ep001|v35_val_N6_faulty|B", "path": "data/traces/v35_val_N6_faulty/ep001", "cond": "B", "meta_locked": false, "n_edges": 6}
+      ]
+    },
+    "evaluator": {
+      "path": "v2/eval/eval_v2_final_locked_test.py",
+      "bytes": 90907,
+      "sha256": "1f0d4a2f57964c0fdd9fdcb03aa51477c4231caaaad1d403e4d54a615f2a46f7",
+      "expected_sha256": "1f0d4a2f57964c0fdd9fdcb03aa51477c4231caaaad1d403e4d54a615f2a46f7",
+      "sha_match": true,
+      "source_lines": 2015
+    }
+  },
+  "immutability": {
+    "git_diff_raw": {
+      "command": "subprocess.run(['git','diff'], capture_output=True, cwd=ROOT).stdout",
+      "bytes": 914053,
+      "sha256": "ae7a1482b3d4add42d2097a3f7ac5db95aaa7954db6912cee6d0d77dbb76a4e2",
+      "manifest_bytes": 914053,
+      "manifest_sha256": "ae7a1482b3d4add42d2097a3f7ac5db95aaa7954db6912cee6d0d77dbb76a4e2",
+      "match": true
+    },
+    "git_diff_binary": {
+      "bytes": 914053,
+      "sha256": "ae7a1482b3d4add42d2097a3f7ac5db95aaa7954db6912cee6d0d77dbb76a4e2",
+      "matches_raw": true
+    },
+    "git_diff_end": {
+      "bytes": 914053,
+      "sha256": "ae7a1482b3d4add42d2097a3f7ac5db95aaa7954db6912cee6d0d77dbb76a4e2",
+      "unchanged_vs_start": true
+    },
+    "branch": "v2-adapter-ai",
+    "head": "cbf426acf325e97ee2917a4c592d6dfdcf83ded1",
+    "head_matches_manifest": true,
+    "tracked_modified_files": 22,
+    "tracked_diff_stat_tail": "22 files changed, 16452 insertions(+), 13418 deletions(-)",
+    "git_status_counts": {"total": 177, "modified_tracked": 22, "untracked": 155},
+    "new_untracked_allowed": [
+      "v2/reports/v2_paperlock_w1_manifest.json",
+      "v2/eval/eval_v2_final_locked_test.py"
+    ],
+    "newest_untracked_top_entries": [
+      ["v2/eval/eval_v2_final_locked_test.py", 90907, "2026-12-26 15:38:20"],
+      ["v2/reports/v2_paperlock_w1_manifest.json", 63187, "2026-12-26 15:16:53"]
+    ],
+    "pinned_files_count": 19,
+    "pinned_files_matched": 19,
+    "pinned_drift": [],
+    "pinned_hashes": {
+      "v2/checkpoints/v22c_pilot_best.pt": {"bytes": 100866, "sha256": "b799af3749d994c3664c27a6786f8c3939be211ea98d0474001a6eb680e472ed", "match": true},
+      "v2/checkpoints/v22c_pilot_best.json": {"bytes": 164059, "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a", "match": true},
+      "v2/env/v1_unified_njit.py": {"bytes": 108713, "sha256": "1a64014f34286dc4654947dad41c1e34a5689253ecdf82465280e9cbc1fc3ee3", "match": true},
+      "v2/v1_freeze_guard.json": {"bytes": 1622, "sha256": "1f7d6e73253c750254416c400029458502e9c4ddc9d414622a3c514cea3897ac", "match": true},
+      "v2/eval/val_selector_v22.py": {"bytes": 52179, "sha256": "d68777e4015f50f1b8336643dac9b4129838b0916e2405e3d598aa0d0b340601", "match": true},
+      "v2/eval/eval_val_v2.py": {"bytes": 17310, "sha256": "518c4f9afc8a564d594be25af5430eec7954069130b6d2a630d8b3970c6f0484", "match": true},
+      "v2/models/rb_base.py": {"bytes": 2342, "sha256": "26bf3a1b2a16f516e911706b46137c1f42467220e85b341a7036756a98346fe0", "match": true},
+      "v2/eval/eval_v22_pilot.py": {"bytes": 30843, "sha256": "598af599aba22d907fa3096aebeeb2780ee17bf9597bc51c54bee1b11a8bfb72", "match": true},
+      "v2/env/vec_edge_env.py": {"bytes": 14536, "sha256": "e71451f19ef7c4ed7d77855e0a0c4293a7ad8035fc1b0f0e6a52488cf9d0cd9f", "match": true},
+      "v2/env/unified_batch.py": {"bytes": 25686, "sha256": "cdd06cb80d9bcea4ce29213bb7f90da87dc011ce3446179bd01cb95fb931d95b", "match": true},
+      "v2/reports/v22c_eval_trackA_best.json": {"bytes": 388039, "sha256": "5917fe7cff27cc4092cb4bcb134c02179bb5c9b4a918a40e57888f0989585dd1", "match": true},
+      "v2/reports/v22c_eval_trackB_best.json": {"bytes": 502168, "sha256": "34529df3c4f1207ad773a7efb45bc8d464a8b206785333a9775c041eaba9dd5a", "match": true},
+      "v2/reports/v22c_pilot_receipt.json": {"bytes": 56945, "sha256": "b81cdf34c13b40053cccf7cb5c2f49f75eb330a494ea0dbfa01d1f3fd1aad229", "match": true},
+      "v2/reports/v212_audit_m2a_m3.json": {"bytes": 719857, "sha256": "c620833a776c70fb701a3b4e219e35a2a290d1fccaf40efeb9b86526ae7b497a", "match": true},
+      "v2/reports/v22_w1_blueprint.json": {"bytes": 19122, "sha256": "1eddd2cc80587419ad761704e74dfdd00e8f76984a26efa7b5df892d60b71206", "match": true},
+      "v2/reports/v22c_w1_blueprint.json": {"bytes": 38929, "sha256": "a04de00051744546555835b61d0b5ce3579414e448005627dbaaa4873ab01f39", "match": true},
+      "data/traces/manifest.json": {"bytes": 302410, "sha256": "90f266f61dc8152bde330e49623dc2e6e5c1804a4e740d34790bdcc94f8033e1", "match": true},
+      "data/traces/manifest_iot.json": {"bytes": 19735, "sha256": "cc316cb619b8dc9040a3c4639e24c9d93bf939cfb1fd64dd59373272c1cd3bee", "match": true},
+      "data/traces/manifest_v35.json": {"bytes": 103854, "sha256": "296be06f00e59a4d6f31305704dec1fab449b05270667cc31530ac86807d2453", "match": true}
+    },
+    "val_baselines_v1_exact_json": {"bytes": 3467, "sha256": "041621eb71a0d2bf6492834068e52f5799657ef06adf1de60f06f65f90980fe3", "note": "not individually in manifest pinned_files; tracked-modified so covered by raw git diff pin, and hashed in dryrun input_sha256"},
+    "freeze_guard": {
+      "guard_file": "v2/v1_freeze_guard.json",
+      "guard_sha256": "1f7d6e73253c750254416c400029458502e9c4ddc9d414622a3c514cea3897ac",
+      "entries": 11,
+      "matched": 11,
+      "ok": true,
+      "drift": [],
+      "resolution": "v2/v1_freeze_guard.json 'models' entries resolve to repo-root models/<name>; uppercase SHA-256 comparison"
+    }
+  },
+  "checks": {
+    "pre_unlock_immutability_pass": true,
+    "git_diff_raw_match": {"bytes": 914053, "sha256": "ae7a1482b3d4add42d2097a3f7ac5db95aaa7954db6912cee6d0d77dbb76a4e2", "pass": true},
+    "git_diff_end_match": {"bytes": 914053, "sha256": "ae7a1482b3d4add42d2097a3f7ac5db95aaa7954db6912cee6d0d77dbb76a4e2", "unchanged_vs_start": true, "pass": true},
+    "pinned_files_19_of_19": {"checked": 19, "matched": 19, "drift": [], "pass": true},
+    "freeze_guard_11_of_11": {"entries": 11, "matched": 11, "drift": [], "pass": true},
+    "evaluator_sha_match": {"bytes": 90907, "sha256": "1f0d4a2f57964c0fdd9fdcb03aa51477c4231caaaad1d403e4d54a615f2a46f7", "pass": true},
+    "manifest_status_rev1": {"module": "v2_paperlock_w1_manifest", "status": "PRE_UNLOCK_MANIFEST_COMPLETE_REV1", "pass": true},
+    "ast_parse_clean": true,
+    "top_level_no_io_eval_at_import": true,
+    "anti_leakage_no_SimParams_fields": true,
+    "policy_contract_exact_6": true,
+    "no_every_step_rb_only_or_node_only": true,
+    "n_max_ticks_kernel_reuse": true,
+    "locked_test_manifest_only": true,
+    "dryrun_exit_code_zero": true,
+    "dryrun_status_DRYRUN_OK": true,
+    "dryrun_n_slots_2_episodes_2": true,
+    "dryrun_keys_exact_2_val": true,
+    "dryrun_paths_meta_locked_false": true,
+    "dryrun_n_nan_fields_zero": true,
+    "dryrun_checks_all_pass": true,
+    "dryrun_max_pillar_sum_err": {"value": 0.0, "tolerance": 1e-05, "pass": true},
+    "dryrun_actor_param_count": {"value": 6023, "expected": 6023, "pass": true},
+    "dryrun_json_self_sha": {"embedded": "9103db2695c3e6d75bd262f9123f8648e7d687befd2cabc83623b2689668a567", "computed": "9103db2695c3e6d75bd262f9123f8648e7d687befd2cabc83623b2689668a567", "match": true, "pass": true},
+    "dryrun_forward_parity": {"max_abs_diff": 7.011217717511897e-08, "tolerance": 1e-06, "pass": true},
+    "dryrun_rollout_parity": {"max_abs_diff": 0.0, "max_abs_diff_all_fields": 4.597215219614981e-09, "tolerance": 1e-06, "by_variant_max_abs_diff": {"V2.2c-u40-cm64": 0.0, "V2.2c-u40-m1": 0.0, "V2.2c-u40-rb_only": 0.0, "V2.2c-u40-node_only": 0.0}, "pass": true},
+    "dryrun_fixed_c2_vs_cache": {"max_abs_diff": 0.0, "pass": true},
+    "dryrun_rpq_vs_audit": {"max_abs_diff": 0.0, "pass": true},
+    "dryrun_v22c_vs_receipts": {"pt_max_abs_diff": 1.646521419207403e-09, "json_max_abs_diff": 6.2516263554801554e-09, "chosen": "json_numpy", "chosen_max_abs_diff": 6.2516263554801554e-09, "tolerance": 1e-06, "pass": true},
+    "dryrun_step0_zero_init": {"n_combos": 6, "all_diffs_zero": true, "all_worst_age_diffs_zero": true, "pass": true},
+    "dryrun_arm_invariants": {"rb_only_max_abs_std_dn": 0.0, "rb_only_max_abs_mean_abs_dn": 0.0, "node_only_max_abs_mean_mu_rb": 0.0, "pass": true},
+    "dryrun_bootstrap_wilcoxon": {"B": 2000, "seed": 2026, "n_comparisons": 21, "n_scopes": 3, "n_pairs_per_scope": 7, "all_finite": true, "nonfinite_fields": [], "pass": true},
+    "dryrun_receipt_sha256": "1ea69c2f61b2c60300f29872b7454b237172ba0ccb37eae0f2dab51cce0af4f6",
+    "independent_recompute": {"aggregate_groups": 18, "comparison_groups": 21, "aggregate_errors": 0, "comparison_errors": 0, "bootstrap_errors": 0, "ci_order_issues": 0, "pass": true},
+    "torch_free_loader": {"torch_absent_after_import": true, "torch_absent_after_load": true, "sys_modules_restored": true, "second_call_forward_diff": 0.0, "pass": true},
+    "all_checks_pass": true
+  },
+  "dryrun": {
+    "command": "PYTHONDONTWRITEBYTECODE=1; .venv_rl\\Scripts\\python.exe v2/eval/eval_v2_final_locked_test.py --mode dryrun --out C:/Users/USER/AppData/Local/Temp/opencode/v2_paperlock_preunlock_qa_dryrun.json",
+    "exit_code": 0,
+    "outer_stopwatch_wall_s": 48.645,
+    "report_wall_s": 47.464435338974,
+    "receipt": {
+      "path": "C:/Users/USER/AppData/Local/Temp/opencode/v2_paperlock_preunlock_qa_dryrun.json",
+      "bytes": 113536,
+      "sha256": "1ea69c2f61b2c60300f29872b7454b237172ba0ccb37eae0f2dab51cce0af4f6"
+    },
+    "status": "DRYRUN_OK",
+    "n_slots": 2,
+    "n_episodes": 2,
+    "slot_keys": ["ep000|v35_val_N6_derated|A", "ep001|v35_val_N6_faulty|B"],
+    "slots_meta_locked": [false, false],
+    "n_nan_fields": 0,
+    "nonfinite_scan_after_strict_parse": false,
+    "max_pillar_sum_err": 0.0,
+    "pillar_sum_n_checked": 12,
+    "checks_all_pass": true,
+    "chosen_backend": "json_numpy",
+    "actor_param_count": 6023,
+    "json_self_sha_match": true,
+    "json_self_sha": "9103db2695c3e6d75bd262f9123f8648e7d687befd2cabc83623b2689668a567",
+    "json_vs_pt_forward_parity": {
+      "max_abs_diff": 7.011217717511897e-08,
+      "per_key_max_abs_diff": {
+        "delta_rb": 2.980232227667301e-09,
+        "delta_n": 7.955128500380937e-09,
+        "delta_b": 1.2157518332334138e-08,
+        "h": 7.011217717511897e-08
+      },
+      "tolerance": 1e-06,
+      "ok": true
+    },
+    "json_vs_pt_rollout_parity": {
+      "primary_variant": "V2.2c-u40-cm64",
+      "max_abs_diff": 0.0,
+      "max_abs_diff_all_fields": 4.597215219614981e-09,
+      "tolerance": 1e-06,
+      "by_variant_max_abs_diff": {
+        "V2.2c-u40-cm64": 0.0,
+        "V2.2c-u40-m1": 0.0,
+        "V2.2c-u40-rb_only": 0.0,
+        "V2.2c-u40-node_only": 0.0
+      },
+      "pass": true
+    },
+    "fixed_c2_vs_cache": {
+      "max_abs_diff": 0.0,
+      "per_slot": {
+        "ep000|v35_val_N6_derated|A": {"computed_slaV3": 22.88552155799038, "reference_slaV3": 22.88552155799038, "abs_diff": 0.0},
+        "ep001|v35_val_N6_faulty|B": {"computed_slaV3": 149.8037991928192, "reference_slaV3": 149.8037991928192, "abs_diff": 0.0}
+      },
+      "pass": true
+    },
+    "rpq_vs_audit": {"max_abs_diff": 0.0, "pass": true},
+    "v22c_vs_receipts": {
+      "pt_torch_max_abs_diff": 1.646521419207403e-09,
+      "json_numpy_max_abs_diff": 6.2516263554801554e-09,
+      "chosen": "json_numpy",
+      "chosen_max_abs_diff": 6.2516263554801554e-09,
+      "max_abs_diff_sla_both_backends": 0.0,
+      "max_abs_diff_pillars_ages_both_backends": 0.0,
+      "n_slot_variant_checks": 8,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    "step0_zero_init_rpq_equivalence": {
+      "pass": true,
+      "n_combos": 6,
+      "diffs": {
+        "cadence_matched": 0.0,
+        "every_step": 0.0,
+        "rb_only:cadence_matched": 0.0,
+        "rb_only:every_step": 0.0,
+        "node_only:cadence_matched": 0.0,
+        "node_only:every_step": 0.0
+      },
+      "worst_age_diffs": {
+        "cadence_matched": 0.0,
+        "every_step": 0.0,
+        "rb_only:cadence_matched": 0.0,
+        "rb_only:every_step": 0.0,
+        "node_only:cadence_matched": 0.0,
+        "node_only:every_step": 0.0
+      }
+    },
+    "arm_invariants": {
+      "rb_only_max_abs_std_dn": 0.0,
+      "rb_only_max_abs_mean_abs_dn": 0.0,
+      "node_only_max_abs_mean_mu_rb": 0.0,
+      "pass": true
+    },
+    "bootstrap_wilcoxon": {
+      "n_comparisons": 21,
+      "n_scopes": 3,
+      "n_pairs_per_scope": 7,
+      "B": 2000,
+      "seed": 2026,
+      "nonfinite_fields": [],
+      "all_finite": true,
+      "wilcoxon_method": "scipy.stats.wilcoxon two-sided paired signed-rank, zero_method=wilcox",
+      "pass": true
+    },
+    "timing": {
+      "start_utc": "2026-12-26T08:41:51.172108+00:00",
+      "end_utc": "2026-12-26T08:42:38.636544+00:00",
+      "pass_wall_sum_s": 25.65166425704956,
+      "n_pass_records": 11,
+      "peak_rss_mb": 637.01171875
+    },
+    "config": {
+      "policy_keys": ["Fixed-C2", "RPQ", "V2.2c-u40-cm64", "V2.2c-u40-m1", "V2.2c-u40-rb_only", "V2.2c-u40-node_only"],
+      "policy_backend": "json_numpy",
+      "cadence": {
+        "V2.2c-u40-cm64": {"arm": "full", "cadence_rb": 64, "cadence_node": 64},
+        "V2.2c-u40-m1": {"arm": "full", "cadence_rb": 1, "cadence_node": 1},
+        "V2.2c-u40-rb_only": {"arm": "rb_only", "cadence_rb": 64, "cadence_node": 64},
+        "V2.2c-u40-node_only": {"arm": "node_only", "cadence_rb": 64, "cadence_node": 64}
+      },
+      "rb_trust_region": true,
+      "E_batch": {"N6": 8, "N64": 4, "N100": 2},
+      "bootstrap_B": 2000,
+      "seed": 2026,
+      "ticks": 6550,
+      "n_max_rule": "max(64, max N)",
+      "objective": "lower SLA_v3 is better"
+    }
+  },
+  "static_audit": {
+    "anti_leakage": {
+      "no_SimParams_loadFactor_rateOfEdge_dropRateOfEdge_downMeanOfEdge": true,
+      "no_future_trace_policy_inputs": true,
+      "existing_guard_files_untouched": true,
+      "uses_causal_obs_pipeline_inherited_from_eval_val_v2_and_val_selector_v22": true
+    },
+    "policy_contract_verified": {
+      "Fixed-C2": "VecEdgeEnv reset_from_v1_paths with eval_val_v2._cond_kw; step_baseline('fixed_c2') loop; ticks=6550; metrics=env._ub.metrics(e); ages=env.sh_hn[e,:n]",
+      "RPQ": "VS.run_env_eval(env, policy=None, mode='rpq', cadence_rb=1, cadence_node=1)",
+      "V2.2c-u40-cm64": "arm=full, cadence_rb=64, cadence_node=64, rb_trust_region=True",
+      "V2.2c-u40-m1": "arm=full, cadence_rb=1, cadence_node=1, rb_trust_region=True",
+      "V2.2c-u40-rb_only": "arm=rb_only, cadence_rb=64, cadence_node=64, rb_trust_region=True",
+      "V2.2c-u40-node_only": "arm=node_only, cadence_rb=64, cadence_node=64, rb_trust_region=True",
+      "exact_policy_count": 6,
+      "passes_per_slot": 6,
+      "no_every_step_rb_only_or_node_only": true,
+      "n_max_rule": "max(64, max N) in _make_env",
+      "ticks": 6550,
+      "kernel_reused": "VS.run_env_eval for RPQ + 4 V2.2c variants; Fixed-C2 via env.step_baseline; no forked kernel"
+    },
+    "locked_test_path": {
+      "builds_slots_only_from_manifest_parallel_track_split_trackA_B_suites": true,
+      "no_hardcoded_locked_trace_paths": true,
+      "checks_locked_meta_locked_true": true,
+      "checks_meta_num_edges_vs_N": true,
+      "checks_capacity_mode_when_present": true,
+      "track_slots_220_each": true,
+      "track_episodes_110_each": true,
+      "unique_keys_union_440": true,
+      "split_counts_trackA": {"test": 40, "test_N32": 80, "crossnode": 60, "ghent_unseen": 40},
+      "split_counts_trackB": {"test": 40, "test_N32": 80, "crossnode": 20, "ghent_unseen": 40, "iot_sensor_test": 40},
+      "n_counts_each_track_merged": {"N6": 140, "N64": 40, "N100": 40},
+      "refuses_Val_auxiliary_legacy": true,
+      "dryrun_uses_only_2_manifest_Val_slots": true,
+      "dryrun_never_calls_locked_track_builder": true
+    },
+    "torch_free_json_loader": {
+      "assessment": "acceptable for frozen pinned inputs; stub-torch + sys.modules pop is a hack but restores modules in finally and was verified in a fresh process",
+      "fresh_process_torch_absent_after_import": true,
+      "fresh_process_torch_absent_after_load": true,
+      "sys_modules_restored_exactly": true,
+      "loader_repeated_call_forward_diff": 0.0,
+      "json_self_sha_freshly_verified_torch_free": true,
+      "json_file_sha_manifest_pinned_match": true,
+      "locked_test_json_path_reuses_dryrun_evidence": true,
+      "locked_test_xor_torch_claim_freshly_run": false,
+      "evidence_labeled_freshly_run_in_locked_test_false": true
+    }
+  },
+  "independent_recompute": {
+    "aggregate_groups_checked": 18,
+    "aggregate_errors": 0,
+    "aggregate_max_abs_err": 0.0,
+    "comparison_groups_checked": 21,
+    "comparison_errors": 0,
+    "comparison_max_abs_err": 0.0,
+    "wins_ties_losses_sum_check": true,
+    "bootstrap_exact_recompute_errors": 0,
+    "ci_low_le_high_all": true,
+    "ci_order_issues": 0,
+    "note": "recomputed independently from receipt per_slot using numpy; bootstrap seed=2026 B=2000 reproduced ci_low/ci_high/boot_mean to <=1e-12; wins/ties/losses and mean_diff matched"
+  },
+  "defects": [],
+  "caveats": [
+    "QA tooling side-effect (self-reported): an exploratory import-only command before the dryrun was run without PYTHONDONTWRITEBYTECODE and an ignored cache file v2/eval/__pycache__/eval_v2_final_locked_test.cpython-312.pyc (112581 bytes, 2026-12-26 15:41:44 local) is present. It is git-ignored, not in git status; tracked git diff bytes/SHA-256 and all manifest pins remain exact; no tracked file or report file was edited. The dryrun itself ran with PYTHONDONTWRITEBYTECODE=1.",
+    "zero_init_rpq_equivalence cadence_matched uses VS.MODE_CADENCE default (40,40), not 64/64; the receipt documents this and zero-init residual is exactly zero so all 6 SLA diffs and worst-age diffs are 0.0 (cadence-independent).",
+    "checks.slots_valid.zero_locked_paths_accessed is a literal True field rather than runtime syscall instrumentation; code audit and dryrun input list show only the two Val slots were accessed.",
+    "locked_test json_numpy backend reuses embedded dryrun-verified forward/rollout/actor-param-count evidence with freshly_run_in_locked_test=false; JSON file SHA-256 and weights sha256_self are freshly verified. This is acceptable because both the JSON checkpoint and the frozen kernel files are hash-pinned, but forward parity is not freshly re-executed in locked_test under json_numpy.",
+    "torch-free loader is a controlled stub hack (stub torch + pop shadownet_v2/json_codec around VS.load_policy); verified no torch import and exact sys.modules restoration in fresh process. It remains sensitive to import-time torch usage in those pinned modules, which the manifest pins guard.",
+    "custom --ckpt-pt/--ckpt-json paths that do not resolve to manifest-pinned relpaths are hashed and recorded but not rejected by collect_input_info; the default pinned checkpoint paths are enforced."
+  ]
+}

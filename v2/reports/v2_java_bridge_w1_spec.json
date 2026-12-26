@@ -1,0 +1,349 @@
+{
+  "spec_id": "v2_java_bridge_w1_spec",
+  "task": "Wave 1 of V2-Final-JavaBridge-And-RepoSeal-ParallelAgents",
+  "agent": "bf-work-research",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "repo_root": "C:\\MMT_261",
+  "branch": "v2-adapter-ai",
+  "head_commit": "cbf426acf325e97ee2917a4c592d6dfdcf83ded1",
+  "read_only": true,
+  "repo_writes": false,
+  "git_mutations": false,
+  "locked_split_access": false,
+  "start_utc": "2026-12-26T09:53:55.7040043Z",
+  "end_utc": "2026-12-26T09:56:44.5215361Z",
+  "wall_s": 168.8,
+  "wall_s_basis": "Measured elapsed seconds between CreationTimeUtc of the temp raw-diff marker file (written at the start of the second read-only tool call) and the final clock read. The first tool call preceded the marker by a few seconds and is not included; treat wall_s as a lower bound of the full turn.",
+  "jdk": {
+    "java_home": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.20.101-hotspot",
+    "path_javac_all_in_order": [
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.20.101-hotspot\\bin\\javac.exe",
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-11.0.32.101-hotspot\\bin\\javac.exe",
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.3.9-hotspot\\bin\\javac.exe"
+    ],
+    "path_java_all_in_order": [
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.20.101-hotspot\\bin\\java.exe",
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-11.0.32.101-hotspot\\bin\\java.exe",
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.3.9-hotspot\\bin\\java.exe"
+    ],
+    "installed_dirs_found": [
+      "C:\\Program Files\\Java\\jdk-27",
+      "C:\\Program Files\\Java\\latest",
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-11.0.32.101-hotspot",
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.20.101-hotspot",
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.3.9-hotspot",
+      "C:\\MMT_261\\tools\\jdk-21.0.12.1+1"
+    ],
+    "repo_local_jdk_dirs": ["C:\\MMT_261\\tools\\jdk-21.0.12.1+1"],
+    "recommended_repo_local": {
+      "javac": "C:\\MMT_261\\tools\\jdk-21.0.12.1+1\\bin\\javac.exe",
+      "java": "C:\\MMT_261\\tools\\jdk-21.0.12.1+1\\bin\\java.exe",
+      "jdk_version": "21.0.12.1+1 (Temurin-21.0.12.1+1-LTS)",
+      "javac_version_stdout": "javac 21.0.12.1",
+      "javac_exit_code": 0,
+      "java_version_output": [
+        "openjdk version \"21.0.12.1\" 2026-08-18 LTS",
+        "OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)",
+        "OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)"
+      ],
+      "java_exit_code": 0,
+      "notes": "java -version writes to stderr; PowerShell wrapped it in NativeCommandError display but $LASTEXITCODE was 0. No compilation was performed."
+    },
+    "path_default_jdk": {
+      "javac": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.20.101-hotspot\\bin\\javac.exe",
+      "javac_version_stdout": "javac 17.0.20.1",
+      "javac_exit_code": 0,
+      "java_exit_code": 0
+    },
+    "other_javac_versions_probed": {
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.3.9-hotspot\\bin\\javac.exe": "javac 25.0.3",
+      "C:\\Program Files\\Java\\jdk-27\\bin\\javac.exe": "javac 27",
+      "C:\\Program Files\\Java\\latest": "not probed"
+    },
+    "sim_build_selector": "sim/build.ps1 lines 7-10: prefers repo-local tools\\jdk-21.0.12.1+1\\bin\\javac.exe, else JAVA_HOME\\bin, else javac on PATH; JDK 21+ required (upstream iFogSim2 uses List.getLast())."
+  },
+  "model_math": {
+    "checkpoint_json": {
+      "path": "v2/checkpoints/v22c_pilot_best.json",
+      "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "sha256_matches_expected": true,
+      "bytes": 164059,
+      "top_level_keys": ["schema_version","dims","obs_clip","action_bounds","base_policy","base_c2","weights_layout","gru_gate_order","activation","gru","head_rb","head_ctx","node_mlp","metadata","sha256_self"],
+      "schema_version": "shadownet_v2.0",
+      "dims": {"g_dim":18,"local_dim":10,"z_ctx_dim":12,"node_input_dim":22,"gru_hidden":32,"node_hidden":24,"delta_out":2},
+      "obs_clip": [-10.0, 10.0],
+      "action_bounds": {"rb":[0.0,0.45],"delta_n":[-2.0,2.0],"delta_b":[-2.0,2.0]},
+      "base_policy": {"kind":"rule_proactive_queue_v1","ratio_threshold":0.35,"g14_threshold":0.001,"rb_lo":0.15,"rb_slope":0.2,"resid_scale":1.0,"rb_min":0.0,"rb_max":0.45},
+      "base_c2": {"rb":0.2,"beta_occ":0.0,"beta_age":0.75},
+      "weights_layout": "torch Linear [out,in]; forward y = x @ W.T + b",
+      "gru_gate_order": ["r","z","n"],
+      "activation": "tanh",
+      "sha256_self": "9103db2695c3e6d75bd262f9123f8648e7d687befd2cabc83623b2689668a567",
+      "sha256_self_recomputed": "9103db2695c3e6d75bd262f9123f8648e7d687befd2cabc83623b2689668a567",
+      "sha256_self_matches_recomputed": true,
+      "sha256_self_rule": "sha256( json.dumps({gru,head_rb,head_ctx,node_mlp}, sort_keys=True, separators=(',',':')) ) over the embedded weights-only sub-document (json_codec.py:_canonical_sha); whitespace/indent of the file are not part of the hash",
+      "metadata": {"update":40,"source":"v22_multiep_pilot","mode":"pilot","version":"v22c","J_sel":43.7402048611396,"guards_pass":true,"tag":"u40","rb_trust_region":true},
+      "tensor_names_shapes_elems": {
+        "gru.W_ir":[32,18,576],"gru.b_ir":[32,32],"gru.W_hr":[32,32,1024],"gru.b_hr":[32,32],
+        "gru.W_iz":[32,18,576],"gru.b_iz":[32,32],"gru.W_hz":[32,32,1024],"gru.b_hz":[32,32],
+        "gru.W_in":[32,18,576],"gru.b_in":[32,32],"gru.W_hn":[32,32,1024],"gru.b_hn":[32,32],
+        "head_rb.W":[1,32,32],"head_rb.b":[1,1],"head_ctx.W":[12,32,384],"head_ctx.b":[12,12],
+        "node_mlp.W1":[24,22,528],"node_mlp.b1":[24,24],"node_mlp.W2":[2,24,48],"node_mlp.b2":[2,2]
+      },
+      "tensor_schema_note": "Shape arrays are [rows, cols] for 2-D tensors, [len] for 1-D, or [rows, cols, element_count] for 2-D; 1-D entries are [length, element_count].",
+      "actor_param_elements_total": 6023,
+      "actor_param_elements_total_expected": 6023,
+      "actor_param_elements_total_ok": true,
+      "actor_param_elements_breakdown": {"gru":4992,"head_rb":33,"head_ctx":396,"node_mlp":602}
+    },
+    "reference_files": {
+      "json_numpy_forward": "v2/models/json_codec.py:124-267 (class ShadowNetV2Numpy, forward lines 169-267; fused weights built lines 134-153)",
+      "torch_reference": "v2/models/shadownet_v2.py:26-38 constants; forward lines 96-146",
+      "rule_base": "v2/models/rb_base.py:27-31 constants; 42-58 rb_base_components",
+      "kernel_cadence_and_bounds": "v2/eval/val_selector_v22.py:210-227 NumpyActorPolicy; 275-479 run_env_eval",
+      "locked_eval_variants": "v2/eval/eval_v2_final_locked_test.py:80-85 V22C_VARIANTS; 744-757 run_env_eval call sites",
+      "lock_variant_map": {
+        "V2.2c-u40-cm64":["full",64,64,true],
+        "V2.2c-u40-m1":["full",1,1,true],
+        "V2.2c-u40-rb_only":["rb_only",64,64,true],
+        "V2.2c-u40-node_only":["node_only",64,64,true]
+      }
+    },
+    "constants": {
+      "G_DIM":18,"LOCAL_DIM":10,"Z_CTX_DIM":12,"NODE_IN":22,"GRU_H":32,"NODE_H":24,"DELTA_OUT":2,
+      "RESID_SCALE":1.0,"C_NOM_RB":1200.0,"LOG1P_8000":"ln(8001.0) as float64",
+      "OBS_CLIP":[-10.0,10.0],"BASE_RB_OFFSET":0.2,"RB_MIN":0.0,"RB_MAX":0.45,
+      "TRUST_REGION": {"low_if_bcap_pos":"0.65 * rb_base","low_if_bcap_zero":0.0,"high_if_bcap_pos":"min(0.45, rb_base + 0.10)","high_if_bcap_zero":0.45},
+      "ENV_STEP_CLIP": {"delta_rb_bounds":[-0.20,0.65],"rb_bounds_inside_unified_batch":[0.0,0.85],"node_delta_bounds":[-2.0,2.0]}
+    },
+    "dtype_model": {
+      "numpy_reference": "float64 everywhere: ShadowNetV2Numpy.__init__ casts every weight to np.float64; forward casts g, x_local, node_mask, h_prev to np.float64; activations/sigmoid/expm1/tanh all float64",
+      "torch_reference": "float32 (documented expected diff ~1e-7..1e-6, contract gate 1e-6 on 50-step sequences)",
+      "json_storage": "JSON numbers are stored as Python float (double); export casts torch weights to np.float64 before tolist() (json_codec.py:_tolist)",
+      "java_requirement": "pure double arithmetic; no float casts anywhere in the forward path; Math.expm1 / Math.log1p / Math.tanh"
+    },
+    "forward_preprocess": {
+      "steps": [
+        "g = clip(asarray(g,float64), -10.0, 10.0) (json_codec.py:176)",
+        "x_local = clip(asarray(x_local,float64), -10.0, 10.0) (json_codec.py:177)",
+        "node_mask = asarray(node_mask,float64) (NOT clipped)",
+        "h_prev = asarray(h_prev,float64) (NOT clipped)",
+        "if base_policy present (V2.1 doc) -> V2.1 branch; this checkpoint has base_policy, so legacy Fixed-C2 branch (json_codec.py:180-208) is NOT used"
+      ]
+    },
+    "gru_equations": {
+      "gate_order": ["r","z","n"],
+      "fused_weights": {
+        "W_rz":"shape (50,64) float64 = vstack([hstack([W_ir.T (18x32), W_iz.T (18x32)]) (18x64); hstack([W_hr.T (32x32), W_hz.T (32x32)]) (32x64)]) (json_codec.py:138-139)",
+        "b_rz":"length 64 = concat(b_ir + b_hr (32), b_iz + b_hz (32)) (json_codec.py:140)",
+        "W_in_T":"shape (18,32) = W_in.T",
+        "b_in":"length 32",
+        "W_hn_T":"shape (32,32) = W_hn.T",
+        "b_hn":"length 32"
+      },
+      "per_sample_equations": [
+        "gh = concat(g (18), h_prev (32)) length 50",
+        "o = gh . W_rz + b_rz length 64 ; o[0:32] = r preactivation, o[32:64] = z preactivation",
+        "s = 1/(1+exp(-o)) ; r = s[0:32] ; z = s[32:64]",
+        "p_in = g . W_in_T + b_in (length 32)",
+        "p_hn = h_prev . W_hn_T + b_hn (length 32)",
+        "n = tanh(p_in + r * p_hn) elementwise (candidate gate; r multiplies the recurrent term)",
+        "h_new = n + z * (h_prev - n) (json_codec.py:218/250)"
+      ],
+      "unfused_equivalent": "r = sigmoid(g@W_ir.T + b_ir + h@W_hr.T + b_hr); z = sigmoid(g@W_iz.T + b_iz + h@W_hz.T + b_hz); n = tanh(g@W_in.T + b_in + r*(h@W_hn.T + b_hn))",
+      "initial_hidden": "h_prev = zeros(E,32) float64 at t=0 (val_selector_v22.py:304); carried across macros as h = where(alive, h_new, h) (line 342)"
+    },
+    "head_and_context": {
+      "fused_head_weights": "_W_h shape (32,13) = hstack([head_ctx.W.T (32x12), head_rb.W.T (32x1)]) (json_codec.py:147); _b_h length 13 = concat(head_ctx.b (12), head_rb.b (1)) (line 148)",
+      "equations": [
+        "oh = h . _W_h + _b_h length 13",
+        "z_ctx = tanh(oh[0:12])",
+        "resid = resid_scale * tanh(oh[12]) with resid_scale=1.0 from base_policy (json_codec.py:238/258)",
+        "resid is returned under key resid_rb; no mu_rb key in JSON-numpy output so NumpyActorPolicy mu_rb = resid_rb"
+      ],
+      "head_rb_biases": "head_rb.b is a length-1 vector; result is scalar per sample"
+    },
+    "rule_base_equations": {
+      "source": "json_codec.py:259-263 (batched path) mirrors rb_base.py:42-58 and shadownet_v2.py:_rb_base_torch",
+      "variables": {"x_col1":"per-node backfill queue feature x[n][1] (already clipped to [-10,10] at forward entry)","mask":"node_mask[n] in {0,1} float64","g10":"g[10] clipped to [0,1] for bcap; raw g[10] used for finite test","g14":"g[14] raw (causal loss proxy)"},
+      "steps": [
+        "qb_i = C_NOM_RB * expm1(x[:,1]) * mask (C_NOM_RB=1200.0)",
+        "qb = sum_i qb_i",
+        "bcap = expm1(clip(g[10], 0.0, 1.0) * LOG1P_8000) (==0 iff g[10]==0)",
+        "finite = g[10] > 1e-6",
+        "ratio = (finite ? qb / max(bcap,1.0) : 0.0)",
+        "active = (ratio > 0.35) OR (g[14] > 0.001)",
+        "rb_base = active ? (0.15 + 0.20 * min(1.0, ratio)) : 0.0",
+        "rb_base in [0.15,0.35] when active, 0.0 otherwise"
+      ],
+      "single_step_branch_difference": "json_codec.py:239-246 (E==1 path) computes qb as float(expm1(x0[:,1]).m0)*C_NOM_RB whereas batched path multiplies before sum; ratio uses (bcap>1.0 ? qb/bcap : qb) algebraically identical to qb/max(bcap,1.0). Float64 rounding can differ ~1e-13; Java should follow one order and document; parity gate 1e-6.",
+      "e1_note": "run_env_eval calls policy(g,x,mask,h) with g shape (E,18); E==1 executes single-step branch, E>=2 batched branch."
+    },
+    "node_mlp_equations": {
+      "inputs": "x_local (B,N,10) clipped [-10,10], mask (B,N), z_ctx (B,12)",
+      "fused_weights": {"W1x":"shape (10,24) = node_mlp.W1[:,0:10].T","W1z":"shape (12,24) = node_mlp.W1[:,10:22].T","b1":"length 24","W2":"shape (24,2) = node_mlp.W2.T","b2":"length 2"},
+      "per_node_equations": [
+        "hidden_j = tanh(sum_i0..9 x_i * W1x[i][j] + sum_k0..11 zc_k * W1z[k][j] + b1[j]) for j=0..23",
+        "raw_o = sum_j0..23 hidden_j * W2[j][o] + b2[o] for o=0..1",
+        "delta_o = 2.0 * tanh(raw_o)",
+        "delta_n[i] = delta_0 * mask[i]; delta_b[i] = delta_1 * mask[i]",
+        "no further clipping inside model; run_env_eval clips to [-2,2] over first active_n nodes"
+      ],
+      "pooling": "NO pooling of node outputs in actor; z_ctx comes only from GRU hidden via head_ctx. Pooling exists only in training-only critic.",
+      "variable_n": "metric tensor shapes per-env padded N = env._ub.n_max ('Ne'); mask=env.node_mask[:, :Ne]; model N-agnostic for any N>=1 with correct mask."
+    },
+    "residual_action_equations": {
+      "mu_rb":"resid = resid_scale * tanh(oh[12]) with resid_scale=1.0",
+      "rb_latent_mean":"m = rb_base + mu_rb",
+      "rb_det_model_level":"clip(m, 0.0, 0.45) (returned as rb; NOT used by run_env_eval which re-derives rb_det under trust region)",
+      "delta_rb_model_output":"rb - 0.20 (informational for JSON twin); run_env_eval uses mu_rb/rb_base/delta_n/delta_b instead"
+    },
+    "run_env_eval_semantics": {
+      "source_lines": "v2/eval/val_selector_v22.py:275-479",
+      "args": {"mode":"full | rb_only | node_only | rpq","cadence_rb":"decision period in macro-steps; locked V2.2c variants pass 64 or 1","cadence_node":"64 or 1","rb_trust_region":"True for all V2.2c variants; ignored for rpq"},
+      "loop_t_index_is_macro_step": "for t in range(ticks//5+5) (line 313); each iteration env._ub.step advances K_MACRO=5 subticks. env.done_flag set when ki tick >= env.ticks (vec_edge_env.py:260). t is macro-step index.",
+      "tick_count_consequence_for_130_tick_scenario": "If a VerifyJavaParity scenario uses env ticks=130: max_iter=31, env done at t=26, alive t=0..25 (26 actor calls), decision only t=0. Task brief's '130 ticks t=0..129' does not match run_env_eval env ticks; for locked ticks=6550 alive t=0..1309, decisions t=0,64,...,1280 (21 decisions). For direct synthetic policy fixtures, 130 macro-call ticks t=0..129 is the intended cadence coverage.",
+      "per_iteration_order": [
+        "1 done_now=env.done_flag; break if all; alive=~done_now",
+        "2 g,x = obs_from_env(env,ema,prev); mask=env.node_mask[:,:Ne] float64",
+        "3 out = policy(g,x,mask,h) -> h_new, mu_rb, rb_base, delta_n, delta_b",
+        "4 trust region if rb_trust_region and not is_rpq: bcap=env.b_cap; low=where(bcap>0,0.65*rb_base,0.0); high=where(bcap>0,min(0.45,rb_base+0.10),0.45) else low=0,high=0.45",
+        "5 h=where(alive,h_new,h)",
+        "6 dec_rb_now=alive & (t%cadence_rb==0); new_off=clip(rb_base+mu_rb,low,high)-rb_base; if node_only new_off=0; held_rb_offset=where(dec_rb_now,new_off,held_rb_offset); used_off=node_only?0:held_rb_offset; mu_raw=node_only?0:mu_rb; off_eff=used_off",
+        "7 dec_node_now=alive & (t%cadence_node==0); held_dn=where(dec_node_now,delta_n,held_dn); held_db=where(...,delta_b,held_db); dn=held_dn; db=held_db; if rb_only dn=0,db=0; dec counts += dec_now",
+        "8 rb_det=clip(rb_base+used_off,low,high) re-evaluated every macro with fresh rb_base/low/high",
+        "9 nn_f=max(1,active_n); dn_abs=(|dn|*mask).sum(1)/nn_f; dn_sign=(dn*mask).sum(1)/nn_f; log rows rb_det, mu_raw, off_eff, dn_abs, dn_sign, alive",
+        "10 delta_rb=rb_det-0.20; rb_c=where(alive,clip(delta_rb,-0.20,0.65),0.0)",
+        "11 dn_c,db_c zeros(E,Ne); for alive env n=min(active_n,Ne)>0: clip dn[:n],db[:n] to [-2,2]; padding 0",
+        "12 env._ub.step(rb_c,dn_c,db_c); env._advance_clock()"
+      ],
+      "mode_summary": {
+        "full":"both mu_rb offset and node deltas applied",
+        "rb_only":"mu_rb offset applied at cadence_rb; dn=db=0 every macro",
+        "node_only":"new_off forced 0 / used_off=0 / mu_raw=0 / rb_det=clip(rb_base,low,high); node deltas applied at cadence_node",
+        "rpq":"policy=None: rb_base computed per macro; mu_rb=0, delta_n=delta_b=0, h unchanged; trust region not applied"
+      },
+      "clock_signal": "ema (E,5) zeros; prev qn/qb copies env.sh_qn/sh_qb; updated inside obs_from_env",
+      "held_semantics_note": "held_rb_offset overwritten only on decision macros; rb_det recomputed every macro with fresh rb_base + held offset clipped to fresh bounds."
+    },
+    "numpy_policy_wrapper": {
+      "class": "v2/eval/val_selector_v22.py:210-227 NumpyActorPolicy",
+      "call": "self.ref.forward(np.asarray(g,float64), np.asarray(x,float64), np.asarray(mask,float64), np.asarray(h,float64))",
+      "returns": {"mu_rb":"out.get('mu_rb', out.get('resid_rb')).reshape(-1)","rb_base":"out['rb_base'].reshape(-1) if present","delta_n":"float64 (E,N)","delta_b":"float64 (E,N)","h":"float64 (E,32)"}
+    },
+    "java_forward_pseudocode": [
+      "for i in 0..17: g[i]=clip(g[i], -10, 10)",
+      "for n in 0..N-1, i in 0..9: x[n][i]=clip(x[n][i], -10, 10)",
+      "double gh[50]; copy g[0..17]; copy h[0..31] into gh[18..49]",
+      "for k in 0..63: o[k]=bRZ[k]; for j in 0..49: o[k]+=gh[j]*W_RZ[j][k]",
+      "for k in 0..63: s[k]=1/(1+exp(-o[k]))",
+      "r[k]=s[0..31]; z[k]=s[32..63]",
+      "for k in 0..31: pin[k]=b_in[k]; for j in 0..17: pin[k]+=g[j]*W_in[j][k]",
+      "for k in 0..31: phn[k]=b_hn[k]; for j in 0..31: phn[k]+=h[j]*W_hn[j][k]",
+      "for k in 0..31: n[k]=tanh(pin[k]+r[k]*phn[k]); h_new[k]=n[k]+z[k]*(h[k]-n[k])",
+      "for j in 0..12: oh[j]=b_h[j]; for k in 0..31: oh[j]+=h_new[k]*W_h[k][j]",
+      "for j in 0..11: zctx[j]=tanh(oh[j]); resid=residScale*tanh(oh[12])",
+      "double qb=0; for n: qb += 1200.0*expm1(x[n][1])*mask[n]",
+      "double bcap=expm1(clip(g10raw,0,1)*LOG1P_8000); LOG1P_8000=Math.log1p(8000.0)",
+      "double ratio=(g10raw>1e-6)? qb/Math.max(bcap,1.0):0.0",
+      "boolean active=(ratio>0.35)||(g14raw>0.001); rbBase=active?0.15+0.20*Math.min(1.0,ratio):0.0",
+      "double muRb=resid",
+      "node mlp: hidden_j=tanh(b1[j]+sum_i0..9 x[n][i]*W1x[i][j]+sum_k0..11 zctx[k]*W1z[k][j]); raw_o=b2[o]+sum_j hidden_j*W2[j][o]; deltaN[n]=2*tanh(raw[0])*mask[n]; deltaB[n]=2*tanh(raw[1])*mask[n]",
+      "outputs: h=h_new, mu_rb=muRb, rb_base=rbBase, delta_n=deltaN, delta_b=deltaB; rbDet_model=clip(rbBase+muRb,0,0.45), delta_rb=rbDet_model-0.20"
+    ],
+    "parity_notes": [
+      "Weight arrays [out,in] (torch Linear); json_codec fuses by transposing; dot accumulation order may differ by ulps far inside 1e-6.",
+      "mask multiplies delta_n, delta_b and qb_i.",
+      "g[14] active check uses already-clipped g.",
+      "bcap==0 when g[10]==0 -> ratio forced 0 by finite test; g14 may still activate rb_base=0.15.",
+      "Factor 2.0 in node delta applied after tanh and before mask.",
+      "resid_scale read from JSON base_policy.resid_scale (1.0), not frozen rb_base.BASE_POLICY 0.45."
+    ]
+  },
+  "sim_seam": {
+    "v2_java_bridge_present": false,
+    "v2_java_bridge_note": "v2/java_bridge/ does not exist on disk.",
+    "policy_interface": {"file":"sim/src/backfill/policy/SchedulingPolicy.java","interface_line":24,"allocate_signature_line":39,"signature":"void allocate(double now, double tokens, List<EdgeQueueView> edges, AllocationSink sink, SimParams params)","registry":"SchedulingPolicy.standardPolicies() lines 44-67, byKey lines 73-83","methods_required":["key()","displayName()","description()","allocate(...)"]},
+    "allocation_sink": {"file":"sim/src/backfill/policy/AllocationSink.java","method":"void grant(int edgeIndex, boolean isNew, int count)","contract":"count must not exceed units held; total granted <= tokens"},
+    "scheduler_seam": {"file":"sim/src/backfill/controllers/SchedulerEntity.java","tick":"doTick() line 527","views_built":"buildViews line 675; buildShadowViews line 730+","allocate_call_sites":["line 607 lagOld","line 611 current","line 618 normal"],"causal_telemetry_hook":"CausalTelemetry.extract line 552 (19-feature V1, not V2 18-dim g)","post_alloc_recording":"lines 646-671 recognize ParamEdgePolicy/ParamEdgeMlpPolicy/DppC2Policy only"},
+    "telemetry_available": {
+      "edge_queue_view": {"file":"sim/src/backfill/policy/EdgeQueueView.java","methods":["edgeIndex()","connected()","observedUp()","downDetected()","newCount()","backCount()","newHeadGenTime()","backHeadGenTime()","inFlightCount()","hasLinkHistory()","lastLinkChangeTime()","timeSinceLinkChange(now)","lastDownDuration()","lastUpTime()","timeSinceReconnect(now)","recentArrivalsNew(windowTicks)","recentArrivalsBack(windowTicks)","recentGrantedNew(windowTicks)","recentGrantedBack(windowTicks)","totalGeneratedNew()","totalGeneratedBack()","meanAgeNew(now)","meanAgeBack(now)","p95AgeNew(now)","p95AgeBack(now)","downElapsedSeconds(now)","hasAny()","dcContext()"]},
+      "scheduler_params": {"file":"sim/src/backfill/SimParams.java","fields_relevant":{"numEdges":"line 42 default 6","decisionInterval":"line 46 default 0.1","centerCapacity":"line 50 default 1200.0","edgeBufferCapacity":"line 159 default 0 (unbounded)","controlPlaneMode":"line 147 default IDEAL","telemetryDelayTicks":"line 149","telemetryLossPct":"line 151","grantDelayTicks":"line 153","seed":"line 167 default 42"},"forbidden_for_policy":["loadFactor","rateOfEdge","dropRateOfEdge","downMeanOfEdge","seed"]},
+      "causal_telemetry_v1": {"file":"sim/src/backfill/policy/CausalTelemetry.java","dim":"19","featureNames":"log1pSumObsQn_C, log1pSumObsQb_C, cvObsQn, cvObsQb, log1pMaxObsAgeQn, log1pMeanObsAgeQn, log1pMaxObsAgeQb, log1pMeanObsAgeQb, fracDownDetected, fracReconnected5s, meanDownElapsed_60, realizedThroughput1s_C, servedToDemand1s, log1pCenterDelayMs, backfillGrantShare1s, prevActionFifo, prevActionRr, prevActionRatelimit, prevActionNewfirst","mapping_verdict":"NOT V2 18-dim g; no 1:1 re-indexing. V2 g/x from v2/env/shadow_observer.py:observe"}
+    },
+    "v2_observation_spec": {
+      "g_dim":18,
+      "g_indices": {"0":"clip10(mean_occ)","1":"clip10(max_occ)","2":"clip10(std_occ)","3":"clip10(mean_qn)","4":"clip10(mean_qb)","5":"clip10(var_qn)","6":"clip10(var_qb)","7":"clip10(growth_n)","8":"clip10(growth_b)","9":"clip10(frac_silent)","10":"clip10(log1p(b_cap)/log1p(8000)) (0 if unbounded)","11":"clip10(log(max(1,n))/log(100))","12":"clip10(ema_state[0])","13":"clip10(ema_state[1])","14":"clip10(ema_state[2]) (causal loss proxy)","15":"clip10(ema_state[3])","16":"clip10(max_silent/300)","17":"clip10(mean_age_b)"},
+      "x_local_indices_per_node": {"0":"clip10(log1p(sh_qn/C_NOM))","1":"clip10(log1p(sh_qb/C_NOM)) (used by rb_base)","2":"clip10(occ)","3":"clip10(sh_qn-prev_sh_qn)","4":"clip10(sh_qb-prev_sh_qb)","5":"clip10(log1p(max(0,head_n_age))/4)","6":"clip10(log1p(max(0,head_b_age))/4)","7":"clip10((tick-last_recv_tick)/300)","8":"clip10(sh_qn/max(1,tick))","9":"clip10((occ-mean_occ)/(std_occ+1e-4))"},
+      "source":"v2/env/shadow_observer.py:141-173",
+      "bcap_override":"eval_val_v2.py:70-93 overrides g[:,10], x[:,:,2], x[:,:,9] when env.b_cap>0"
+    },
+    "adapter_mapping_assessment": {
+      "feasible_now_without_state":["newCount()/backCount() per edge -> sh_qn/sh_qb candidates; g10 from SimParams.edgeBufferCapacity; g11 from numEdges; g17 meanAgeBack(now)","g12..g16 and x0..x9 need adapter-owned stateful EMA/silence/prev/heartbeat tracking"],
+      "missing_or_requires_new_code":["N>6 needs topology source outside SimParams default","ParamEdgePolicy lacks multiplicative exp(dn)/exp(db) hooks; faithful adapter must implement its own code-8-equivalent allocator in v2/java_bridge, not edit sim/","V2 macro step=5 ticks while SchedulerEntity allocate every tick; adapter must gate every 5th allocate and hold M=64 macros","V2 obs_from_env consumes shadow telemetry; Java SchedulerEntity exposes EdgeQueueView + CausalTelemetry(v36); adapter must own stateful V2 observer"],
+      "recommended_hook_shape":"IFogSim2ShadowNetAdapter.java implements backfill.policy.SchedulingPolicy with own JSON loader/pure double/cadence gate; pass instance to BackfillSim.run(SimParams, SchedulingPolicy, outDir, runName) without editing sim/; register nothing in frozen V1.",
+      "clean_seam_evidence":"sim/src/backfill/BackfillSim.java:32-38 public static double run(SimParams p, SchedulingPolicy policy, String outDir, String runName) accepts explicit policy instance; policy.key() used as summary key line 48."
+    }
+  },
+  "freeze_snapshot": {
+    "files": {
+      "v2/reports/v2_final_locked_test_receipt.json": {"sha256":"9d45c75c59d550c0eb031a3644a103d3d2b1682d456df4a45434754f24460bdd","bytes":74955,"expected_prefix":"9d45c75c","match":true},
+      "docs/V2_FINAL_PAPER_EVIDENCE_BUNDLE.md": {"sha256":"26a8d7d0446fd369f756c7f5d0a121d226c1bce3faa8c9e49cf36837b4b034a3","bytes":45014,"expected_prefix":"26a8d7d0","match":true},
+      "v2/checkpoints/v22c_pilot_best.pt": {"sha256":"b799af3749d994c3664c27a6786f8c3939be211ea98d0474001a6eb680e472ed","bytes":100866,"expected_prefix":"b799","match":true},
+      "v2/checkpoints/v22c_pilot_best.json": {"sha256":"55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a","bytes":164059,"expected_prefix":"55c1","match":true},
+      "v2/env/v1_unified_njit.py": {"sha256":"1a64014f34286dc4654947dad41c1e34a5689253ecdf82465280e9cbc1fc3ee3","bytes":108713,"expected_prefix":"1a64","match":true},
+      "v2/v1_freeze_guard.json": {"sha256":"1f7d6e73253c750254416c400029458502e9c4ddc9d414622a3c514cea3897ac","bytes":1622,"expected_prefix":"1f7d","match":true},
+      "v2/eval/eval_v2_final_locked_test.py": {"sha256":"1f0d4a2f57964c0fdd9fdcb03aa51477c4231caaaad1d403e4d54a615f2a46f7","bytes":90907,"expected_prefix":"1f0d","match":true}
+    },
+    "raw_git_diff": {"bytes":914053,"bytes_expected":914053,"sha256":"ae7a1482b3d4add42d2097a3f7ac5db95aaa7954db6912cee6d0d77dbb76a4e2","sha256_expected_prefix":"ae7a1482","match":true,"measurement_note":"Measured by cmd.exe redirect of git diff --no-color to temp file outside repo (byte-exact, no PowerShell line-ending rewrite); PowerShell pipeline differs.","git_diff_cached":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"diffstat_last_line":"22 files changed, 16452 insertions(+), 13418 deletions(-)"},
+    "v1_freeze_guard": {"path":"v2/v1_freeze_guard.json","models_checked":11,"models_matching":11,"models_mismatch":[],"all_ok":true,"checked_against":"repo-root models/<name> sha256 uppercase compare","paper_manifest_sha256_field":"99D2C63410AFA2EFB21905E9DC7ABD2AC41A37ED01300F4B4A3B274803AD41A4","paper_manifest_verified":false,"paper_manifest_note":"paper_manifest_sha256 field read but target artifact not located/verified in this wave; primary must verify separately before sealing."},
+    "v2_java_bridge_inventory": {"exists":false,"entries":[]},
+    "tools_inventory": {"path":"C:\\MMT_261\\tools","dirs":["jdk-21.0.12.1+1"]}
+  },
+  "repo_status": {
+    "command":"git status --porcelain=v1","total_lines":182,"modified_tracked_count":22,"untracked_count":160,
+    "untracked_by_top_level":{"v2":146,"docs":13,"shadownet-v2-canary.ipynb":1},
+    "untracked_v2_second_level_groups":{"v2/checkpoints":1,"v2/eval":3,"v2/models":1,"v2/reports":113,"v2/tests":25,"v2/train":3},
+    "modified_tracked_files": ["docs/V2_PHASE2_LOCAL_READY_REPORT.md","v2/contracts/CONTRACT.md","v2/contracts/shadownet_v2_schema.json","v2/env/shadow_observer.py","v2/env/unified_batch.py","v2/env/vec_edge_env.py","v2/eval/eval_val_v2.py","v2/eval/val_baselines_v1_exact.json","v2/gen/procedural_gen.py","v2/kaggle/canary/kaggle_v2_canary.ipynb","v2/kaggle/canary/kernel-metadata.json","v2/models/_gate5_shadownet.json","v2/models/_smoke_shadownet.json","v2/models/json_codec.py","v2/models/shadownet_v2.py","v2/reports/phase1_gate_receipts.json","v2/reports/ppo_identity_receipt.json","v2/reports/ppo_overfit_gate_receipt.json","v2/tests/test_ppo_identity.py","v2/tests/test_ppo_overfit_sanity.py","v2/train/run_local_pilot.py","v2/train/train_recurrent_ppo.py"],
+    "untracked_docs_files": ["docs/V2_FINAL_PAPER_EVIDENCE_BUNDLE.md","docs/V2_PHASE2_FOUNDATIONAL_AUDIT.md","docs/V2_PHASE2_V211_POC_REPORT.md","docs/V2_PHASE2_V212B_REWARD_REPLAY.md","docs/V2_PHASE2_V212_PROOF_OF_LIFE.md","docs/V2_PHASE2_V212_TRUTH_AUDIT.md","docs/V2_PHASE2_V214_PROOF_OF_LIFE.md","docs/V2_PHASE2_V21_POC_REPORT.md","docs/V2_PHASE2_V21_STEP1_REPORT.md","docs/V2_PHASE2_V22B_DOMAIN_ALIGNED_PILOT.md","docs/V2_PHASE2_V22C_PHYSICS_IDENTIFIABILITY_AUDIT.md","docs/V2_PHASE2_V22C_SAFERESIDUAL_PILOT.md","docs/V2_PHASE2_V22_MULTIEP_PILOT.md"],
+    "untracked_other_files":["shadownet-v2-canary.ipynb"],
+    "allowed_preexisting_untouched":{"files":[".project","KET QUA DAMMT/","report.pdf"],"status":"ignored by .gitignore; absent from porcelain; not read/modified","vendor":"iFogSim2-vendor/ untouched"}
+  },
+  "provenance": {
+    "agent":"bf-work-research (read-only)","model":"opencode-go/deepseek-v4.1-flash",
+    "method":"PowerShell read-only commands only: Get-FileHash, Get-Item, Get-Content, Select-String, git rev-parse/status/diff read-only, .venv_rl Python read-only; no repo writes, no compilation/tests/training/locked-test access; temp raw-diff only under %TEMP%.",
+    "commands_run_summary": ["git rev-parse/status/raw diff redirect","Get-Command javac/java; JDK dirs; javac/java -version","Get-Content sim/build.ps1","Get-FileHash 7 freeze files","python read-only JSON key/shape/element/sha256_self/guard check","read/grep json_codec.py shadownet_v2.py rb_base.py val_selector_v22.py eval_val_v2.py shadow_observer.py unified_batch.py v1_unified_njit.py vec_edge_env.py eval_v2_final_locked_test.py docs bundle","read/grep sim/src/backfill policy/scheduler seams"],
+    "model_errors_or_rate_limits": [],
+    "untrusted_data_note":"No directive-like text acted upon; repo content treated as data."
+  },
+  "caveats": [
+    "The task brief's '130 ticks t=0..129' for VerifyJavaParity does not match run_env_eval env ticks: t is 5-tick macro index; env ticks=130 gives t=0..25 and decision only t=0. For direct synthetic policy fixtures we use 130 sequential macro-call ticks t=0..129 to cross t=0,64,128 cadence boundaries.",
+    "val_selector_v22 defaults M_RB=40/M_NODE=40; locked V2.2c variants pass 64/64 or 1/1 explicitly.",
+    "JSON-numpy E==1 path differs in op order for qb from batched path by ~1e-13 float64; Java picks one order and documents.",
+    "Fused matrix forms in json_codec algebraically identical; Java dot accumulation order may differ by ulps.",
+    "sim seam: no V2-compatible telemetry in Java; CausalTelemetry is 19-feature v36; adapter must own stateful V2 observer; ParamEdgePolicy lacks multiplicative delta hooks; faithful adapter needs own allocator in v2/java_bridge.",
+    "sim fixed topology numEdges=6; N=32/64/100 parity needs topology/capacity source not located in read-only pass.",
+    "v1_freeze_guard paper_manifest_sha256 not verified in this wave.",
+    "Raw git diff sha depends on byte-exact capture; PowerShell pipeline differs (CRLF).",
+    "wall_s measured from temp marker at start of second tool call (first call excluded; lower bound).",
+    "All checks read-only; nothing compiled/built/trained/tested/locked-test run."
+  ],
+  "blockers": [],
+  "primary_verification_commands": [
+    "cd C:\\MMT_261; git rev-parse --abbrev-ref HEAD; git rev-parse HEAD",
+    "cd C:\\MMT_261; git status --porcelain=v1 | Measure-Object -Line",
+    "cd C:\\MMT_261; $t=\"$env:TEMP\\v2diff_check.bin\"; cmd /c \"git diff --no-color > `\"$t`\"\"; (Get-Item $t).Length; (Get-FileHash $t -Algorithm SHA256).Hash.ToLower()",
+    "cd C:\\MMT_261; foreach($f in 'v2\\reports\\v2_final_locked_test_receipt.json','docs\\V2_FINAL_PAPER_EVIDENCE_BUNDLE.md','v2\\checkpoints\\v22c_pilot_best.pt','v2\\checkpoints\\v22c_pilot_best.json','v2\\env\\v1_unified_njit.py','v2\\v1_freeze_guard.json','v2\\eval\\eval_v2_final_locked_test.py'){ \"$f $((Get-FileHash $f -Algorithm SHA256).Hash.ToLower()) $((Get-Item $f).Length)\" }",
+    ".venv_rl\\Scripts\\python.exe -c \"import json,hashlib; d=json.load(open('v2/checkpoints/v22c_pilot_best.json',encoding='utf-8')); print(d['sha256_self']); print(hashlib.sha256(json.dumps({k:d[k] for k in ('gru','head_rb','head_ctx','node_mlp')},sort_keys=True,separators=(',',':')).encode()).hexdigest())\"",
+    ".venv_rl\\Scripts\\python.exe -c \"import json,numpy as np; d=json.load(open('v2/checkpoints/v22c_pilot_best.json',encoding='utf-8')); print(sum(np.asarray(v).size for g in ('gru','head_rb','head_ctx','node_mlp') for v in d[g].values()))\"",
+    ".venv_rl\\Scripts\\python.exe -c \"import json,hashlib,os; g=json.load(open('v2/v1_freeze_guard.json',encoding='utf-8-sig')); print(sum(hashlib.sha256(open(os.path.join('models',n),'rb').read()).hexdigest().upper()==h.upper() for n,h in g['models'].items()),'/',len(g['models']))\"",
+    "cd C:\\MMT_261; & .\\tools\\jdk-21.0.12.1+1\\bin\\javac.exe -version; & .\\tools\\jdk-21.0.12.1+1\\bin\\java.exe -version",
+    "cd C:\\MMT_261; Test-Path v2\\java_bridge",
+    "cd C:\\MMT_261; Select-String -Path sim\\src\\backfill\\policy\\SchedulingPolicy.java -Pattern 'static SchedulingPolicy byKey|void allocate'; Select-String -Path sim\\src\\backfill\\BackfillSim.java -Pattern 'public static double run'"
+  ],
+  "next_wave_handoff_notes": [
+    "Primary may write this JSON verbatim/validated to v2/reports/v2_java_bridge_w1_spec.json.",
+    "Before implementing IFogSim2ShadowNetAdapter, pin VerifyJavaParity scenario definition: 130 sequential macro ticks t=0..129 per N x Cond x Cadence, direct gObs/nodeObs fixtures, cadence 64/64 and 1/1, trust region on.",
+    "Keep sim/ untouched by passing adapter instance to BackfillSim.run; any change to SchedulingPolicy.standardPolicies/SchedulerEntity would touch V1 parity surface."
+  ]
+}

@@ -1,6 +1,6 @@
 {
- "id": "mytham/shadownet-v2-canary",
- "title": "ShadowNet V2 Canary",
+ "id": "mytham/shadownet-v2-canary-fast",
+ "title": "ShadowNet V2 Canary Fast",
  "code_file": "kaggle_v2_canary.ipynb",
  "language": "python",
  "kernel_type": "notebook",

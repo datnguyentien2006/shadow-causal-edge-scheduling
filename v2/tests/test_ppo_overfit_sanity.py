@@ -78,7 +78,11 @@ def _fresh_state(env):
 def train_overfit(kw, seed):
     torch.manual_seed(seed)
     np.random.seed(seed)
-    net = T.PPONet("full", init_gain=0.05, log_std_rb=-1.6, log_std_node=-1.6)
+    # V2.1 tightened the log_std bounds (rb [-1.80,-0.55], node [-1.60,-0.45]).
+    # The pre-V2.1 harness passed -1.6, which the OLD bounds clamped to the
+    # effective exploration floor (-1.45 rb / -1.15 node, std 0.235/0.318).
+    # Pass those effective values explicitly so the gate remains like-for-like.
+    net = T.PPONet("full", init_gain=0.05, log_std_rb=-1.45, log_std_node=-1.15)
     crit_ids = {id(p) for n, p in net.named_parameters() if n.startswith("actor.critic")}
     T.ACTOR_PARAMS = [p for p in net.parameters() if id(p) not in crit_ids]
     T.CRITIC_PARAMS = [p for p in net.parameters() if id(p) in crit_ids]

@@ -305,7 +305,7 @@
  "GATE5_model_json_parity": {
   "status": "PASS",
   "sequences": 100,
-  "max_abs_diff": 1.5189493507428153e-07,
+  "max_abs_diff": 1.5893328164651166e-07,
   "target": "<1e-6"
  },
  "GATE6_throughput": {
@@ -342,7 +342,7 @@
   "forbidden_string_hits": []
  },
  "_meta": {
-  "elapsed_s": 50.4,
+  "elapsed_s": 48.8,
   "host_cpus": 16,
   "engine": "unified_njit_prange"
  }

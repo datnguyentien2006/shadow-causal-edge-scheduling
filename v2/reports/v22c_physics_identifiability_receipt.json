@@ -1,0 +1,177 @@
+{
+  "module": "v22c_physics_identifiability_receipt",
+  "phase": "V2.2c Wave2 synthesis + 3-path ruling",
+  "date": "2026-12-26",
+  "provenance": {
+    "auditor": "bf-qa-audit (read-only, edit:deny; session ses_d4fa67a10ffewnl0lo5LhgA5Ro; verdict PASS)",
+    "write": "PRIMARY fallback write from bf-qa-audit returned contents (auditor could not write files)",
+    "model": "opencode-go/deepseek-v4.1-flash#high",
+    "method": "All numbers read directly from 3 on-disk Wave-1 JSON receipts with .venv_rl\\Scripts\\python.exe; episode-weighted aggregates recomputed; sha256 verified; zero dispatch numbers trusted without disk check.",
+    "source_receipts": {
+      "M1": {"path": "v2/reports/v22c_audit_m1_obs_and_gen.json", "bytes": 53035, "sha256": "3e0c7baa00f08b9a6292334ed6543a40eb279f63680ac5690243bc1674b5a728"},
+      "M2": {"path": "v2/reports/v22c_audit_m2_physics.json", "bytes": 101813, "sha256": "c27262185dfe5242434856fddc0ae0de24ab3712a5ad8a0847181e847aa2e091"},
+      "M3": {"path": "v2/reports/v22c_audit_m3_identifiability.json", "bytes": 127100, "sha256": "3071910833c2630e90cb26580f9ed660aa876de45bc69a483ae49b2fb4430c15"}
+    },
+    "scripts": {"m2": "v2/tests/audit_v22c_m2_physics_8strata.py (71603 B)", "m3": "v2/tests/audit_v22c_m3_identifiability.py (75023 B, sha256 53edf752...a08430 matches)"},
+    "edit_isolation": "Wave window 09:31-10:20: 0 tracked files modified; 5 new artifacts created only. Tracked diff hash F776F6A2... identical before/after.",
+    "locked_splits_accessed": []
+  },
+  "wave1_execution": {
+    "M1": {"agent": "bf-work-research", "receipt": "v2/reports/v22c_audit_m1_obs_and_gen.json", "wall_s": 841, "wall_note": "includes file-reading/tool latency; timed sub-steps 169.88 s; rss not recorded", "edits": 0},
+    "M2": {"agent": "bf-work-impl-a", "receipt": "v2/reports/v22c_audit_m2_physics.json", "wall_s": 634.1119, "exec_wall_s": 631.0914, "workers": 4, "peak_rss_mb_per_worker": 701.53, "rss_target_mb": 450, "rss_target_exceeded": true, "episodes": 334, "rollouts": 1526, "episodes_by_dataset": {"Val160": 160, "Train_RT8": 128, "Train_Restored97B": 46}, "validation": {"diffs": {"CondA": 7.1054e-15, "CondB": -7.1054e-15, "N32": -7.1054e-15, "overall": 0.0}, "pass": true, "per_slot_rpq_sla_max_abs_diff": 0.0, "per_slot_static_max_abs_diff_all_0": true, "condA_rpq_equals_rb0_max_abs_diff": 0.0, "conservation_err_max_all": 0.0}, "edits": 0, "post_run_note": "script patched post-run then sign_flip_diagnosis/conclusion/n_rb0_beats_rpq regenerated deterministically from saved datasets/validation; qa-code recomputed build_diagnosis identical"},
+    "M3": {"agent": "bf-work-impl-b", "receipt": "v2/reports/v22c_audit_m3_identifiability.json", "wall_s": 129.18, "rss_peak_mb": 379.4, "probe_results": 48, "causal_oracle_variants": 24, "forensics_slots": 16, "rpq_rerun_crosscheck": {"n_slots": 160, "sla_max_abs_diff": 0.0, "mean_rb_vs_v211_poc_max_abs_diff": 2.97e-15}, "edits": 0},
+    "wave_totals": {"wall_s_sum": 1604.29, "tracked_edits": 0, "new_files": 5}
+  },
+  "track1_obs_and_generation": {
+    "schema": {"g_dim": 18, "x_local_dim": 10, "z_ctx_dim": 12, "node_mlp_in": 22, "gru_h": 32, "node_h": 24, "resid_scale": 1.0, "rb_bounds": [0.0, 0.45], "note": "extension: actual G_DIM=18 (g0..g17), not 16"},
+    "global_features": [
+      {"idx": 0, "name": "mean_occ", "meaning": "mean edge-buffer occupancy (sh_qn+sh_qb)/b_cap; 0 unbounded"},
+      {"idx": 1, "name": "max_occ"}, {"idx": 2, "name": "std_occ"},
+      {"idx": 3, "name": "mean_qn_norm", "meaning": "log1p fresh queue/1200"},
+      {"idx": 4, "name": "mean_qb_norm", "meaning": "log1p backfill queue/1200"},
+      {"idx": 5, "name": "std_qn_norm"}, {"idx": 6, "name": "std_qb_norm"},
+      {"idx": 7, "name": "growth_n", "meaning": "snapshot dQn per macro"},
+      {"idx": 8, "name": "growth_b"},
+      {"idx": 9, "name": "frac_silent", "meaning": "share edges last report >5 ticks"},
+      {"idx": 10, "name": "log_B_cap_norm", "meaning": "clip(log1p(b_cap)/log1p(8000),0,1): ONLY finite-vs-unbounded indicator; 0.84566 for b_cap=2000; 0 iff Cond A"},
+      {"idx": 11, "name": "log_N_norm"},
+      {"idx": 12, "name": "hat_delay_norm", "meaning": "EMA staleness; 0 Cond A"},
+      {"idx": 13, "name": "hat_delay_jitter"},
+      {"idx": 14, "name": "hat_loss_rate", "meaning": "EMA stale-heartbeat loss; also rb_base OR trigger >0.001"},
+      {"idx": 15, "name": "hat_sink_ratio", "meaning": "EMA delivery/(tick*120) coarse env-wide"},
+      {"idx": 16, "name": "silent_duration_max_norm"},
+      {"idx": 17, "name": "mean_age_b_norm"}
+    ],
+    "node_features": ["x0 hat_Qn_norm_i", "x1 hat_Qb_norm_i", "x2 hat_occ_i (override clip(sh_qb/b_cap,0,2); 0 unbounded)", "x3 d_hat_Qn_i", "x4 d_hat_Qb_i", "x5 hat_age_n_i", "x6 hat_age_b_i", "x7 tau_silent_i_norm", "x8 hat_arrival_rate_i MISMATCH: implemented sh_qn_i/max(1,tick), not CONTRACT delta (effectively 1e-3)", "x9 rel_occ_rank_proxy_i"],
+    "answers": {
+      "a_finite_buffer": "g10 only exact indicator (0.0 iff b_cap==0); indirect g0,g1,g2,x2,x9 and rb_base finite=g10>1e-6 branch.",
+      "b_derated_vs_faulty": "NO feature encodes capacity/C_t/rho/outage; only indirect queue and telemetry-staleness symptom families; capacity mode label only in env arrays/metadata.",
+      "c_omitted_causal_signals": ["raw B_cap integer (only log g10)", "C_t service capacity", "per-edge arrival rates lambda_fresh/back", "live dQ/dt (only delayed snapshot)", "true/believed link-state and down duration (sh_believed_up never read)", "mean per-edge queue delay", "packets in flight", "grant rate/token utilisation", "per-edge cumulative fresh/undelivered", "admission/TTL drop counts", "episode time/phase index", "explicit condB label (only via g10)"]
+    },
+    "train_vs_val_b_divergences": {
+      "rho": {"val": "target 0.75; measured 0.814 derated / 0.918 faulty", "train": "rho~U[0.55,1.35] independent of arrivals + derate multipliers; probe mean 1.239, 58% ticks overloaded"},
+      "capacity_shape": {"val": "<=2 changes/episode, 3000-tick plateaus", "train_rt8": "8 blocks of 819 ticks + 2-6 short spikes 20-180 ticks to 0.10-0.45 (15% to 0.03-0.10)", "train_restored": "2-4 random phases + global floor mult>=0.65"},
+      "capacity_range": {"val": "derated 0.80-0.90; faulty worst cap_frac 0.375, q05 0.691, never 0", "train_rt8": "faulty C_min/mean 0.119 N32 / 0.170 N6", "train_restored": "faulty band min/max [0.65,0.75); C_min/mean 0.756 N32 / 0.749 N6"},
+      "b_cap": {"val": "2000 constant (beta 111 N6 / 593 N32)", "train": "b_cap=max(8,round(cap_node*beta)), beta~logU(6,50); manifest 38..1814 (RT8 69..891 median 284; restored 38..1814 median 238)"},
+      "outage": {"val": "8.87% N6 / 9.04% N32", "train": "16-episode probe mean 18.6% (8.3-36.3%); strata 15.6-23.4%"},
+      "telemetry": "IDENTICAL both sides (delay 3, loss 2, grant 1, coupled_stall True, mode_imp 1) -> excluded",
+      "arrivals_back": "zeros both sides -> excluded"
+    },
+    "ranked_hypotheses": ["1 realized rho", "2 outage duty cycle (16-ep corr d~down_frac -0.529)", "3 b_cap/beta", "4 faulty-band geometry/timescale", "5 trajectory dwell time", "6 telemetry EXCLUDED same path", "7 arrivals_back EXCLUDED zeros"],
+    "m1_probe_16ep": {"d_mean": -0.951, "sd": 5.66, "median": -1.453, "frac_rb0_better": 0.688, "val_b_reference_d": 20.150}
+  },
+  "track2_physics": {
+    "val160": {
+      "overall": {"n": 160, "b_cap_mean": 1000.0, "C_t_mean": 95.8139, "C_t_min_over_mean": 0.9369, "realized_rho_mean": 0.8661, "outage_frac": 0.0895, "g14_mean": 0.0376, "rpq_mean_rb": 0.0856, "rpq_P0_frac": 0.5568, "sweep_sla": {"rb0.0": 54.4695, "rb0.10": 48.0972, "rpq": 44.3943, "rb0.20": 48.1242, "rb0.35": 48.7335}, "delta_rb0_vs_RPQ": 10.0752},
+      "condA": {"n": 80, "b_cap_mean": 0.0, "realized_rho_mean": 0.8661, "C_t_min_over_mean": 0.9369, "outage_frac": 0.0895, "g14_mean": 0.0, "rpq_mean_rb": 0.0, "rpq_P0_frac": 1.0, "sweep_sla": {"rb0.0": 40.7112, "rb0.10": 45.5748, "rpq": 40.7112, "rb0.20": 47.5282, "rb0.35": 47.8889}, "delta_rb0_vs_RPQ": 0.0, "delta_rb020_vs_RPQ": 6.817, "frac_rb0_beats_rpq": 0.0},
+      "condB": {"n": 80, "b_cap_mean": 2000.0, "peak_qb_over_bcap_mean": 1.6362, "realized_rho_mean": 0.8661, "C_t_min_over_mean": 0.9369, "outage_frac": 0.0895, "g14_mean": 0.0752, "rpq_mean_rb": 0.1713, "rpq_P0_frac": 0.1136, "sweep_sla": {"rb0.0": 68.2279, "rb0.10": 50.6196, "rpq": 48.0774, "rb0.20": 48.7202, "rb0.35": 49.578}, "delta_rb0_vs_RPQ": 20.1505, "frac_rb0_beats_rpq": 0.1, "n_rb0_beats_rpq": 8, "delta_rb020_vs_RPQ": 0.6428},
+      "strata": {
+        "N6_derated_A": {"n": 20, "b_cap": 0.0, "rho": 0.8144, "C_t_min_mean": 0.9693, "outage": 0.0887, "g14": 0.0, "rpq_rb": 0.0, "sla": {"rb0.0": 13.725, "rb0.10": 14.032, "rpq": 13.725, "rb0.20": 14.658, "rb0.35": 14.564}, "delta_rb0": 0.0, "frac_rb0_better": 0.0, "delta_rb020": 0.933},
+        "N6_derated_B": {"n": 20, "b_cap": 2000.0, "peak_qb_bcap": 1.758, "rho": 0.8144, "C_t_min_mean": 0.9693, "outage": 0.0887, "g14": 0.0745, "rpq_rb": 0.1572, "sla": {"rb0.0": 35.538, "rb0.10": 30.179, "rpq": 26.846, "rb0.20": 27.893, "rb0.35": 27.884}, "delta_rb0": 8.692, "frac_rb0_better": 0.0, "delta_rb020": 1.047},
+        "N6_faulty_A": {"n": 20, "b_cap": 0.0, "rho": 0.9175, "C_t_min_mean": 0.9045, "outage": 0.0887, "g14": 0.0, "rpq_rb": 0.0, "sla": {"rb0.0": 69.448, "rb0.10": 77.685, "rpq": 69.448, "rb0.20": 81.841, "rb0.35": 82.555}, "delta_rb0": 0.0, "frac_rb0_better": 0.0, "delta_rb020": 12.393},
+        "N6_faulty_B": {"n": 20, "b_cap": 2000.0, "peak_qb_bcap": 1.333, "rho": 0.9175, "C_t_min_mean": 0.9045, "outage": 0.0887, "g14": 0.0745, "rpq_rb": 0.1472, "sla": {"rb0.0": 70.701, "rb0.10": 68.014, "rpq": 66.210, "rb0.20": 66.675, "rb0.35": 67.272}, "delta_rb0": 4.492, "frac_rb0_better": 0.2, "delta_rb020": 0.465},
+        "N32_derated_A": {"n": 20, "b_cap": 0.0, "rho": 0.8147, "C_t_min_mean": 0.9693, "outage": 0.0904, "g14": 0.0, "rpq_rb": 0.0, "sla": {"rb0.0": 9.099, "rb0.10": 10.042, "rpq": 9.099, "rb0.20": 10.674, "rb0.35": 10.985}, "delta_rb0": 0.0, "frac_rb0_better": 0.0, "delta_rb020": 1.575},
+        "N32_derated_B": {"n": 20, "b_cap": 2000.0, "peak_qb_bcap": 1.815, "rho": 0.8147, "C_t_min_mean": 0.9693, "outage": 0.0904, "g14": 0.0759, "rpq_rb": 0.1922, "sla": {"rb0.0": 72.853, "rb0.10": 32.871, "rpq": 29.753, "rb0.20": 30.327, "rb0.35": 31.509}, "delta_rb0": 43.100, "frac_rb0_better": 0.0, "delta_rb020": 0.574},
+        "N32_faulty_A": {"n": 20, "b_cap": 0.0, "rho": 0.9179, "C_t_min_mean": 0.9045, "outage": 0.0904, "g14": 0.0, "rpq_rb": 0.0, "sla": {"rb0.0": 70.573, "rb0.10": 80.539, "rpq": 70.573, "rb0.20": 82.940, "rb0.35": 83.451}, "delta_rb0": 0.0, "frac_rb0_better": 0.0, "delta_rb020": 12.367},
+        "N32_faulty_B": {"n": 20, "b_cap": 2000.0, "peak_qb_bcap": 1.639, "rho": 0.9179, "C_t_min_mean": 0.9045, "outage": 0.0904, "g14": 0.0759, "rpq_rb": 0.1885, "sla": {"rb0.0": 93.819, "rb0.10": 71.416, "rpq": 69.501, "rb0.20": 69.985, "rb0.35": 71.648}, "delta_rb0": 24.319, "frac_rb0_better": 0.2, "delta_rb020": 0.484}
+      }
+    },
+    "train_rt8": {
+      "overall": {"n": 128, "b_cap_mean": 164.5, "C_t_mean": 253.996, "C_t_min_over_mean": 0.5492, "realized_rho_mean": 1.1536, "outage_frac": 0.1787, "g14_mean": 0.0739, "rpq_mean_rb": 0.0937, "rpq_P0_frac": 0.5033, "sweep_sla": {"rb0.0": 117.5998, "rb0.10": 131.8783, "rpq": 116.0947, "rb0.20": 143.9768, "rb0.35": 155.545}, "delta_rb0_vs_RPQ": 1.5051},
+      "condA": {"n": 64, "b_cap_mean": 0.0, "realized_rho_mean": 1.1484, "C_t_min_over_mean": 0.549, "outage_frac": 0.1806, "g14_mean": 0.0, "sweep_sla": {"rb0.0": 133.3358, "rb0.10": 165.0867, "rpq": 133.3358, "rb0.20": 188.2953, "rb0.35": 208.4359}, "delta_rb0_vs_RPQ": 0.0, "delta_rb020_vs_RPQ": 54.9594, "frac_rb020_beats_rpq": 0.046875},
+      "condB": {"n": 64, "b_cap_mean": 329.0, "peak_qb_over_bcap_mean": 2.6486, "realized_rho_mean": 1.1588, "C_t_min_over_mean": 0.5493, "outage_frac": 0.1767, "g14_mean": 0.1477, "rpq_mean_rb": 0.1874, "rpq_P0_frac": 0.0065, "sweep_sla": {"rb0.0": 101.8638, "rb0.10": 98.6699, "rpq": 98.8536, "rb0.20": 99.6583, "rb0.35": 102.6541}, "delta_rb0_vs_RPQ": 3.0102, "frac_rb0_beats_rpq": 0.4844, "n_rb0_beats_rpq": 31, "delta_rb020_vs_RPQ": 0.8046},
+      "strata": {
+        "N6_derated_A": {"n": 16, "b_cap": 0.0, "rho": 1.100, "C_t_min_mean": 0.9535, "outage": 0.1565, "g14": 0.0, "sla": {"rb0.0": 137.298, "rb0.10": 157.936, "rpq": 137.298, "rb0.20": 172.410, "rb0.35": 187.221}, "delta_rb0": 0.0, "frac_rb0_better": 0.0, "delta_rb020": 35.112},
+        "N6_derated_B": {"n": 16, "b_cap": 329.2, "peak_qb_bcap": 1.771, "rho": 1.2045, "C_t_min_mean": 0.9527, "outage": 0.1610, "g14": 0.1347, "rpq_rb": 0.1751, "sla": {"rb0.0": 104.273, "rb0.10": 103.743, "rpq": 104.188, "rb0.20": 104.282, "rb0.35": 111.319}, "delta_rb0": 0.085, "frac_rb0_better": 0.5, "delta_rb020": 0.095},
+        "N6_faulty_A": {"n": 16, "b_cap": 0.0, "rho": 1.1933, "C_t_min_mean": 0.1277, "outage": 0.2055, "g14": 0.0, "sla": {"rb0.0": 166.982, "rb0.10": 202.626, "rpq": 166.982, "rb0.20": 223.065, "rb0.35": 253.213}, "delta_rb0": 0.0, "frac_rb0_better": 0.0, "delta_rb020": 56.083},
+        "N6_faulty_B": {"n": 16, "b_cap": 305.4, "peak_qb_bcap": 1.945, "rho": 1.1470, "C_t_min_mean": 0.1701, "outage": 0.1700, "g14": 0.1418, "rpq_rb": 0.1680, "sla": {"rb0.0": 111.892, "rb0.10": 104.430, "rpq": 98.331, "rb0.20": 104.596, "rb0.35": 104.921}, "delta_rb0": 13.560, "frac_rb0_better": 0.25, "delta_rb020": 6.265},
+        "N32_derated_A": {"n": 16, "b_cap": 0.0, "rho": 1.0346, "C_t_min_mean": 0.9559, "outage": 0.1895, "g14": 0.0, "sla": {"rb0.0": 53.586, "rb0.10": 73.798, "rpq": 53.586, "rb0.20": 96.934, "rb0.35": 116.727}, "delta_rb0": 0.0, "frac_rb0_better": 0.0, "delta_rb020": 43.348},
+        "N32_derated_B": {"n": 16, "b_cap": 358.2, "peak_qb_bcap": 3.084, "rho": 1.1375, "C_t_min_mean": 0.9554, "outage": 0.1946, "g14": 0.1628, "rpq_rb": 0.2052, "sla": {"rb0.0": 95.778, "rb0.10": 93.191, "rpq": 97.151, "rb0.20": 95.145, "rb0.35": 97.860}, "delta_rb0": -1.373, "frac_rb0_better": 0.6875, "delta_rb020": -2.006},
+        "N32_faulty_A": {"n": 16, "b_cap": 0.0, "rho": 1.2657, "C_t_min_mean": 0.1590, "outage": 0.1711, "g14": 0.0, "sla": {"rb0.0": 175.477, "rb0.10": 225.987, "rpq": 175.477, "rb0.20": 260.772, "rb0.35": 276.582}, "delta_rb0": 0.0, "frac_rb0_better": 0.0, "delta_rb020": 85.295},
+        "N32_faulty_B": {"n": 16, "b_cap": 323.2, "peak_qb_bcap": 3.795, "rho": 1.1461, "C_t_min_mean": 0.1191, "outage": 0.1814, "g14": 0.1517, "rpq_rb": 0.2015, "sla": {"rb0.0": 95.513, "rb0.10": 93.316, "rpq": 95.744, "rb0.20": 94.610, "rb0.35": 96.517}, "delta_rb0": -0.231, "frac_rb0_better": 0.5, "delta_rb020": -1.135}
+      }
+    },
+    "train_restored97b": {
+      "overall": {"n": 46, "b_cap_mean": 259.348, "C_t_mean": 174.549, "C_t_min_over_mean": 0.8297, "realized_rho_mean": 1.0890, "outage_frac": 0.2093, "g14_mean": 0.1856, "rpq_mean_rb": 0.1859, "rpq_P0_frac": 0.0074, "sweep_sla": {"rb0.0": 108.5455, "rb0.10": 108.5803, "rpq": 103.1898, "rb0.20": 108.9794, "rb0.35": 110.7696}, "delta_rb0_vs_RPQ": 5.3557, "frac_rb0_beats_rpq": 0.4348, "n_rb0_beats_rpq": 20},
+      "strata": {
+        "N6_derated_B": {"n": 16, "b_cap": 271.8, "peak_qb_bcap": 2.045, "rho": 1.0385, "C_t_min_mean": 0.9539, "outage": 0.2097, "g14": 0.2021, "rpq_rb": 0.1835, "sla": {"rb0.0": 115.336, "rb0.10": 115.248, "rpq": 102.257, "rb0.20": 115.512, "rb0.35": 119.224}, "delta_rb0": 13.079, "frac_rb0_better": 0.3125, "delta_rb020": 13.255},
+        "N6_faulty_B": {"n": 16, "b_cap": 256.6, "peak_qb_bcap": 1.984, "rho": 1.1473, "C_t_min_mean": 0.7489, "outage": 0.2338, "g14": 0.1972, "rpq_rb": 0.1797, "sla": {"rb0.0": 113.031, "rb0.10": 113.536, "rpq": 109.343, "rb0.20": 113.530, "rb0.35": 113.761}, "delta_rb0": 3.688, "frac_rb0_better": 0.3125, "delta_rb020": 4.187},
+        "N32_derated_B": {"n": 4, "b_cap": 507.2, "peak_qb_bcap": 3.401, "rho": 1.1021, "C_t_min_mean": 0.8404, "outage": 0.1885, "g14": 0.1619, "rpq_rb": 0.2015, "sla": {"rb0.0": 89.424, "rb0.10": 89.721, "rpq": 93.335, "rb0.20": 91.505, "rb0.35": 94.061}, "delta_rb0": -3.911, "frac_rb0_better": 1.0, "delta_rb020": -1.830},
+        "N32_faulty_B": {"n": 10, "b_cap": 144.7, "peak_qb_bcap": 3.175, "rho": 1.0714, "C_t_min_mean": 0.7561, "outage": 0.1776, "g14": 0.1500, "rpq_rb": 0.1932, "sla": {"rb0.0": 98.153, "rb0.10": 97.527, "rpq": 98.779, "rb0.20": 98.236, "rb0.35": 99.139}, "delta_rb0": -0.626, "frac_rb0_better": 0.6, "delta_rb020": -0.543}
+      }
+    },
+    "sign_flip_localization": {"rule": "flip iff delta_rb0_vs_RPQ <0 or frac_rb0_beats_rpq>0.5", "val160_flip_strata": [], "rt8_flip_strata": ["N32_derated_B", "N32_faulty_B"], "restored_flip_strata": ["N32_derated_B", "N32_faulty_B"], "flip_is_N32_only": true, "pooled_condB": {"Val160": 20.1505, "Train_RT8": 3.0102, "Train_Restored97B": 5.3557}},
+    "n32_condB_mismatch": {"b_cap_mean": [2000.0, 340.72, 248.29], "peak_qb_over_bcap_mean": [1.7268, 3.4396, 3.2394], "realized_rho_mean": [0.8663, 1.1418, 1.0801], "C_t_min_over_mean": [0.9369, 0.5372, 0.7802], "faulty_C_t_min_mean": [0.9045, 0.1191, 0.7561], "derated_C_t_min_mean": [0.9693, 0.9554, 0.8404], "outage_frac": [0.0904, 0.1880, 0.1807], "g14_mean": [0.0759, 0.1572, 0.1534], "rpq_mean_rb": [0.1903, 0.2033, 0.1956], "columns": ["Val160_N32B (n=40)", "Train_RT8_N32B (n=32)", "Train_Restored97B_N32B (n=14)"]},
+    "condA_comparison": {"b_cap_both": 0.0, "val_A_rho": 0.8661, "rt8_A_rho": 1.1484, "val_A_C_t_min_mean": 0.9369, "rt8_A_C_t_min_mean": 0.549, "val_A_outage": 0.0895, "rt8_A_outage": 0.1806, "val_A_delta_rb020": 6.817, "rt8_A_delta_rb020": 54.959, "val_A_frac_rb020_better": 0.3375, "rt8_A_frac_rb020_better": 0.046875, "note": "second domain error: Train-A overloaded rho>1 -> positive rb costs +35..+85 vs Val-A +0.9..+12.4"},
+    "pillars_mechanism": "Val-B: rb0 fresh 0.87-21.94/plr 6-14/undel 25-41 -> RPQ fresh8.9-44.9/plr1.9-10.9/undel8.3-12.5; Train-B N32 rb0 fresh1.5-2.2/plr45-46/undel43.8 -> RPQ fresh10.8-11.7/plr43.7-44.8/undel40.2-40.7 (undel barely moves because back queue never drains)"
+  },
+  "discrepancies_resolved": [
+    {"id": "R1", "claim": "M1: sign flips in every stratum", "disk": "M2 full strata: only N32-B flips negative; N6-B RT8 +0.085/+13.560, Restored +13.079/+3.688 positive. M1 16-ep convenience subset superseded by M2 (334 eps/1526 rollouts)."},
+    {"id": "R3", "claim": "AUC 0.963 rounding", "disk": "exact 0.9626 higher (V3_final mlp32; alt logistic 0.9612), lower 0.9627"},
+    {"id": "R4", "claim": "11/11 SHA on-disk", "disk": "not found as literal; verified 13/13 M3 provenance inputs sha256+bytes, M3 script sha; 11/11 V1 SHA verified separately by qa-code"}
+  ],
+  "track3_identifiability": {
+    "obs_dim": {"global": 18, "node_local": 10, "per_tick_probe_input": 48, "views_dim": {"V1_single_tick": 48, "V2_early_summary": 144, "V3_running_decisions": 144, "V3_final_episode": 144}},
+    "labels": {"n_slots": 160, "n_episode_groups": 80, "y_cond": {"n1": 80, "n0": 80}, "y_regime": {"n1": 80, "n0": 80}, "y_need_higher_rb": {"n1": 42, "n0": 118, "by_cond": {"A": 31, "B": 11}}, "y_need_lower_rb": {"n1": 16, "n0": 144, "by_cond": {"A": 0, "B": 16}}, "y_delta": {"mean": 0.5262, "std": 1.6635}, "static_oracle": {"overall": 42.7290, "A": 38.2180, "B": 47.2399}, "rpq": {"overall": 44.3943, "A": 40.7112, "B": 48.0774}, "headroom": {"overall": 1.6653, "A": 2.4932, "B": 0.8375}},
+    "probe_summary": {
+      "n_results": 48, "n_probe_variants": 24,
+      "max_auc_by_task": {"y_cond": 1.0, "y_regime": 0.8503, "y_need_higher_rb": 0.9626, "y_need_lower_rb": 0.9627, "y_delta": 0.8693, "y_rb_delta": 0.8358},
+      "min_auc_by_task": {"y_cond": 1.0, "y_regime": 0.7498, "y_need_higher_rb": 0.9517, "y_need_lower_rb": 0.9062, "y_delta": 0.7803, "y_rb_delta": 0.6813},
+      "best_per_task": {
+        "y_cond": {"auc": 1.0, "view": "V1_single_tick", "model": "logistic", "top5": ["g10", "x_std_9", "x_max_9", "g15", "x_max_4"]},
+        "y_regime": {"auc": 0.8503, "view": "V1_single_tick", "model": "mlp32", "A": 0.8337, "B": 0.8625, "f1": 0.6984, "top5": ["g15", "x_mean_5", "x_std_3", "g5", "x_mean_9"]},
+        "y_need_higher_rb": {"auc": 0.9626, "view": "V3_final_episode", "model": "mlp32", "A": 0.93713, "B": 0.97760, "f1": 0.8354, "top5": ["last__x_max_6", "last__x_std_6", "mean__x_max_1", "mean__x_mean_3", "last__x_mean_4"]},
+        "y_need_lower_rb": {"auc": 0.9627, "view": "V3_running_decisions", "model": "mlp32", "A": null, "B": 0.91602, "f1": 0.5806, "top5": ["mean__x_mean_9", "std__x_mean_9", "max__x_max_8", "mean__x_std_3", "max__x_mean_9"]},
+        "y_delta": {"auc": 0.8693, "view": "V3_running_decisions", "model": "mlp32", "A": 0.8631, "B": 0.8584, "f1": 0.6839, "top5": ["std__x_max_6", "max__g7", "max__g15", "std__x_std_5", "mean__x_mean_3"]},
+        "y_rb_delta": {"auc": 0.8358, "view": "V3_final_episode", "model": "ridge", "A": 0.8938, "B": 0.8619, "f1": 0.7938, "top5": ["max__g8", "mean__x_max_1", "last__x_std_6", "max__x_max_2", "mean__g8"]}
+      }
+    },
+    "causal_oracle_upper_bound": {
+      "primary_kind": "pre_specified_classifier_V3_final_logistic",
+      "overall_captured_pts": 0.64066, "CondA_captured": 2.02396, "CondB_captured": -0.74264,
+      "captured_fraction_pct": {"overall": 38.47, "CondA": 81.18, "CondB": -88.68},
+      "meets_ge_0.50": true, "selected_sla_mean": {"overall": 43.75361, "A": 38.68721, "B": 48.82002}, "n_slots_rb_changed": 51,
+      "best_probe": {"overall_gain": 0.88447, "CondA": 2.19409, "CondB": -0.42514, "view": "V1_single_tick", "model": "mlp32"},
+      "n_variants": 24, "n_positive_overall": 6,
+      "caveats": ["static grid lookup approximation (slot-constant vs dynamic RPQ)", "best-of-24 selection optimism; primary pre-specified", "CondB oracle negative", "Val only"]
+    },
+    "collapse_forensics": {
+      "final_u60": {"ckpt": "v2/checkpoints/v22b_pilot_final.pt", "head_rb_bias": -0.102354, "head_rb_weight_norm_2": 0.172249, "mean_mu_rb": -0.377726, "mean_w_h": -0.297187, "mean_preact_z": -0.399541, "std_mu_rb_within_episode": 0.056959, "std_w_h_within_episode": 0.064404, "ratio_bias_to_w_h_std": 1.58926, "between_stratum_std": 0.034576, "within_stratum_std_mu_rb_slot_means": 0.011813, "hidden_state_norm_mean": 2.44637, "hidden_state_norm_within_episode_std": 0.51505, "mu_rb_slot_mean_range": [-0.442068, -0.306338], "verdict": "not pure bias by >2x criterion; hidden state active; mean preact = 25.6% bias + 74.4% mean W@h, essentially state-blind scalar offset"},
+      "u30": {"ckpt": "v2/checkpoints/v22b_pilot_best_trained.pt", "head_rb_bias": -0.081622, "head_rb_weight_norm_2": 0.132812, "mean_mu_rb": -0.227590, "mean_w_h": -0.150423, "std_w_h_within_episode": 0.035923, "ratio_bias_to_w_h_std": 2.27215, "between_stratum_std": 0.021634, "hidden_state_norm_mean": 2.17498, "hidden_state_norm_within_episode_std": 0.63589, "mu_rb_slot_mean_range": [-0.265161, -0.178466], "verdict": "bias-dominated (ratio >2x); hidden active"},
+      "interpretation": "Both emit negative mu_rb everywhere (u60 slot means -0.442..-0.306), driving rb_mean=clamp(rb_base+tanh(mu_rb),0,0.45) to ~0 in Cond-B. Between-stratum std 0.0346 < within-episode std W@h 0.0644 -> effectively state-blind; training/optimisation collapse, not observability limit."
+    }
+  },
+  "three_path_ruling": {
+    "verdict": "PATH 1 — PURE TRAIN-B DOMAIN FIX (obs_t IS IDENTIFIABLE; Train-B PHYSICS CAUSED THE FLIP)",
+    "trigger_table": [
+      {"criterion": "P1(i) AUC Cond A vs B >=0.80", "observed": 1.0, "met": true},
+      {"criterion": "P1(ii) AUC rb*>RPQ / rb*<=RPQ >=0.75 both", "observed": {"higher": [0.9517, 0.9626], "lower": [0.9062, 0.9627]}, "met": true},
+      {"criterion": "P1(iii) OOF causal oracle gain >=+0.50 above RPQ", "observed": {"primary_overall": 0.64066, "A": 2.02396, "B": -0.74264, "best_of_24": 0.88447}, "met": true},
+      {"criterion": "P1(iv) Train-B mismatch flipping SLA(rb0)-SLA(RPQ) negative", "observed": {"RT8": {"N32_derated_B": -1.373, "N32_faulty_B": -0.231}, "Restored": {"N32_derated_B": -3.911, "N32_faulty_B": -0.626}, "Val": "no stratum flip (+20.150 pooled)"}, "met": true},
+      {"criterion": "P2 trigger (obs AUC<0.70 or oracle<+0.30)", "observed": {"min_y_regime": 0.7498, "min_direction": 0.9062, "oracle": 0.6407}, "met": false},
+      {"criterion": "P3 trigger (observable AND oracle<+0.50)", "observed": {"oracle": 0.6407}, "met": false}
+    ],
+    "caveats": ["Causal oracle CondB gain negative (-0.7426 primary; best -0.4251); overall +0.6407 driven by CondA +2.0240 of +2.4932", "best-of-24 optimism vs pre-specified primary", "static-grid snap approximation; dynamic CondB realisability unproven", "identifiability does not mean v22b policy used it: head_rb state-blind collapse", "R1 M1 stratum overgeneralisation superseded by M2"]
+  },
+  "minimal_surgical_recipe": {
+    "targets": {"b_cap": "2000 per edge fixed protocol (Val Cond-B constant)", "realized_rho": 0.86, "C_t_min_over_mean": "derated ~0.95-0.97, faulty ~0.90", "outage_frac": 0.09, "peak_qb_over_bcap_mean": "<= ~1.8", "horizon": "3000-tick capacity plateaus <=2 changes/episode"},
+    "steps": [
+      "1a b_cap: replace beta~logU(6,50) with fixed b_cap=2000 per edge for N32 Cond-B (same constant as eval_val_v2._cond_kw edge_buffer_capacity=2000; no Val labels used) or calibrate beta to Val-B buffer regime.",
+      "1b rho: replace rho~U[0.55,1.35] independent of arrivals with canonical traffic scaling (target realized rho ~0.86, cap_node=lam/rho), remove extra derate multiplier pushing rho>1.",
+      "1c capacity trajectory: 3000-tick DC plateaus <=2 changes/episode from train-pool workloads; derated band 0.80-0.90; faulty sustained plateaus to ~0.375-0.45 nominal (C_min/mean ~0.90); remove RT-8 8-block/819-tick + 2-6 short deep spikes (0.03-0.45, 20-180 ticks) and restored random phases + global floor 0.65.",
+      "1d outage duty: window/select train outage segments so episode down_frac averages ~0.088-0.090 (Val 8.87%/9.04%) vs measured 15.6-23.4%; same outage rule semantics, no synthetic fallback.",
+      "1e keep telemetry identical (delay 3, loss 2, grant 1, coupled_stall True, mode_imp 1) and arrivals_back=0.",
+      "1f apply same rho/outage alignment to Cond-A strata (Val-A rho 0.81-0.92, rb0.20 cost +0.9..+12.4 vs Train-A rho 1.035-1.266, +35..+85).",
+      "2a head_rb collapse: small L2/asymmetric penalty on negative bias; monitor mean mu_rb, between-stratum std, within-episode W@h std; require between-stratum std > within-episode W@h std (currently 0.0346 vs 0.0644 at u60).",
+      "2b decouple Cond-A vs Cond-B gradient updates: per-condition advantage/head gated on g10 or condition-specific bias/scale/masking until both identifiable.",
+      "2c anti-leakage: obs_t already has g10 + queue/age/growth/stale features; no SimParams/seed/future trace; no locked splits.",
+      "3 verify identifiability use: probe retrained head mu_rb sensitivity to g10, occupancy, ages, growth, g14; confirm varies across strata; no new obs features required for Path 1.",
+      "4 run V2.2c pilot + eval unchanged gate; re-run Track2 physics audit: require N32_derated_B and N32_faulty_B delta_rb0>0 and frac<0.5; Train-A delta_rb020 ~+7 not +55; all strata physical within Val ranges; collapse monitor passes."
+    ]
+  },
+  "honesty": {
+    "verified": ["M1/M2/M3 receipts exist on disk with byte sizes/sha256", "Track2 all strata numbers recomputed from M2", "M2 validation diffs <=7.11e-15, per-slot 0.0, conservation 0.0", "N32-B physical mismatch and CondA rho finding recomputed episode-weighted", "Track3 48 results + 24 oracle variants, max/min AUCs, oracle numbers, collapse forensics recomputed", "13/13 M3 input hashes; M3 script hash; 0 tracked edits in Wave window; locked splits untouched"],
+    "unverified_or_pending": ["M1 RSS not recorded; wall 841s includes reading (timed sub-steps 169.88s)", "M1 16-ep probe subset not population estimate (superseded by M2)", "M2 Restored97B covers 46/97 (N6 partial 16/31, 16/52; N32 complete)", "M1 Val-B g14/g12/occupancy quoted from prior receipts", "'11/11 SHA' not on disk -> replaced by 13/13 verified", "M3 torch-numpy parity from separate subprocess not re-verified", "Causal oracle static-grid approximation; CondB realisability of +0.8375 unproven", "lower_rb 16 positives weak F1; recipe untested until V2.2c pilot"],
+    "not_done_or_blocked": ["bf-qa-audit edit:deny -> Primary fallback wrote receipt+MD", "no re-execution/training/build/git mutation by audit", "no raw-trace CSV re-derivation", "no V2.2c pilot/generator edits (read-only audit)"]
+  }
+}

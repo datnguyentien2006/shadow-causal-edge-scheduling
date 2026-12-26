@@ -1,0 +1,913 @@
+{
+ "module": "v214_w1_snr_probe",
+ "blocker": "edit:deny",
+ "provenance": {
+  "worker": "bf-work-research (read-only)",
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "status": "COMPLETE (empirical probe; z thresholds NOT met)",
+  "generated_at_utc": "2026-12-25T14:53:07Z",
+  "how_run": "Read-only Python in %TEMP% via .venv_rl\\Scripts\\python.exe; no repo files modified, no training updates, no locked splits. val only: Ep1=data/traces/v35_val_N6_derated/ep000 Cond A, Ep2=data/traces/v35_val_N6_faulty/ep001 Cond A. Raw worker receipts: %TEMP%\\snr_ep1.json, %TEMP%\\snr_ep2.json (not on repo). Primary must write this JSON to v2/reports/v214_w1_snr_probe.json.",
+  "run_wall_s": 294.1,
+  "env": {
+   "python": "3.12.14",
+   "numpy": "2.2.6",
+   "numba_threads_per_worker": 8,
+   "workers": 2,
+   "E_chunk": 8,
+   "macro_steps_per_episode": 1310,
+   "ticks": 6550,
+   "K_macro": 5,
+   "sigma_rb": 0.2,
+   "pairs_per_cell": 16,
+   "rollouts_per_cell": 32,
+   "seed_base": 8512,
+   "seed_entropy_rule": "[0x2140, ep_idx, M, round(sigma*1e6)]",
+   "observer": "eval_val_v2.obs_from_env + rb_base_np every macro step"
+  },
+  "invariants": {
+   "rb_base_absmax_all_cells": 0.0,
+   "conservation_err_absmax_all_cells": 0.0,
+   "nst_eq_1310_all": true,
+   "score_manual_checks_all_true": true,
+   "mean_rb_M1_Ep1": 0.079151,
+   "mean_rb_M1_Ep2": 0.078679,
+   "analytic_clip_mean_sigma020": 0.07894153840792316
+  }
+ },
+ "probe_table": {
+  "Ep1": [
+   {
+    "M": 1,
+    "decisions": 1310,
+    "std_mean_rb": 0.00276703133324,
+    "sla_min": 24.21806293316251,
+    "sla_mean": 24.952604362393494,
+    "sla_max": 25.182499225822685,
+    "dJ_dmu": 4.945131378028377,
+    "se": 4.199819714177499,
+    "z": 1.1774627756841323,
+    "p_wrong_E8": 0.27802073936730076
+   },
+   {
+    "M": 16,
+    "decisions": 82,
+    "std_mean_rb": 0.012510559397307034,
+    "sla_min": 23.063686017465603,
+    "sla_mean": 24.66201895784812,
+    "sla_max": 25.140728636193753,
+    "dJ_dmu": 9.437545227576637,
+    "se": 5.078790967388292,
+    "z": 1.8582267488810988,
+    "p_wrong_E8": 0.17641516698163506
+   },
+   {
+    "M": 32,
+    "decisions": 41,
+    "std_mean_rb": 0.018316347524005305,
+    "sla_min": 19.754888164216187,
+    "sla_mean": 24.415983214031204,
+    "sla_max": 25.081537712175017,
+    "dJ_dmu": 2.3882292114356174,
+    "se": 9.680936805564748,
+    "z": 0.24669401932908264,
+    "p_wrong_E8": 0.45091615834606735
+   },
+   {
+    "M": 64,
+    "decisions": 21,
+    "std_mean_rb": 0.022786635532500866,
+    "sla_min": 21.68697332094578,
+    "sla_mean": 24.223176559148747,
+    "sla_max": 25.082062924802226,
+    "dJ_dmu": -2.187053547127632,
+    "se": 4.360660347813646,
+    "z": -0.5015418245597092,
+    "p_wrong_E8": 0.4009956158701663
+   },
+   {
+    "M": 131,
+    "decisions": 10,
+    "std_mean_rb": 0.031682165760756914,
+    "sla_min": 16.775165886429022,
+    "sla_mean": 24.12106129810624,
+    "sla_max": 25.075566836816176,
+    "dJ_dmu": 5.228497153401447,
+    "se": 3.3788154780397264,
+    "z": 1.5474349479524827,
+    "p_wrong_E8": 0.20265732556497779
+   }
+  ],
+  "Ep2": [
+   {
+    "M": 1,
+    "decisions": 1310,
+    "std_mean_rb": 0.0034852664148470832,
+    "sla_min": 222.40409712253046,
+    "sla_mean": 226.32503293395342,
+    "sla_max": 228.47769040786525,
+    "dJ_dmu": -109.76177962183411,
+    "se": 47.48471992916023,
+    "z": -2.311517890082989,
+    "p_wrong_E8": 0.12388988508314812
+   },
+   {
+    "M": 16,
+    "decisions": 82,
+    "std_mean_rb": 0.016518147836776714,
+    "sla_min": 219.35554676422095,
+    "sla_mean": 224.87166877331885,
+    "sla_max": 231.15595405163955,
+    "dJ_dmu": -97.61837380077642,
+    "se": 49.13240708704073,
+    "z": -1.9868428922653874,
+    "p_wrong_E8": 0.16025230726760795
+   },
+   {
+    "M": 32,
+    "decisions": 41,
+    "std_mean_rb": 0.018514240308899085,
+    "sla_min": 213.5966641850134,
+    "sla_mean": 224.92152074695022,
+    "sla_max": 237.90992181578358,
+    "dJ_dmu": -88.30861267446949,
+    "se": 45.998483205861255,
+    "z": -1.9198157530380688,
+    "p_wrong_E8": 0.16855079084460925
+   },
+   {
+    "M": 64,
+    "decisions": 21,
+    "std_mean_rb": 0.029351275631557292,
+    "sla_min": 208.51387284110172,
+    "sla_mean": 223.8635374355979,
+    "sla_max": 238.91198403401057,
+    "dJ_dmu": -116.70548031674414,
+    "se": 42.03974916459904,
+    "z": -2.7760746111924917,
+    "p_wrong_E8": 0.08256284280836351
+   },
+   {
+    "M": 131,
+    "decisions": 10,
+    "std_mean_rb": 0.040266118450033535,
+    "sla_min": 200.77736598399304,
+    "sla_mean": 224.18684213240056,
+    "sla_max": 256.3854283700287,
+    "dJ_dmu": -145.98900116172274,
+    "se": 52.96189931827778,
+    "z": -2.7564910443334534,
+    "p_wrong_E8": 0.08406374837573498
+   }
+  ]
+ },
+ "M_rb_recommended": 131,
+ "M_node_recommended": 64,
+ "selection_rationale": {
+  "M_rb_recommended": 131,
+  "decision_ticks_at_M_rb": 10,
+  "why": "On the pre-registered grid {1,16,32,64,131}, cadences with both intended signs are M=1,16,32,131 (M=64 fails: Ep1 dJ=-2.1871). Among those, M=131 has the strongest Ep2 SNR (dJ=-145.9890, z_pair=-2.756, z_ind=-3.652) and positive Ep1 (dJ=+5.2285, z_pair=+1.664, z_ind=+1.547, conservative z=+1.547). It maximizes P(both E8 update signs correct)=0.7303 under the measured pair-level p_wrong model (M=16 0.6916, M=1 0.6325, M=64 0.5495, M=32 0.4565). M=16 has the best Ep1 SNR (pair z=+1.858, ind z=+2.478, D=82) but weaker Ep2 (pair z=-1.987). CAVEAT: no M meets Ep1 z>+3.0 or Ep2 z<-4.0 with 16 pairs; M=131 is a measured compromise, not a proven gate pass. If hard thresholds are required, increase sample size: ~42 pairs (Ep1 at M=16, pair model) / ~33 pairs (Ep2 at M=64, pair model), or independent/global-32 centered samples (~23 / ~17 pair equivalents).",
+  "M_node_recommended": 64,
+  "M_node_note": "Unmeasured node SNR; chosen for 21 decision ticks/episode; pair with stop-grad node path (see math_spec.node_trunk_recommendation)."
+ },
+ "hypothesis_verdict": {
+  "claim_tested": "16 antithetic pairs (32 rollouts) per (episode,M), sigma_rb=0.20, decision-cadence residual hold, terminal-only pair-centered return: Ep1 z>+3.0 and Ep2 z<-4.0",
+  "result": "NOT SUPPORTED: neither threshold is reached at any tested cadence",
+  "Ep1": {
+   "max_z_conservative": 1.858227,
+   "at_M": 16,
+   "target": "z > +3.0",
+   "met": false,
+   "max_z_independent": 2.47847,
+   "max_z_independent_at_M": 16,
+   "independent_threshold_met": false
+  },
+  "Ep2": {
+   "min_z_conservative": -2.776075,
+   "at_M": 64,
+   "target": "z < -4.0",
+   "met": false,
+   "min_z_independent": -3.864861,
+   "min_z_independent_at_M": 64,
+   "independent_threshold_met": false
+  },
+  "joint_p_both_update_signs_correct_E8_pair_model": {
+   "1": 0.632533,
+   "16": 0.691603,
+   "32": 0.456535,
+   "64": 0.549549,
+   "131": 0.730315
+  },
+  "best_joint_M": 131,
+  "sign_flip_note": "M=64 does NOT flip Ep1 positive (dJ=-2.1871, z_conservative=-0.502, z_ind=-0.692); M=131 has both intended signs (Ep1 dJ=+5.2285 z=+1.547; Ep2 dJ=-145.989 z=-2.756) but below requested magnitudes.",
+  "antithetic_finding": "Within-pair gradient correlation rho is positive in 9/10 cells (0.707-0.968); the exception is Ep1 M=131 (rho=-0.162). se_pair > se_ind in 9/10 cells, so antithetic pairing usually increased pair-level SE vs 32 independent rollouts for this nonlinear Tobit-score x terminal-return product; only Ep1 M=131 benefited slightly (se_pair 3.141 < se_ind 3.379).",
+  "sample_size_projection_ESTIMATE": {
+   "formula": "pairs_needed = 16*(|z_target|/|z_obs|)^2",
+   "Ep1_M16_pair_to_z3_pairs": 41.7,
+   "Ep2_M64_pair_to_z4_pairs": 33.2,
+   "Ep1_M16_ind_to_z3_pairs": 23.4,
+   "Ep2_M64_ind_to_z4_pairs": 17.1
+  }
+ },
+ "validation_M1_vs_M3": {
+  "Ep1": {
+   "method": "M=1 (i.i.d. N(0,0.20) per macro, tobit clip) vs v213_w1_blueprint new_32seed sigma=0.20 cell; tolerance = |diff| <= 2*combined SE",
+   "probe_pair_centered": {
+    "ours": 4.945131,
+    "ours_se": 3.08643,
+    "ref": 7.4511,
+    "ref_se": 6.2187,
+    "diff": -2.505969,
+    "combined_se": 6.942498,
+    "abs_diff_over_combined_se": 0.360961,
+    "pass_2sigma": true
+   },
+   "m3_style_global32_centered": {
+    "ours": 2.599374,
+    "ours_se": 3.508914,
+    "ref": 7.4511,
+    "ref_se": 6.2187,
+    "diff": -4.851726,
+    "combined_se": 7.140357,
+    "abs_diff_over_combined_se": 0.679479,
+    "pass_2sigma": true
+   },
+   "mean_sla": {
+    "ours": 24.952604,
+    "ref": 24.8998,
+    "diff": 0.052804
+   }
+  },
+  "Ep2": {
+   "method": "M=1 (i.i.d. N(0,0.20) per macro, tobit clip) vs v213_w1_blueprint new_32seed sigma=0.20 cell; tolerance = |diff| <= 2*combined SE",
+   "probe_pair_centered": {
+    "ours": -109.76178,
+    "ours_se": 35.994336,
+    "ref": -107.9177,
+    "ref_se": 49.0911,
+    "diff": -1.84408,
+    "combined_se": 60.873051,
+    "abs_diff_over_combined_se": 0.030294,
+    "pass_2sigma": true
+   },
+   "m3_style_global32_centered": {
+    "ours": -134.871799,
+    "ours_se": 39.71791,
+    "ref": -107.9177,
+    "ref_se": 49.0911,
+    "diff": -26.954099,
+    "combined_se": 63.146246,
+    "abs_diff_over_combined_se": 0.426852,
+    "pass_2sigma": true
+   },
+   "mean_sla": {
+    "ours": 226.325033,
+    "ref": 226.2565,
+    "diff": 0.068533
+   }
+  }
+ },
+ "math_spec": {
+  "terminal_only_return": {
+   "formula": "r_t=0 for macro t=0..1308; r_1309=-SLA_v3(final); gamma=1.0, GAE lambda=1.0 => G_t=R_e=-SLA_v3(final) for every t; padded macros t=1310,1311 in T=1312 are masked (v_mask=0, no reward/advantage).",
+   "advantage": "A_e=R_e-baseline. Within-group (E=8) relative: Rbar_G=(1/8)sum_{j in G}R_j, A_j=R_j-Rbar_G (sum_j A_j=0). Probe/table pair mean baseline: A_{p,+}=+(R_{p,+}-R_{p,-})/2, A_{p,-}=-A_{p,+}; group8/global32 variants in diagnostics.",
+   "equivalence": "Same scalar objective as dense r_t=-(SLA_t-SLA_{t-1}) at gamma=1 (telescopes to -SLA_v3(final), v212b_m1_math); terminal-only changes credit assignment only.",
+   "sign": "J=E[-SLA_v3]; dJ/dmu_rb>0 means increasing mu_rb improves J; gradient descent uses L=-A*score => mu <- mu - lr*dL/dmu."
+  },
+  "group_relative_advantage": {
+   "group": "one update batch E=8 rollouts = 4 antithetic pairs p=0..3; rollouts (p,+) and (p,-) use latents +Z^(p), -Z^(p).",
+   "definition": "R_j=-SLA_{v3,final}(j); Rbar_G=(1/E)sum_j R_j; A_j=R_j-Rbar_G.",
+   "pair_decomposition": "Rbar_p=(R_{p,+}+R_{p,-})/2, Delta_p=R_{p,+}-R_{p,-}; A_{p,+}=Delta_p/2+(Rbar_p-Rbar_G), A_{p,-}=-Delta_p/2+(Rbar_p-Rbar_G). Pair-mean-baseline probe: A_{p,+}=+Delta_p/2, A_{p,-}=-Delta_p/2.",
+   "gradient": "dJ/dmu=(1/E)sum_j A_j*S_j, S_j=sum_{k=0}^{D-1} score(Z_{j,k}; m=rb_base_{t_k}, sigma), D=ceil(1310/M). Pair form: G_p=0.5*(A_{p,+}S_{p,+}+A_{p,-}S_{p,-})=0.25*(R_{p,+}-R_{p,-})*(S_{p,+}-S_{p,-}); mean over pairs == mean over rollouts (asserted 1e-9).",
+   "snr_formulas": "SE_ind=std(g_j)/sqrt(32); SE_pair=std(G_p)/sqrt(16); se_conservative=max(SE_ind,SE_pair); z=dJ_dmu/se_conservative. E=8 (4 pairs): SE4=sd_pair/sqrt(4); P_wrong=Phi(-|dJ_dmu|/SE4)=0.5*erfc(|dJ_dmu|/(SE4*sqrt(2)))."
+  },
+  "antithetic_sampling": {
+   "latent_rb": "At decision macro t_k=k*M, k=0..D-1: Z^(p)_k ~ i.i.d. N(0, sigma_rb^2), sigma_rb=0.20 fixed; pair p uses +Z^(p) and -Z^(p) componentwise (D values mirrored).",
+   "probe_seed_rule": "SeedSequence([0x2140=8512, ep_idx (1|2), M, round(sigma*1e6)=200000]) -> np.random.default_rng -> standard_normal((16,D))*sigma; rollout 2p uses +Z_p, 2p+1 uses -Z_p (rollout order in E_chunk=8: ++ pair sequence). No loadFactor/seed/future-trace peeking.",
+   "executed_decision": "rb_dec=clip(rb_base_{t_k}+mu_rb+Z_dec,0,0.45) at mu_rb=0 => clip(rb_base_{t_k}+Z_dec,0,0.45); residual delta=rb_dec-rb_base_{t_k}.",
+   "hold": "for t in [t_k, min(t_k+M,1310)): rb_exec_t=clip(rb_base_t+delta,0,0.45); kernel delta_rb_t=rb_exec_t-0.20, delta_n=delta_b=0. On Cond A Ep1/Ep2 rb_base_t==0.0 at every step of every rollout (rb_base_absmax=0.0), so rb_exec_t=clip(Z_dec,0,0.45) constant over the block.",
+   "node_extension": "Node actions: draw per-node Gaussian latents at k*M_node, mirror +/- per pair, execute delta_n/delta_b=2*tanh(raw) and hold realized values over [t_k,t_k+M_node); independent RNG stream.",
+   "tobit_score": "x=rb_base_{t_k}+Z_dec; m=rb_base_{t_k}; sigma=0.20. lower x<=0: -phi(m/sigma)/(sigma*Phi(-m/sigma)); interior: (x-m)/sigma^2; upper x>=0.45: +phi((m-0.45)/sigma)/(sigma*Phi((m-0.45)/sigma)). At m=0: -3.989422804014327 / 25*x / +12.982012693434811. Verified manual low/mid/upper match=True in both worker receipts."
+  },
+  "decision_mask_loss": {
+   "decision_ticks": "D_M={t in 0..1309: t % M == 0}, D=|D_M|=ceil(1310/M) (measured M=1->1310, 16->82, 32->41, 64->21, 131->10).",
+   "loss_mask": "w_t=1[t in D_M] for rb policy/score terms; node term uses w^node_t with cadence M_node. Hidden state advances every macro step (support BPTT seq_len=32); only decision-tick logp/score weighted; non-decision ticks contribute zero policy gradient and no per-step reward.",
+   "rb_policy_loss": "L_rb=-(1/E)sum_e A_e * sum_{t in D_M} [x<=0 ? log Phi((0-m)/sigma) : x>=0.45 ? log Phi((m-0.45)/sigma) : -0.5*((x-m)/sigma)^2 - log sigma - 0.5*log(2*pi)], m=rb_base_t+mu_rb, sigma=clamp(exp(log_std_rb),0.08,0.28). Score at mu=0 is the tobit_score above. Probe measures the unclipped REINFORCE mask gradient; PPO ratio/clip may wrap it with per-minibatch normalized advantage.",
+   "node_policy_loss": "L_node=-(1/E)sum_e A_e * sum_{t in D_Mnode} (1/|mask_t|) sum_{i active} [log N(u_dn;dn_mean,std_node0^2)+log N(u_db;db_mean,std_node1^2)].",
+   "total_loss_blueprint": "L=L_rb+L_node+VF_COEF*(v_loss_global+v_loss_node)+entropy terms (rb entropy coef ENT_RB_COEF=0.0 per F1; node entropy retained); gamma=1.0, gae_lambda=1.0; no dense reward, no clock-trend G_t."
+  },
+  "minibatch_budget": {
+   "config": {
+    "E": 8,
+    "antithetic_pairs": 4,
+    "T": 1312,
+    "seq_len": 32,
+    "EPOCHS": 4,
+    "MB_chunks": 64
+   },
+   "n_chunks": "(1312//32)*8 = 41*8 = 328",
+   "minibatches_per_epoch": "ceil(328/64)=6 (5x64 + 1x8 = 328)",
+   "steps_per_update": "4*6 = 24",
+   "env_steps_per_update": "8*1312 = 10496",
+   "track_20_updates": {
+    "optimizer_steps": 480,
+    "env_steps": 209920
+   },
+   "vs_prior_F3": {
+    "prior_n_chunks": 164,
+    "prior_mb_per_epoch": 21,
+    "prior_steps_per_update": 126,
+    "prior_env_steps_per_update": 5248,
+    "env_steps_ratio": 2.0,
+    "chunk_epochs_prior": 984,
+    "chunk_epochs_new": 1312,
+    "chunk_epoch_ratio": 1.333333,
+    "optimizer_steps_ratio": 0.190476,
+    "note": "2.0x env stepping, 1.333x epoch-chunk forward/backward work, 5.25x fewer optimizer steps per update."
+   },
+   "measured_kernel_speed": {
+    "clean_kernel_only_ms_per_env_macro": {
+     "E8_8threads": 0.421,
+     "E8_4threads": 0.567,
+     "E4_8threads": 0.542
+    },
+    "clean_kernel_only_E8_8threads_200steps_best_s": 0.67,
+    "probe_incl_observer_reset_ms_per_env_macro_per_worker": 1.38,
+    "probe_wall_s_2workers_parallel": 294.1,
+    "probe_env_macro_steps_total": 419200,
+    "probe_cell_walls_s_range": [
+     41.4,
+     82.7
+    ],
+    "note": "2 workers x 5 cells x 32 rollouts x 1310 macros = 419,200 env-macro steps in 294.1 s wall; host shared with another Python job (phase1c, ~3.6-4.0 GB); cell walls 41.4-82.7 s."
+   },
+   "wall_estimate_s_per_update": {
+    "status": "ESTIMATE ONLY (no training performed by this worker)",
+    "env_stepping_range": "10496 * (0.42..1.44 ms) = 4.4..15.1 s",
+    "anchor_86s_update": "assume prior 86 s/update includes prior env 5248*(0.87..1.44 ms)=4.6..7.6 s => prior grad ~78.4..81.4 s; new ~1.333*(78.4..81.4)+(9.1..15.1)=113.6..123.6 s/update",
+    "range_per_update_s": [
+     113.6,
+     123.6
+    ],
+    "range_20_updates_min": [
+     37.9,
+     41.2
+    ],
+    "range_3runs_serialized_h": [
+     1.89,
+     2.06
+    ],
+    "assumptions": [
+     "prior 86 s/update anchor from dispatch (not re-measured here)",
+     "grad+optimizer scales with chunk-epochs 984->1312 at fixed shape on same GPU",
+     "env stepping linear in env_macro steps at 0.42-1.44 ms/env-macro",
+     "excludes one-time JIT/data load, eval callbacks, RAM paging"
+    ]
+   }
+  },
+  "node_trunk_recommendation": {
+   "M_node_recommended": 64,
+   "M_node_decisions_per_episode": 21,
+   "detach_required_by_this_probe": false,
+   "keep_shared_gru_trunk": true,
+   "recommendation": "Keep the single shared GRU trunk (no separate node GRU). Use M_node=64 (21 decision ticks/episode; 2.1x more node decision samples than M_rb=131's 10) for the 12-dim per-node Gaussian head; node cadence SNR was NOT measured in this rb-only probe. Detaching node_mlp from the trunk is NOT required for the rb SNR result itself but is recommended for the joint run: prior 1-update diagnostic measured grad_node=1.332 > grad_rb=0.954 on the shared GRU (grad_gru=0.052); with rb policy loss only at 10 ticks/episode, un-detached node pg noise would dominate actor trunk updates. Implement as stop-gradient on the node path (feed node_mlp z_ctx.detach() / h.detach()) so node_mlp sees causal context but only its own weights get node-loss gradient; critic pooling already uses xz.detach() (shadownet_v2.py:119). If a fully shared-gradient trunk is wanted, set M_node=M_rb=131 so both heads update on identical ticks."
+  }
+ },
+ "diagnostics": {
+  "definitions": {
+   "z_ind": "dJ_dmu / (std(g_j)/sqrt(32))",
+   "z_pair": "dJ_dmu / (sd_pair/sqrt(16))",
+   "se_conservative": "max(se_ind,se_pair)",
+   "table_se_z": "probe_table se/z = conservative pair",
+   "rho": "corr(g_+, g_-) across 16 pairs"
+  },
+  "per_cell": {
+   "Ep1": {
+    "1": {
+     "M": 1,
+     "decisions": 1310,
+     "mean_rb": 0.079154,
+     "std_mean_rb": 0.002767,
+     "fresh_mean": 0.20483,
+     "undel_mean": 23.501434,
+     "back_mean": 1.24634,
+     "sla_std": 0.182491,
+     "dJ_dmu": 4.945131378028377,
+     "se_ind": 3.08643,
+     "z_ind": 1.602217,
+     "se_pair": 4.19982,
+     "z_pair": 1.177463,
+     "sd_pair": 16.799278857,
+     "se_conservative": 4.19982,
+     "z_conservative": 1.177463,
+     "p_wrong_E8": 0.27802073936730076,
+     "p_wrong_E8_indep8": 0.21153439632471663,
+     "within_pair_grad_corr_rho": 0.793979,
+     "score_sum_mean": 7.196671,
+     "Z_std": 0.200494,
+     "frac_Z_le0": 0.49666,
+     "frac_Z_ge045": 0.0125,
+     "rb_base_absmax": 0.0,
+     "conservation_err_absmax": 0.0,
+     "m3_style_global32": {
+      "mean": 2.599374,
+      "se": 3.508914,
+      "z": 0.740792
+     },
+     "group8_relative": {
+      "mean": 3.505759,
+      "se": 2.064817,
+      "z": 1.697855
+     },
+     "group16_relative": {
+      "mean": 3.108749,
+      "se": 3.181296,
+      "z": 0.977196
+     },
+     "wall_s": 60.17
+    },
+    "16": {
+     "M": 16,
+     "decisions": 82,
+     "mean_rb": 0.076719,
+     "std_mean_rb": 0.012511,
+     "fresh_mean": 0.224509,
+     "undel_mean": 23.20753,
+     "back_mean": 1.22998,
+     "sla_std": 0.576879,
+     "dJ_dmu": 9.437545227576637,
+     "se_ind": 3.807811,
+     "z_ind": 2.47847,
+     "se_pair": 5.078791,
+     "z_pair": 1.858227,
+     "sd_pair": 20.31516387,
+     "se_conservative": 5.078791,
+     "z_conservative": 1.858227,
+     "p_wrong_E8": 0.17641516698163506,
+     "p_wrong_E8_indep8": 0.10762926897116082,
+     "within_pair_grad_corr_rho": 0.786358,
+     "score_sum_mean": -4.599303,
+     "Z_std": 0.194556,
+     "frac_Z_le0": 0.498476,
+     "frac_Z_ge045": 0.01372,
+     "rb_base_absmax": 0.0,
+     "conservation_err_absmax": 0.0,
+     "m3_style_global32": {
+      "mean": 9.339121,
+      "se": 4.326022,
+      "z": 2.158824
+     },
+     "group8_relative": {
+      "mean": 9.341329,
+      "se": 5.189442,
+      "z": 1.800064
+     },
+     "group16_relative": {
+      "mean": 9.383749,
+      "se": 6.297627,
+      "z": 1.490045
+     },
+     "wall_s": 82.69
+    },
+    "32": {
+     "M": 32,
+     "decisions": 41,
+     "mean_rb": 0.077055,
+     "std_mean_rb": 0.018316,
+     "fresh_mean": 0.25796,
+     "undel_mean": 22.913111,
+     "back_mean": 1.244912,
+     "sla_std": 1.165009,
+     "dJ_dmu": 2.3882292114356174,
+     "se_ind": 6.91078,
+     "z_ind": 0.34558,
+     "se_pair": 9.680937,
+     "z_pair": 0.246694,
+     "sd_pair": 38.723747222,
+     "se_conservative": 9.680937,
+     "z_conservative": 0.246694,
+     "p_wrong_E8": 0.45091615834606735,
+     "p_wrong_E8_indep8": 0.43140819923605667,
+     "within_pair_grad_corr_rho": 0.968432,
+     "score_sum_mean": -1.974039,
+     "Z_std": 0.196846,
+     "frac_Z_le0": 0.521341,
+     "frac_Z_ge045": 0.012195,
+     "rb_base_absmax": 0.0,
+     "conservation_err_absmax": 0.0,
+     "m3_style_global32": {
+      "mean": 5.135846,
+      "se": 10.409421,
+      "z": 0.493384
+     },
+     "group8_relative": {
+      "mean": 4.371441,
+      "se": 11.870012,
+      "z": 0.368276
+     },
+     "group16_relative": {
+      "mean": 4.327177,
+      "se": 10.983014,
+      "z": 0.393988
+     },
+     "wall_s": 53.37
+    },
+    "64": {
+     "M": 64,
+     "decisions": 21,
+     "mean_rb": 0.082569,
+     "std_mean_rb": 0.022787,
+     "fresh_mean": 0.255166,
+     "undel_mean": 22.695092,
+     "back_mean": 1.272918,
+     "sla_std": 1.126724,
+     "dJ_dmu": -2.187053547127632,
+     "se_ind": 3.159319,
+     "z_ind": -0.692255,
+     "se_pair": 4.36066,
+     "z_pair": -0.501542,
+     "sd_pair": 17.442641391,
+     "se_conservative": 4.36066,
+     "z_conservative": -0.501542,
+     "p_wrong_E8": 0.4009956158701663,
+     "p_wrong_E8_indep8": 0.3646235117044254,
+     "within_pair_grad_corr_rho": 0.938849,
+     "score_sum_mean": 2.272838,
+     "Z_std": 0.209274,
+     "frac_Z_le0": 0.473214,
+     "frac_Z_ge045": 0.014881,
+     "rb_base_absmax": 0.0,
+     "conservation_err_absmax": 0.0,
+     "m3_style_global32": {
+      "mean": -2.142807,
+      "se": 3.786027,
+      "z": -0.565978
+     },
+     "group8_relative": {
+      "mean": -1.58052,
+      "se": 4.893379,
+      "z": -0.322991
+     },
+     "group16_relative": {
+      "mean": -2.088134,
+      "se": 2.067486,
+      "z": -1.009987
+     },
+     "wall_s": 42.86
+    },
+    "131": {
+     "M": 131,
+     "decisions": 10,
+     "mean_rb": 0.083183,
+     "std_mean_rb": 0.031682,
+     "fresh_mean": 0.260797,
+     "undel_mean": 22.658917,
+     "back_mean": 1.201348,
+     "sla_std": 1.79033,
+     "dJ_dmu": 5.228497153401447,
+     "se_ind": 3.378815,
+     "z_ind": 1.547435,
+     "se_pair": 3.141495,
+     "z_pair": 1.664334,
+     "sd_pair": 12.565979531,
+     "se_conservative": 3.378815,
+     "z_conservative": 1.547435,
+     "p_wrong_E8": 0.20265732556497779,
+     "p_wrong_E8_indep8": 0.21954894213644016,
+     "within_pair_grad_corr_rho": -0.162177,
+     "score_sum_mean": 1.119193,
+     "Z_std": 0.209111,
+     "frac_Z_le0": 0.5,
+     "frac_Z_ge045": 0.00625,
+     "rb_base_absmax": 0.0,
+     "conservation_err_absmax": 0.0,
+     "m3_style_global32": {
+      "mean": 8.816685,
+      "se": 5.321242,
+      "z": 1.656885
+     },
+     "group8_relative": {
+      "mean": 8.437732,
+      "se": 4.075091,
+      "z": 2.070563
+     },
+     "group16_relative": {
+      "mean": 8.793902,
+      "se": 5.636393,
+      "z": 1.5602
+     },
+     "wall_s": 48.08
+    }
+   },
+   "Ep2": {
+    "1": {
+     "M": 1,
+     "decisions": 1310,
+     "mean_rb": 0.078679,
+     "std_mean_rb": 0.003485,
+     "fresh_mean": 188.136552,
+     "undel_mean": 26.709229,
+     "back_mean": 11.479252,
+     "sla_std": 1.209173,
+     "dJ_dmu": -109.76177962183411,
+     "se_ind": 35.994336,
+     "z_ind": -3.049418,
+     "se_pair": 47.48472,
+     "z_pair": -2.311518,
+     "sd_pair": 189.938879717,
+     "se_conservative": 47.48472,
+     "z_conservative": -2.311518,
+     "p_wrong_E8": 0.12388988508314812,
+     "p_wrong_E8_indep8": 0.06366584163839961,
+     "within_pair_grad_corr_rho": 0.707182,
+     "score_sum_mean": -8.57793,
+     "Z_std": 0.199476,
+     "frac_Z_le0": 0.502576,
+     "frac_Z_ge045": 0.010639,
+     "rb_base_absmax": 0.0,
+     "conservation_err_absmax": 0.0,
+     "m3_style_global32": {
+      "mean": -134.871799,
+      "se": 39.71791,
+      "z": -3.395743
+     },
+     "group8_relative": {
+      "mean": -128.580838,
+      "se": 37.543502,
+      "z": -3.424849
+     },
+     "group16_relative": {
+      "mean": -134.831557,
+      "se": 30.596387,
+      "z": -4.40678
+     },
+     "wall_s": 57.33
+    },
+    "16": {
+     "M": 16,
+     "decisions": 82,
+     "mean_rb": 0.079476,
+     "std_mean_rb": 0.016518,
+     "fresh_mean": 186.410968,
+     "undel_mean": 26.617172,
+     "back_mean": 11.843528,
+     "sla_std": 3.154923,
+     "dJ_dmu": -97.61837380077642,
+     "se_ind": 35.340158,
+     "z_ind": -2.762251,
+     "se_pair": 49.132407,
+     "z_pair": -1.986843,
+     "sd_pair": 196.529628348,
+     "se_conservative": 49.132407,
+     "z_conservative": -1.986843,
+     "p_wrong_E8": 0.16025230726760795,
+     "p_wrong_E8_indep8": 0.08362021464416816,
+     "within_pair_grad_corr_rho": 0.872521,
+     "score_sum_mean": 0.811092,
+     "Z_std": 0.199445,
+     "frac_Z_le0": 0.490854,
+     "frac_Z_ge045": 0.008384,
+     "rb_base_absmax": 0.0,
+     "conservation_err_absmax": 0.0,
+     "m3_style_global32": {
+      "mean": -105.841337,
+      "se": 40.021611,
+      "z": -2.644605
+     },
+     "group8_relative": {
+      "mean": -99.884912,
+      "se": 44.426796,
+      "z": -2.248303
+     },
+     "group16_relative": {
+      "mean": -101.884096,
+      "se": 54.908916,
+      "z": -1.855511
+     },
+     "wall_s": 82.29
+    },
+    "32": {
+     "M": 32,
+     "decisions": 41,
+     "mean_rb": 0.07801,
+     "std_mean_rb": 0.018514,
+     "fresh_mean": 185.908943,
+     "undel_mean": 27.084461,
+     "back_mean": 11.928117,
+     "sla_std": 6.895015,
+     "dJ_dmu": -88.30861267446949,
+     "se_ind": 34.277211,
+     "z_ind": -2.576307,
+     "se_pair": 45.998483,
+     "z_pair": -1.919816,
+     "sd_pair": 183.993932823,
+     "se_conservative": 45.998483,
+     "z_conservative": -1.919816,
+     "p_wrong_E8": 0.16855079084460925,
+     "p_wrong_E8_indep8": 0.09884628238707927,
+     "within_pair_grad_corr_rho": 0.760031,
+     "score_sum_mean": -0.735045,
+     "Z_std": 0.199756,
+     "frac_Z_le0": 0.515244,
+     "frac_Z_ge045": 0.007622,
+     "rb_base_absmax": 0.0,
+     "conservation_err_absmax": 0.0,
+     "m3_style_global32": {
+      "mean": -114.095073,
+      "se": 42.170522,
+      "z": -2.705565
+     },
+     "group8_relative": {
+      "mean": -113.637358,
+      "se": 57.442322,
+      "z": -1.978286
+     },
+     "group16_relative": {
+      "mean": -114.035869,
+      "se": 67.815252,
+      "z": -1.681567
+     },
+     "wall_s": 53.59
+    },
+    "64": {
+     "M": 64,
+     "decisions": 21,
+     "mean_rb": 0.079364,
+     "std_mean_rb": 0.029351,
+     "fresh_mean": 184.289474,
+     "undel_mean": 27.736594,
+     "back_mean": 11.837469,
+     "sla_std": 7.847362,
+     "dJ_dmu": -116.70548031674414,
+     "se_ind": 30.196555,
+     "z_ind": -3.864861,
+     "se_pair": 42.039749,
+     "z_pair": -2.776075,
+     "sd_pair": 168.158996658,
+     "se_conservative": 42.039749,
+     "z_conservative": -2.776075,
+     "p_wrong_E8": 0.08256284280836351,
+     "p_wrong_E8_indep8": 0.026653205236524407,
+     "within_pair_grad_corr_rho": 0.930955,
+     "score_sum_mean": 0.257974,
+     "Z_std": 0.202007,
+     "frac_Z_le0": 0.485119,
+     "frac_Z_ge045": 0.008929,
+     "rb_base_absmax": 0.0,
+     "conservation_err_absmax": 0.0,
+     "m3_style_global32": {
+      "mean": -131.046592,
+      "se": 34.891838,
+      "z": -3.755795
+     },
+     "group8_relative": {
+      "mean": -132.029701,
+      "se": 61.302398,
+      "z": -2.153744
+     },
+     "group16_relative": {
+      "mean": -131.041515,
+      "se": 98.416048,
+      "z": -1.331506
+     },
+     "wall_s": 41.73
+    },
+    "131": {
+     "M": 131,
+     "decisions": 10,
+     "mean_rb": 0.083709,
+     "std_mean_rb": 0.040266,
+     "fresh_mean": 186.673415,
+     "undel_mean": 26.844816,
+     "back_mean": 10.668611,
+     "sla_std": 12.26001,
+     "dJ_dmu": -145.98900116172274,
+     "se_ind": 39.979724,
+     "z_ind": -3.651576,
+     "se_pair": 52.961899,
+     "z_pair": -2.756491,
+     "sd_pair": 211.847597273,
+     "se_conservative": 52.961899,
+     "z_conservative": -2.756491,
+     "p_wrong_E8": 0.08406374837573498,
+     "p_wrong_E8_indep8": 0.033941100254610515,
+     "within_pair_grad_corr_rho": 0.761273,
+     "score_sum_mean": 1.142598,
+     "Z_std": 0.207858,
+     "frac_Z_le0": 0.55,
+     "frac_Z_ge045": 0.0,
+     "rb_base_absmax": 0.0,
+     "conservation_err_absmax": 0.0,
+     "m3_style_global32": {
+      "mean": -157.81669,
+      "se": 48.690278,
+      "z": -3.241236
+     },
+     "group8_relative": {
+      "mean": -153.415102,
+      "se": 80.804895,
+      "z": -1.898587
+     },
+     "group16_relative": {
+      "mean": -154.386331,
+      "se": 82.386672,
+      "z": -1.873924
+     },
+     "wall_s": 48.81
+    }
+   }
+  }
+ },
+ "limitations": [
+  "All 32 rollouts per cell share the same real val episode; no held-out/test/crossnode/ghent data touched; Ep1 and Ep2 only.",
+  "M grid is exactly {1,16,32,64,131}; the full integer sweep M=1..131 was NOT simulated (would be ~131*2 cells x 41-83s > 3h under shared-host conditions).",
+  "group8_relative and group16_relative recomputed offline from the saved 32-rollout R and score_sum arrays in consecutive groups; not separately simulated.",
+  "p_wrong_E8 assumes per-pair contributions normal with true mean = observed sample mean and sample sd_pair as population sd.",
+  "Wall estimates for minibatch_budget are ESTIMATES with assumptions flagged; no training was run by this worker.",
+  "node cadence/detach recommendation is analytical from prior v213 diagnostic, not measured by this rb-only probe.",
+  "M=1 validation uses a fresh RNG stream (SeedSequence [0x2140,ep_idx,1,200000]) independent of the v213 32-seed cell; match is statistical (<1 combined sigma for all four comparisons).",
+  "Two earlier probe runs used a wrong Z scale (standard normal instead of sigma*standard_normal) and were discarded; final run (this receipt) fixed the scale and verified mean_rb ~0.079 vs analytic 0.07894 and Z_std ~0.20."
+ ],
+ "verification_commands": [
+  ".venv_rl\\Scripts\\python.exe -c \"import json,math; d=json.load(open(r'v2\\reports\\v214_w1_snr_probe.json',encoding='utf-8')); assert d['module']=='v214_w1_snr_probe' and d['blocker']=='edit:deny'; assert set(d['probe_table'])=={'Ep1','Ep2'}; rows=[r for ep in ('Ep1','Ep2') for r in d['probe_table'][ep]]; assert all(abs(r['z']-r['dJ_dmu']/r['se'])<1e-5 for r in rows); assert all(abs(math.erfc(abs(r['dJ_dmu'])/(d['diagnostics']['per_cell'][ep][str(r['M'])]['sd_pair']/2)/math.sqrt(2))*0.5-r['p_wrong_E8'])<1e-6 for ep in ('Ep1','Ep2') for r in d['probe_table'][ep]); print('schema+row z+row p_wrong recompute OK', len(rows))\"",
+  ".venv_rl\\Scripts\\python.exe -c \"import json,math; d=json.load(open(r'v2\\reports\\v214_w1_snr_probe.json',encoding='utf-8')); v=d['hypothesis_verdict']; assert v['Ep1']['met'] is False and v['Ep2']['met'] is False; print('verdict OK:', v['Ep1']['max_z_conservative'], v['Ep2']['min_z_conservative']); print('M_rb',d['M_rb_recommended'],'M_node',d['M_node_recommended']); [print(ep, r['M'], r['decisions'], round(r['dJ_dmu'],3), round(r['se'],3), round(r['z'],3), r['p_wrong_E8']) for ep in ('Ep1','Ep2') for r in d['probe_table'][ep]]\"",
+  ".venv_rl\\Scripts\\python.exe -v 2>$null | Select-String Python; (Get-Content v2\\reports\\v213_w1_blueprint.json -Raw | Select-String -Pattern '7\\.4511|24\\.8998|107\\.9177|226\\.2565' -AllMatches).Matches.Value | Select-Object -Unique",
+  "Test-Path v2\\reports\\v214_w1_snr_probe.json; (Get-Item v2\\reports\\v214_w1_snr_probe.json).Length"
+ ],
+ "citations": [
+  {
+   "file": "v2/tests/audit_v212b_sigma_landscape.py",
+   "lines": "178-207, 560-563, 588-605, 690, 868",
+   "text": "tobit_score_wrt_mu formula; SeedSequence rule; rollout loop obs_from_env -> rb_base_np -> ub.step -> _advance_clock; rb_base_abs_max==0 assertion. Copied score/reset/loop kernel for this probe."
+  },
+  {
+   "file": "v2/tests/audit_v212_m2a_m3_headroom_domain.py",
+   "lines": "94-139, 142-175",
+   "text": "make_env_cached cached-episode reset and step_fast (ub.step + _advance_clock) template."
+  },
+  {
+   "file": "v2/train/train_recurrent_ppo.py",
+   "lines": "62,68,69,73,81,82,89,104,108-123",
+   "text": "GAMMA=1.0, LAMBDA=0.99, LR0=1e-3, ENT_RB_COEF=0.0, EPOCHS=4, MB=4; PPONet log_std_rb default -1.6094379 (sigma=0.20), log_std_node=-1.5; stds() clamp LOG_STD_RB in [-2.5257,-1.2730] ([0.08,0.28]), LOG_STD_NODE in [-1.60,-0.45]."
+  },
+  {
+   "file": "v2/train/train_recurrent_ppo.py",
+   "lines": "128-158",
+   "text": "masked_mean; RB_LO=0.0 RB_HI=0.45; _tobit_rb_logp_ent(m,z,sigma): z<=0 lower, z>=0.45 upper, else Gaussian; entropy formula."
+  },
+  {
+   "file": "v2/train/train_recurrent_ppo.py",
+   "lines": "161-199",
+   "text": "dist_logp_parts: Tobit rb path with m_rb/rb_base; node logp = Gaussian std_node[0],std_node[1]; entropy."
+  },
+  {
+   "file": "v2/train/train_recurrent_ppo.py",
+   "lines": "290-318, 418",
+   "text": "gae/gamma/lambda recursion; rollout u_rb = _m_rb + std_rb*randn_like(_m_rb)."
+  },
+  {
+   "file": "v2/train/train_recurrent_ppo.py",
+   "lines": "611-628, 653-706",
+   "text": "n_chunks=T//seq_len*E; epoch/minibatch loop; per-minibatch advantage normalization; separate pg_rb/pg_node clip with shared a_mb; v_mask/mask_node; loss pg_rb - ENT_RB_COEF*ent_rb_mb + pg_node - ent_coef*ent_node_mb + VF_COEF*(v losses)."
+  },
+  {
+   "file": "v2/models/shadownet_v2.py",
+   "lines": "34-58, 85-140",
+   "text": "shared GRUCell -> head_rb(1), head_ctx->z_ctx(12); node_mlp(concat[x_local,z_ctx]) -> (B,N,2) -> 2*tanh delta_n/delta_b; rb_base detached; critic pools use xz.detach() line 119."
+  },
+  {
+   "file": "v2/models/rb_base.py",
+   "lines": "27-31, 39-60",
+   "text": "BASE_POLICY ratio_threshold=0.35, g14_threshold=0.001, rb_lo=0.15, rb_slope=0.20; rb_base_np = where(active,0.15+0.20*min(1,ratio),0.0); g10=0 => ratio=0 and rb_base=0 unless g14>0.001. Measured rb_base_absmax=0.0 on all Ep1/Ep2 Cond A rollouts."
+  },
+  {
+   "file": "v2/eval/eval_val_v2.py",
+   "lines": "40-45, 47-106, 119-121",
+   "text": "assert_no_test_path; obs_from_env causal shadow observation builder; _cond_kw('A')={} ideal telemetry b_cap=0."
+  },
+  {
+   "file": "v2/env/vec_edge_env.py",
+   "lines": "24-26, 188-202, 258-261, 312-317",
+   "text": "K_MACRO=5; step->ub.step; _advance_clock done_flag from KI_FINISHED|KI_TICK>=ticks; dense reward -(sla_t-prev_sla) telescopes (equivalence only; probe reads final ub.metrics slaV3)."
+  },
+  {
+   "file": "v2/reports/v213_w1_blueprint.json",
+   "lines": "barrier_analysis.new_32seed_gradient_cells",
+   "text": "M3 sigma=0.20 32-seed reference: Ep1 +7.4511+-6.2187 mean_sla 24.8998; Ep2 -107.9177+-49.0911 mean_sla 226.2565 (used for M=1 validation)."
+  },
+  {
+   "file": "v2/reports/v212b_m1_math.json",
+   "lines": "r_global_decomposition",
+   "text": "r_global_t=-(SLA_t-SLA_{t-1}) telescoping to -SLA_final at gamma=1; terminal-only equivalence."
+  },
+  {
+   "file": "v2/reports/v213_w3a_gate.json",
+   "lines": "primary_diag_ep2_1upd, diagnosis",
+   "text": "prior 1-update Ep2 diagnostic: grad_rb=0.954, grad_node=1.332, grad_gru=0.052; noise/shared-trunk coupling; motivates M_node detach recommendation."
+  },
+  {
+   "file": "v2/reports/v214_w1_snr_probe.json",
+   "lines": "this payload",
+   "text": "requested output path; worker is edit:deny so primary must write this JSON there."
+  }
+ ]
+}
