@@ -1,0 +1,721 @@
+{
+  "schema": "v2_web_demo_phase4_qa_receipt",
+  "version": "1.0",
+  "task": "WebDemo-P4-WalkthroughPolish",
+  "phase": 4,
+  "agent": "bf-qa-audit",
+  "model": "opencode-go/muse-ember-1.1#max",
+  "wall_s": 92.149,
+  "start_utc": "2026-12-29T14:01:14.448Z",
+  "end_utc": "2026-12-29T14:02:46.597Z",
+  "date_utc": "2026-12-29T14:02:46.597Z",
+  "read_only": true,
+  "pass": true,
+  "defects": [],
+  "receipts_read": [
+    {
+      "path": "web_demo/reports/phase4_w1_ux_audit.json",
+      "bytes": 38795,
+      "sha256": "bd21b444ff8c414b4442019d68a31a1d5e73ebc0c2054d2bc87d8a4d086d5b2e"
+    },
+    {
+      "path": "web_demo/reports/phase4_verification_receipt.json",
+      "bytes": 33871,
+      "sha256": "033c58ae901b6cef224b97500f52316d83b8e42d214147f36acbc85ff900cf9a"
+    },
+    {
+      "path": "web_demo/reports/phase1_ts_parity_receipt.json",
+      "bytes": 21349,
+      "sha256": "d46500244be5a749bcab63d3f9d3336b73888d3448787e9d713ef3e4f67ef222"
+    },
+    {
+      "path": "web_demo/reports/phase2_verification_receipt.json",
+      "bytes": 8175,
+      "sha256": "2127aeaf4649f744ef93272579ca61517e9754cd080022b1f626ee37f35be182"
+    },
+    {
+      "path": "web_demo/reports/phase3_verification_receipt.json",
+      "bytes": 9700,
+      "sha256": "3af043eab9fb4aff3d5c79aee34cbcb962c95b35cd3e44d4215fb606e9eab1b5"
+    },
+    {
+      "path": "web_demo/reports/phase1_qa_receipt.json",
+      "bytes": 25157,
+      "sha256": "c67a30544447d7ff1a684e8797d2d34b4182501de0ba2396004fb68b49e58416"
+    },
+    {
+      "path": "web_demo/reports/phase2_qa_receipt.json",
+      "bytes": 36421,
+      "sha256": "7cf2d47478a521759575df0ac477a2a9616cdacfde0a7bec932a0f71844031c6"
+    },
+    {
+      "path": "web_demo/src/components/PaperInfoDrawer.tsx",
+      "bytes": 11377,
+      "sha256": "04e2b6c88361fbc8db40a5d6e0ff486f0bf2e955155892215fc2b39ad1455620"
+    },
+    {
+      "path": "web_demo/src/components/WalkthroughBanner.tsx",
+      "bytes": 6417,
+      "sha256": "20aff885f9db123ce6dbfda7a762d5b496c2c6458fafeed78378c57b81c41587"
+    },
+    {
+      "path": "web_demo/src/components/TopBar.tsx",
+      "bytes": 12476,
+      "sha256": "9018172ef711f66746c54afb8044578ab7113d8e13aad68000075c9d8947c8aa"
+    },
+    {
+      "path": "web_demo/src/App.tsx",
+      "bytes": 14133,
+      "sha256": "702b8175a4c839b903df748190661b0a9bcc1894bf6f47ce2514d4711e5228ff"
+    },
+    {
+      "path": "web_demo/src/components/ArbitrationStage.tsx",
+      "bytes": 43614,
+      "sha256": "86566203e72cbfc48b51ac144326794e834796fe51c31542536bc76fb0b896c8"
+    },
+    {
+      "path": "web_demo/src/components/BrainInspector.tsx",
+      "bytes": 18930,
+      "sha256": "19cdf744ad76f4a345da1b294f684abd671b0471875985384ba2966980cbbd3e"
+    },
+    {
+      "path": "web_demo/src/components/PolicyRacePanel.tsx",
+      "bytes": 20640,
+      "sha256": "c794847328114cf4e800c6502d440cb977d88ff098453c3dada594e788b43413"
+    },
+    {
+      "path": "web_demo/src/components/TelemetryStrip.tsx",
+      "bytes": 10925,
+      "sha256": "7d406d2dff46669719aec1b377be9d2e73eed2e5f4b3f31b4ee34490e7450346"
+    },
+    {
+      "path": "web_demo/src/components/PlaybackBar.tsx",
+      "bytes": 8435,
+      "sha256": "fea837c31a824fe9065a3004a7c6f5e2c5b1e371ecac0899d268a0d8f55a2033"
+    },
+    {
+      "path": "web_demo/src/i18n/translations.ts",
+      "bytes": 62088,
+      "sha256": "72d7dbf737769b01caafa0ba3cccf778d13e28fc46add5cdcd1f1671e615a121"
+    },
+    {
+      "path": "web_demo/src/i18n/LocaleContext.tsx",
+      "bytes": 2536,
+      "sha256": "ca391a66d9c1bb25a521e0a32b9728b9c367e6243fa1911d0f02fc0cd6a7b4eb"
+    },
+    {
+      "path": "web_demo/src/walkthrough/walkthroughSteps.ts",
+      "bytes": 5911,
+      "sha256": "14c2a8f983979f43e81d19bfefc1f6f1520d65004303e57baca6aac0ac79a64a"
+    },
+    {
+      "path": "web_demo/tests/verify_phase4_walkthrough_i18n.mjs",
+      "bytes": 40659,
+      "sha256": "9273a52fe01f0e20f2f294a0b99c2a84ec3e50b55326d77329d12f5448e17007"
+    },
+    {
+      "path": "web_demo/public/traces/manifest.json",
+      "bytes": 4168,
+      "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3"
+    },
+    {
+      "path": "web_demo/public/traces/replay_01_condA_outage_rescue.json",
+      "bytes": 70834,
+      "sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b"
+    },
+    {
+      "path": "web_demo/public/traces/replay_02_condB_safe_trust_region.json",
+      "bytes": 200257,
+      "sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73"
+    },
+    {
+      "path": "web_demo/public/traces/replay_03_condB_cadence_m64_vs_m1.json",
+      "bytes": 202803,
+      "sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8"
+    },
+    {
+      "path": "web_demo/public/traces/replay_04_moduleD_4phase_shift.json",
+      "bytes": 33329,
+      "sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7"
+    },
+    {
+      "path": "docs/V2_FINAL_PAPER_EVIDENCE_BUNDLE.md",
+      "bytes": 50654,
+      "sha256": "51c75982a96c50eddad5923aa34227671c6783148754b4fc47a5bf00a2a57d3b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 31404,
+      "sha256": "9943d222e69e7e5f824e535b622c87fe57ca42753591dc16c098493d0fe49b5c"
+    },
+    {
+      "path": "web_demo/package.json",
+      "bytes": 584,
+      "sha256": "2ea574485d899cefcac12c90cbebd665a8e3699bb1753647a436fc2820b9c4ca"
+    },
+    {
+      "path": "v2/v1_freeze_guard.json",
+      "bytes": 1622,
+      "sha256": "1f7d6e73253c750254416c400029458502e9c4ddc9d414622a3c514cea3897ac"
+    },
+    {
+      "path": "web_demo/src/hooks/useSimulationController.ts",
+      "bytes": 63735,
+      "sha256": "d64dd7ce38f9d945707b39e34693937557531ef189b24efe706168224f8d763b"
+    },
+    {
+      "path": "web_demo/index.html",
+      "bytes": 1323,
+      "sha256": "cdd301732d7794c1da60e81370eb4cdfb5481de8dff9fceec07ced7410fd8cce"
+    },
+    {
+      "path": "web_demo/dist/index.html",
+      "bytes": 1423,
+      "sha256": "d5b2874ead8ef72456914701cac4b6d2817bd39a3bfd138d71b8d8dbeca8db3f"
+    }
+  ],
+  "numbers_from_disk": {
+    "bundles_sla_total": {
+      "replay_01_condA_outage_rescue": {
+        "fixed_c2": 34.31240131858944,
+        "rpq": 16.786326015709513,
+        "v22c_cm64": 16.69691515820672,
+        "frames": 24,
+        "frame1_tick": 2
+      },
+      "replay_02_condB_safe_trust_region": {
+        "fixed_c2": 41.33511625253968,
+        "rpq": 41.35229808904768,
+        "v22c_cm64": 40.14763374512409,
+        "v22c_trust_off": 73.71972030425965,
+        "frames": 24,
+        "frame2_tick": 64
+      },
+      "replay_03_condB_cadence_m64_vs_m1": {
+        "fixed_c2": 110.0646926989534,
+        "rpq": 110.85042913238966,
+        "v22c_cm64": 109.10606957157367,
+        "v22c_m1": 109.31027115757121,
+        "frames": 24,
+        "frame2_tick": 64
+      },
+      "replay_04_moduleD_4phase_shift": {
+        "fixed_c2": 55.71634409982355,
+        "rpq": 58.13095753266677,
+        "v22c_cm64": 58.26728261130996,
+        "frames": 12
+      }
+    },
+    "derived_from_bundles": {
+      "r01_cm64_minus_fixed": -17.615486160382716,
+      "r01_pct_vs_fixed": -51.3385408290826,
+      "r01_cm64_minus_rpq": -0.08941085750279143,
+      "r02_trust_off_minus_trust_on": 33.57208655913556,
+      "r02_fixed_minus_trust_on": 1.187482507415588,
+      "r03_m1_minus_m64": 0.2042015859975379,
+      "r04_cm64_minus_rpq": 0.1363250786431891
+    },
+    "parity_triangle": {
+      "python_vs_java_max_abs": 3.3306690738754696e-16,
+      "python_vs_java_scalars": 497120,
+      "python_vs_ts_max_abs": 3.3306690738754696e-16,
+      "python_vs_ts_scalars": 650576,
+      "live_ts_replay_vs_bundles_max_abs": 1.1102230246251565e-16,
+      "live_frames": 71,
+      "drawer_wording": "Python-Java 3.33e-16, Python-TS 3.33e-16, live TS replay 1.11e-16; explicitly transitive through shared Python fixtures, no direct Java-vs-TS claim"
+    },
+    "paper_440": {
+      "cm64": 36.3388,
+      "rpq": 36.4398,
+      "fixed_c2": 37.8201,
+      "cm64_minus_rpq": -0.1009,
+      "p_vs_rpq": "2.70e-8 in drawer (disk 2.70e-08; same value)",
+      "cm64_minus_fixed": -1.4813,
+      "p_vs_fixed": "1.20e-12",
+      "crossnode_pooled_delta_vs_rpq": -0.2897,
+      "large_scale_N64_100_delta_vs_rpq": -0.1663,
+      "large_scale_p_holm": "8.08e-7 in drawer/walkthrough (disk 8.08e-07; same value)",
+      "large_scale_p_raw": 1.62e-07,
+      "m64_vs_m1_overall_gain": 0.184741,
+      "walkthrough_minus_0.185": "-0.184741 rounded to 3dp",
+      "literal_36.3390_in_docs_readme_src_drawer": 0
+    },
+    "v214b_and_ghent": {
+      "v214b_ep4_exact": -12.4195,
+      "v214b_rounded": -12.42,
+      "v214b_worst_age_pct": -45.54,
+      "ghent_delta_cm64_minus_fixed": 2.9916,
+      "ghent_cm64": 25.1661,
+      "ghent_fixed": 22.1745,
+      "ghent_fixed_worst_final_mean_age": [
+        5.5538,
+        3.3837
+      ],
+      "ghent_cm64_worst_final_mean_age": [
+        5.0234,
+        3.0867
+      ],
+      "seed_single_training": 101
+    },
+    "model": {
+      "params": 6023,
+      "param_breakdown_phase1": {
+        "gru": 4992,
+        "head_rb": 33,
+        "head_ctx": 396,
+        "node_mlp": 602
+      },
+      "json_bytes": 164059,
+      "json_kb_rounded": 164,
+      "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "sha256_self_phase1": "9103db2695c3e6d75bd262f9123f8648e7d687befd2cabc83623b2689668a567"
+    },
+    "latency_provenance": {
+      "0.665_us": "phase1_qa_receipt latency_by_N N=32 amortized_per64_us=0.6652031250000144 rounds to 0.665 us; Step 3 is N=32 replay_03",
+      "0.1173_ms": "phase2_qa_receipt Suite C N=64 mean_ms=0.11727654999999908 rounds to 0.1173 ms at 4dp",
+      "0.117_ms": "same phase2_qa value rounded to 3dp",
+      "run_to_run_note": "Verification reruns are separate timing samples; copy traces to phase1_qa/phase2_qa receipts as documented; runtime in-browser latency not re-measured by read-only audit."
+    },
+    "replay04_honesty": {
+      "cm64": 58.27,
+      "rpq": 58.13,
+      "delta_rounded": 0.14,
+      "fixed_lowest": 55.72,
+      "claim_check": "Step4 honestNote and Drawer call replay_04 a trade-off/not a win; no claim V2.2c wins replay_04"
+    },
+    "i18n_counts": {
+      "en_keys": 332,
+      "vi_keys": 332,
+      "missing_in_vi": [],
+      "extra_in_vi": [],
+      "empty_en": [],
+      "empty_vi": [],
+      "diacritics_vi_count": 290,
+      "diacritics_definition": "VI values containing a Vietnamese diacritic per verifier regex",
+      "domain_coverage_checked": 56,
+      "domain_coverage_missing": []
+    },
+    "phase_receipts": {
+      "phase1": {
+        "overall_pass": true,
+        "wall_s": 6.016340400004992,
+        "defects": []
+      },
+      "phase2": {
+        "overall_pass": true,
+        "wall_s": 0.9837138,
+        "defects": []
+      },
+      "phase3": {
+        "overall_pass": true,
+        "wall_s": 0.4528116,
+        "defects": [],
+        "note": "refreshed by bf-qa-code optional rerun at 2026-12-29T14:02:37.585Z; audit initially observed 0.4441631/wall 80baeda... before refresh"
+      },
+      "phase4_w1": {
+        "wall_s": 45.48159,
+        "defects": [],
+        "verdict": "READY_FOR_WAVE_2"
+      },
+      "phase4_verification_final_observed": {
+        "date": "2026-12-29T14:01:22.460Z",
+        "wall_s": 0.2256805,
+        "overall_pass": true,
+        "defects": [],
+        "inputs_files": 31,
+        "inputs_hash_bytes_mismatches": [],
+        "checks_all_true": [
+          "i18n",
+          "walkthrough",
+          "a11y_polish",
+          "paper_facts",
+          "frozen_files",
+          "dist_bundle",
+          "temp_cleanup_ok"
+        ],
+        "bytes": 33871,
+        "sha256": "033c58ae901b6cef224b97500f52316d83b8e42d214147f36acbc85ff900cf9a"
+      }
+    },
+    "git_final": {
+      "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+      "branch": "v2-adapter-ai",
+      "diff_name_only_count": 0,
+      "diff_cached_name_only_count": 0,
+      "status_porcelain_lines": 155,
+      "ls_files_others_total": 207,
+      "ls_files_others_web_demo": 53,
+      "ls_files_others_outside_web_demo": 154,
+      "outside_vs_w1_snapshot": "154 unchanged from w1; web_demo 45->53; total 199->207"
+    },
+    "freeze": {
+      "v1_guard_checked": 11,
+      "v1_guard_matched": 11,
+      "v1_guard_mismatches": [],
+      "frozen13_checked": 13,
+      "frozen13_mismatches": [],
+      "package_json_sha256": "2ea574485d899cefcac12c90cbebd665a8e3699bb1753647a436fc2820b9c4ca",
+      "package_dependencies": [
+        "react",
+        "react-dom"
+      ]
+    },
+    "dist": {
+      "js_bytes": 429775,
+      "js_gzip_bytes_receipt": 123729,
+      "css_bytes": 41651,
+      "css_gzip_bytes_receipt": 8026,
+      "js_sha256": "8f60e5e34923a92af30fc9d5b7416fe96115071901892a6d5d531ff42df4063b",
+      "css_sha256": "038f6c0c98286e645892d14015c58cccd238e45d179bfe7708ac3118cc4f61de",
+      "model_and_5_traces_match_public": true
+    },
+    "locked_token_scan_recomputed": {
+      "files_scanned": 23,
+      "hits": [],
+      "excluded_word_test_count": 5,
+      "forbidden_substrings": [
+        "crossnode",
+        "ghent_unseen",
+        "iot_sensor_test",
+        "test_n32",
+        "n64",
+        "n100"
+      ]
+    }
+  },
+  "checks": {
+    "walkthrough_honesty_and_binding": {
+      "pass": true,
+      "step_count": 4,
+      "step1": "replay_01 fixed_c2->v22c_cm64 frame1/tick2",
+      "step2": "replay_02 v22c_trust_off->v22c_cm64 frame2/tick64",
+      "step3": "replay_03 v22c_m1->v22c_cm64 frame2/tick64 (modest wording)",
+      "step4": "large_n_extrapolation N=64 Cond B with try-it + honest replay_04/Ghent note"
+    },
+    "paper_info_drawer": {
+      "pass": true,
+      "parity_triangle_honest_transitive": true,
+      "ghent_allowed_paraphrase_present": "Ghent 4G unseen +2.9916",
+      "no_literal_36.3390_in_src": true,
+      "dialog": "role=dialog aria-modal=true labelledby, Escape + backdrop close, focus-on-open, 6,023/float64 present",
+      "links": "repo URL matches origin; both release tags exist locally; all anchors target=_blank rel=noopener noreferrer"
+    },
+    "i18n_and_ux": {
+      "pass": true,
+      "translations_parity": "332 EN / 332 VI, 0 missing/extra/empty",
+      "domain_coverage": "56/56",
+      "topbar": "EN|VI pill, Guided Tour, Paper & Parity",
+      "locale_context": "localStorage sce-locale + html lang sync",
+      "walkthrough_banner": "Prev/Next/Skip/Finish & Explore/Close + dots + Step4 try-it",
+      "app_shortcuts": "Space, ArrowRight, Shift+ArrowRight, 1-4, G, L, T, I, Esc; input/contentEditable/modal guards",
+      "playbackbar_no_duplicate_listener": true,
+      "arbitration_stage": "localized canvas + matchMedia prefers-reduced-motion + keyboard outage alternative",
+      "no_external_cdn": true
+    },
+    "immutability_and_receipts": {
+      "pass": true,
+      "git": "HEAD/branch unchanged, tracked diff 0",
+      "v1_guard": "11/11",
+      "frozen13": "13/13",
+      "package": "unchanged; react+react-dom only",
+      "controller_preset3": "untouched",
+      "temp_artifacts_absent": true,
+      "paths_exist": true,
+      "phase123_receipts": "all overall_pass true, defects []"
+    },
+    "verifier_quality": {
+      "pass": true,
+      "summary": "compiles/imports real TS modules; validates bundle frames/ticks/arms, preset3 constants, navigation helpers, frozen13, dist budgets/hashes, package allowlist, locked-token scan, temp cleanup in finally"
+    },
+    "locked_test_compliance": {
+      "pass": true,
+      "locked_split_files_opened": "none",
+      "src_token_scan_recomputed": "23 files, 0 hits",
+      "drawer_locked_note": "published summary numbers only"
+    }
+  },
+  "verified": [
+    "Walkthrough 4 steps and bindings recomputed from on-disk bundles/controller preset definition.",
+    "All walkthrough EN numbers trace to bundles/docs/receipts with correct rounding; VI preserves numerals; modest cadence and honest Step 4 replay_04/Ghent wording present; no V2.2c-wins-replay_04 claim.",
+    "PaperInfoDrawer numbers match published docs/receipts verbatim or honest rounding incl transitive parity triangle, 497,120/650,576, 6,023, 164,059 B/full SHA, 440-slot headline 36.3388/36.4398/37.8201 with p-values, cross-node -0.2897, large-scale -0.1663 p_Holm 8.08e-7, V2.1.4b -12.4195/-45.54%, Ghent honest loss + fairness, replay_04 trade-off, seed 101, 11/11; literal 36.3390 count 0.",
+    "GitHub links match origin remote; both release tags exist locally; target=_blank rel=noopener noreferrer on all drawer anchors.",
+    "I18N recomputed 332/332 EN/VI keys, 0 missing/extra/empty; 290 VI values with diacritics; 56/56 domain coverage; VI walkthrough/drawer/domain prose genuinely translated.",
+    "UX source verified: TopBar EN|VI + Guided Tour + Paper & Parity; LocaleContext localStorage+html lang; WalkthroughBanner Prev/Next/Skip/Finish & Explore/Close/dots/Step4 try-it; global shortcuts; no duplicate PlaybackBar listener; ArbitrationStage locale + reduced-motion + keyboard outage list; PaperInfoDrawer dialog/aria-modal/Esc/backdrop/focus; 6,023/float64; no external CDN.",
+    "Immutability: HEAD 83c42534... branch v2-adapter-ai diff 0; untracked outside web_demo 154 unchanged; V1 guard 11/11; frozen13 13/13; package.json unchanged; preset #3 untouched; temp artifacts absent.",
+    "Receipts: phase1/2/3/4 all overall_pass true, defects [], wall_s > 0; phase4 31 input hashes match; dist asset/trace/model SHA outputs present and match public; mid-audit phase4 refresh observed.",
+    "Locked-token compliance: 23 src files, 0 hits under Phase-3 rules (5 allowed exclusions); Ghent honest note uses allowed Ghent 4G unseen paraphrase.",
+    "Verifier quality: compiles/imports real modules, validates bundle ticks/arms, preset3 constants, navigation helpers, frozen13, dist budgets/hashes, package allowlist, locked-token scan."
+  ],
+  "unverified": [
+    "Actual browser rendering/runtime interaction not exercised: canvas pixel localization, walkthrough auto-play/pause sequencing in live React tree, focus trap beyond focus-on-open/Esc/backdrop source, keyboard node-toggle operability, reduced-motion runtime effect, locale switching visual result are source-verified only.",
+    "Runtime TypeScript UI execution not run by bf-qa-audit (bf-qa-code independently ran tsc/build/verifiers); phase4 receipt inputs recomputed match.",
+    "Live in-browser inference latency on operator machine not re-measured; 0.117/0.1173 ms and 0.665 us trace to phase1_qa/phase2_qa receipts and are timing-sample dependent.",
+    "GitHub URL reachability over network not fetched; repo/tag existence verified against local remote/tag list."
+  ],
+  "not_done": [
+    "No builds/tests/verifiers/servers/training/trace regeneration by bf-qa-audit.",
+    "No locked-test split data/files opened.",
+    "No files edited/written by bf-qa-audit; no git add/commit/push/history rewrite.",
+    "No Phase-5 deployment performed or audited.",
+    "No network fetching of GitHub pages."
+  ],
+  "verdict": "PASS",
+  "independent_code_qa": {
+    "schema": "v2_web_demo_phase4_qa_code_verdict",
+    "version": "1.0",
+    "task": "WebDemo-P4-WalkthroughPolish",
+    "agent": "bf-qa-code",
+    "model": "opencode-go/muse-ember-1.1#max",
+    "wall_s": 110.637,
+    "date_utc": "2026-12-29T14:03:03.796Z",
+    "commands": [
+      {
+        "cmd": "cd C:\\MMT_261\\web_demo; npm run typecheck",
+        "rc": 0,
+        "summary": "tsc --noEmit completed with zero errors"
+      },
+      {
+        "cmd": "cd C:\\MMT_261\\web_demo; npm run build",
+        "rc": 0,
+        "summary": "vite v8.4.6 built in 199ms, 35 modules; CSS 41.65kB gzip 8.14kB; JS 429.77kB gzip 124.99kB"
+      },
+      {
+        "cmd": "cd C:\\MMT_261; node web_demo\\tests\\verify_phase4_walkthrough_i18n.mjs",
+        "rc": 0,
+        "summary": "overall_pass=true defects_count=0 wall_s=0.2256805; all 7 checks true; receipt refreshed 2026-12-29T14:01:22.460Z"
+      },
+      {
+        "cmd": "cd C:\\MMT_261; node web_demo\\tests\\verify_phase3_ui_controller.mjs",
+        "rc": 0,
+        "summary": "optional Phase-3 non-regression rerun: overall_pass=true defects=0 parity_max=1.1102230246251565e-16 wall_s=0.453; receipt refreshed 14:02:37.585Z wall_s=0.4528116"
+      },
+      {
+        "cmd": "git rev-parse HEAD; git branch --show-current; git diff --name-only; git diff --cached --name-only; git status --porcelain=v1 -uall",
+        "rc": 0,
+        "summary": "HEAD 83c42534e7eb3c2ecabb29e167bed02bc1dca683 branch v2-adapter-ai; diff/cached empty; status -uall 207, plain 155"
+      },
+      {
+        "cmd": "python hashlib immutability recompute",
+        "rc": 0,
+        "summary": "V1 11/11; frozen13 13/13; package sha unchanged; controller sha d64dd7ce... unchanged; dist hashes match; temp artifacts absent"
+      }
+    ],
+    "checks": {
+      "typecheck_pass": true,
+      "build_pass": true,
+      "phase4_verifier_pass": true,
+      "phase4_receipt_overall_pass": true,
+      "phase4_receipt_defects_count": 0,
+      "phase3_verifier_nonregression_pass": true,
+      "i18n": {
+        "en_keys": 332,
+        "vi_keys": 332,
+        "keys_equal": true,
+        "missing_in_vi": [],
+        "extra_in_vi": [],
+        "empty_en": [],
+        "empty_vi": [],
+        "diacritics_vi_count": 290,
+        "provider_and_persistence": "LocaleContext.tsx localStorage key sce-locale + html lang sync; main.tsx wraps App in LocaleProvider"
+      },
+      "walkthrough": {
+        "step_count": 4,
+        "steps": [
+          {
+            "number": 1,
+            "spotlightZone": "stage",
+            "secondaryZones": [
+              "brain"
+            ],
+            "bundleId": "replay_01_condA_outage_rescue",
+            "leftArm": "fixed_c2",
+            "rightArm": "v22c_cm64",
+            "keyMomentTick": 2,
+            "keyMomentFrameIndex": 1,
+            "frames_verified_on_disk": 24,
+            "frame_tick_at_index_verified": 2
+          },
+          {
+            "number": 2,
+            "spotlightZone": "brain",
+            "secondaryZones": [
+              "race"
+            ],
+            "bundleId": "replay_02_condB_safe_trust_region",
+            "leftArm": "v22c_trust_off",
+            "rightArm": "v22c_cm64",
+            "keyMomentTick": 64,
+            "keyMomentFrameIndex": 2,
+            "frames_verified_on_disk": 24,
+            "frame_tick_at_index_verified": 64
+          },
+          {
+            "number": 3,
+            "spotlightZone": "telemetry",
+            "secondaryZones": [
+              "brain"
+            ],
+            "bundleId": "replay_03_condB_cadence_m64_vs_m1",
+            "leftArm": "v22c_m1",
+            "rightArm": "v22c_cm64",
+            "keyMomentTick": 64,
+            "keyMomentFrameIndex": 2,
+            "frames_verified_on_disk": 24,
+            "frame_tick_at_index_verified": 64
+          },
+          {
+            "number": 4,
+            "spotlightZone": "stage",
+            "secondaryZones": [
+              "race"
+            ],
+            "presetId": "large_n_extrapolation",
+            "tryItKey_present": true
+          }
+        ],
+        "navigation_helpers_verified": true,
+        "zones_valid": true,
+        "manifest_bindings": "ids/frameCounts/arms verified against manifest and bundle JSON"
+      },
+      "app_wiring": {
+        "async_load_guarded_seek_once_per_activation": true,
+        "spotlight_rings": "stage/brain/telemetry/race via active + secondary zones",
+        "keyboard_global": "single window listener with guards; Escape closes paper then tour; paperOpen modal-safe; Space/ArrowRight/Shift+ArrowRight/1-4/G/L/T/I",
+        "no_duplicate_playback_listener": true
+      },
+      "components_localized": {
+        "TopBar": true,
+        "ArbitrationStage": "all canvas drawText + DOM via t/td; [locale] redraw; matchMedia reduced-motion; keyboard outage alternative",
+        "BrainInspector": true,
+        "PolicyRacePanel": true,
+        "TelemetryStrip": true,
+        "PlaybackBar": true
+      },
+      "walkthrough_banner": "Prev/Next/Skip/Finish & Explore/Close + dots + Step4 try-it conditional + honest note; in-flow non-blocking",
+      "paper_drawer": {
+        "role_dialog": true,
+        "aria_modal": true,
+        "aria_labelledby": true,
+        "backdrop_close": true,
+        "escape_close": true,
+        "focus_handling": true,
+        "sections": [
+          "transitive parity triangle",
+          "440-slot summary",
+          "V2.1.4b",
+          "honest Ghent unseen + replay_04",
+          "shortcuts",
+          "repo + both release tags"
+        ],
+        "anchors_noopener_noreferrer": true,
+        "params_6023_float64": true
+      },
+      "honest_copy_no_overclaim": true,
+      "a11y_responsive": {
+        "focus_visible": true,
+        "prefers_reduced_motion_css": true,
+        "prefers_reduced_motion_canvas": true,
+        "canvas_role_img": true,
+        "no_external_cdn": true
+      },
+      "verifier_quality": "1132 lines; compiles/imports real TS modules; 59 defect sites; temp cleanup guaranteed; not vacuous",
+      "bundle_budgets_from_receipt": {
+        "js_raw_bytes": 429775,
+        "js_gzip_bytes": 123729,
+        "css_raw_bytes": 41651,
+        "css_gzip_bytes": 8026,
+        "under_budgets": true
+      },
+      "dist_model_trace_hashes_match_public": true,
+      "no_new_dependencies": true
+    },
+    "immutability": {
+      "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+      "branch": "v2-adapter-ai",
+      "git_diff_name_only": [],
+      "git_diff_cached_name_only": [],
+      "git_status_porcelain_uall_count": 207,
+      "git_status_porcelain_plain_count": 155,
+      "v1_guard": "11/11 match",
+      "frozen_13_files": "13/13 match",
+      "package_json_unchanged_vs_audit": true,
+      "useSimulationController_sha": "d64dd7ce38f9d945707b39e34693937557531ef189b24efe706168224f8d763b",
+      "temp_artifacts_absent": {
+        "web_demo/.parity_build": false,
+        "web_demo/reports/phase1_ts_parity_fixtures.json": false,
+        "__pycache___under_web_demo": []
+      }
+    },
+    "receipt_after_rerun": {
+      "phase4_receipt": "web_demo/reports/phase4_verification_receipt.json",
+      "phase4_receipt_date": "2026-12-29T14:01:22.460Z",
+      "phase4_receipt_wall_s": 0.2256805,
+      "phase4_receipt_sha256_after_reruns": "033c58ae901b6cef224b97500f52316d83b8e42d214147f36acbc85ff900cf9a",
+      "phase4_inputs_mismatch_after_all_reruns": 0,
+      "phase4_checks": {
+        "i18n": true,
+        "walkthrough": true,
+        "a11y_polish": true,
+        "paper_facts": true,
+        "frozen_files": true,
+        "dist_bundle": true,
+        "temp_cleanup_ok": true
+      },
+      "phase3_receipt_sha256_after_rerun": "3af043eab9fb4aff3d5c79aee34cbcb962c95b35cd3e44d4215fb606e9eab1b5",
+      "phase3_receipt_date_utc": "2026-12-29T14:02:37.585Z",
+      "phase3_receipt_wall_s": 0.4528116
+    },
+    "observations": [
+      "All required commands executed by this auditor from on-disk stdout/receipts; no dispatch-supplied numbers used.",
+      "Walkthrough Step 2 lands frame index 2/tick 64 (first visible trust clamp); Step 3 lands index 2/tick 64; replay steps pause via setPlaying(false); Step 4 intentionally slow-runs sandbox at speed 0.5 playing=true for live try-it.",
+      "Paper drawer parity triangle wording is explicitly transitive; 36.3388 canonical; Ghent/replay_04 losses stated plainly; repo URL cross-checked against git origin and both release tags exist locally.",
+      "Optional Phase-3 verifier rerun passed with parity_max 1.11e-16, confirming Phase-1..3 non-regression against Phase-4 build/dist; receipt refresh recorded."
+    ],
+    "defects": [],
+    "verdict": "PASS"
+  },
+  "unified_verdict": {
+    "pass": true,
+    "defects": [],
+    "qa_code_verdict": "PASS",
+    "qa_audit_verdict": "PASS",
+    "both_agents_pass": true,
+    "written_by": "primary-agent",
+    "written_utc": "2026-12-29T14:04:11.794584Z",
+    "edit_deny_fallback_note": "Read-only bf-qa-audit JSON verdict recorded by primary agent into web_demo/reports/phase4_qa_receipt.json (condensed verbatim-faithful structure; original audit verdict fields/numbers preserved) with bf-qa-code verdict embedded under independent_code_qa. Neither QA agent modified files.",
+    "audit_read_refresh_note": "bf-qa-audit initially read phase3_verification_receipt.json (wall_s 0.4441631, sha 80baeda...) before bf-qa-code's optional Phase-3 rerun; final on-disk phase3 receipt is recorded in independent_code_qa.receipt_after_rerun and final_input_sha256.",
+    "final_input_sha256": {
+      "web_demo/reports/phase4_w1_ux_audit.json": "bd21b444ff8c414b4442019d68a31a1d5e73ebc0c2054d2bc87d8a4d086d5b2e",
+      "web_demo/reports/phase4_verification_receipt.json": "033c58ae901b6cef224b97500f52316d83b8e42d214147f36acbc85ff900cf9a",
+      "web_demo/reports/phase1_ts_parity_receipt.json": "d46500244be5a749bcab63d3f9d3336b73888d3448787e9d713ef3e4f67ef222",
+      "web_demo/reports/phase2_verification_receipt.json": "2127aeaf4649f744ef93272579ca61517e9754cd080022b1f626ee37f35be182",
+      "web_demo/reports/phase3_verification_receipt.json": "3af043eab9fb4aff3d5c79aee34cbcb962c95b35cd3e44d4215fb606e9eab1b5",
+      "web_demo/src/i18n/translations.ts": "72d7dbf737769b01caafa0ba3cccf778d13e28fc46add5cdcd1f1671e615a121",
+      "web_demo/src/i18n/LocaleContext.tsx": "ca391a66d9c1bb25a521e0a32b9728b9c367e6243fa1911d0f02fc0cd6a7b4eb",
+      "web_demo/src/walkthrough/walkthroughSteps.ts": "14c2a8f983979f43e81d19bfefc1f6f1520d65004303e57baca6aac0ac79a64a",
+      "web_demo/src/components/WalkthroughBanner.tsx": "20aff885f9db123ce6dbfda7a762d5b496c2c6458fafeed78378c57b81c41587",
+      "web_demo/src/components/PaperInfoDrawer.tsx": "04e2b6c88361fbc8db40a5d6e0ff486f0bf2e955155892215fc2b39ad1455620",
+      "web_demo/src/components/TopBar.tsx": "9018172ef711f66746c54afb8044578ab7113d8e13aad68000075c9d8947c8aa",
+      "web_demo/src/components/ArbitrationStage.tsx": "86566203e72cbfc48b51ac144326794e834796fe51c31542536bc76fb0b896c8",
+      "web_demo/src/components/BrainInspector.tsx": "19cdf744ad76f4a345da1b294f684abd671b0471875985384ba2966980cbbd3e",
+      "web_demo/src/components/PolicyRacePanel.tsx": "c794847328114cf4e800c6502d440cb977d88ff098453c3dada594e788b43413",
+      "web_demo/src/components/TelemetryStrip.tsx": "7d406d2dff46669719aec1b377be9d2e73eed2e5f4b3f31b4ee34490e7450346",
+      "web_demo/src/components/PlaybackBar.tsx": "fea837c31a824fe9065a3004a7c6f5e2c5b1e371ecac0899d268a0d8f55a2033",
+      "web_demo/src/App.tsx": "702b8175a4c839b903df748190661b0a9bcc1894bf6f47ce2514d4711e5228ff",
+      "web_demo/src/index.css": "f32d1d0b39d20b465b0bbf4559e0490b0586b054902a3efacb45edf9d9c4eeea",
+      "web_demo/src/main.tsx": "e382f70d48273da19637d314dd0b0ccfbf755930feb9216bc50e31e2ef694fe1",
+      "web_demo/src/hooks/useSimulationController.ts": "d64dd7ce38f9d945707b39e34693937557531ef189b24efe706168224f8d763b",
+      "web_demo/tests/verify_phase4_walkthrough_i18n.mjs": "9273a52fe01f0e20f2f294a0b99c2a84ec3e50b55326d77329d12f5448e17007",
+      "web_demo/public/traces/manifest.json": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+      "web_demo/public/traces/replay_01_condA_outage_rescue.json": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+      "web_demo/public/traces/replay_02_condB_safe_trust_region.json": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+      "web_demo/public/traces/replay_03_condB_cadence_m64_vs_m1.json": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+      "web_demo/public/traces/replay_04_moduleD_4phase_shift.json": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+      "web_demo/public/models/v22c_pilot_best.json": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "web_demo/package.json": "2ea574485d899cefcac12c90cbebd665a8e3699bb1753647a436fc2820b9c4ca",
+      "v2/v1_freeze_guard.json": "1f7d6e73253c750254416c400029458502e9c4ddc9d414622a3c514cea3897ac",
+      "docs/V2_FINAL_PAPER_EVIDENCE_BUNDLE.md": "51c75982a96c50eddad5923aa34227671c6783148754b4fc47a5bf00a2a57d3b",
+      "README.md": "9943d222e69e7e5f824e535b622c87fe57ca42753591dc16c098493d0fe49b5c"
+    }
+  }
+}

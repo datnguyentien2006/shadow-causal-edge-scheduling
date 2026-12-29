@@ -1,0 +1,1235 @@
+{
+  "schema": "v2_web_demo_phase5_verification_receipt",
+  "version": "1.0",
+  "task": "WebDemo-P5-DeployPagesAndLink",
+  "agent": "bf-work-impl-b",
+  "date": "2026-12-29T14:33:38.431Z",
+  "wall_s": 1.0241037,
+  "provenance": {
+    "branch": "v2-adapter-ai",
+    "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+    "verifier": "web_demo/tests/verify_phase5_deploy_readiness.mjs",
+    "phase5_w1_audit": "web_demo/reports/phase5_w1_deploy_audit.json",
+    "workflow": ".github/workflows/deploy-web-demo.yml",
+    "http_server": {
+      "host": "127.0.0.1",
+      "port": "ephemeral (0)",
+      "prefix": "/shadow-causal-edge-scheduling/"
+    },
+    "server_closed": true,
+    "node": "v24.21.0",
+    "platform": "win32",
+    "external_dependencies": "none (Node built-ins only)"
+  },
+  "inputs": {
+    "files": [
+      {
+        "path": ".github/workflows/deploy-web-demo.yml",
+        "sha256": "842c67489026627876144d4ef2c31c1c6d7812c0a6626c0d17979297d1f1d815",
+        "bytes": 1983,
+        "missing": false
+      },
+      {
+        "path": "README.md",
+        "sha256": "a4de9ea38a1ed9ff000cae874930f386c0c67f94b08ade4835471a36f81b4d2f",
+        "bytes": 32429,
+        "missing": false
+      },
+      {
+        "path": "web_demo/README.md",
+        "sha256": "5e560b5e78220f334bd77a24485365f94a5c700526becf07167951721227f475",
+        "bytes": 3776,
+        "missing": false
+      },
+      {
+        "path": "web_demo/tests/verify_phase5_deploy_readiness.mjs",
+        "sha256": "2cb452ca7d9a9afeb01ab095c68d97a0b21047c58282c5aa4b0c520a299af1f6",
+        "bytes": 67733,
+        "missing": false
+      },
+      {
+        "path": "web_demo/package.json",
+        "sha256": "2ea574485d899cefcac12c90cbebd665a8e3699bb1753647a436fc2820b9c4ca",
+        "bytes": 584,
+        "missing": false
+      },
+      {
+        "path": "web_demo/package-lock.json",
+        "sha256": "e191d36624669bdc9d3a174321261cd0fbd905bc05b5ae144995dd6d90fae673",
+        "bytes": 59991,
+        "missing": false
+      },
+      {
+        "path": "web_demo/index.html",
+        "sha256": "cdd301732d7794c1da60e81370eb4cdfb5481de8dff9fceec07ced7410fd8cce",
+        "bytes": 1323,
+        "missing": false
+      },
+      {
+        "path": "web_demo/vite.config.ts",
+        "sha256": "5e5e15d9a9c01d45918afbf7e899728ab55b0652560a63f11d59adda3504cf8d",
+        "bytes": 210,
+        "missing": false
+      },
+      {
+        "path": "web_demo/.gitignore",
+        "sha256": "be167f56ab727f7deee28c26f95d9821c711ac0f149398d697f692164afebf95",
+        "bytes": 59,
+        "missing": false
+      },
+      {
+        "path": "web_demo/reports/phase5_w1_deploy_audit.json",
+        "sha256": "f82018e984e849c2cb9f404699f0b4f13fd79149d82a1356d7f8750971eb581c",
+        "bytes": 17564,
+        "missing": false
+      },
+      {
+        "path": "web_demo/reports/phase4_w1_ux_audit.json",
+        "sha256": "bd21b444ff8c414b4442019d68a31a1d5e73ebc0c2054d2bc87d8a4d086d5b2e",
+        "bytes": 38795,
+        "missing": false
+      },
+      {
+        "path": "v2/v1_freeze_guard.json",
+        "sha256": "1f7d6e73253c750254416c400029458502e9c4ddc9d414622a3c514cea3897ac",
+        "bytes": 1622,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/index.html",
+        "sha256": "723840ce18b6ca4fa579c4f12b87de30054d9eb425575bd74b0cb4b98d98b4e9",
+        "bytes": 1423,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/assets/index-1PuRtVLk.js",
+        "sha256": "8f60e5e34923a92af30fc9d5b7416fe96115071901892a6d5d531ff42df4063b",
+        "bytes": 429775,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/assets/index-_n5xO1PE.css",
+        "sha256": "595ee59f7cfd13310515acf30cc0b2b40b677be1fcbbf0eca2ca4eff8c6db15c",
+        "bytes": 41678,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/models/v22c_pilot_best.json",
+        "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+        "bytes": 164059,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/traces/manifest.json",
+        "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+        "bytes": 4168,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/traces/replay_01_condA_outage_rescue.json",
+        "sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+        "bytes": 70834,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/traces/replay_02_condB_safe_trust_region.json",
+        "sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+        "bytes": 200257,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/traces/replay_03_condB_cadence_m64_vs_m1.json",
+        "sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+        "bytes": 202803,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/traces/replay_04_moduleD_4phase_shift.json",
+        "sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+        "bytes": 33329,
+        "missing": false
+      },
+      {
+        "path": "web_demo/public/models/v22c_pilot_best.json",
+        "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+        "bytes": 164059,
+        "missing": false
+      },
+      {
+        "path": "web_demo/public/traces/manifest.json",
+        "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+        "bytes": 4168,
+        "missing": false
+      },
+      {
+        "path": "web_demo/public/traces/replay_01_condA_outage_rescue.json",
+        "sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+        "bytes": 70834,
+        "missing": false
+      },
+      {
+        "path": "web_demo/public/traces/replay_02_condB_safe_trust_region.json",
+        "sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+        "bytes": 200257,
+        "missing": false
+      },
+      {
+        "path": "web_demo/public/traces/replay_03_condB_cadence_m64_vs_m1.json",
+        "sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+        "bytes": 202803,
+        "missing": false
+      },
+      {
+        "path": "web_demo/public/traces/replay_04_moduleD_4phase_shift.json",
+        "sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+        "bytes": 33329,
+        "missing": false
+      }
+    ]
+  },
+  "outputs": {
+    "dist_files": [
+      {
+        "path": "web_demo/dist/index.html",
+        "sha256": "723840ce18b6ca4fa579c4f12b87de30054d9eb425575bd74b0cb4b98d98b4e9",
+        "bytes": 1423,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/assets/index-1PuRtVLk.js",
+        "sha256": "8f60e5e34923a92af30fc9d5b7416fe96115071901892a6d5d531ff42df4063b",
+        "bytes": 429775,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/assets/index-_n5xO1PE.css",
+        "sha256": "595ee59f7cfd13310515acf30cc0b2b40b677be1fcbbf0eca2ca4eff8c6db15c",
+        "bytes": 41678,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/models/v22c_pilot_best.json",
+        "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+        "bytes": 164059,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/traces/manifest.json",
+        "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+        "bytes": 4168,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/traces/replay_01_condA_outage_rescue.json",
+        "sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+        "bytes": 70834,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/traces/replay_02_condB_safe_trust_region.json",
+        "sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+        "bytes": 200257,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/traces/replay_03_condB_cadence_m64_vs_m1.json",
+        "sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+        "bytes": 202803,
+        "missing": false
+      },
+      {
+        "path": "web_demo/dist/traces/replay_04_moduleD_4phase_shift.json",
+        "sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+        "bytes": 33329,
+        "missing": false
+      }
+    ],
+    "receipt": "web_demo/reports/phase5_verification_receipt.json"
+  },
+  "workflow_audit": {
+    "path": ".github/workflows/deploy-web-demo.yml",
+    "exists": true,
+    "non_empty": true,
+    "bytes": 1983,
+    "sha256": "842c67489026627876144d4ef2c31c1c6d7812c0a6626c0d17979297d1f1d815",
+    "has_tab_characters": false,
+    "no_tabs": true,
+    "name_line": "Deploy Shadow-Causal V2 Interactive Web Demo",
+    "name_exact_phrase_present": true,
+    "name_required_tokens_present": true,
+    "name_pass": true,
+    "push_present": true,
+    "branches_present": true,
+    "branch_target_present": true,
+    "paths_contains_web_demo": true,
+    "paths_contains_workflow": true,
+    "workflow_dispatch_present": true,
+    "contents_read": true,
+    "pages_write": true,
+    "id_token_write": true,
+    "concurrency_group_pages": true,
+    "cancel_in_progress_false": true,
+    "checkout_v4": true,
+    "setup_node_v4": true,
+    "node_version_22": true,
+    "cache_npm": true,
+    "cache_dependency_path_package_lock": true,
+    "working_directory_web_demo": true,
+    "npm_ci": true,
+    "npm_run_typecheck": true,
+    "npm_run_build": true,
+    "integrity_model_sha_present": true,
+    "integrity_exact_dist_model_path_present": true,
+    "integrity_dist_model_mention": true,
+    "integrity_trace_files_present": {
+      "replay_01_condA_outage_rescue.json": true,
+      "replay_02_condB_safe_trust_region.json": true,
+      "replay_03_condB_cadence_m64_vs_m1.json": true,
+      "replay_04_moduleD_4phase_shift.json": true
+    },
+    "integrity_manifest_present": true,
+    "integrity_gate_pass": true,
+    "configure_pages_v5": true,
+    "upload_pages_artifact_v3": true,
+    "upload_path_web_demo_dist": true,
+    "deploy_needs_build": true,
+    "environment_github_pages": true,
+    "page_url_deployment_output": true,
+    "deploy_pages_v4": true,
+    "deployment_step_id": true,
+    "write_scopes": [
+      "id-token",
+      "pages"
+    ],
+    "unknown_write_scopes": [],
+    "has_write_all": false,
+    "contents_write": false,
+    "hardcoded_secret_kinds": [],
+    "least_privilege_pass": true,
+    "missing_tokens": [],
+    "pass": true
+  },
+  "http_subpath_test": {
+    "prefix": "/shadow-causal-edge-scheduling/",
+    "host": "127.0.0.1",
+    "port": 52314,
+    "server_started": true,
+    "server_closed": true,
+    "requests": [
+      {
+        "path": "/shadow-causal-edge-scheduling/",
+        "status": 200,
+        "expected_status": 200,
+        "ok": true,
+        "content_type": "text/html; charset=utf-8",
+        "mime": "text/html; charset=utf-8",
+        "bytes": 1423,
+        "sha256": "723840ce18b6ca4fa579c4f12b87de30054d9eb425575bd74b0cb4b98d98b4e9",
+        "sha256_match": true,
+        "sha256_checked": true,
+        "expected_sha256": null,
+        "expected_bytes": null,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling/assets/index-1PuRtVLk.js",
+        "status": 200,
+        "expected_status": 200,
+        "ok": true,
+        "content_type": "text/javascript; charset=utf-8",
+        "mime": "text/javascript; charset=utf-8",
+        "bytes": 429775,
+        "sha256": "8f60e5e34923a92af30fc9d5b7416fe96115071901892a6d5d531ff42df4063b",
+        "sha256_match": true,
+        "sha256_checked": true,
+        "expected_sha256": null,
+        "expected_bytes": null,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling/assets/index-_n5xO1PE.css",
+        "status": 200,
+        "expected_status": 200,
+        "ok": true,
+        "content_type": "text/css; charset=utf-8",
+        "mime": "text/css; charset=utf-8",
+        "bytes": 41678,
+        "sha256": "595ee59f7cfd13310515acf30cc0b2b40b677be1fcbbf0eca2ca4eff8c6db15c",
+        "sha256_match": true,
+        "sha256_checked": true,
+        "expected_sha256": null,
+        "expected_bytes": null,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling/models/v22c_pilot_best.json",
+        "status": 200,
+        "expected_status": 200,
+        "ok": true,
+        "content_type": "application/json; charset=utf-8",
+        "mime": "application/json; charset=utf-8",
+        "bytes": 164059,
+        "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+        "sha256_match": true,
+        "sha256_checked": true,
+        "expected_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+        "expected_bytes": 164059,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling/traces/manifest.json",
+        "status": 200,
+        "expected_status": 200,
+        "ok": true,
+        "content_type": "application/json; charset=utf-8",
+        "mime": "application/json; charset=utf-8",
+        "bytes": 4168,
+        "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+        "sha256_match": true,
+        "sha256_checked": true,
+        "expected_sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+        "expected_bytes": null,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling/traces/replay_01_condA_outage_rescue.json",
+        "status": 200,
+        "expected_status": 200,
+        "ok": true,
+        "content_type": "application/json; charset=utf-8",
+        "mime": "application/json; charset=utf-8",
+        "bytes": 70834,
+        "sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+        "sha256_match": true,
+        "sha256_checked": true,
+        "expected_sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+        "expected_bytes": 70834,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling/traces/replay_02_condB_safe_trust_region.json",
+        "status": 200,
+        "expected_status": 200,
+        "ok": true,
+        "content_type": "application/json; charset=utf-8",
+        "mime": "application/json; charset=utf-8",
+        "bytes": 200257,
+        "sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+        "sha256_match": true,
+        "sha256_checked": true,
+        "expected_sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+        "expected_bytes": 200257,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling/traces/replay_03_condB_cadence_m64_vs_m1.json",
+        "status": 200,
+        "expected_status": 200,
+        "ok": true,
+        "content_type": "application/json; charset=utf-8",
+        "mime": "application/json; charset=utf-8",
+        "bytes": 202803,
+        "sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+        "sha256_match": true,
+        "sha256_checked": true,
+        "expected_sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+        "expected_bytes": 202803,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling/traces/replay_04_moduleD_4phase_shift.json",
+        "status": 200,
+        "expected_status": 200,
+        "ok": true,
+        "content_type": "application/json; charset=utf-8",
+        "mime": "application/json; charset=utf-8",
+        "bytes": 33329,
+        "sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+        "sha256_match": true,
+        "sha256_checked": true,
+        "expected_sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+        "expected_bytes": 33329,
+        "pass": true
+      },
+      {
+        "path": "/",
+        "status": 404,
+        "expected_status": 404,
+        "ok": true,
+        "content_type": "text/plain; charset=utf-8",
+        "mime": "text/plain; charset=utf-8",
+        "bytes": 10,
+        "sha256": "709009e02c8e364113b28205aadde30cce270d709073f28153c85fdc5036c96d",
+        "sha256_match": null,
+        "sha256_checked": false,
+        "expected_sha256": null,
+        "expected_bytes": null,
+        "pass": true
+      },
+      {
+        "path": "/index.html",
+        "status": 404,
+        "expected_status": 404,
+        "ok": true,
+        "content_type": "text/plain; charset=utf-8",
+        "mime": "text/plain; charset=utf-8",
+        "bytes": 10,
+        "sha256": "709009e02c8e364113b28205aadde30cce270d709073f28153c85fdc5036c96d",
+        "sha256_match": null,
+        "sha256_checked": false,
+        "expected_sha256": null,
+        "expected_bytes": null,
+        "pass": true
+      },
+      {
+        "path": "/models/v22c_pilot_best.json",
+        "status": 404,
+        "expected_status": 404,
+        "ok": true,
+        "content_type": "text/plain; charset=utf-8",
+        "mime": "text/plain; charset=utf-8",
+        "bytes": 10,
+        "sha256": "709009e02c8e364113b28205aadde30cce270d709073f28153c85fdc5036c96d",
+        "sha256_match": null,
+        "sha256_checked": false,
+        "expected_sha256": null,
+        "expected_bytes": null,
+        "pass": true
+      },
+      {
+        "path": "/traces/manifest.json",
+        "status": 404,
+        "expected_status": 404,
+        "ok": true,
+        "content_type": "text/plain; charset=utf-8",
+        "mime": "text/plain; charset=utf-8",
+        "bytes": 10,
+        "sha256": "709009e02c8e364113b28205aadde30cce270d709073f28153c85fdc5036c96d",
+        "sha256_match": null,
+        "sha256_checked": false,
+        "expected_sha256": null,
+        "expected_bytes": null,
+        "pass": true
+      },
+      {
+        "path": "/other/",
+        "status": 404,
+        "expected_status": 404,
+        "ok": true,
+        "content_type": "text/plain; charset=utf-8",
+        "mime": "text/plain; charset=utf-8",
+        "bytes": 10,
+        "sha256": "709009e02c8e364113b28205aadde30cce270d709073f28153c85fdc5036c96d",
+        "sha256_match": null,
+        "sha256_checked": false,
+        "expected_sha256": null,
+        "expected_bytes": null,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling",
+        "status": 404,
+        "expected_status": 404,
+        "ok": true,
+        "content_type": "text/plain; charset=utf-8",
+        "mime": "text/plain; charset=utf-8",
+        "bytes": 10,
+        "sha256": "709009e02c8e364113b28205aadde30cce270d709073f28153c85fdc5036c96d",
+        "sha256_match": null,
+        "sha256_checked": false,
+        "expected_sha256": null,
+        "expected_bytes": null,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling/../package.json",
+        "status": 404,
+        "expected_status": 404,
+        "ok": true,
+        "content_type": "text/plain; charset=utf-8",
+        "mime": "text/plain; charset=utf-8",
+        "bytes": 10,
+        "sha256": "709009e02c8e364113b28205aadde30cce270d709073f28153c85fdc5036c96d",
+        "sha256_match": null,
+        "sha256_checked": false,
+        "expected_sha256": null,
+        "expected_bytes": null,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling/%2e%2e/package.json",
+        "status": 404,
+        "expected_status": 404,
+        "ok": true,
+        "content_type": "text/plain; charset=utf-8",
+        "mime": "text/plain; charset=utf-8",
+        "bytes": 10,
+        "sha256": "709009e02c8e364113b28205aadde30cce270d709073f28153c85fdc5036c96d",
+        "sha256_match": null,
+        "sha256_checked": false,
+        "expected_sha256": null,
+        "expected_bytes": null,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling/%5c..%5cpackage.json",
+        "status": 404,
+        "expected_status": 404,
+        "ok": true,
+        "content_type": "text/plain; charset=utf-8",
+        "mime": "text/plain; charset=utf-8",
+        "bytes": 10,
+        "sha256": "709009e02c8e364113b28205aadde30cce270d709073f28153c85fdc5036c96d",
+        "sha256_match": null,
+        "sha256_checked": false,
+        "expected_sha256": null,
+        "expected_bytes": null,
+        "pass": true
+      },
+      {
+        "path": "/assets/index-1PuRtVLk.js",
+        "status": 404,
+        "expected_status": 404,
+        "ok": true,
+        "content_type": "text/plain; charset=utf-8",
+        "mime": "text/plain; charset=utf-8",
+        "bytes": 10,
+        "sha256": "709009e02c8e364113b28205aadde30cce270d709073f28153c85fdc5036c96d",
+        "sha256_match": null,
+        "sha256_checked": false,
+        "expected_sha256": null,
+        "expected_bytes": null,
+        "pass": true
+      }
+    ],
+    "relative_refs": 2,
+    "root_absolute_refs": 0,
+    "external_refs": 0,
+    "refs": [
+      {
+        "ref": "./assets/index-1PuRtVLk.js",
+        "kind": "script",
+        "classification": "relative_dot_slash",
+        "clean_ref": "assets/index-1PuRtVLk.js"
+      },
+      {
+        "ref": "./assets/index-_n5xO1PE.css",
+        "kind": "link",
+        "classification": "relative_dot_slash",
+        "clean_ref": "assets/index-_n5xO1PE.css"
+      }
+    ],
+    "asset_ref_tests": [
+      {
+        "ref": "./assets/index-1PuRtVLk.js",
+        "kind": "script",
+        "classification": "relative_dot_slash",
+        "request_path": "/shadow-causal-edge-scheduling/assets/index-1PuRtVLk.js",
+        "status": 200,
+        "expected_status": 200,
+        "content_type": "text/javascript; charset=utf-8",
+        "bytes": 429775,
+        "disk_bytes": 429775,
+        "sha256_match": true,
+        "pass": true
+      },
+      {
+        "ref": "./assets/index-_n5xO1PE.css",
+        "kind": "link",
+        "classification": "relative_dot_slash",
+        "request_path": "/shadow-causal-edge-scheduling/assets/index-_n5xO1PE.css",
+        "status": 200,
+        "expected_status": 200,
+        "content_type": "text/css; charset=utf-8",
+        "bytes": 41678,
+        "disk_bytes": 41678,
+        "sha256_match": true,
+        "pass": true
+      }
+    ],
+    "index_pass": true,
+    "model_expected_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+    "model_expected_bytes": 164059,
+    "model_pass": true,
+    "model_body_equals_public": true,
+    "manifest_expected_sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+    "manifest_pass": true,
+    "bundle_count": 4,
+    "bundles": [
+      {
+        "file": "replay_01_condA_outage_rescue.json",
+        "request_path": "/shadow-causal-edge-scheduling/traces/replay_01_condA_outage_rescue.json",
+        "status": 200,
+        "expected_status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "http_bytes": 70834,
+        "http_sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+        "manifest_bytes": 70834,
+        "manifest_sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+        "public_bytes": 70834,
+        "public_sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+        "body_equals_public": true,
+        "public_matches_manifest": true,
+        "sha256_match": true,
+        "pass": true
+      },
+      {
+        "file": "replay_02_condB_safe_trust_region.json",
+        "request_path": "/shadow-causal-edge-scheduling/traces/replay_02_condB_safe_trust_region.json",
+        "status": 200,
+        "expected_status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "http_bytes": 200257,
+        "http_sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+        "manifest_bytes": 200257,
+        "manifest_sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+        "public_bytes": 200257,
+        "public_sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+        "body_equals_public": true,
+        "public_matches_manifest": true,
+        "sha256_match": true,
+        "pass": true
+      },
+      {
+        "file": "replay_03_condB_cadence_m64_vs_m1.json",
+        "request_path": "/shadow-causal-edge-scheduling/traces/replay_03_condB_cadence_m64_vs_m1.json",
+        "status": 200,
+        "expected_status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "http_bytes": 202803,
+        "http_sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+        "manifest_bytes": 202803,
+        "manifest_sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+        "public_bytes": 202803,
+        "public_sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+        "body_equals_public": true,
+        "public_matches_manifest": true,
+        "sha256_match": true,
+        "pass": true
+      },
+      {
+        "file": "replay_04_moduleD_4phase_shift.json",
+        "request_path": "/shadow-causal-edge-scheduling/traces/replay_04_moduleD_4phase_shift.json",
+        "status": 200,
+        "expected_status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "http_bytes": 33329,
+        "http_sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+        "manifest_bytes": 33329,
+        "manifest_sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+        "public_bytes": 33329,
+        "public_sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+        "body_equals_public": true,
+        "public_matches_manifest": true,
+        "sha256_match": true,
+        "pass": true
+      }
+    ],
+    "bundles_pass": true,
+    "outside_prefix_404_pass": true,
+    "negative_requests": [
+      {
+        "path": "/",
+        "status": 404,
+        "expected_status": 404,
+        "pass": true
+      },
+      {
+        "path": "/index.html",
+        "status": 404,
+        "expected_status": 404,
+        "pass": true
+      },
+      {
+        "path": "/models/v22c_pilot_best.json",
+        "status": 404,
+        "expected_status": 404,
+        "pass": true
+      },
+      {
+        "path": "/traces/manifest.json",
+        "status": 404,
+        "expected_status": 404,
+        "pass": true
+      },
+      {
+        "path": "/other/",
+        "status": 404,
+        "expected_status": 404,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling",
+        "status": 404,
+        "expected_status": 404,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling/../package.json",
+        "status": 404,
+        "expected_status": 404,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling/%2e%2e/package.json",
+        "status": 404,
+        "expected_status": 404,
+        "pass": true
+      },
+      {
+        "path": "/shadow-causal-edge-scheduling/%5c..%5cpackage.json",
+        "status": 404,
+        "expected_status": 404,
+        "pass": true
+      },
+      {
+        "path": "/assets/index-1PuRtVLk.js",
+        "status": 404,
+        "expected_status": 404,
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "dist_audit": {
+    "index_exists": true,
+    "index": {
+      "path": "web_demo/dist/index.html",
+      "sha256": "723840ce18b6ca4fa579c4f12b87de30054d9eb425575bd74b0cb4b98d98b4e9",
+      "bytes": 1423
+    },
+    "assets": [
+      {
+        "path": "web_demo/dist/assets/index-1PuRtVLk.js",
+        "kind": "js",
+        "bytes": 429775,
+        "sha256": "8f60e5e34923a92af30fc9d5b7416fe96115071901892a6d5d531ff42df4063b",
+        "gzip9_bytes": 123729
+      },
+      {
+        "path": "web_demo/dist/assets/index-_n5xO1PE.css",
+        "kind": "css",
+        "bytes": 41678,
+        "sha256": "595ee59f7cfd13310515acf30cc0b2b40b677be1fcbbf0eca2ca4eff8c6db15c",
+        "gzip9_bytes": 8033
+      }
+    ],
+    "referenced_assets": [
+      {
+        "ref": "./assets/index-1PuRtVLk.js",
+        "kind": "script",
+        "classification": "relative_dot_slash",
+        "clean_ref": "assets/index-1PuRtVLk.js"
+      },
+      {
+        "ref": "./assets/index-_n5xO1PE.css",
+        "kind": "link",
+        "classification": "relative_dot_slash",
+        "clean_ref": "assets/index-_n5xO1PE.css"
+      }
+    ],
+    "relative_refs": 2,
+    "root_absolute_refs": 0,
+    "external_refs": 0,
+    "other_refs": 0,
+    "root_absolute_js_css_refs": 0,
+    "js_files": 1,
+    "css_files": 1,
+    "js_raw_bytes": 429775,
+    "js_gzip_bytes": 123729,
+    "css_raw_bytes": 41678,
+    "css_gzip_bytes": 8033,
+    "js_budget_pass": true,
+    "css_budget_pass": true,
+    "budgets": {
+      "js_raw_limit": 512000,
+      "js_gzip_limit": 163840,
+      "css_raw_limit": 61440,
+      "css_gzip_limit": 15360
+    },
+    "js_root_absolute_fetch_url_count": 0,
+    "js_quoted_root_models_traces_count": 0,
+    "js_contains_relative_model": true,
+    "js_contains_relative_manifest": true,
+    "external_cdn_counts": {
+      "unpkg.com": 0,
+      "cdn.jsdelivr.net": 0,
+      "cdnjs.cloudflare.com": 0,
+      "fonts.googleapis.com": 0,
+      "fonts.gstatic.com": 0,
+      "esm.sh": 0,
+      "skypack.dev": 0
+    },
+    "external_cdn_total": 0,
+    "source_index_external_cdn_counts": {
+      "unpkg.com": 0,
+      "cdn.jsdelivr.net": 0,
+      "cdnjs.cloudflare.com": 0,
+      "fonts.googleapis.com": 0,
+      "fonts.gstatic.com": 0,
+      "esm.sh": 0,
+      "skypack.dev": 0
+    },
+    "source_index_external_cdn_total": 0,
+    "model": {
+      "bytes": 164059,
+      "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "matches_expected": true,
+      "matches_public": true
+    },
+    "traces": [
+      {
+        "file": "manifest.json",
+        "exists": true,
+        "bytes": 4168,
+        "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+        "public_sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+        "sha_matches_public": true
+      },
+      {
+        "file": "replay_01_condA_outage_rescue.json",
+        "exists": true,
+        "bytes": 70834,
+        "sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+        "public_sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+        "sha_matches_public": true
+      },
+      {
+        "file": "replay_02_condB_safe_trust_region.json",
+        "exists": true,
+        "bytes": 200257,
+        "sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+        "public_sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+        "sha_matches_public": true
+      },
+      {
+        "file": "replay_03_condB_cadence_m64_vs_m1.json",
+        "exists": true,
+        "bytes": 202803,
+        "sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+        "public_sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+        "sha_matches_public": true
+      },
+      {
+        "file": "replay_04_moduleD_4phase_shift.json",
+        "exists": true,
+        "bytes": 33329,
+        "sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+        "public_sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+        "sha_matches_public": true
+      }
+    ],
+    "pass": true
+  },
+  "readme_audit": {
+    "root_readme": {
+      "path": "README.md",
+      "exists": true,
+      "bytes": 32429,
+      "sha256": "a4de9ea38a1ed9ff000cae874930f386c0c67f94b08ade4835471a36f81b4d2f",
+      "line_count": 220,
+      "contains_live_url": true,
+      "contains_web_demo_readme_link": true,
+      "live_demo_heading_present": true,
+      "badge_url_present": true,
+      "badge_line_numbers": [
+        15
+      ],
+      "diff_bytes": 1164,
+      "diff_added_line_count": 8,
+      "diff_removed_line_count": 0,
+      "diff_empty_after_commit": false,
+      "readme_diff_additions_only": true,
+      "pass": true
+    },
+    "web_demo_readme": {
+      "path": "web_demo/README.md",
+      "exists": true,
+      "non_empty": true,
+      "bytes": 3776,
+      "sha256": "5e560b5e78220f334bd77a24485365f94a5c700526becf07167951721227f475",
+      "line_count": 104,
+      "contains_live_url": true,
+      "verifier_scripts_present": {
+        "verify_ts_parity.py": true,
+        "verify_phase2_replay_and_sandbox.mjs": true,
+        "verify_phase3_ui_controller.mjs": true,
+        "verify_phase4_walkthrough_i18n.mjs": true,
+        "verify_phase5_deploy_readiness.mjs": true
+      },
+      "all_verifier_scripts_present": true,
+      "contains_npm_ci": true,
+      "contains_npm_run_build": true,
+      "base_dot_slash_exact_present": true,
+      "relative_base_mention_present": true,
+      "pass": true
+    },
+    "pass": true
+  },
+  "git_hygiene": {
+    "branch": "v2-adapter-ai",
+    "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+    "diff_name_only": [
+      "README.md"
+    ],
+    "diff_cached_name_only": [],
+    "modified_tracked": [
+      "README.md"
+    ],
+    "outside_readme_diff_count": 0,
+    "outside_readme_diff_paths": [],
+    "check_ignore": {
+      "web_demo/node_modules/x": {
+        "path": "web_demo/node_modules/x",
+        "ignored": true,
+        "status": 0,
+        "rule": "web_demo/.gitignore:1:node_modules/\tweb_demo/node_modules/x"
+      },
+      "web_demo/dist/index.html": {
+        "path": "web_demo/dist/index.html",
+        "ignored": true,
+        "status": 0,
+        "rule": "web_demo/.gitignore:2:dist/\tweb_demo/dist/index.html"
+      },
+      "web_demo/.parity_build/x.js": {
+        "path": "web_demo/.parity_build/x.js",
+        "ignored": true,
+        "status": 0,
+        "rule": "web_demo/.gitignore:4:.parity_build/\tweb_demo/.parity_build/x.js"
+      },
+      "web_demo/reports/phase1_ts_parity_fixtures.json": {
+        "path": "web_demo/reports/phase1_ts_parity_fixtures.json",
+        "ignored": true,
+        "status": 0,
+        "rule": "web_demo/.gitignore:3:reports/*_fixtures.json\tweb_demo/reports/phase1_ts_parity_fixtures.json"
+      },
+      "web_demo/package-lock.json": {
+        "path": "web_demo/package-lock.json",
+        "ignored": false,
+        "status": 1,
+        "rule": null
+      },
+      ".github/workflows/deploy-web-demo.yml": {
+        "path": ".github/workflows/deploy-web-demo.yml",
+        "ignored": false,
+        "status": 1,
+        "rule": null
+      },
+      "web_demo/README.md": {
+        "path": "web_demo/README.md",
+        "ignored": false,
+        "status": 1,
+        "rule": null
+      }
+    },
+    "package_lock_not_ignored": true,
+    "workflow_not_ignored": true,
+    "web_demo_readme_not_ignored": true,
+    "ignored_paths_ok": true,
+    "tracked_node_modules_or_dist": [],
+    "web_demo_untracked_count": 58,
+    "web_demo_untracked_forbidden_paths": [],
+    "outside_web_demo_untracked_count": 155,
+    "outside_web_demo_untracked_excluding_workflow_count": 154,
+    "outside_web_demo_untracked_paths": [
+      ".github/workflows/deploy-web-demo.yml",
+      "shadownet-v2-canary.ipynb",
+      "v2/checkpoints/v22_pilot_best.json",
+      "v2/checkpoints/v22_pilot_best.pt",
+      "v2/checkpoints/v22_pilot_best_trained.json",
+      "v2/checkpoints/v22_pilot_best_trained.pt",
+      "v2/checkpoints/v22_pilot_final.json",
+      "v2/checkpoints/v22_pilot_final.pt",
+      "v2/checkpoints/v22_pilot_u00.json",
+      "v2/checkpoints/v22_pilot_u00.pt",
+      "v2/checkpoints/v22_pilot_u05.json",
+      "v2/checkpoints/v22_pilot_u05.pt",
+      "v2/checkpoints/v22_pilot_u10.json",
+      "v2/checkpoints/v22_pilot_u10.pt",
+      "v2/checkpoints/v22_pilot_u15.json",
+      "v2/checkpoints/v22_pilot_u15.pt",
+      "v2/checkpoints/v22_pilot_u20.json",
+      "v2/checkpoints/v22_pilot_u20.pt",
+      "v2/checkpoints/v22_rpq_ref.json",
+      "v2/checkpoints/v22_smoke_best.json",
+      "v2/checkpoints/v22_smoke_best.pt",
+      "v2/checkpoints/v22_smoke_best_trained.json",
+      "v2/checkpoints/v22_smoke_best_trained.pt",
+      "v2/checkpoints/v22_smoke_final.json",
+      "v2/checkpoints/v22_smoke_final.pt",
+      "v2/checkpoints/v22_smoke_u00.json",
+      "v2/checkpoints/v22_smoke_u00.pt",
+      "v2/checkpoints/v22_smoke_u02.json",
+      "v2/checkpoints/v22_smoke_u02.pt",
+      "v2/checkpoints/v22b_pilot_best.json",
+      "v2/checkpoints/v22b_pilot_best.pt",
+      "v2/checkpoints/v22b_pilot_best_trained.json",
+      "v2/checkpoints/v22b_pilot_best_trained.pt",
+      "v2/checkpoints/v22b_pilot_final.json",
+      "v2/checkpoints/v22b_pilot_final.pt",
+      "v2/checkpoints/v22b_pilot_u00.json",
+      "v2/checkpoints/v22b_pilot_u00.pt",
+      "v2/checkpoints/v22b_pilot_u10.json",
+      "v2/checkpoints/v22b_pilot_u10.pt",
+      "v2/checkpoints/v22b_pilot_u20.json",
+      "v2/checkpoints/v22b_pilot_u20.pt",
+      "v2/checkpoints/v22b_pilot_u30.json",
+      "v2/checkpoints/v22b_pilot_u30.pt",
+      "v2/checkpoints/v22b_pilot_u40.json",
+      "v2/checkpoints/v22b_pilot_u40.pt",
+      "v2/checkpoints/v22b_pilot_u50.json",
+      "v2/checkpoints/v22b_pilot_u50.pt",
+      "v2/checkpoints/v22b_pilot_u60.json",
+      "v2/checkpoints/v22b_pilot_u60.pt",
+      "v2/checkpoints/v22b_smoke_best.json",
+      "v2/checkpoints/v22b_smoke_best.pt",
+      "v2/checkpoints/v22b_smoke_best_trained.json",
+      "v2/checkpoints/v22b_smoke_best_trained.pt",
+      "v2/checkpoints/v22b_smoke_final.json",
+      "v2/checkpoints/v22b_smoke_final.pt",
+      "v2/checkpoints/v22b_smoke_u00.json",
+      "v2/checkpoints/v22b_smoke_u00.pt",
+      "v2/checkpoints/v22b_smoke_u04.json",
+      "v2/checkpoints/v22b_smoke_u04.pt",
+      "v2/checkpoints/v22c_pilot_best_trained.json",
+      "v2/checkpoints/v22c_pilot_best_trained.pt",
+      "v2/checkpoints/v22c_pilot_final.json",
+      "v2/checkpoints/v22c_pilot_final.pt",
+      "v2/checkpoints/v22c_pilot_u00.json",
+      "v2/checkpoints/v22c_pilot_u00.pt",
+      "v2/checkpoints/v22c_pilot_u08.json",
+      "v2/checkpoints/v22c_pilot_u08.pt",
+      "v2/checkpoints/v22c_pilot_u16.json",
+      "v2/checkpoints/v22c_pilot_u16.pt",
+      "v2/checkpoints/v22c_pilot_u24.json",
+      "v2/checkpoints/v22c_pilot_u24.pt",
+      "v2/checkpoints/v22c_pilot_u32.json",
+      "v2/checkpoints/v22c_pilot_u32.pt",
+      "v2/checkpoints/v22c_pilot_u40.json",
+      "v2/checkpoints/v22c_pilot_u40.pt",
+      "v2/checkpoints/v22c_pilot_u48.json",
+      "v2/checkpoints/v22c_pilot_u48.pt",
+      "v2/checkpoints/v22c_smoke_best.json",
+      "v2/checkpoints/v22c_smoke_best.pt",
+      "v2/checkpoints/v22c_smoke_best_trained.json",
+      "v2/checkpoints/v22c_smoke_best_trained.pt",
+      "v2/checkpoints/v22c_smoke_final.json",
+      "v2/checkpoints/v22c_smoke_final.pt",
+      "v2/checkpoints/v22c_smoke_u00.json",
+      "v2/checkpoints/v22c_smoke_u00.pt",
+      "v2/checkpoints/v22c_smoke_u04.json",
+      "v2/checkpoints/v22c_smoke_u04.pt",
+      "v2/reports/_probe_selftest_module_d.json",
+      "v2/reports/_v211_probe_preflight2_module_d.json",
+      "v2/reports/_v211_probe_preflight3_module_d.json",
+      "v2/reports/_v211_probe_preflight4_module_d.json",
+      "v2/reports/_v211_probe_preflight_module_d.json",
+      "v2/reports/audit_5m_condb_collapse.json",
+      "v2/reports/audit_5m_condb_collapse_after_stdout.txt",
+      "v2/reports/audit_5m_condb_collapse_stdout.txt",
+      "v2/reports/audit_5m_condb_v9goldilocks_stdout.txt",
+      "v2/reports/audit_clean_a_inversion_after2_stdout.txt",
+      "v2/reports/audit_clean_a_inversion_after_stdout.txt",
+      "v2/reports/audit_clean_a_inversion_before_stdout.txt",
+      "v2/reports/audit_v9_vs_v7.json",
+      "v2/reports/audit_v9_vs_v7_stdout.txt",
+      "v2/reports/foundational_audit_receipt.json",
+      "v2/reports/foundational_audit_stdout.txt",
+      "v2/reports/gateA_dualregime_stdout.txt",
+      "v2/reports/gateA_v10_stdout.txt",
+      "v2/reports/gateA_v11_stdout.txt",
+      "v2/reports/gateA_v211_iter2_stdout.txt",
+      "v2/reports/gateA_v211_iter3_stdout.txt",
+      "v2/reports/gateA_v211_iter4_stdout.txt",
+      "v2/reports/gateA_v211_iter5_stdout.txt",
+      "v2/reports/gateA_v211_iter6_stdout.txt",
+      "v2/reports/gateA_v211_iter7_stdout.txt",
+      "v2/reports/gateA_v211_iter8_stdout.txt",
+      "v2/reports/gateA_v211_stdout.txt",
+      "v2/reports/gateA_v21_iter2_stdout.txt",
+      "v2/reports/gateA_v21_iter3_stdout.txt",
+      "v2/reports/gateA_v21_stdout.txt",
+      "v2/reports/gateA_v9_stdout.txt",
+      "v2/reports/gateB_v10_stdout.txt",
+      "v2/reports/gateB_v8_stdout.txt",
+      "v2/reports/gateB_v9_stdout.txt",
+      "v2/reports/kaggle_canary_output/repo/",
+      "v2/reports/numpy_latency_quiet_stdout.txt",
+      "v2/reports/pilot_5m_v7_final_receipt.json",
+      "v2/reports/post_5m_audit_stdout.txt",
+      "v2/reports/prebake_fast_subset_stdout.txt",
+      "v2/reports/v10_524k_full_val_snapshot.json",
+      "v2/reports/v211_credit_sanity_stdout.txt",
+      "v2/reports/v211_poc_524k_full_val.json",
+      "v2/reports/v211_poc_524k_module_d.json",
+      "v2/reports/v212_audit_m1_code.json",
+      "v2/reports/v212_audit_m2b_rpq_overfit.json",
+      "v2/reports/v212_pol_trackA.json",
+      "v2/reports/v212_pol_trackB.json",
+      "v2/reports/v212_proof_of_life_receipt.json",
+      "v2/reports/v212_truth_audit_receipt.json",
+      "v2/reports/v212b_m1_math.json",
+      "v2/reports/v212b_m2_replay.json",
+      "v2/reports/v212b_m3_sigma.json",
+      "v2/reports/v212b_reward_replay_receipt.json",
+      "v2/reports/v213_diag_ep2_1upd.json",
+      "v2/reports/v213_smoke_receipt.json",
+      "v2/reports/v213_w1_blueprint.json",
+      "v2/reports/v213_w3a_gate.json",
+      "v2/reports/v21_credit_sanity_stdout.txt",
+      "v2/reports/v21_forensics_receipt.json",
+      "v2/reports/v21_poc_524k_full_val.json",
+      "v2/reports/v21_poc_524k_module_d.json",
+      "v2/reports/v22c_eval_pids.txt",
+      "v2/reports/v22c_train_pid.txt",
+      "v2/reports/v2_java_parity_fixtures.json",
+      "v2/reports/v8_524k_full_val_snapshot.json",
+      "v2/reports/v9_524k_full_val_snapshot.json",
+      "v2/reports/verify_hybrid_batch_signal_iter2_stdout.txt",
+      "v2/reports/verify_hybrid_batch_signal_stdout.txt"
+    ],
+    "outside_untracked_baseline_pass": true,
+    "tags": {
+      "v2-paper-lock-2026": {
+        "peeled_commit": "71f848495b888662249ee1f68dda9c9e132b46a2",
+        "expected": "71f848495b888662249ee1f68dda9c9e132b46a2",
+        "pass": true
+      },
+      "v2-paper-release-2026": {
+        "peeled_commit": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+        "expected": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+        "pass": true
+      }
+    },
+    "v1_freeze_guard": {
+      "checked": 11,
+      "matched": 11,
+      "mismatches": [],
+      "pass": true
+    },
+    "frozen13": {
+      "checked": 13,
+      "matched": 13,
+      "mismatches": [],
+      "expected_checked_from_phase5_audit": 13,
+      "pass": true
+    },
+    "temp_artifacts": {
+      "parity_build_exists": false,
+      "fixtures_exists": false,
+      "pycache_paths": [],
+      "pass": true
+    },
+    "pass": true
+  },
+  "checks": {
+    "workflow": true,
+    "http_subpath": true,
+    "dist_audit": true,
+    "readme": true,
+    "git_hygiene": true,
+    "temp_cleanup": true
+  },
+  "defects": [],
+  "overall_pass": true
+}

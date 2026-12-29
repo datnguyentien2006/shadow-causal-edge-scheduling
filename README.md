@@ -12,10 +12,18 @@
 ![Java parity 3.33e-16](https://img.shields.io/badge/Java%20parity-3.33e--16-CC79A7)
 ![amortized JVM 0.18–1.71 µs](https://img.shields.io/badge/amortized%20JVM-0.18--1.71%20%C2%B5s-56B4E9)
 ![440-slot one-shot locked test](https://img.shields.io/badge/locked%20test-440--slot%20one--shot-D55E00)
+[![Live Interactive Demo](https://img.shields.io/badge/Live%20Interactive%20Demo-009E73?logo=githubpages&logoColor=white)](https://datnguyentien2006.github.io/shadow-causal-edge-scheduling/)
 
 `6,023 params` · `164 KB JSON` · `3.33e-16 Java Parity` · `0.18–1.71 µs Amortized JVM` · `440-Slot One-Shot Locked Test` · `tag v2-paper-lock-2026` · `commit 71f8484`
 
 **One-paragraph result.** ShadowNet-V2.2c layers a 6,023-parameter permutation-invariant recurrent residual actor over a zero-parameter analytic Rule-Proactive-Queue (RPQ) base and holds its reservations for 64 ticks at a time. On a **one-shot 440-slot locked test** (220 episodes × 2 conditions, 5 unseen splits, 6 frozen policies), `V2.2c-u40-cm64` attains **SLA_v3 36.3388** vs RPQ **36.4398** (`Δ = -0.1009`, `p = 2.70e-08`) and Fixed-C2 **37.8201** (`Δ = -1.4813`, `p = 1.20e-12`), with clear wins on crossnode (`-0.2897`) and Large-N `N = 64/100` (`-0.1663`), zero Cond-B blow-up, and an **honest loss** on `ghent_unseen` versus Fixed-C2 (`+2.9916`) that is reported in full. Validation closes **98.91%** of the prior generalization gap; the frozen 164 KB JSON actor is reproduced by a zero-dependency pure-Java port to **3.33e-16** parity at **0.0113–0.1095 ms** per call (`N = 6–100`) and **0.177–1.711 µs** amortized per 64-tick hold.
+
+## Live Interactive Demo
+Live demo: [https://datnguyentien2006.github.io/shadow-causal-edge-scheduling/](https://datnguyentien2006.github.io/shadow-causal-edge-scheduling/) — runs the real frozen **6,023-param `ShadowNet-V2.2c`** weights (`v22c_pilot_best.json`, `164 KB`, IEEE-754 `float64`) in your browser with **`3.33e-16`** TypeScript↔NumPy parity (`650,576` scalars) and **`1.11e-16`** live replay parity (`71` decision frames) — zero backend, zero fake rules.
+- **Exact Paper Replay:** 4 Val-160 / Fixed Module D bundles, 0 locked-test access.
+- **60-FPS Interactive iFogSim2 Sandbox + Dual-Policy Shadow Race** (`0.117 ms/tick` at `N=64`).
+- **60-Second 4-Step Guided Tour** to the paper, replay, and sandbox.
+- **EN/VI bilingual toggle.** Developer & reproducibility guide: [`web_demo/README.md`](web_demo/README.md).
 
 ## Release & Paper Links
 

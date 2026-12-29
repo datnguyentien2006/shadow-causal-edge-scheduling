@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --sce-bg: #f8fafc;
+  --sce-panel: #ffffff;
+  --sce-border: #e2e8f0;
+  --sce-text: #0f172a;
+  --sce-muted: #64748b;
+  color-scheme: light;
+}
+
+html.dark {
+  --sce-bg: #0b1120;
+  --sce-panel: #111827;
+  --sce-border: #1e293b;
+  --sce-text: #e2e8f0;
+  --sce-muted: #94a3b8;
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+html.dark body {
+  background: #0b1120;
+  color: #e2e8f0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+canvas {
+  display: block;
+  image-rendering: auto;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono-num {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.sce-fade {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    fill 0.25s ease,
+    stroke 0.25s ease;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sce-border) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sce-border);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sce-muted);
+}
+
+::selection {
+  background: rgba(14, 165, 233, 0.35);
+}
+
+:focus-visible {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.25);
+}
+
+@keyframes sce-pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.sce-pulsing {
+  animation: sce-pulse-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes sce-dash-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.sce-flowline {
+  stroke-dasharray: 6 4;
+  animation: sce-dash-flow 0.9s linear infinite;
+}
+
+@keyframes sce-walkthrough-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sce-walkthrough-enter {
+  animation: sce-walkthrough-enter 0.25s ease-out both;
+}
+
+.sce-spotlight {
+  transition: box-shadow 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .sce-pulsing,
+  .sce-flowline,
+  .sce-walkthrough-enter {
+    animation: none;
+  }
+
+  body,
+  .sce-fade {
+    transition: none;
+  }
+}

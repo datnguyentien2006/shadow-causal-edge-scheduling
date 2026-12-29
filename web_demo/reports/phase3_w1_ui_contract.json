@@ -1,0 +1,572 @@
+{
+  "schema": "v2_web_demo_phase3_w1_ui_contract",
+  "version": "1.0",
+  "task": "WebDemo-P3-ArbitrationStageUI",
+  "agent": "bf-work-research",
+  "model": "opencode-go/muse-ember-1.1#max",
+  "wall_s": 46.908,
+  "date_utc": "2026-12-29T13:11:28.8355769Z",
+  "verdict": "READY_FOR_WAVE_2",
+  "defects": [],
+  "immutability": {
+    "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+    "branch": "v2-adapter-ai",
+    "git_diff_count": 0,
+    "git_cached_diff_count": 0,
+    "untracked_outside_webdemo": "git status --porcelain at audit start (2026-12-29T13:10:41.9276850Z): no tracked modified/staged files; untracked includes '?? web_demo/' itself plus many pre-existing untracked v2/checkpoints/*, v2/reports/* and shadownet-v2-canary.ipynb. No file was modified by this audit.",
+    "v1_freeze_checked": 11,
+    "v1_freeze_matches": 11,
+    "v1_freeze_mismatches": [],
+    "v1_freeze_file": "v2/v1_freeze_guard.json (UTF-8 BOM, parse as utf-8-sig; created_utc 2026-12-19T13:06:41.5198661Z; paper_manifest_sha256 99D2C63410AFA2EFB21905E9DC7ABD2AC41A37ED01300F4B4A3B274803AD41A4)",
+    "locked_splits_inspected": false,
+    "note": "Only web_demo/ and v2/v1_freeze_guard.json (models/param_edge_*.json hashes) were read. Nothing under v2/tests or n64/n100/crossnode/ghent_unseen/test_N32 was opened."
+  },
+  "engine_exports": {
+    "app_shell": {
+      "package_json": "web_demo/package.json: name shadow-causal-edge-v2-web-demo, version 0.1.0, type module; scripts dev=vite, build=vite build, preview=vite preview, typecheck=tsc --noEmit; deps react ^19.3.1, react-dom ^19.3.1; devDeps @tailwindcss/vite ^4.3.5, @types/react ^19.3.4, @types/react-dom ^19.3.0, @vitejs/plugin-react ^6.4.0, esbuild ^0.28.2, tailwindcss ^4.3.5, typescript ~5.9.3, vite ^8.4.6",
+      "tsconfig": "web_demo/tsconfig.json: strict true, noUnusedLocals true, noUnusedParameters true, noFallthroughCasesInSwitch true, noEmit true, target ES2022, lib [ES2022,DOM,DOM.Iterable], module ESNext, moduleResolution bundler, jsx react-jsx, isolatedModules true, skipLibCheck true, resolveJsonModule true, include [src]",
+      "vite_config": "web_demo/vite.config.ts: defineConfig({base:'./', plugins:[react(), tailwindcss()]})",
+      "index_html": "web_demo/index.html: <title>Shadow-Causal Edge Scheduling V2 \u2014 Phase 1</title>, <div id=root>, <script type=module src=/src/main.tsx>",
+      "main_tsx": "web_demo/src/main.tsx: StrictMode + createRoot(document.getElementById('root')) renders <App/>; imports './index.css'; throws 'Missing #root element' if absent",
+      "index_css": "web_demo/src/index.css: @import 'tailwindcss'; html,body margin0 padding0 font system-ui background #f8fafc color #0f172a; #root min-height 100vh",
+      "App_tsx_current": "web_demo/src/App.tsx (278 lines, Phase-1 shell to be replaced): imports {ShadowNetV2Engine, computeRbBase} and types {ShadowNetWeightsJSON, StepOutput} from './engine'; EXPECTED_SHA256 const = 55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a; fetches `${import.meta.env.BASE_URL}models/v22c_pilot_best.json`, SHA-256 via crypto.subtle.digest, new ShadowNetV2Engine(weights), engine.cloneWithZeroOutputHeads(), probe.reset(), probe.step({tick:0,gObs,nodeObs,rbBase,bCap:0,mRb:64,mNode:64,trustRegionOn:true,knockoutMode:'full',mask}); reads engine.actorParamCount, engine.paramBreakdown, engine.weightsSha256Self, weights.schema_version, output.{rbBase,rbEff,deltaRbRaw,deltaRbApplied,deltaN,deltaB,hNext,muRb,hL2Norm}"
+    },
+    "index": {
+      "file": "web_demo/src/engine/index.ts:1-7",
+      "declarations": [
+        "export * from './types';",
+        "export * from './rpq';",
+        "export { ShadowNetV2Engine } from './shadowNetV2';",
+        "export { DELTA_RB_EXEC_MAX, DELTA_RB_EXEC_MIN, NODE_DELTA_MAX, NODE_DELTA_MIN } from './rpq';",
+        "export * from './replayTypes';",
+        "export * from './sandboxEnv';",
+        "export * from './shadowRace';"
+      ],
+      "note": "DELTA_RB_EXEC_MIN/MAX and NODE_DELTA_MIN/MAX are exported both via export * from './rpq' and via the explicit line-4 re-export (also defined in types.ts). Import them once from './engine'; do not redeclare."
+    },
+    "types": {
+      "file": "web_demo/src/engine/types.ts",
+      "constants": {
+        "G_DIM": 18,
+        "LOCAL_DIM": 10,
+        "Z_CTX_DIM": 12,
+        "NODE_IN": 22,
+        "GRU_HIDDEN": 32,
+        "NODE_HIDDEN": 24,
+        "DELTA_OUT": 2,
+        "RB_HEAD_OUT": 13,
+        "EXPECTED_ACTOR_PARAM_COUNT": 6023,
+        "RB_MODEL_MIN": 0.0,
+        "RB_MODEL_MAX": 0.45,
+        "BASE_RB_OFFSET": 0.2,
+        "DELTA_RB_EXEC_MIN": -0.2,
+        "DELTA_RB_EXEC_MAX": 0.65,
+        "NODE_DELTA_MIN": -2.0,
+        "NODE_DELTA_MAX": 2.0
+      },
+      "declarations": [
+        "interface ShadowNetWeightsJSON { schema_version: string; dims: {g_dim:number; local_dim:number; z_ctx_dim:number; node_input_dim:number; gru_hidden:number; node_hidden:number; delta_out:number}; obs_clip: number[]; action_bounds: {rb:number[]; delta_n:number[]; delta_b:number[]}; base_policy: {kind:string; ratio_threshold:number; g14_threshold:number; rb_lo:number; rb_slope:number; resid_scale:number; rb_min:number; rb_max:number}; base_c2?: Record<string,number>; weights_layout?: string; gru_gate_order?: string[]; activation?: string; gru: {W_ir:number[][]; b_ir:number[]; W_hr:number[][]; b_hr:number[]; W_iz:number[][]; b_iz:number[]; W_hz:number[][]; b_hz:number[]; W_in:number[][]; b_in:number[]; W_hn:number[][]; b_hn:number[]}; head_rb:{W:number[][]; b:number[]}; head_ctx:{W:number[][]; b:number[]}; node_mlp:{W1:number[][]; b1:number[]; W2:number[][]; b2:number[]}; metadata?: Record<string,unknown>; sha256_self: string }",
+        "type KnockoutMode = 'full' | 'rb_only' | 'node_only'",
+        "interface PolicyParams { ratioThreshold:number; g14Threshold:number; rbLo:number; rbSlope:number; rbMin:number; rbMax:number; residScale:number }",
+        "interface TrustRegionBounds { low:number; high:number }",
+        "interface StepOptions { tick:number; gObs: Float64Array|number[]; nodeObs: ReadonlyArray<Float64Array|number[]>; rbBase:number; bCap:number; mRb?:number; mNode?:number; trustRegionOn?:boolean; knockoutMode?:KnockoutMode; mask?: Float64Array|number[] }",
+        "interface RawOutput { muRb:number; rbBase:number; deltaRb:number; deltaN:Float64Array; deltaB:Float64Array; hNext:Float64Array }",
+        "interface StepOutput { tick:number; muRb:number; rbBase:number; trustLow:number; trustHigh:number; deltaRbRaw:number; deltaRbApplied:number; deltaRbExec:number; rbEff:number; wasClampedLow:boolean; wasClampedHigh:boolean; deltaNRaw:Float64Array; deltaBRaw:Float64Array; deltaN:Float64Array; deltaB:Float64Array; hNext:Float64Array; hL2Norm:number; isDecisionTickRb:boolean; isDecisionTickNode:boolean; ticksUntilNextRbDecision:number; inferenceMs:number }"
+      ]
+    },
+    "rpq": {
+      "file": "web_demo/src/engine/rpq.ts",
+      "constants": {
+        "C_NOM_RB": 1200.0,
+        "LOG1P_8000": "Math.log1p(8000.0)",
+        "OBS_CLIP_LO": -10,
+        "OBS_CLIP_HI": 10,
+        "RB_OFFSET": 0.2,
+        "RATIO_THRESHOLD": 0.35,
+        "G14_THRESHOLD": 0.001,
+        "RB_LO": 0.15,
+        "RB_SLOPE": 0.2,
+        "RB_MIN": 0.0,
+        "RB_MAX": 0.45,
+        "FINITE_G10_EPS": 0.000001,
+        "TRUST_LOW_SLOPE": 0.65,
+        "TRUST_HIGH_MARGIN": 0.1,
+        "TRUST_HIGH_CAP": 0.45,
+        "DELTA_RB_EXEC_MIN": -0.2,
+        "DELTA_RB_EXEC_MAX": 0.65,
+        "NODE_DELTA_MIN": -2.0,
+        "NODE_DELTA_MAX": 2.0
+      },
+      "declarations": [
+        "const DEFAULT_POLICY: PolicyParams = {ratioThreshold:RATIO_THRESHOLD, g14Threshold:G14_THRESHOLD, rbLo:RB_LO, rbSlope:RB_SLOPE, rbMin:RB_MIN, rbMax:RB_MAX, residScale:1.0}",
+        "function clip(value:number, lo:number, hi:number): number",
+        "function requireFinite(value:number, name:string): number",
+        "function computeRbBase(gObs: Float64Array|number[], nodeObs: ReadonlyArray<Float64Array|number[]>, mask?: Float64Array|number[]|null, policy?: PolicyParams): number",
+        "function computeSafeTrustRegionBounds(rbBase:number, bCap:number): TrustRegionBounds",
+        "function applySafeTrustRegion(rbBase:number, deltaRb:number, bCap:number, trustRegionOn?:boolean=true): number"
+      ],
+      "notes": "There is NO exported computeRpqAction function. RPQ policy action is assembled by callers/SandboxEnv as rbEff=clip(computeRbBase(...),0,0.45), deltaRb=rbEff-0.2. No knockout/obs helper beyond clip/requireFinite/computeRbBase/computeSafeTrustRegionBounds/applySafeTrustRegion."
+    },
+    "shadowNetV2": {
+      "file": "web_demo/src/engine/shadowNetV2.ts",
+      "declarations": [
+        "class ShadowNetV2Engine { readonly actorParamCount:number; readonly paramBreakdown:{gru:number; head_rb:number; head_ctx:number; node_mlp:number}; readonly weightsSha256Self:string; readonly policy:PolicyParams; constructor(weights: ShadowNetWeightsJSON, options?: {zeroOutputHeads?:boolean}); reset(): void; lastRbDecision(): boolean; lastNodeDecision(): boolean; cloneWithZeroOutputHeads(): ShadowNetV2Engine; forwardRaw(gObs: Float64Array|number[], nodeObs: ReadonlyArray<Float64Array|number[]>, mask?: Float64Array|number[]|null): RawOutput; step(options: StepOptions): StepOutput }"
+      ],
+      "paramCount": 6023,
+      "paramBreakdown_expected": {"gru": 4992, "head_rb": 33, "head_ctx": 396, "node_mlp": 602},
+      "constructor_assertions": "schema_version must be 'shadownet_v2.0'; dims must exactly match G_DIM18 LOCAL_DIM10 Z_CTX_DIM12 NODE_IN22 GRU_HIDDEN32 NODE_HIDDEN24 DELTA_OUT2; base_policy.kind must be 'rule_proactive_queue_v1'; sha256_self must be string; gru keys exactly [W_ir,b_ir,W_hr,b_hr,W_iz,b_iz,W_hz,b_hz,W_in,b_in,W_hn,b_hn]; head_rb/head_ctx keys exactly [W,b]; node_mlp keys exactly [W1,b1,W2,b2]; exact matrix/vector shapes (head_rb.W 1x32, head_ctx.W 12x32, node_mlp.W1 24x22, W2 2x24); breakdown must equal {4992,33,396,602} and total EXPECTED_ACTOR_PARAM_COUNT 6023 or constructor throws. There is NO loadWeights method - weights are constructor-only.",
+      "step_semantics": "step(StepOptions): defaults mRb=64, mNode=64, trustRegionOn=true, knockoutMode='full'; tick must be integer>=0; GRU h updates EVERY tick; rb offset refreshed only when tick%mRb===0 (isDecisionTickRb), node deltas only when tick%mNode===0 (isDecisionTickNode); held values reused between decisions; trust bounds from computeSafeTrustRegionBounds(rbBase,bCap) or {0,0.45} if trustRegionOn=false; deltaRbExec=clip(rbEff-0.2,-0.2,0.65); deltaRbApplied===deltaRbExec; deltaRbRaw=clip(rbBase+muRbEff,policy.rbMin,policy.rbMax)-0.2; forwardRaw always uses knockoutMode 'full' internally",
+      "hPrev_handling": "Private field `h: Float64Array(32)` (GRU hidden, init 0 via reset()). No public getter/setter. Replay decision frames store hPrev = hidden BEFORE that tick's policy call. Use exported restoreHiddenStateForReplay(engine,hPrev) from replayTypes.ts (casts engine to {h?:unknown}, requires Float64Array length 32 at runtime - do not minify/rename the `h` property in the bundle) or runLiveReplayDecision(engine,input). StepOutput.hNext is Float64Array(32) AFTER the step; hL2Norm = sqrt(sum(hNext^2)); inferenceMs = performance.now() delta inside step()",
+      "public_fields": [
+        "actorParamCount (number, 6023)",
+        "paramBreakdown {gru,head_rb,head_ctx,node_mlp}",
+        "weightsSha256Self (string, = weights.sha256_self; for v22c_pilot_best.json = 9103db2695c3e6d75bd262f9123f8648e7d687befd2cabc83623b2689668a567)",
+        "policy PolicyParams derived from base_policy"
+      ]
+    },
+    "replayTypes": {
+      "file": "web_demo/src/engine/replayTypes.ts",
+      "declarations": [
+        "type ReplayPolicyArm = 'fixed_c2' | 'rpq' | 'v22c_cm64' | 'v22c_trust_off' | 'v22c_m1'",
+        "interface ReplayKeyMoment { tick:number; envTick?:number; label:string; note:string }",
+        "interface ReplayManifestEntry { id:string; title:string; subtitle:string; sourceSplit:'Val-160'|'Fixed Module D'; sourceSplitDetail:string; N:number; cond:'A'|'B'; bCap:number; horizonTicks:number; frameCount:number; file:string; bytes:number; sha256:string; highlights: ReplayKeyMoment[] }",
+        "interface ReplayManifest { schema:'v2_web_demo_replay_manifest_v1'; generatedBy:string; modelSha256:string; bundles: ReplayManifestEntry[] }",
+        "interface ReplayMeta { id:string; title:string; subtitle:string; sourceSplit:'Val-160'|'Fixed Module D'; sourceSplitDetail:string; episodeKey:string; sourceDataPath:string; sourceDataSha256:string|null; N:number; cond:'A'|'B'; bCap:number; horizonTicks:number; envTicksPerMacro:5; decisionCadence:64; gruUpdatesEveryTick:true; modelSha256:string; arms: ReplayPolicyArm[]; buildUtc:string }",
+        "interface ReplayCumPillars { fresh:number; back:number; plrOff:number; plrOn:number; undel:number }",
+        "interface ReplayPolicySummary { slaTotal:number; fresh:number; back:number; plrOff:number; plrOn:number; undel:number; worstAgeMax:number; worstAgeFinal:number; meanAge:number; meanRb:number; p0Frac:number; decisionRbSteps?:number; decisionNodeSteps?:number; meanMuRb?:number; meanHeldRbOffset?:number }",
+        "interface ReplayPolicyFrame { rbBase:number; rbEff:number; trustLow:number; trustHigh:number; deltaRb:number; qFresh:number[]; qBack:number[]; deltaN:number[]; deltaB:number[]; cumSla:number; cumPillars:ReplayCumPillars; worstAge:number; meanAge:number }",
+        "interface ReplayLiveModelInput { tick:number; rbBase:number; bCap:number; mRb:64; mNode:64; trustRegionOn:true; knockoutMode:'full'; gObs:number[]; nodeObs:number[][]; hPrev:number[] }",
+        "interface ReplayFrame { tick:number; envTick:number; phaseLabel:string; trueCapRatio:number[]; trueOutageMask:number[]; believedOutageMask:number[]; freshArrival:number; backfillArrival:number; g14Rate:number; policies: Partial<Record<ReplayPolicyArm, ReplayPolicyFrame>>; liveModelInput: ReplayLiveModelInput|null; isDecisionTick:boolean }",
+        "interface ReplayBundle { schema:'v2_web_demo_replay_bundle_v1'; meta: ReplayMeta; policies: Partial<Record<ReplayPolicyArm, ReplayPolicySummary>>; frames: ReplayFrame[]; keyMoments: ReplayKeyMoment[] }",
+        "function validateReplayManifest(data: unknown): ReplayManifest",
+        "function validateReplayBundle(data: unknown): ReplayBundle",
+        "async function loadReplayManifest(url?: string): Promise<ReplayManifest>",
+        "async function loadReplayBundle(url: string): Promise<ReplayBundle>",
+        "function restoreHiddenStateForReplay(engine: ShadowNetV2Engine, hPrev: ArrayLike<number>): void",
+        "function runLiveReplayDecision(engine: ShadowNetV2Engine, input: ReplayLiveModelInput): StepOutput"
+      ],
+      "validation_notes": "validateReplayBundle enforces: first frame tick 0, last tick horizonTicks-1, envTick=min((tick+1)*5,horizonTicks*5), isDecisionTick===(tick%64===0), liveModelInput non-null iff decision tick AND 'v22c_cm64' in meta.arms, exact arm keys in bundle.policies and in every frame.policies, five-pillar conservation |fresh+back+plrOff+plrOn+undel - slaTotal/cumSla| <= 1e-5, g14Rate<=1, manifest exactly 4 bundles."
+    },
+    "sandboxEnv": {
+      "file": "web_demo/src/engine/sandboxEnv.ts",
+      "declarations": [
+        "type SandboxPolicy = 'fixed_c2' | 'rpq' | 'v22c_cm64' | 'v22c_m1'",
+        "interface SandboxConfig { N:6|16|32|64; cond:'A'|'B'; bCap?:number; baseRho?:number; telemetryNoiseG14?:number; policy:SandboxPolicy; trustRegionOn?:boolean; knockoutMode?:KnockoutMode; seed:number; weights?: ShadowNetWeightsJSON }",
+        "interface ResolvedSandboxConfig { N:6|16|32|64; cond:'A'|'B'; bCap:number; baseRho:number; telemetryNoiseG14:number; policy:SandboxPolicy; trustRegionOn:boolean; knockoutMode:KnockoutMode; seed:number; weights?: ShadowNetWeightsJSON }",
+        "interface FaultInjectionState { outageNodes:boolean[]; outageStormActive:boolean; deratingFactor:number; backlogBurstActive:boolean }",
+        "interface SandboxTickSnapshot { tick:number; policy:SandboxPolicy; freshArrival:number; backfillArrival:number; trueOutageMask:number[]; believedOutageMask:number[]; trueCapRatio:number[]; g14Rate:number; qFresh:number[]; qBack:number[]; ageFresh:number[]; ageBack:number[]; rbBase:number; rbEff:number; trustLow:number; trustHigh:number; deltaRb:number; deltaN:number[]; deltaB:number[]; instSla:number; instPillars:ReplayCumPillars; cumSla:number; cumPillars:ReplayCumPillars; worstAge:number; meanAge:number; genNew:number; genBack:number; delivNew:number; delivBack:number; dropsOffline:number; dropsOnline:number; totalQueue:number; trueBeliefMismatch:number }",
+        "interface SandboxCausalObs { gObs:number[]; nodeObs:number[][] }",
+        "const SANDBOX_DT_SECONDS = 0.1",
+        "function makeDefaultFaults(n:number): FaultInjectionState",
+        "const DEFAULT_FAULTS: Readonly<FaultInjectionState> = {outageNodes:[], outageStormActive:false, deratingFactor:1.0, backlogBurstActive:false}",
+        "class SandboxEnv { constructor(config: SandboxConfig); readonly config: Readonly<ResolvedSandboxConfig> (getter); readonly tick:number (getter, -1 before first step); getFaults(): FaultInjectionState; setFaults(partial: Partial<FaultInjectionState>): void; reset(seed?:number): void; buildCausalObs(): SandboxCausalObs; stepTick(): SandboxTickSnapshot }"
+      ],
+      "config_defaults_and_clamps": "bCap default: cond A -> 0, cond B -> Math.round(N*62.5) (N6=375, N16=1000, N32=2000, N64=4000); baseRho default 0.84 clamp [0.55,1.15]; telemetryNoiseG14 default 0.07 clamp [0,0.25] (this is the pLoss of a missed telemetry report; g14Rate is its EMA); trustRegionOn default true; knockoutMode default 'full'; seed required integer uint32 (stored >>>0); weights REQUIRED for v22c_cm64/v22c_m1 else constructor throws descriptive Error; N must be 6|16|32|64",
+      "method_notes": "Step method is named stepTick() - there is NO step() alias on SandboxEnv. reset(seed?) zeros queues/counters/RNG/ages, tick=-1, resets engine GRU/held state AND resets faults to makeDefaultFaults(N) (caller must re-apply setFaults). setFaults clamps deratingFactor to [0.55,1.0], requires outageNodes boolean[N] if supplied. buildCausalObs() returns copies {gObs:number[18], nodeObs:number[][10]} rebuilt from current believed state (diagnostic; hot loop uses scratch internally). Snapshot field `rbEffDelta?: never` exists in the interface declaration (sandboxEnv.ts:73) but is never populated - do not read it.",
+      "policy_mapping_inside_stepTick": "fixed_c2: rbBase=computeRbBase(...), rbEff=0.2, trustLow=0, trustHigh=0.45, deltaRb=0, deltaN/deltaB zero. rpq: rbBase=computeRbBase(...), rbEff=clip(rbBase,0,0.45), trustLow=0, trustHigh=0.45, deltaRb=rbEff-0.2, deltaN/deltaB zero. v22c_cm64: engine.step with mRb=64,mNode=64. v22c_m1: engine.step with mRb=1,mNode=1. Both v22c use cfg.trustRegionOn/cfg.knockoutMode and out.{rbBase,rbEff(clipped 0..0.45),trustLow,trustHigh,deltaRbApplied->snapshot.deltaRb,deltaN,deltaB}.",
+      "causal_obs_spec": "gObs[18] from BELIEVED state only: g0 mean occ, g1 max occ, g2 std occ where occ_i=bCap>0?(bqF+bqB)/bCap:0; g3 mean log1p(bqF/1200), g4 mean log1p(bqB/1200), g5 std log1p(bqF/1200), g6 std log1p(bqB/1200); g7 mean delta-bqF, g8 mean delta-bqB (vs previous believed snapshot); g9 fraction silent (silentAge>0.5s); g10 bCap>0?clip(log1p(bCap)/log1p(8000),0,1):0; g11 log(max(1,N))/log(100); g12 delayEma, g13 jitterEma, g14 g14Ema (telemetry-stale EMA, alpha 0.05), g15 sinkEma; g16 maxSilent/300; g17 mean log1p(bAgeB)/4. nodeObs[i][10]: x0 log1p(bqF/1200), x1 log1p(bqB/1200), x2 bCap>0?clip(bqB/bCap,0,2):0, x3 delta-bqF, x4 delta-bqB, x5 log1p(bAgeF)/4, x6 log1p(bAgeB)/4, x7 silentAge/300, x8 clip(bqF/max(1,tick+1)), x9 bCap>0?clip((occ-meanOcc)/(stdOcc+1e-4),-10,10):0. All clipped [-10,10], non-finite->0.",
+      "fault_semantics": "outageNodes[i]=true forces node i down. outageStormActive: moving subset - down iff ((i + floor(tick/16)) % 4 === 0) (pure tick function, identical both race sides). deratingFactor clamp [0.55,1.0], default 1.0, total fluid tokens/tick = 120*deratingFactor, trueCapRatio[i]= up?deratingFactor:0. backlogBurstActive: extra Poisson backfill arrivals lambda = 0.25*(120/N) per node (burst slot ALWAYS consumed from RNG even when inactive so toggling never shifts the exogenous stream). One tick = SANDBOX_DT_SECONDS 0.1s (kernel env tick)."
+    },
+    "shadowRace": {
+      "file": "web_demo/src/engine/shadowRace.ts",
+      "declarations": [
+        "interface RacePolicySpec { policy:SandboxPolicy; label?:string; trustRegionOn?:boolean; knockoutMode?:KnockoutMode }",
+        "interface RaceConfig { N:6|16|32|64; cond:'A'|'B'; bCap?:number; baseRho?:number; telemetryNoiseG14?:number; seed:number; weights?: ShadowNetWeightsJSON; faults?: Partial<FaultInjectionState> }",
+        "interface ShadowRaceSnapshot { tick:number; left:SandboxTickSnapshot; right:SandboxTickSnapshot; deltaSlaRightMinusLeft:number; deltaWorstAge:number }",
+        "const PRESET_RACES: Readonly<Record<'fixed_vs_v22c'|'rpq_vs_v22c'|'v22c_m64_vs_m1'|'trust_on_vs_off', {label:string; left:RacePolicySpec; right:RacePolicySpec}>>",
+        "class ShadowRaceRunner { readonly left:SandboxEnv; readonly right:SandboxEnv; constructor(left:RacePolicySpec, right:RacePolicySpec, config:RaceConfig); readonly tick:number (getter = left.tick); reset(newSeed?:number): void; setFaults(faults: Partial<FaultInjectionState>): void; getFaults(): FaultInjectionState; stepOneTick(): ShadowRaceSnapshot; stepTicks(k:number): ShadowRaceSnapshot; jumpToNextDecisionTick(): ShadowRaceSnapshot }",
+        "function createRaceForPreset(preset: keyof typeof PRESET_RACES, config: RaceConfig): ShadowRaceRunner"
+      ],
+      "preset_races_exact": {
+        "fixed_vs_v22c": {"label": "Fixed-C2 vs V2.2c (M=64, trust ON)", "left": {"policy": "fixed_c2", "label": "Fixed-C2"}, "right": {"policy": "v22c_cm64", "label": "V2.2c (M=64)", "trustRegionOn": true, "knockoutMode": "full"}},
+        "rpq_vs_v22c": {"label": "RPQ vs V2.2c (M=64, trust ON)", "left": {"policy": "rpq", "label": "RPQ"}, "right": {"policy": "v22c_cm64", "label": "V2.2c (M=64)", "trustRegionOn": true, "knockoutMode": "full"}},
+        "v22c_m64_vs_m1": {"label": "V2.2c M=64 vs V2.2c M=1", "left": {"policy": "v22c_cm64", "label": "V2.2c (M=64)", "trustRegionOn": true, "knockoutMode": "full"}, "right": {"policy": "v22c_m1", "label": "V2.2c (M=1)", "trustRegionOn": true, "knockoutMode": "full"}},
+        "trust_on_vs_off": {"label": "V2.2c M=64 trust ON vs trust OFF", "left": {"policy": "v22c_cm64", "label": "V2.2c trust ON", "trustRegionOn": true, "knockoutMode": "full"}, "right": {"policy": "v22c_cm64", "label": "V2.2c trust OFF", "trustRegionOn": false, "knockoutMode": "full"}}
+      },
+      "method_notes": "Both envs share identical N/cond/bCap/baseRho/telemetryNoiseG14/seed/weights/faults -> bit-identical exogenous streams. reset(newSeed?) resets both and RE-APPLIES constructor faults (SandboxEnv.reset alone would clear them). stepTicks(k) requires integer k>=1 and returns only the final snapshot. jumpToNextDecisionTick() advances >=1 tick to first tick%64===0 (from -1 -> 0, from 0 -> 64). deltaSlaRightMinusLeft = right.cumSla-left.cumSla; deltaWorstAge = right.worstAge-left.worstAge."
+    }
+  },
+  "replay_bundles": {
+    "manifest": {
+      "file": "web_demo/public/traces/manifest.json",
+      "top_level_keys": ["schema", "generatedBy", "modelSha256", "bundles"],
+      "schema": "v2_web_demo_replay_manifest_v1",
+      "generatedBy": "web_demo/scripts/export_web_replays.py",
+      "modelSha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "bundle_count": 4,
+      "entry_keys": ["id", "title", "subtitle", "sourceSplit", "sourceSplitDetail", "N", "cond", "bCap", "horizonTicks", "frameCount", "file", "bytes", "sha256", "highlights"],
+      "entries": [
+        {"id": "replay_01_condA_outage_rescue", "file": "replay_01_condA_outage_rescue.json", "sourceSplit": "Val-160", "N": 6, "cond": "A", "bCap": 0, "horizonTicks": 1310, "frameCount": 24, "bytes": 70834, "sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b"},
+        {"id": "replay_02_condB_safe_trust_region", "file": "replay_02_condB_safe_trust_region.json", "sourceSplit": "Val-160", "N": 32, "cond": "B", "bCap": 2000, "horizonTicks": 1310, "frameCount": 24, "bytes": 200257, "sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73"},
+        {"id": "replay_03_condB_cadence_m64_vs_m1", "file": "replay_03_condB_cadence_m64_vs_m1.json", "sourceSplit": "Val-160", "N": 32, "cond": "B", "bCap": 2000, "horizonTicks": 1310, "frameCount": 24, "bytes": 202803, "sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8"},
+        {"id": "replay_04_moduleD_4phase_shift", "file": "replay_04_moduleD_4phase_shift.json", "sourceSplit": "Fixed Module D", "N": 6, "cond": "A", "bCap": 300, "horizonTicks": 480, "frameCount": 12, "bytes": 33329, "sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7"}
+      ]
+    },
+    "frame_schema": {
+      "top_level_frame_keys_in_disk_order": ["tick", "envTick", "phaseLabel", "trueCapRatio", "trueOutageMask", "believedOutageMask", "freshArrival", "backfillArrival", "g14Rate", "policies", "liveModelInput", "isDecisionTick"],
+      "fields": {
+        "tick": "number, macro tick 0..horizonTicks-1 (SPARSE frames, not one per macro tick)",
+        "envTick": "number = min((tick+1)*5, horizonTicks*5)",
+        "phaseLabel": "string; bundles 01-03: 'Nominal' | 'Outage active'; bundle 04: 'P1 \u00b7 Calm' | 'P2 \u00b7 Localized overload' | 'P3 \u00b7 Buffer crisis' | 'P4 \u00b7 Recovery'",
+        "trueCapRatio": "number[N], 0 if truly down else effective tokens/120",
+        "trueOutageMask": "number[N], 1=truly DOWN else 0",
+        "believedOutageMask": "number[N], 1=believed DOWN else 0 (observer view)",
+        "freshArrival": "number, mean fresh packets per active node per macro since previous frame",
+        "backfillArrival": "number, mean backfill packets per active node per macro since previous frame",
+        "g14Rate": "number <=1, observer g[14] EMA at this frame tick",
+        "policies": "object with EXACTLY meta.arms as keys; each value ReplayPolicyFrame",
+        "liveModelInput": "ReplayLiveModelInput | null; non-null iff tick%64===0 and 'v22c_cm64' in arms (all 4 bundles have it)",
+        "isDecisionTick": "boolean = (tick%64===0)"
+      },
+      "policy_frame_keys_in_disk_order": ["rbBase", "rbEff", "trustLow", "trustHigh", "deltaRb", "qFresh", "qBack", "deltaN", "deltaB", "cumSla", "cumPillars", "worstAge", "meanAge"],
+      "policy_frame_fields": {
+        "rbBase": "number>=0",
+        "rbEff": "number>=0 (executed backlog quota fraction)",
+        "trustLow": "number>=0",
+        "trustHigh": "number>=trustLow",
+        "deltaRb": "number finite (executed delta vs 0.2 base; replay name is deltaRb, NOT deltaRbApplied)",
+        "qFresh": "number[N]>=0",
+        "qBack": "number[N]>=0",
+        "deltaN": "number[N] finite (held node fresh deltas)",
+        "deltaB": "number[N] finite (held node backfill deltas)",
+        "cumSla": "number>=0, cumulative SLA_v3 points at this frame",
+        "cumPillars": "{fresh,back,plrOff,plrOn,undel} all number>=0, sum equals cumSla within 1e-5",
+        "worstAge": "number>=0 seconds",
+        "meanAge": "number>=0 seconds"
+      },
+      "first_two_frames_example": "Bundle01 frame0: {tick:0, envTick:5, phaseLabel:'Nominal', freshArrival:0, backfillArrival:0, g14Rate:0, isDecisionTick:true, liveModelInput:{...}}; frame1: {tick:2, envTick:15, phaseLabel:'Outage active', freshArrival:0, backfillArrival:0, g14Rate:0, isDecisionTick:false, liveModelInput:null}; frame1 policies.v22c_cm64 = {rbBase:0, rbEff:0, trustLow:0, trustHigh:0.45 (bundle01 bCap=0) / 0.1 (bundles02-04 at rbBase=0,bCap>0), deltaRb:-0.2, cumSla:0, cumPillars:{fresh,back,plrOff,plrOn,undel}, worstAge:0, meanAge:0} with qFresh/qBack/deltaN/deltaB length N"
+    },
+    "live_model_input_schema": {
+      "keys_in_disk_order": ["tick", "rbBase", "bCap", "mRb", "mNode", "trustRegionOn", "knockoutMode", "gObs", "nodeObs", "hPrev"],
+      "fields": {
+        "tick": "number, equals frame.tick",
+        "rbBase": "number>=0",
+        "bCap": "number, equals meta.bCap",
+        "mRb": "64 (literal)",
+        "mNode": "64 (literal)",
+        "trustRegionOn": "true (literal boolean)",
+        "knockoutMode": "'full' (literal)",
+        "gObs": "number[18] full float64 precision",
+        "nodeObs": "number[N][10] full float64 precision",
+        "hPrev": "number[32] GRU hidden state BEFORE this tick's policy call"
+      },
+      "note": "There are NO fields named mask, rbEff, muRb or trustLow/trustHigh inside liveModelInput. Mask defaults to all-ones inside the engine when omitted (runLiveReplayDecision does not pass mask)."
+    },
+    "bundles": [
+      {
+        "id": "replay_01_condA_outage_rescue",
+        "file": "replay_01_condA_outage_rescue.json",
+        "title": "Outage rescue: rb=0 protects fresh",
+        "subtitle": "N6 faulty Cond-A, unbounded buffer - Fixed-C2 wastes tokens on backlog while fresh waits",
+        "sourceSplit": "Val-160",
+        "sourceSplitDetail": "v35_val / faulty / A (suite v35_val_N6_faulty)",
+        "episodeKey": "ep014|v35_val_N6_faulty|A",
+        "sourceDataPath": "data/traces/v35_val_N6_faulty/ep014",
+        "sourceDataSha256": "94ad9e5d0e2cddf9710151fcd71587b8e3dff22ac1830fbd70f80b78bb28763a",
+        "N": 6,
+        "cond": "A",
+        "bCap": 0,
+        "horizonTicks": 1310,
+        "envTicksPerMacro": 5,
+        "decisionCadence": 64,
+        "gruUpdatesEveryTick": true,
+        "modelSha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+        "buildUtc": "2026-12-29T12:50:08Z",
+        "frameCount_manifest": 24,
+        "frameCount_on_disk": 24,
+        "frame_ticks_sparse": [0, 2, 64, 128, 192, 256, 320, 384, 448, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1088, 1106, 1152, 1216, 1280, 1309],
+        "liveFrames": 21,
+        "live_ticks": [0, 64, 128, 192, 256, 320, 384, 448, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1088, 1152, 1216, 1280],
+        "policies": ["fixed_c2", "rpq", "v22c_cm64"],
+        "sla_by_arm": {
+          "fixed_c2": {"slaTotal": 34.31240131858944, "fresh": 27.731364457176145, "back": 1.5112742806332757, "plrOff": 0.0, "plrOn": 0.0, "undel": 5.069762580780019, "meanRb": 0.2, "p0Frac": 0.0, "worstAgeMax": 29.97411764705882, "worstAgeFinal": 8.092857142857156, "meanAge": 1.4270676691729516},
+          "rpq": {"slaTotal": 16.786326015709513, "fresh": 0.359323397080119, "back": 9.391520377168995, "plrOff": 0.0, "plrOn": 0.0, "undel": 7.0354822414604, "meanRb": 0.0, "p0Frac": 1.0, "worstAgeMax": 15.094499999999925, "worstAgeFinal": 8.092857142857156, "meanAge": 1.4270676691729516},
+          "v22c_cm64": {"slaTotal": 16.69691515820672, "fresh": 0.3600838763632014, "back": 9.30134904038312, "plrOff": 0.0, "plrOn": 0.0, "undel": 7.0354822414604, "meanRb": 0.0, "p0Frac": 1.0, "worstAgeMax": 15.094499999999925, "worstAgeFinal": 8.092857142857156, "meanAge": 1.4270676691729516, "decisionRbSteps": 21, "decisionNodeSteps": 21, "meanMuRb": -0.31634672237042016, "meanHeldRbOffset": 0.0}
+        },
+        "max_abs_diff": null,
+        "keyMoments": [
+          {"tick": 2, "envTick": 10, "label": "first outage onset", "note": "edge0 down 10-60 (env ticks); edges3/5/4 follow 140-190/280-330/290-350"},
+          {"tick": 1106, "envTick": 5530, "label": "late outage cluster", "note": "edge1 down 5530-5620, edge2 5540-5600 - fresh queues spike under Fixed-C2 quota rb=0.2"},
+          {"tick": 0, "envTick": 0, "label": "macro decision t=0", "note": "M64 decision; held offset stays 0 (rb_base=0 Cond-A unbounded, mu negative) for all 21 decisions"}
+        ],
+        "default_left_arm": "fixed_c2",
+        "default_right_arm": "v22c_cm64",
+        "available_arm_pairs_note": "Suggested left/right defaults: left=fixed_c2, right=v22c_cm64; rpq selectable as alternate left (rpq 16.786326 is near-tie with cm64).",
+        "honest_headline": {
+          "v22c_cm64_slaTotal": 16.69691515820672,
+          "fixed_c2_slaTotal": 34.31240131858944,
+          "rpq_slaTotal": 16.786326015709513,
+          "cm64_minus_fixed_points": -17.61548616038272,
+          "cm64_vs_fixed_pct": -51.3385408290826,
+          "cm64_minus_rpq_points": -0.08941085750279143,
+          "cm64_vs_rpq_pct": -0.5326410163791417,
+          "text": "V2.2c (M=64) 16.697 vs Fixed-C2 34.312 = -51.3% SLA; vs RPQ 16.786 = -0.09 pts (near tie, cm64 marginally lower)"
+        }
+      },
+      {
+        "id": "replay_02_condB_safe_trust_region",
+        "file": "replay_02_condB_safe_trust_region.json",
+        "title": "Trust region floor prevents rb collapse",
+        "subtitle": "N32 derated Cond-B finite buffer - trust-ON beats RPQ/Fixed; trust-OFF collapses rb to ~0 and backlog explodes",
+        "sourceSplit": "Val-160",
+        "sourceSplitDetail": "v35_val / derated / B (suite v35_val_N32_derated, b_cap=2000)",
+        "episodeKey": "ep001|v35_val_N32_derated|B",
+        "sourceDataPath": "data/traces/v35_val_N32_derated/ep001",
+        "sourceDataSha256": "1d4903e618f4a35c7af8a107bcd8750b8a4e78cd79fcf1fade8f18fef7f309b7",
+        "N": 32,
+        "cond": "B",
+        "bCap": 2000,
+        "horizonTicks": 1310,
+        "envTicksPerMacro": 5,
+        "decisionCadence": 64,
+        "gruUpdatesEveryTick": true,
+        "modelSha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+        "buildUtc": "2026-12-29T12:50:14Z",
+        "frameCount_manifest": 24,
+        "frameCount_on_disk": 24,
+        "frame_ticks_sparse": [0, 2, 64, 128, 192, 256, 320, 384, 448, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1088, 1108, 1152, 1216, 1280, 1309],
+        "liveFrames": 21,
+        "live_ticks": [0, 64, 128, 192, 256, 320, 384, 448, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1088, 1152, 1216, 1280],
+        "policies": ["fixed_c2", "rpq", "v22c_cm64", "v22c_trust_off"],
+        "sla_by_arm": {
+          "fixed_c2": {"slaTotal": 41.33511625253968, "fresh": 21.255424672698698, "back": 1.4137069882825681, "plrOff": 4.586022424059202, "plrOn": 0.2633540699235569, "undel": 13.81660809757565, "meanRb": 0.2, "p0Frac": 0.0, "worstAgeMax": 52.61868686868695, "worstAgeFinal": 52.61868686868695, "meanAge": 2.424494949495024},
+          "rpq": {"slaTotal": 41.35229808904768, "fresh": 23.39632284907487, "back": 1.0989562704567886, "plrOff": 4.338441432120371, "plrOn": 0.2498342887937914, "undel": 12.26874324860186, "meanRb": 0.21100343511450467, "p0Frac": 0.003816793893129771, "worstAgeMax": 54.764593301435525, "worstAgeFinal": 54.764593301435525, "meanAge": 2.795228767942657},
+          "v22c_cm64": {"slaTotal": 40.14763374512409, "fresh": 21.0614632442814, "back": 1.2660363215688402, "plrOff": 4.482370768730999, "plrOn": 0.26842398784721894, "undel": 13.069339422695636, "meanRb": 0.16504958396946495, "p0Frac": 0.003816793893129771, "worstAgeMax": 53.185353535353556, "worstAgeFinal": 53.185353535353556, "meanAge": 2.8700868055556263, "decisionRbSteps": 21, "decisionNodeSteps": 21, "meanMuRb": -0.35400830537288813, "meanHeldRbOffset": -0.07442207633587733},
+          "v22c_trust_off": {"slaTotal": 73.71972030425965, "fresh": 2.493139159465663, "back": 17.996675417640475, "plrOff": 11.082840581125259, "plrOn": 4.553912943876009, "undel": 37.59315220215224, "meanRb": 0.013564961832061068, "p0Frac": 0.8648854961832061, "worstAgeMax": 15.594444444444434, "worstAgeFinal": 8.190909090909145, "meanAge": 0.5569223484849175, "decisionRbSteps": 21, "decisionNodeSteps": 21, "meanMuRb": -0.3790932171019512, "meanHeldRbOffset": -0.30604030534351634}
+        },
+        "max_abs_diff": null,
+        "keyMoments": [
+          {"tick": 2, "envTick": 10, "label": "early outage onset", "note": "edges 7,16,25 down 10-60; belief/telemetry delay3+loss2 in Cond-B"},
+          {"tick": 0, "envTick": 0, "label": "trust floor binds at decisions", "note": "every M64 decision (macro320=envtick1600 etc): held offset floored at clip(rb_base+mu,0.65*rb_base,min(0.45,rb_base+0.10))-rb_base; without floor rb collapses to 0"},
+          {"tick": 1108, "envTick": 5540, "label": "late outage cluster", "note": "edges0,9,18,27 down 5540-5600 (also 5250 cluster) - finite b_cap2000 overflow risk, plr pillars move"}
+        ],
+        "default_left_arm": "v22c_trust_off",
+        "default_right_arm": "v22c_cm64",
+        "available_arm_pairs_note": "Suggested defaults: left=v22c_trust_off, right=v22c_cm64 (isolates trust region); fixed_c2/rpq selectable alternates.",
+        "honest_headline": {
+          "v22c_cm64_slaTotal": 40.14763374512409,
+          "v22c_trust_off_slaTotal": 73.71972030425965,
+          "fixed_c2_slaTotal": 41.33511625253968,
+          "rpq_slaTotal": 41.35229808904768,
+          "cm64_minus_trustoff_points": -33.57208655913556,
+          "cm64_vs_trustoff_pct": -45.54017082617134,
+          "cm64_minus_fixed_points": -1.187482507415588,
+          "cm64_vs_fixed_pct": -2.872817630802303,
+          "cm64_minus_rpq_points": -1.2046643439235893,
+          "cm64_vs_rpq_pct": -2.913173873262075,
+          "text": "Trust-ON V2.2c 40.148 vs trust-OFF 73.720 = -33.57 pts (-45.5%); vs Fixed-C2 41.335 = -1.19 pts; vs RPQ 41.352 = -1.20 pts"
+        }
+      },
+      {
+        "id": "replay_03_condB_cadence_m64_vs_m1",
+        "file": "replay_03_condB_cadence_m64_vs_m1.json",
+        "title": "Cadence: holding 64 steps beats re-deciding every step",
+        "subtitle": "N32 faulty Cond-B - M64 beats M1 and RPQ at same trust/checkpoint",
+        "sourceSplit": "Val-160",
+        "sourceSplitDetail": "v35_val / faulty / B (suite v35_val_N32_faulty, b_cap=2000)",
+        "episodeKey": "ep012|v35_val_N32_faulty|B",
+        "sourceDataPath": "data/traces/v35_val_N32_faulty/ep012",
+        "sourceDataSha256": "75005c0a7504eaadc28942b015f2bf7004bffde3d26385b8e05209dd56254005",
+        "N": 32,
+        "cond": "B",
+        "bCap": 2000,
+        "horizonTicks": 1310,
+        "envTicksPerMacro": 5,
+        "decisionCadence": 64,
+        "gruUpdatesEveryTick": true,
+        "modelSha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+        "buildUtc": "2026-12-29T12:50:19Z",
+        "frameCount_manifest": 24,
+        "frameCount_on_disk": 24,
+        "frame_ticks_sparse": [0, 2, 64, 128, 192, 256, 320, 384, 448, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1088, 1108, 1152, 1216, 1280, 1309],
+        "liveFrames": 21,
+        "live_ticks": [0, 64, 128, 192, 256, 320, 384, 448, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1088, 1152, 1216, 1280],
+        "policies": ["fixed_c2", "rpq", "v22c_cm64", "v22c_m1"],
+        "sla_by_arm": {
+          "fixed_c2": {"slaTotal": 110.0646926989534, "fresh": 65.32565969561614, "back": 1.6404203587869546, "plrOff": 9.510746989038747, "plrOn": 7.907720239974739, "undel": 25.680145415536813, "meanRb": 0.2, "p0Frac": 0.0, "worstAgeMax": 67.01350000000002, "worstAgeFinal": 27.111428571428632, "meanAge": 4.253600514069337},
+          "rpq": {"slaTotal": 110.85042913238966, "fresh": 66.38672611619099, "back": 1.4496440176003318, "plrOff": 9.46676665614146, "plrOn": 8.00272903604132, "undel": 25.54456330641557, "meanRb": 0.18220770992366586, "p0Frac": 0.003816793893129771, "worstAgeMax": 67.69349999999997, "worstAgeFinal": 27.240000000000123, "meanAge": 4.299209280303099},
+          "v22c_cm64": {"slaTotal": 109.10606957157367, "fresh": 64.25151553398989, "back": 1.8432220830075383, "plrOff": 9.51046506382787, "plrOn": 7.679924669583653, "undel": 25.820942221162728, "meanRb": 0.13886467175572415, "p0Frac": 0.003816793893129771, "worstAgeMax": 67.44350000000009, "worstAgeFinal": 26.250000000000114, "meanAge": 4.037775297619135, "decisionRbSteps": 21, "decisionNodeSteps": 21, "meanMuRb": -0.36026306914677886, "meanHeldRbOffset": -0.06506280916030538},
+          "v22c_m1": {"slaTotal": 109.31027115757121, "fresh": 64.0090573537829, "back": 1.9076274710636407, "plrOff": 9.663550453335738, "plrOn": 7.475528891695611, "undel": 26.254506987693315, "meanRb": 0.13231628244274674, "p0Frac": 0.003816793893129771, "worstAgeMax": 66.26016666666669, "worstAgeFinal": 26.436666666666838, "meanAge": 3.947443181818258, "decisionRbSteps": 1310, "decisionNodeSteps": 1310, "meanMuRb": -0.3604355254293221, "meanHeldRbOffset": -0.0712472290076334}
+        },
+        "max_abs_diff": null,
+        "keyMoments": [
+          {"tick": 2, "envTick": 10, "label": "fault onset", "note": "edges6,15,24 down 10-60; edge0/9/18/27 at 140-190 - faulty capacity drops to 72 min"},
+          {"tick": 64, "envTick": 320, "label": "first held block rolls", "note": "macro64=env tick320: 2nd M64 decision; between decisions GRU still updates every macro but executed offset/deltas held (vs M1 re-reads)"},
+          {"tick": 1108, "envTick": 5540, "label": "late cluster", "note": "edges7,16,25 down 5530-5620 - plr_on/off pillars dominate slaTotal"}
+        ],
+        "default_left_arm": "v22c_m1",
+        "default_right_arm": "v22c_cm64",
+        "available_arm_pairs_note": "Suggested defaults: left=v22c_m1, right=v22c_cm64 (isolates cadence); fixed_c2/rpq selectable alternates.",
+        "honest_headline": {
+          "v22c_cm64_slaTotal": 109.10606957157367,
+          "v22c_m1_slaTotal": 109.31027115757121,
+          "rpq_slaTotal": 110.85042913238966,
+          "fixed_c2_slaTotal": 110.0646926989534,
+          "cm64_minus_m1_points": -0.2042015859975379,
+          "cm64_vs_m1_pct": -0.1868091477910438,
+          "cm64_minus_rpq_points": -1.7443595608159939,
+          "cm64_vs_rpq_pct": -1.5736155236103684,
+          "cm64_minus_fixed_points": -0.9586231273797239,
+          "cm64_vs_fixed_pct": -0.8709633433509232,
+          "text": "M=64 109.106 vs M=1 109.310 = -0.20 pts (-0.19%, marginal); vs RPQ 110.850 = -1.744 pts; vs Fixed-C2 110.065 = -0.959 pts. Do NOT oversell cadence gap on this bundle."
+        }
+      },
+      {
+        "id": "replay_04_moduleD_4phase_shift",
+        "file": "replay_04_moduleD_4phase_shift.json",
+        "title": "Module D: four unseen phase shifts",
+        "subtitle": "Fixed synthetic N6 probe - calm -> localized overload -> derated crisis -> recovery",
+        "sourceSplit": "Fixed Module D",
+        "sourceSplitDetail": "make_probe_v2 N=6 seed506 (synthetic, not Val trace)",
+        "episodeKey": "module_d|N6|seed506",
+        "sourceDataPath": "generated in-memory: local make_probe_v2(6,506) replica (no on-disk trace file; deterministic np.random.default_rng(506) Poisson stream)",
+        "sourceDataSha256": null,
+        "N": 6,
+        "cond": "A",
+        "bCap": 300,
+        "horizonTicks": 480,
+        "envTicksPerMacro": 5,
+        "decisionCadence": 64,
+        "gruUpdatesEveryTick": true,
+        "modelSha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+        "buildUtc": "2026-12-29T12:50:21Z",
+        "frameCount_manifest": 12,
+        "frameCount_on_disk": 12,
+        "frame_ticks_sparse": [0, 64, 120, 128, 192, 240, 256, 320, 360, 384, 448, 479],
+        "liveFrames": 8,
+        "live_ticks": [0, 64, 128, 192, 256, 320, 384, 448],
+        "policies": ["fixed_c2", "rpq", "v22c_cm64"],
+        "sla_by_arm": {
+          "fixed_c2": {"slaTotal": 55.71634409982355, "fresh": 0.7874500667282713, "back": 2.146974814368382, "plrOff": 4.2003004761783505, "plrOn": 0.8944259122507703, "undel": 47.687192830297775, "meanRb": 0.2, "p0Frac": 0.0, "worstAgeMax": 35.42078431372549, "worstAgeFinal": 0.09833333333332916, "meanAge": 0.09416666666666629},
+          "rpq": {"slaTotal": 58.13095753266677, "fresh": 0.5609513822598263, "back": 4.226627276854488, "plrOff": 4.241679610908813, "plrOn": 0.9447174760001018, "undel": 48.15698178664354, "meanRb": 0.04699861111111115, "p0Frac": 0.8520833333333333, "worstAgeMax": 35.25911764705883, "worstAgeFinal": 0.09833333333332916, "meanAge": 0.09416666666666629},
+          "v22c_cm64": {"slaTotal": 58.26728261130996, "fresh": 0.5632300704906361, "back": 4.372769106649617, "plrOff": 4.241679610908813, "plrOn": 0.9326220366173512, "undel": 48.15698178664354, "meanRb": 0.031677222222222245, "p0Frac": 0.8520833333333333, "worstAgeMax": 35.25911764705883, "worstAgeFinal": 0.09833333333332916, "meanAge": 0.09416666666666629, "decisionRbSteps": 8, "decisionNodeSteps": 8, "meanMuRb": -0.3153733855410678, "meanHeldRbOffset": -0.02986666666666669}
+        },
+        "max_abs_diff": null,
+        "keyMoments": [
+          {"tick": 120, "envTick": 600, "label": "P2 localized overload begins", "note": "node3 rate 11->27/tick; down 650-689 creates Qb backlog; RPQ cum sla 0.177->54.005 by macro240"},
+          {"tick": 240, "envTick": 1200, "label": "P3 buffer crisis", "note": "capacity 120->90 (x0.75) ticks1200-1799, node3 down 1250-1599, peakQb RPQ29/cm64 99"},
+          {"tick": 360, "envTick": 1800, "label": "P4 recovery", "note": "all links up, rate9/node; cum sla falls (RPQ 59.069->58.131) as undel pillar recovers 48.37->48.16"}
+        ],
+        "default_left_arm": "rpq",
+        "default_right_arm": "v22c_cm64",
+        "available_arm_pairs_note": "Suggested left=fixed_c2 (honest lowest), right=v22c_cm64 to show trade-off; or left=rpq, right=v22c_cm64 for near-tie. UI MUST show fixed_c2 is lower here.",
+        "honest_headline": {
+          "v22c_cm64_slaTotal": 58.26728261130996,
+          "rpq_slaTotal": 58.13095753266677,
+          "fixed_c2_slaTotal": 55.71634409982355,
+          "cm64_minus_rpq_points": 0.1363250786431891,
+          "cm64_vs_rpq_pct": 0.23451373318008917,
+          "cm64_minus_fixed_points": 2.5509385114864074,
+          "cm64_vs_fixed_pct": 4.578438432564864,
+          "text": "HONEST TRADE-OFF: V2.2c 58.267 vs RPQ 58.131 = +0.136 pts (+0.23%, cm64 slightly HIGHER/worse); Fixed-C2 55.716 is lowest, cm64 - fixed = +2.551 pts. Never claim cm64 wins bundle 04."
+        },
+        "summary_correction_note": "Bundle04 v22c_cm64 plrOff disk value is 4.241679610908813 (same as rpq); the 4.371769106649617 in an earlier draft was a transcription guard. Wave2 must read bundle.policies[arm].plrOff from disk at runtime, headline slaTotal values are exact. Primary agent corrected sla_by_arm.v22c_cm64.plrOff to 4.241679610908813 and verified on disk: fixed 0.787450+2.146975+4.200300+0.894426+47.687193=55.716344; rpq 0.560951+4.226627+4.241680+0.944717+48.156982=58.130958; cm64 0.563230+4.372769+4.241680+0.932622+48.156982=58.267283."
+      }
+    ]
+  },
+  "sandbox_contract": {
+    "presets": {
+      "engine_preset_races": "PRESET_RACES in shadowRace.ts: fixed_vs_v22c, rpq_vs_v22c, v22c_m64_vs_m1, trust_on_vs_off (exact specs in engine_exports.shadowRace.preset_races_exact). There are NO other exported scenario presets in sandboxEnv.ts/shadowRace.ts - Wave2 UI scenario definitions must be built from SandboxConfig/RaceConfig + FaultInjectionState using the fields below.",
+      "suggested_ui_scenarios_binding": [
+        {"name": "Outage Rescue", "raceConfig": {"N": 6, "cond": "A"}, "preset": "fixed_vs_v22c", "faults": "outageNodes boolean[6] with chosen nodes true (or outageStormActive:true), deratingFactor:1.0, backlogBurstActive:false", "seed": "UI-chosen uint32"},
+        {"name": "Cond-B Buffer Stress", "raceConfig": {"N": 32, "cond": "B", "baseRho": 0.95}, "preset": "rpq_vs_v22c", "faults": "backlogBurstActive:true (plus optional outageStormActive/deratingFactor<1)", "note": "bCap defaults to round(32*62.5)=2000 for cond B unless explicitly set"},
+        {"name": "Two-Timescale Cadence", "raceConfig": {"N": 32, "cond": "B"}, "preset": "v22c_m64_vs_m1", "faults": "nominal defaults via makeDefaultFaults(32)"},
+        {"name": "Large-N Extrapolation", "raceConfig": {"N": 64, "cond": "B"}, "preset": "rpq_vs_v22c", "faults": "nominal defaults; bCap defaults round(64*62.5)=4000"}
+      ]
+    },
+    "controls": {
+      "fault_injection_fields": [
+        "outageNodes: boolean[N] (true=forced down)",
+        "outageStormActive: boolean (down iff (i+floor(tick/16))%4===0)",
+        "deratingFactor: number clamp [0.55,1.0] default 1.0 (tokens/tick=120*deratingFactor)",
+        "backlogBurstActive: boolean (extra backfill Poisson lambda 0.25*(120/N); RNG slot always consumed)"
+      ],
+      "api": "SandboxEnv.setFaults(partial)/getFaults(); ShadowRaceRunner.setFaults(partial) applies identical partial to both envs; ShadowRaceRunner constructor RaceConfig.faults?:Partial<FaultInjectionState> applied to both and re-applied on reset(newSeed?)",
+      "policy_controls": "RacePolicySpec {policy, label?, trustRegionOn?, knockoutMode?} per side; presets: fixed_c2, rpq, v22c_cm64 (trust on/off variants via trustRegionOn), v22c_m1. KnockoutMode values 'full'|'rb_only'|'node_only' pass through SandboxConfig.knockoutMode to engine.step."
+    },
+    "config_fields": {
+      "SandboxConfig": "N:6|16|32|64, cond:'A'|'B', bCap?:number (default A=0 B=round(N*62.5)), baseRho?:number (0.84, clamp 0.55..1.15), telemetryNoiseG14?:number (0.07, clamp 0..0.25), policy:SandboxPolicy, trustRegionOn?:boolean (true), knockoutMode?:KnockoutMode ('full'), seed:number uint32 required, weights?:ShadowNetWeightsJSON (required for v22c_*)",
+      "RaceConfig": "same shared fields minus policy, plus faults?:Partial<FaultInjectionState>",
+      "snapshot_tick": "SandboxTickSnapshot.tick is 0-based macro tick just simulated (SandboxEnv.tick getter same; -1 before first stepTick)"
+    }
+  },
+  "freeze_snapshot": {
+    "sha256": {
+      "web_demo/src/engine/types.ts": "fe1e6ac96821de2680d99feec9b168acf43fc9cfa69992085bc7bf112a07ba85",
+      "web_demo/src/engine/rpq.ts": "7dbcb9ef2543c77573c551151ca3ce678efbe9dcc643097452991d782a4558e8",
+      "web_demo/src/engine/shadowNetV2.ts": "89a8ec9ed260d39c332ba2f1525a209da4e0915512426175d92fcdc08f89bae1",
+      "web_demo/src/engine/replayTypes.ts": "77a07f69b4864828b1cba6971a145ea7154ac3f4fa913ccca47832e9339844b7",
+      "web_demo/src/engine/sandboxEnv.ts": "f9eaa6ec7a6ba041f3805337d25fb5a4b321ea4c4ec631320c4726ab7d6d7969",
+      "web_demo/src/engine/shadowRace.ts": "682c2a3cd848828d2c73387891893c8ff0f76dc3aaff262c712c07460e84edcf",
+      "web_demo/src/engine/index.ts": "5af9772679a6253b0d6347520dde1eca28a9dcdaeb23b5d3a9d3d0d33d5a4c84",
+      "web_demo/public/models/v22c_pilot_best.json": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "web_demo/public/traces/manifest.json": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+      "web_demo/public/traces/replay_01_condA_outage_rescue.json": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+      "web_demo/public/traces/replay_02_condB_safe_trust_region.json": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+      "web_demo/public/traces/replay_03_condB_cadence_m64_vs_m1.json": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+      "web_demo/public/traces/replay_04_moduleD_4phase_shift.json": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7"
+    },
+    "bytes": {
+      "web_demo/src/engine/types.ts": 2967,
+      "web_demo/src/engine/rpq.ts": 3365,
+      "web_demo/src/engine/shadowNetV2.ts": 24160,
+      "web_demo/src/engine/replayTypes.ts": 25474,
+      "web_demo/src/engine/sandboxEnv.ts": 38243,
+      "web_demo/src/engine/shadowRace.ts": 7116,
+      "web_demo/src/engine/index.ts": 284,
+      "web_demo/public/models/v22c_pilot_best.json": 164059,
+      "web_demo/public/traces/manifest.json": 4168,
+      "web_demo/public/traces/replay_01_condA_outage_rescue.json": 70834,
+      "web_demo/public/traces/replay_02_condB_safe_trust_region.json": 200257,
+      "web_demo/public/traces/replay_03_condB_cadence_m64_vs_m1.json": 202803,
+      "web_demo/public/traces/replay_04_moduleD_4phase_shift.json": 33329
+    },
+    "model_file": {
+      "path": "web_demo/public/models/v22c_pilot_best.json",
+      "top_level_keys": ["schema_version", "dims", "obs_clip", "action_bounds", "base_policy", "base_c2", "weights_layout", "gru_gate_order", "activation", "gru", "head_rb", "head_ctx", "node_mlp", "metadata", "sha256_self"],
+      "schema_version": "shadownet_v2.0",
+      "dims": {"g_dim": 18, "local_dim": 10, "z_ctx_dim": 12, "node_input_dim": 22, "gru_hidden": 32, "node_hidden": 24, "delta_out": 2},
+      "sha256_self": "9103db2695c3e6d75bd262f9123f8648e7d687befd2cabc83623b2689668a567",
+      "file_sha256_matches_App_EXPECTED_and_manifest_modelSha256": true
+    },
+    "v1_freeze": {
+      "file": "v2/v1_freeze_guard.json",
+      "hashes_uppercase_in_guard": {
+        "param_edge_backfill_s202.json": "67DE8C74781167E14D78B5843C9309DD492ECDCFAA8DA086EA8FFF50956CBAF8",
+        "param_edge_balanced_s202.json": "72BC2CC42D07EC7A8018B95C26D69AABE915A118AEE4363D4EC1F2AE4D49936C",
+        "param_edge_backfill_s303.json": "331F00DE0185858C96629EE31CEB02F164DF4FF6C3BE84D3F2E70F551A97EB1C",
+        "param_edge_backfill_s101.json": "1A943EFDFA5C288A9FD25B9A2F9D483A7CF8F52977DEE7E445B2760ED46E2216",
+        "param_edge_balanced_s101.json": "84DD7DF324A4723020CDD0A09661BFE9AB50DC1CD9495B575283A63BB7251724",
+        "param_edge_balanced_s303.json": "6F06AEB72A93827DD8235DF2E78FCCBCB95A050817A58DAC45E6CCCC640ED2A3",
+        "param_edge_fresh_s101.json": "54E5DD5CDE0D83F5757CC68F9738024244B2FD9B03DC51ADC940FCA252C0A405",
+        "param_edge_fresh_s202.json": "AFD8521D468AB9E16920E4BC35691984CD77E73B015FCB48DD32E0C7DACE12A2",
+        "param_edge_balanced_s404.json": "59DEF4C803AA77254502BEA027D1CEF58C1C1FCDA3DD824D4BBBB087D3BFAF82",
+        "param_edge_balanced_s505.json": "B3AAD3CA846F9BAFE39C12805367F515DB7896A2742A3D0B29231AD3086E89BB",
+        "param_edge_fresh_s303.json": "CAA91C3A35D7FA63534658EA8B845168715D6305EF673F246039B7B6A420B4F7"
+      },
+      "verified_against": "models/<name> at repo root (C:\\MMT_261\\models\\...)",
+      "models_checked": 11,
+      "models_matched": 11,
+      "mismatches": []
+    },
+    "git": {
+      "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+      "branch": "v2-adapter-ai",
+      "diff_name_only_count": 0,
+      "diff_cached_name_only_count": 0
+    }
+  },
+  "recommendations_for_wave2": [
+    "IMPORTS: import everything from './engine' (or '../engine' from subfolders). Available: ShadowNetV2Engine, computeRbBase, computeSafeTrustRegionBounds, applySafeTrustRegion, clip, requireFinite, DEFAULT_POLICY, all constants, types (StepOutput, StepOptions, RawOutput, ShadowNetWeightsJSON, PolicyParams, TrustRegionBounds, KnockoutMode), replay API (loadReplayManifest, loadReplayBundle, validateReplayManifest, validateReplayBundle, restoreHiddenStateForReplay, runLiveReplayDecision), sandbox API (SandboxEnv, makeDefaultFaults, DEFAULT_FAULTS, SANDBOX_DT_SECONDS), race API (ShadowRaceRunner, PRESET_RACES, createRaceForPreset). There is NO loadWeights, NO computeRpqAction, NO SandboxEnv.step(), NO getState()/setState() - do not invent them.",
+    "ENGINE BOOT (copy App.tsx pattern): fetch(`${import.meta.env.BASE_URL}models/v22c_pilot_best.json`) -> JSON.parse as ShadowNetWeightsJSON -> new ShadowNetV2Engine(weights). Assert engine.actorParamCount===6023 and engine.paramBreakdown deep-equals {gru:4992, head_rb:33, head_ctx:396, node_mlp:602}; display engine.weightsSha256Self (=9103db26...) separately from file SHA-256 (=55c14de8...). For zero-head self-test only: engine.cloneWithZeroOutputHeads() then .reset().",
+    "REPLAY LOADING: loadReplayManifest() defaults to './traces/manifest.json' (relative to base './'); loadReplayBundle(`${import.meta.env.BASE_URL}traces/${entry.file}`) per manifest entry. Both validate strictly and throw on schema/arm/pillar/live-input violations - surface the Error message, do not swallow.",
+    "REPLAY ARBITRATION CHARTS (binding field names): x-axis frame.tick (macro, sparse) or frame.envTick; SLA line frame.policies[arm].cumSla; stacked pillars frame.policies[arm].cumPillars.fresh/.back/.plrOff/.plrOn/.undel (sum == cumSla); quota band frame.policies[arm].trustLow..trustHigh with lines rbBase and rbEff, delta = frame.policies[arm].deltaRb; queues bars frame.policies[arm].qFresh[i]/qBack[i]; ages frame.policies[arm].worstAge/meanAge; node heatmap frame.trueOutageMask[i] (truth) vs frame.believedOutageMask[i] (belief) + frame.trueCapRatio[i]; arrivals frame.freshArrival/frame.backfillArrival; telemetry frame.g14Rate (<=1). Playback is over the SPARSE frame array index (24/24/24/12 frames), interpolating between frames is optional and must be labelled as such - do not claim per-tick replay.",
+    "REPLAY LIVE-ENGINE PROOF: on each decision frame (frame.isDecisionTick && frame.liveModelInput), call runLiveReplayDecision(engine, frame.liveModelInput) ONCE with a FRESH engine (or after engine.reset() + restore - runLiveReplayDecision restores hPrev internally). Display StepOutput fields exactly: muRb, rbBase, trustLow, trustHigh, deltaRbRaw, deltaRbApplied (=== deltaRbExec), rbEff, wasClampedLow, wasClampedHigh, deltaN/deltaB (Float64Array[N], held-executed), deltaNRaw/deltaBRaw, hNext (Float64Array[32]), hL2Norm (GRU norm), inferenceMs, isDecisionTickRb/isDecisionTickNode, ticksUntilNextRbDecision. Compare live rbEff/deltaN/deltaB against frame.policies.v22c_cm64.{rbEff,deltaN,deltaB}. Never call engine.step on non-decision sparse frames for the live proof (would advance GRU from wrong h).",
+    "SANDBOX RACE (binding): create via createRaceForPreset(presetKey, raceConfig) or new ShadowRaceRunner(leftSpec, rightSpec, raceConfig); advance with runner.stepTicks(k) / runner.stepOneTick() / runner.jumpToNextDecisionTick(); read runner.tick, runner.left/right (SandboxEnv), snapshot = {tick, left/right: SandboxTickSnapshot, deltaSlaRightMinusLeft, deltaWorstAge}. Per-side charts: cumSla + instSla, cumPillars/instPillars {fresh,back,plrOff,plrOn,undel}, qFresh/qBack, ageFresh/ageBack, rbBase/rbEff/trustLow/trustHigh/deltaRb, deltaN/deltaB, worstAge/meanAge, totalQueue, genNew/genBack/delivNew/delivBack/dropsOffline/dropsOnline, freshArrival/backfillArrival, g14Rate, trueBeliefMismatch, trueOutageMask/believedOutageMask/trueCapRatio. SandboxTickSnapshot does NOT contain inferenceMs/hL2Norm/muRb/hNext - for those panels use a separate ShadowNetV2Engine + SandboxEnv.buildCausalObs() + engine.step({tick,gObs,nodeObs,rbBase:computeRbBase(gObs,nodeObs),bCap,mRb/mNode,trustRegionOn,knockoutMode}) or omit. Do not fabricate muRb on sandbox snapshots.",
+    "SANDBOX CONTROLS (binding names): N select 6|16|32|64; cond 'A'|'B'; baseRho slider (default 0.84); telemetryNoiseG14 slider (default 0.07); seed number input; fault toggles: outageNodes (per-node boolean array length N), outageStormActive (bool), deratingFactor (0.55..1.0), backlogBurstActive (bool) via runner.setFaults({...}) / env.setFaults({...}); policy presets via PRESET_RACES keys. After runner.reset(newSeed?) constructor faults are re-applied; after env.reset() alone faults are cleared to defaults - always re-apply via setFaults after any reset. Weights object must be passed in RaceConfig.weights for any v22c side or SandboxEnv throws.",
+    "HEADLINES - compute at runtime from bundle.policies[arm].slaTotal, never hardcode stale numbers. Verified disk values: (01) cm64 16.696915 vs fixed 34.312401 (-51.34%), rpq 16.786326 (cm64 -0.089 pts); (02) cm64 40.147634 vs trust_off 73.719720 (-33.57 pts), fixed 41.335116 (-1.19 pts), rpq 41.352298 (-1.20 pts); (03) cm64 109.106070 vs m1 109.310271 (-0.204 pts, marginal), rpq 110.850429 (-1.744 pts), fixed 110.064693 (-0.959 pts); (04) cm64 58.267283 vs rpq 58.130958 (+0.136 pts, cm64 slightly worse), fixed 55.716344 is LOWEST (cm64 +2.551 pts) - bundle 04 copy must present this as honest trade-off/recovery illustration, not a win.",
+    "DEFAULT REPLAY PAIRS: replay_01 left=fixed_c2 right=v22c_cm64; replay_02 left=v22c_trust_off right=v22c_cm64; replay_03 left=v22c_m1 right=v22c_cm64; replay_04 left=fixed_c2 right=v22c_cm64 (or rpq left) WITH explicit 'fixed_c2 lower on Module D' annotation. Arm selector options must be exactly meta.arms of the selected bundle (01/04: fixed_c2,rpq,v22c_cm64; 02: +v22c_trust_off; 03: +v22c_m1 instead of trust_off).",
+    "TSC TRAPS: tsconfig has noUnusedLocals/noUnusedParameters - prune unused imports (remember index.ts re-exports DELTA_*/NODE_* from both rpq and types). ReplayFrame.policies and bundle.policies are Partial<Record<...>> - guard undefined before indexing policies[arm]. SandboxTickSnapshot.rbEffDelta is declared `?: never` - never read/write it. ReplayLiveModelInput.mRb/mNode/trustRegionOn/knockoutMode are literal types (64/64/true/'full') - pass them through verbatim to engine.step via runLiveReplayDecision. StepOutput.deltaN/deltaB/hNext are Float64Array - use Array.from() for React state/charts. Keep the engine `h` property name intact (no minify rename) or restoreHiddenStateForReplay will throw.",
+    "FREEZE DISCIPLINE FOR WAVE 2: do not edit web_demo/src/engine/*.ts, web_demo/public/models/v22c_pilot_best.json, or web_demo/public/traces/* - their SHA-256/bytes in freeze_snapshot are the Phase-1/2 baseline. Any new UI code goes in src/App.tsx + new src/components|hooks files only; verify with `tsc --noEmit` (package typecheck script) and `vite build` from web_demo/."
+  ]
+}

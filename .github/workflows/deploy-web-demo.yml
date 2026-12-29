@@ -1,0 +1,70 @@
+name: Deploy Shadow-Causal V2 Interactive Web Demo
+
+on:
+  push:
+    branches:
+      - v2-adapter-ai
+    paths:
+      - 'web_demo/**'
+      - '.github/workflows/deploy-web-demo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 'web_demo/package-lock.json'
+      - name: Install dependencies
+        working-directory: web_demo
+        run: npm ci
+      - name: Typecheck
+        working-directory: web_demo
+        run: npm run typecheck
+      - name: Build
+        working-directory: web_demo
+        run: npm run build
+      - name: Verify dist integrity
+        working-directory: web_demo
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a  dist/models/v22c_pilot_best.json" | sha256sum -c -
+          for f in dist/traces/manifest.json dist/traces/replay_01_condA_outage_rescue.json dist/traces/replay_02_condB_safe_trust_region.json dist/traces/replay_03_condB_cadence_m64_vs_m1.json dist/traces/replay_04_moduleD_4phase_shift.json; do test -s "$f"; done
+          echo "dist integrity OK"
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'web_demo/dist'
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

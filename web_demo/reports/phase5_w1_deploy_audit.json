@@ -1,0 +1,209 @@
+{
+  "schema": "v2_web_demo_phase5_w1_deploy_audit",
+  "version": "1.0",
+  "task": "WebDemo-P5-DeployPagesAndLink Wave 1 deploy pre-flight, subpath audit & git hygiene check",
+  "agent": "bf-work-research",
+  "model": "opencode-go/muse-ember-1.1#max",
+  "wall_s": 44.2835126,
+  "start_utc": "2026-12-29T14:26:08.3883517Z",
+  "end_utc": "2026-12-29T14:26:52.6718643Z",
+  "read_only": true,
+  "scope_note": "Read-only audit only. Inspected web_demo vite/index/controller/replayTypes/dist/package/lockfile/gitignore files, root README top and .gitignore, Phase-4 receipts, v2/v1_freeze_guard.json (utf-8-sig) plus repo-root models/*, and read-only git/hash commands. No locked-test split file opened; no file edited; no build/run/train performed by auditor.",
+  "subpath_audit": {
+    "vite_base": {
+      "path": "web_demo/vite.config.ts",
+      "bytes": 210,
+      "sha256": "5e5e15d9a9c01d45918afbf7e899728ab55b0652560a63f11d59adda3504cf8d",
+      "line_6_exact": "  base: './',",
+      "verdict": "PASS base './' present at web_demo/vite.config.ts:6"
+    },
+    "dev_index": {
+      "path": "web_demo/index.html",
+      "bytes": 1323,
+      "sha256": "cdd301732d7794c1da60e81370eb4cdfb5481de8dff9fceec07ced7410fd8cce",
+      "module_script_line_35": "<script type=\"module\" src=\"/src/main.tsx\"></script>",
+      "note": "Root-absolute /src/main.tsx is the expected Vite dev entry only; production build rewrites it. No <base> tag."
+    },
+    "dist_index": {
+      "path": "web_demo/dist/index.html",
+      "bytes": 1423,
+      "sha256": "d5b2874ead8ef72456914701cac4b6d2817bd39a3bfd138d71b8d8dbeca8db3f",
+      "script_line_32_exact": "<script type=\"module\" crossorigin src=\"./assets/index-D_4_eyKL.js\"></script>",
+      "link_line_33_exact": "<link rel=\"stylesheet\" crossorigin href=\"./assets/index-DHCLd_vG.css\">",
+      "asset_refs_strictly_relative_dot_slash": true,
+      "leading_slash_asset_refs": 0
+    },
+    "runtime_fetch_enumeration": {
+      "controller_calls": [
+        "L1316 const base = import.meta.env.BASE_URL;",
+        "L1321 fetch(`${base}models/v22c_pilot_best.json`) -> ./models/v22c_pilot_best.json",
+        "L1339 loadReplayManifest(`${base}traces/manifest.json`) -> ./traces/manifest.json",
+        "L1359 loadReplayBundle(`${base}traces/${entryFile}`) -> ./traces/<bundle-file>",
+        "L1389 loadReplayBundle(`${base}traces/${entry.file}`) -> ./traces/<entry.file> (preload)",
+        "L1672/L1673 `${base}traces/${file}` -> ./traces/<file> (lazy switch)"
+      ],
+      "replay_types_calls": [
+        "L617 fetch(url) generic",
+        "L641 loadReplayManifest(url = './traces/manifest.json')",
+        "L647-649 loadReplayBundle(url) -> fetchJson(url)"
+      ],
+      "root_absolute_runtime_urls": {
+        "slash_models": 0,
+        "slash_traces": 0,
+        "slash_assets": 0,
+        "note": "Only hit for /traces/ pattern is './traces/manifest.json' (relative). Built JS inlines BASE_URL as './' and uses ./models/... and ./traces/..."
+      }
+    },
+    "github_pages_subpath_resolution": {
+      "project_url_expected": "https://datnguyentien2006.github.io/shadow-causal-edge-scheduling/",
+      "origin_remote": "https://github.com/datnguyentien2006/shadow-causal-edge-scheduling.git",
+      "base_url_build_value": "./",
+      "resolution_from_canonical_root": "./models/... relative to /shadow-causal-edge-scheduling/ -> /shadow-causal-edge-scheduling/models/...; likewise ./traces/... and ./assets/...",
+      "spa_routing": "Single-page app from root index; no router/deep-link paths; 404.html not needed.",
+      "residual_risk": "Canonical trailing-slash URL is safe; always link trailing-slash Pages URL. Do not hard-code '/shadow-causal-edge-scheduling/' in Vite base; './' handles subpath and local preview."
+    },
+    "dist_inventory": {
+      "file_count": 9,
+      "files": [
+        {"path": "web_demo/dist/index.html", "bytes": 1423, "sha256": "d5b2874ead8ef72456914701cac4b6d2817bd39a3bfd138d71b8d8dbeca8db3f"},
+        {"path": "web_demo/dist/assets/index-D_4_eyKL.js", "bytes": 429775, "sha256": "8f60e5e34923a92af30fc9d5b7416fe96115071901892a6d5d531ff42df4063b"},
+        {"path": "web_demo/dist/assets/index-DHCLd_vG.css", "bytes": 41651, "sha256": "038f6c0c98286e645892d14015c58cccd238e45d179bfe7708ac3118cc4f61de"},
+        {"path": "web_demo/dist/models/v22c_pilot_best.json", "bytes": 164059, "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a"},
+        {"path": "web_demo/dist/traces/manifest.json", "bytes": 4168, "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3"},
+        {"path": "web_demo/dist/traces/replay_01_condA_outage_rescue.json", "bytes": 70834, "sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b"},
+        {"path": "web_demo/dist/traces/replay_02_condB_safe_trust_region.json", "bytes": 200257, "sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73"},
+        {"path": "web_demo/dist/traces/replay_03_condB_cadence_m64_vs_m1.json", "bytes": 202803, "sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8"},
+        {"path": "web_demo/dist/traces/replay_04_moduleD_4phase_shift.json", "bytes": 33329, "sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7"}
+      ],
+      "model_and_traces_vs_public": "All 6 dist model/trace files byte/sha-identical to public equivalents; manifest modelSha256 matches checkpoint."
+    }
+  },
+  "lockfile_and_ignore": {
+    "package_json": {"path": "web_demo/package.json", "bytes": 584, "sha256": "2ea574485d899cefcac12c90cbebd665a8e3699bb1753647a436fc2820b9c4ca"},
+    "package_lock": {"path": "web_demo/package-lock.json", "exists": true, "bytes": 59991, "sha256": "e191d36624669bdc9d3a174321261cd0fbd905bc05b5ae144995dd6d90fae673", "lockfileVersion": 3, "packages_entries_including_root": 110, "non_root_packages": 109, "ignored": false},
+    "web_demo_gitignore": {"path": "web_demo/.gitignore", "bytes": 59, "sha256": "be167f56ab727f7deee28c26f95d9821c711ac0f149398d697f692164afebf95", "lines": ["node_modules/", "dist/", "reports/*_fixtures.json", ".parity_build/"]},
+    "root_gitignore": {"path": ".gitignore", "bytes": 1475, "sha256": "e704a0f858d0a81e5dd9b90d0ea5871d8657dd014d9e550c9dcef96c77dbc6a8", "pycache_line": "__pycache__/", "pycache_under_web_demo_ignored": true},
+    "check_ignore_results": {
+      "node_modules": "ignored by web_demo/.gitignore:1",
+      "dist": "ignored by web_demo/.gitignore:2",
+      "reports/*_fixtures.json": "ignored by web_demo/.gitignore:3",
+      ".parity_build contents": "ignored by web_demo/.gitignore:4",
+      "package-lock.json": "NOT ignored",
+      "web_demo/README.md target": "NOT ignored",
+      ".github/workflows/deploy-web-demo.yml target": "NOT ignored"
+    },
+    "clean_web_demo_files_should_commit": {
+      "count_at_audit_time_excluding_phase5_audit": 54,
+      "note": "Exactly git ls-files --others --exclude-standard -- web_demo set; excludes node_modules, dist, .parity_build, reports/*_fixtures.json, __pycache__. After primary writes phase5_w1_deploy_audit.json it joins the clean set; Wave-2 additions add workflow/README/verifier.",
+      "files": [
+        "web_demo/.gitignore", "web_demo/index.html", "web_demo/package.json", "web_demo/package-lock.json",
+        "web_demo/public/models/v22c_pilot_best.json", "web_demo/public/traces/manifest.json",
+        "web_demo/public/traces/replay_01_condA_outage_rescue.json", "web_demo/public/traces/replay_02_condB_safe_trust_region.json",
+        "web_demo/public/traces/replay_03_condB_cadence_m64_vs_m1.json", "web_demo/public/traces/replay_04_moduleD_4phase_shift.json",
+        "web_demo/reports/phase1_qa_receipt.json", "web_demo/reports/phase1_ts_parity_receipt.json", "web_demo/reports/phase1_w1_spec.json",
+        "web_demo/reports/phase2_qa_receipt.json", "web_demo/reports/phase2_replay_export_receipt.json", "web_demo/reports/phase2_verification_receipt.json", "web_demo/reports/phase2_w1_spec.json",
+        "web_demo/reports/phase3_qa_receipt.json", "web_demo/reports/phase3_verification_receipt.json", "web_demo/reports/phase3_w1_ui_contract.json",
+        "web_demo/reports/phase4_qa_receipt.json", "web_demo/reports/phase4_verification_receipt.json", "web_demo/reports/phase4_w1_ux_audit.json",
+        "web_demo/scripts/export_web_replays.py",
+        "web_demo/src/App.tsx", "web_demo/src/components/ArbitrationStage.tsx", "web_demo/src/components/BrainInspector.tsx",
+        "web_demo/src/components/PaperInfoDrawer.tsx", "web_demo/src/components/PlaybackBar.tsx", "web_demo/src/components/PolicyRacePanel.tsx",
+        "web_demo/src/components/TelemetryStrip.tsx", "web_demo/src/components/TopBar.tsx", "web_demo/src/components/WalkthroughBanner.tsx",
+        "web_demo/src/engine/index.ts", "web_demo/src/engine/replayTypes.ts", "web_demo/src/engine/rpq.ts",
+        "web_demo/src/engine/sandboxEnv.ts", "web_demo/src/engine/shadowNetV2.ts", "web_demo/src/engine/shadowRace.ts", "web_demo/src/engine/types.ts",
+        "web_demo/src/hooks/useSimulationController.ts", "web_demo/src/i18n/LocaleContext.tsx", "web_demo/src/i18n/translations.ts",
+        "web_demo/src/index.css", "web_demo/src/main.tsx", "web_demo/src/vite-env.d.ts", "web_demo/src/walkthrough/walkthroughSteps.ts",
+        "web_demo/tests/run_ts_parity.mjs", "web_demo/tests/verify_phase2_replay_and_sandbox.mjs", "web_demo/tests/verify_phase3_ui_controller.mjs",
+        "web_demo/tests/verify_phase4_walkthrough_i18n.mjs", "web_demo/tests/verify_ts_parity.py", "web_demo/tsconfig.json", "web_demo/vite.config.ts"
+      ]
+    },
+    "stowaway_temp_files": {
+      "on_disk_excluded_but_ignored": ["web_demo/node_modules/ (ignored)", "web_demo/dist/ (9 files present, ignored; rebuildable in CI)"],
+      "absent_confirmed": ["web_demo/.parity_build absent", "web_demo/reports/phase1_ts_parity_fixtures.json absent", "no __pycache__ under web_demo", "no .DS_Store under web_demo"],
+      "verdict": "No stowaway/temp files in committable set"
+    }
+  },
+  "github_and_readme": {
+    "github_dir": {"path": ".github/", "exists": false, "workflows_exists": false, "workflow_target": ".github/workflows/deploy-web-demo.yml", "workflow_target_ignored": false},
+    "web_demo_readme": {"path": "web_demo/README.md", "exists": false},
+    "remotes": {
+      "origin": "https://github.com/datnguyentien2006/shadow-causal-edge-scheduling.git",
+      "legacy-origin": "https://github.com/datnguyentien2006/ifogsim2-backlog-policies.git",
+      "note": "Push to origin (not legacy-origin); enable Pages=GitHub Actions on origin repo."
+    },
+    "root_readme": {
+      "path": "README.md",
+      "bytes": 31404,
+      "sha256": "9943d222e69e7e5f824e535b622c87fe57ca42753591dc16c098493d0fe49b5c",
+      "encoding": "UTF-8, no BOM, LF only (211 LF, 0 CRLF)",
+      "badge_block_lines_8_14": [
+        "![release v2-paper-lock-2026](https://img.shields.io/badge/release-v2--paper--lock--2026-0072B2)",
+        "![commit 71f8484](https://img.shields.io/badge/commit-71f8484-informational)",
+        "![actor 6,023 params](https://img.shields.io/badge/actor-6%2C023%20params-009E73)",
+        "![JSON export 164 KB](https://img.shields.io/badge/export-164%20KB%20JSON-E69F00)",
+        "![Java parity 3.33e-16](https://img.shields.io/badge/Java%20parity-3.33e--16-CC79A7)",
+        "![amortized JVM 0.18–1.71 µs](https://img.shields.io/badge/amortized%20JVM-0.18--1.71%20%C2%B5s-56B4E9)",
+        "![440-slot one-shot locked test](https://img.shields.io/badge/locked%20test-440--slot%20one--shot-D55E00)"
+      ],
+      "summary_line_16": "`6,023 params` · `164 KB JSON` · `3.33e-16 Java Parity` · `0.18–1.71 µs Amortized JVM` · `440-Slot One-Shot Locked Test` · `tag v2-paper-lock-2026` · `commit 71f8484`",
+      "one_paragraph_result_line_18": "**One-paragraph result.** ... (full paragraph unchanged)",
+      "release_paper_links_heading_line_20": "## Release & Paper Links",
+      "existing_demo_section": "NONE (0 hits for live/interactive demo, github.io, pages.dev, deploy-web)",
+      "recommended_badge_insertion_anchor": {"insert_after_line": 14, "anchor_exact_text_line_14": "![440-slot one-shot locked test](https://img.shields.io/badge/locked%20test-440--slot%20one--shot-D55E00)", "instruction": "Insert one linked Live Interactive Demo badge line immediately after line 14 preserving blank line 15 and all other lines; canonical trailing-slash Pages URL."},
+      "recommended_highlight_section_insertion_anchor": {"insert_after_line": 18, "anchor": "after complete one-paragraph result before blank line 19 and line 20 '## Release & Paper Links'", "instruction": "Insert compact ## Live Interactive Demo block (6–8 lines) preserving all existing content bytes; anchor by exact text, bottom-up."},
+      "preserve_all_existing_content": true
+    }
+  },
+  "baseline_snapshot": {
+    "git": {
+      "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+      "branch": "v2-adapter-ai",
+      "head_oneline": "83c4253 docs(paper-v2): add complete V2 paper, vector PDF/SVG figures, and flagship README",
+      "diff_name_only_count": 0,
+      "diff_cached_name_only_count": 0,
+      "status_porcelain_plain_lines": 155,
+      "status_porcelain_uall_lines": 208,
+      "ls_files_others_total": 208,
+      "ls_files_others_inside_web_demo": 54,
+      "ls_files_others_outside_web_demo": 154,
+      "outside_grouped": {"v2/checkpoints": 85, "v2/reports": 68, "shadownet-v2-canary.ipynb": 1, "total": 154}
+    },
+    "tags": {
+      "v2-paper-lock-2026": {"object_type": "tag (annotated)", "peeled_commit": "71f848495b888662249ee1f68dda9c9e132b46a2", "tag_object": "fbb337dbdfe1fe0a7466ad029dcdcee86c0de9a4", "intact": true},
+      "v2-paper-release-2026": {"object_type": "tag (annotated)", "peeled_commit": "83c42534e7eb3c2ecabb29e167bed02bc1dca683", "tag_object": "44674d61a21212cd091e7f3ad45bcb04eb27310b", "intact": true}
+    },
+    "v1_freeze_guard": {"path": "v2/v1_freeze_guard.json", "bytes": 1622, "sha256": "1f7d6e73253c750254416c400029458502e9c4ddc9d414622a3c514cea3897ac", "checked": 11, "matched": 11, "mismatches": []},
+    "frozen13": {"checked": 13, "matched": 13, "mismatches": [], "against": "web_demo/reports/phase4_w1_ux_audit.json freeze_snapshot.frozen_13_files"},
+    "package_lock_sha_bytes": {"bytes": 59991, "sha256": "e191d36624669bdc9d3a174321261cd0fbd905bc05b5ae144995dd6d90fae673"},
+    "package_json_sha": "2ea574485d899cefcac12c90cbebd665a8e3699bb1753647a436fc2820b9c4ca",
+    "phase4_receipts_on_disk": [
+      {"path": "web_demo/reports/phase4_w1_ux_audit.json", "bytes": 38795, "sha256": "bd21b444ff8c414b4442019d68a31a1d5e73ebc0c2054d2bc87d8a4d086d5b2e"},
+      {"path": "web_demo/reports/phase4_verification_receipt.json", "bytes": 33871, "sha256": "033c58ae901b6cef224b97500f52316d83b8e42d214147f36acbc85ff900cf9a"},
+      {"path": "web_demo/reports/phase4_qa_receipt.json", "bytes": 32197, "sha256": "aa15e393a55c56e7a2a141e3838b02d10169b08b7cc7f977410979cbdfc78f52"}
+    ]
+  },
+  "preflight_risks": [
+    "Pages source/repo risk not locally verifiable: workflow deploys only if origin repo has Pages source GitHub Actions and branch v2-adapter-ai is pushed to origin.",
+    "npm ci risk mitigated: package-lock.json exists lockfileVersion 3, 59991 B, not ignored; commit with workflow.",
+    "Node version unpinned in package.json: pin Node 22 LTS in setup-node.",
+    "Subpath risk LOW with base './' and relative fetches; do not hard-code root-absolute base/assets/models/traces.",
+    "README anchor shift risk: apply insertion bottom-up or anchor by exact text, preserve LF/no-BOM and all existing bytes.",
+    "Commit hygiene risk: 154 untracked files outside web_demo plus ignored node_modules/dist; use explicit allowlist only.",
+    "dist is ignored build artifact: CI rebuilds and uploads web_demo/dist; never commit local dist."
+  ],
+  "recommendations": [
+    "Workflow triggers push v2-adapter-ai paths web_demo/** + workflow path and workflow_dispatch; permissions contents read, pages write, id-token write; concurrency pages cancel false; setup-node Node 22 cache npm cache-dependency-path web_demo/package-lock.json; npm ci/typecheck/build; inline SHA gate; configure-pages@v5; upload-pages-artifact@v3 path web_demo/dist; deploy-pages@v4.",
+    "Keep vite base './'; no 404.html needed.",
+    "README: badge after line 14 and compact highlight section after line 18 before Release & Paper Links; link canonical trailing-slash Pages URL.",
+    "Commit allowlist: 54 clean web_demo files + phase5_w1_deploy_audit.json + workflow + README.md + web_demo/README.md + verify_phase5_deploy_readiness.mjs + phase5 receipts; exclude 154 outside untracked files, node_modules, dist, .parity_build, fixtures, __pycache__.",
+    "After push primary confirms Pages=GitHub Actions and live URL assets/models/traces load under subpath."
+  ],
+  "verification_commands_for_primary": [
+    "git rev-parse HEAD; git branch --show-current; git diff --name-only; git diff --cached --name-only; git status --porcelain=v1 -uall",
+    "git rev-parse \"v2-paper-lock-2026^{commit}\"; git rev-parse \"v2-paper-release-2026^{commit}\"",
+    "git check-ignore -v web_demo/node_modules web_demo/dist/index.html web_demo/.parity_build/x.js web_demo/reports/phase1_ts_parity_fixtures.json web_demo/package-lock.json",
+    "npm ci --prefix web_demo && npm run build --prefix web_demo",
+    "python read-only hashlib recompute: V1 11/11, frozen13 13/13, package.json, package-lock.json"
+  ],
+  "verdict": "READY_FOR_WAVE_2",
+  "defects": []
+}

@@ -1,0 +1,531 @@
+{
+  "schema": "v2_web_demo_phase2_qa_receipt",
+  "version": "1.0",
+  "task": "WebDemo-P2-ReplayAndSandbox",
+  "phase": 2,
+  "agent": "bf-qa-audit",
+  "model": "opencode-go/muse-ember-1.1#max",
+  "wall_s": 102.093174,
+  "date_utc": "2026-12-29T12:55:56.9432343Z",
+  "read_only": true,
+  "pass": true,
+  "defects": [],
+  "receipts_read": [
+    {
+      "path": "web_demo/reports/phase2_w1_spec.json",
+      "bytes": 63909,
+      "sha256": "099a8b4c22784e2b8912818d032394d5e740f36ea5f73e9f92e8916a0e70d9fe"
+    },
+    {
+      "path": "web_demo/reports/phase2_replay_export_receipt.json",
+      "bytes": 10152,
+      "sha256": "59bfd046cb769ed06993af51198938c5ae6e5bd9eb7f569132e1d79211e79212"
+    },
+    {
+      "path": "web_demo/reports/phase2_verification_receipt.json",
+      "bytes": 8188,
+      "sha256": "4e2ad7b2f6dea72fdd82caab281edc716ee9f4317f02a484bd1ba08a0c10b306"
+    },
+    {
+      "path": "web_demo/public/traces/manifest.json",
+      "bytes": 4168,
+      "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3"
+    },
+    {
+      "path": "web_demo/public/traces/replay_01_condA_outage_rescue.json",
+      "bytes": 70834,
+      "sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b"
+    },
+    {
+      "path": "web_demo/public/traces/replay_02_condB_safe_trust_region.json",
+      "bytes": 200257,
+      "sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73"
+    },
+    {
+      "path": "web_demo/public/traces/replay_03_condB_cadence_m64_vs_m1.json",
+      "bytes": 202803,
+      "sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8"
+    },
+    {
+      "path": "web_demo/public/traces/replay_04_moduleD_4phase_shift.json",
+      "bytes": 33329,
+      "sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7"
+    },
+    {
+      "path": "web_demo/reports/phase1_ts_parity_receipt.json",
+      "bytes": 21351,
+      "sha256": "5f19db85ed21bd6110f20d28a442cb205a5fc3e6e88cade920b1628cb8ef202b"
+    },
+    {
+      "path": "web_demo/reports/phase1_w1_spec.json",
+      "bytes": 24178,
+      "sha256": "6f127c2e61894069bc5b3b7f58d9e7a4fc1363364020bf206f5921f160df7878"
+    },
+    {
+      "path": "web_demo/reports/phase1_qa_receipt.json",
+      "bytes": 25157,
+      "sha256": "c67a30544447d7ff1a684e8797d2d34b4182501de0ba2396004fb68b49e58416"
+    },
+    {
+      "path": "web_demo/public/models/v22c_pilot_best.json",
+      "bytes": 164059,
+      "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a"
+    }
+  ],
+  "numbers_from_disk": {
+    "w1_wall_s": 432.989,
+    "export_wall_s": 16.641162500003702,
+    "verification_wall_s": 0.9962190000000001,
+    "phase1_wall_s": 6.296256999994512,
+    "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+    "git_diff_count": 0,
+    "v1_freeze_checked": 11,
+    "v1_freeze_mismatches": 0,
+    "checkpoint_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+    "checkpoint_bytes": 164059,
+    "locked_test_access": "none",
+    "bundles": [
+      {
+        "id": "replay_01_condA_outage_rescue",
+        "sourceSplit": "Val-160",
+        "N": 6,
+        "cond": "A",
+        "raw_bytes": 70834,
+        "gzip_bytes": 18495,
+        "gzip_bytes_verification_gzipSync": 18177,
+        "frame_count": 24,
+        "live_frames": 21,
+        "sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+        "sla_by_arm": {
+          "fixed_c2": 34.31240131858944,
+          "rpq": 16.786326015709513,
+          "v22c_cm64": 16.69691515820672
+        },
+        "max_abs_diff_overall": 6.938893903907228e-17,
+        "conservation_max_abs_err": 1.00000000458067e-06,
+        "pass": true
+      },
+      {
+        "id": "replay_02_condB_safe_trust_region",
+        "sourceSplit": "Val-160",
+        "N": 32,
+        "cond": "B",
+        "raw_bytes": 200257,
+        "gzip_bytes": 49844,
+        "gzip_bytes_verification_gzipSync": 49200,
+        "frame_count": 24,
+        "live_frames": 21,
+        "sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+        "sla_by_arm": {
+          "fixed_c2": 41.33511625253968,
+          "rpq": 41.35229808904768,
+          "v22c_cm64": 40.14763374512409,
+          "v22c_trust_off": 73.71972030425965
+        },
+        "max_abs_diff_overall": 1.1102230246251565e-16,
+        "conservation_max_abs_err": 1.0000000081333837e-06,
+        "pass": true
+      },
+      {
+        "id": "replay_03_condB_cadence_m64_vs_m1",
+        "sourceSplit": "Val-160",
+        "N": 32,
+        "cond": "B",
+        "raw_bytes": 202803,
+        "gzip_bytes": 57759,
+        "gzip_bytes_verification_gzipSync": 57052,
+        "frame_count": 24,
+        "live_frames": 21,
+        "sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+        "sla_by_arm": {
+          "fixed_c2": 110.0646926989534,
+          "rpq": 110.85042913238966,
+          "v22c_cm64": 109.10606957157367,
+          "v22c_m1": 109.31027115757121
+        },
+        "max_abs_diff_overall": 1.1102230246251565e-16,
+        "conservation_max_abs_err": 1.0000000116860974e-06,
+        "pass": true
+      },
+      {
+        "id": "replay_04_moduleD_4phase_shift",
+        "sourceSplit": "Fixed Module D",
+        "N": 6,
+        "cond": "A",
+        "raw_bytes": 33329,
+        "gzip_bytes": 8581,
+        "gzip_bytes_verification_gzipSync": 8327,
+        "frame_count": 12,
+        "live_frames": 8,
+        "sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+        "sla_by_arm": {
+          "fixed_c2": 55.71634409982355,
+          "rpq": 58.13095753266677,
+          "v22c_cm64": 58.26728261130996
+        },
+        "max_abs_diff_overall": 6.245004513516506e-17,
+        "conservation_max_abs_err": 1.00000000458067e-06,
+        "pass": true
+      }
+    ],
+    "export": {
+      "overall_pass": true,
+      "defects_count": 0,
+      "max_expected_sla_abs_diff": 0.0,
+      "raw_bytes": 507223,
+      "gzip_bytes": 134679,
+      "targets_met": true
+    },
+    "verification": {
+      "overall_pass": true,
+      "defects_count": 0,
+      "checks_total": 15,
+      "checks_true": 15,
+      "live_frames_total": 71,
+      "live_scalars_checked": 3178,
+      "max_abs_diff_overall": 1.1102230246251565e-16,
+      "frames_conservation_max_err": 1.0000000116860974e-06,
+      "sandbox_matrix_cells": 8,
+      "sandbox_conservation_max_err": 0,
+      "streams_identical_all": true,
+      "jump_landings": [0, 64, 128],
+      "fault_injection_checks": [
+        {
+          "fault": "outageStormActive",
+          "baseline_metric": 17.65883831529896,
+          "treatment_metric": 26.02331029290204,
+          "abs_delta": 8.364471977603078,
+          "pass": true
+        },
+        {
+          "fault": "deratingFactor:0.6",
+          "baseline_metric": 17.65883831529896,
+          "treatment_metric": 82.87608736006247,
+          "abs_delta": 65.2172490447635,
+          "pass": true
+        },
+        {
+          "fault": "backlogBurstActive",
+          "baseline_metric": 17.65883831529896,
+          "treatment_metric": 47.09573618135638,
+          "abs_delta": 29.436897866057418,
+          "pass": true
+        },
+        {
+          "fault": "trustRegionOn:false (right, v22c-vs-v22c)",
+          "baseline_metric": 0.20328645078540603,
+          "treatment_metric": 0.16203238794765656,
+          "abs_delta": 0.04125406283774946,
+          "pass": true
+        }
+      ],
+      "shadow_observer": {
+        "noise0": {
+          "max_g14": 0,
+          "mismatch_ticks": 0,
+          "pass": true
+        },
+        "noise07": {
+          "max_g14": 0.07968562776880712,
+          "mismatch_ticks": 1,
+          "max_mismatch_nodes": 1,
+          "seed": 13,
+          "attempts": 6,
+          "pass": true
+        },
+        "pass": true
+      },
+      "perf_by_N": {
+        "6": {
+          "mean_ms": 0.022585149999998635,
+          "p50_ms": 0.021999999999934516,
+          "p95_ms": 0.024800000000027467,
+          "p99_ms": 0.03129999999998745,
+          "max_ms": 0.13419999999996435,
+          "ticks_per_sec": 44276.8810479479,
+          "budget_16_67ms_pct": 0.13548380323934392,
+          "target_under_1ms": true
+        },
+        "32": {
+          "mean_ms": 0.06403700000000088,
+          "p50_ms": 0.06209999999998672,
+          "p95_ms": 0.07080000000007658,
+          "p99_ms": 0.13379999999995107,
+          "max_ms": 0.31780000000003383,
+          "ticks_per_sec": 15615.972016177931,
+          "budget_16_67ms_pct": 0.38414517096581213,
+          "target_under_1ms": true
+        },
+        "64": {
+          "mean_ms": 0.11727654999999908,
+          "p50_ms": 0.11310000000003129,
+          "p95_ms": 0.1390999999999849,
+          "p99_ms": 0.253400000000056,
+          "max_ms": 0.86200000000008,
+          "ticks_per_sec": 8526.853833950674,
+          "budget_16_67ms_pct": 0.7035185962807382,
+          "target_under_1ms": true
+        }
+      },
+      "temp_cleanup_ok": true
+    },
+    "phase1": {
+      "overall_pass": true,
+      "checks_total": 26,
+      "checks_true": 26,
+      "max_abs_diff_required_overall": 3.3306690738754696e-16,
+      "step0_actions": 0.0,
+      "scenarios_checked": 16,
+      "phase1_engine_hashes_unchanged": true
+    }
+  },
+  "checks": {
+    "git_diff_empty": true,
+    "git_diff_cached_empty": true,
+    "head_matches_expected": true,
+    "branch_v2_adapter_ai": true,
+    "modified_tracked_zero": true,
+    "untracked_outside_webdemo_154": true,
+    "ls_others_outside_154": true,
+    "no_pycache_in_webdemo": true,
+    "no_new_files_outside_webdemo": true,
+    "phase2_files_exist": true,
+    "phase1_engine_hashes_unchanged": true,
+    "checkpoint_matches_frozen": true,
+    "v1_freeze_11_of_11": true,
+    "parity_build_absent": true,
+    "phase1_fixtures_absent": true,
+    "all_receipts_strict_json": true,
+    "all_receipts_wall_s_present_positive": true,
+    "w1_verdict_ready_for_wave_2": true,
+    "w1_primary_corrections_match_disk": true,
+    "val_concat_hashes_match_disk": true,
+    "export_overall_pass": true,
+    "export_guard_applied": true,
+    "export_expected_sla_max_diff_0": true,
+    "export_pillar_conservation_pass": true,
+    "size_targets_met": true,
+    "manifest_schema_and_4_bundles": true,
+    "bundle_hashes_match_manifest_export_verification": true,
+    "bundle_gzip9_matches_export": true,
+    "bundle_frames_sparse_ascending_first0_last_horizon_minus1": true,
+    "bundle_live_iff_decision_tick": true,
+    "bundle_live_model_input_shapes_and_consts": true,
+    "bundle_policies_keys_equal_arms": true,
+    "bundle_frames_conservation_le_1e5": true,
+    "bundle_summary_conservation_and_last_frame_sla": true,
+    "bundle_frame_counts_24_24_24_12": true,
+    "bundle_live_counts_21_21_21_8": true,
+    "bundle_sla_ordering_matches_curation": true,
+    "bundle_locked_tokens_zero": true,
+    "verification_inputs_match_disk": true,
+    "verification_checks_15_all_true": true,
+    "suite_a_live_scalars_3178": true,
+    "suite_a_max_abs_diff_lt_1e10": true,
+    "suite_b_matrix_8_cells_pass": true,
+    "suite_b_streams_identical_all": true,
+    "suite_b_jump_landings_on_64": true,
+    "suite_b_fault_deltas_recomputed_pos": true,
+    "shadow_observer_noise0_exact_noise07_pos": true,
+    "suite_c_perf_ordering_ticks_budget": true,
+    "suite_c_all_below_16_67_and_1ms": true,
+    "phase1_parity_26_checks_and_diffs": true,
+    "exporter_hard_guard_no_locked_import_no_v2_tests_runtime": true,
+    "no_leakage_fields_in_src": true,
+    "locked_test_access_none": true,
+    "temp_cleanup_ok": true
+  },
+  "verified": [
+    "wall_s measured from first audit shell timestamp 2026-12-29T12:54:14.8500603Z to final verification timestamp 2026-12-29T12:55:56.9432343Z = 102.093174s; date_utc is the final timestamp",
+    "HEAD==83c42534e7eb3c2ecabb29e167bed02bc1dca683 branch v2-adapter-ai; git diff and git diff --cached both empty; modified tracked=0; untracked outside web_demo==154 by both git status (155 lines total incl. web_demo/ entry) and git ls-files; 33 untracked files inside web_demo listed, all Phase-1/Phase-2 deliverables; no __pycache__ under web_demo (node_modules/dist excluded from walk); .parity_build and phase1 fixtures absent, dist exists",
+    "V1 freeze guard recomputed utf-8-sig: 11/11 models/*.json match, mismatches=[]",
+    "Checkpoint web and frozen both 164059 bytes sha256 55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a identical; Phase-1 engine hashes unchanged rpq.ts 7dbcb9ef2543c77573c551151ca3ce678efbe9dcc643097452991d782a4558e8, shadowNetV2.ts 89a8ec9ed260d39c332ba2f1525a209da4e0915512426175d92fcdc08f89bae1, types.ts fe1e6ac96821de2680d99feec9b168acf43fc9cfa69992085bc7bf112a07ba85 recomputed from disk; new engine hashes index.ts 5af9772679a6253b0d6347520dde1eca28a9dcdaeb23b5d3a9d3d0d33d5a4c84, replayTypes.ts 77a07f69b4864828b1cba6971a145ea7154ac3f4fa913ccca47832e9339844b7, sandboxEnv.ts f9eaa6ec7a6ba041f3805337d25fb5a4b321ea4c4ec631320c4726ab7d6d7969, shadowRace.ts 682c2a3cd848828d2c73387891893c8ff0f76dc3aaff262c712c07460e84edcf all match verification receipt inputs",
+    "All six receipts (phase2 w1/export/verification, phase1 parity/w1/qa) strict-parse with parse_constant recording zero NaN/Infinity tokens, each with explicit wall_s>0: phase2 w1 432.989, export 16.641162500003702, verification latest 0.9962190000000001, phase1 parity latest 6.296256999994512, phase1 w1 30.756995, phase1 qa (my Phase-1 receipt) 216.013385 pass=true verdict PASS",
+    "phase2_w1_spec: schema v2_web_demo_phase2_w1_spec, agent bf-work-research, verdict READY_FOR_WAVE_2, defects=[], locked_test_access=none in immutability snapshot; primary_integrity_patch corrections recomputed True for vec_edge_env.py corrected sha, v211_poc_524k_module_d.json corrected sha, and episode[2] concat hash",
+    "Val concat hashes SHA256(traffic.csv||capacity.csv||outages.csv) recomputed from data/traces/v35_val_* episode dirs match w1 and export receipt for all 3 Val episodes: ep014 N6_faulty 94ad9e5d0e2cddf9710151fcd71587b8e3dff22ac1830fbd70f80b78bb28763a, ep001 N32_derated 1d4903e618f4a35c7af8a107bcd8750b8a4e78cd79fcf1fade8f18fef7f309b7, ep012 N32_faulty 75005c0a7504eaadc28942b015f2bf7004bffde3d26385b8e05209dd56254005; export source_files_sha256 (11 files incl. spec/checkpoint/env/eval/models) all match disk, mismatches=[]",
+    "Export receipt: overall_pass=true, defects=[], locked_test_access=none, forbidden_path_guard_applied=true, blocked_tokens=[test,crossnode,ghent_unseen,iot_sensor_test,n64,n100], 4 episodes with id/sourceSplit/episodeKey/sourceDataPath/N/cond/bCap/horizonTicks/frameCount/liveModelInputFrames/raw_bytes/gzip_bytes/sha256/arm summaries as recorded in numbers_from_disk; crosscheck max_abs_expected_sla_diff=0.0 (all within 1e-4), per-episode pillar_conservation pass=true max_abs_err approx 1.0e-06; totals raw 507223 (<1258291) gzip 134679 (<358400), targets_met=true; N32 raws 200257/202803 <409600 and N6 raws 70834/33329 <153600; model sha 55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+    "Manifest schema v2_web_demo_replay_manifest_v1, 4 bundles with ids/files matching expected, highlights non-empty (3 per bundle); every bundle file bytes+SHA256 recomputed match manifest, export receipt, and verification receipt inputs simultaneously; python gzip level-9 lengths recomputed equal export gzip_bytes exactly (18495/49844/57759/8581), verification Node gzipSync lengths differ by implementation (18177/49200/57052/8327) and are recorded separately, both sets meet size targets",
+    "Every bundle fully recomputed (all frames, all arms, not sampled): frames sparse strictly ascending, first tick 0, last tick horizonTicks-1 (1309/1309/1309/479), counts 24/24/24/12, liveModelInput present iff tick%64==0 with isDecisionTick matching, live counts 21/21/21/8; every liveModelInput has tick==frame tick, gObs len18, nodeObs N rows x10, hPrev len32, mRb=64, mNode=64, trustRegionOn=true, knockoutMode=full, bCap equal to bundle bCap; frame and summary policies keys exactly equal bundle arms",
+    "Pillar conservation recomputed on every frame/arm: |fresh+back+plrOff+plrOn+undel-cumSla| max per bundle 1.00000000458067e-06 / 1.0000000081333837e-06 (verification+export value; my Python sum gave 1.00000000458067e-06, a 3.6e-15 summation-order ulp difference, both <<1e-5) / 1.0000000116860974e-06 / 1.00000000458067e-06; summary conservation diff 0.0 and summary slaTotal vs last-frame cumSla diffs 3.185894357216057e-07, 3.042596574687195e-07, 4.284263326326254e-07, 4.6733322989211956e-07 match verification receipt exactly and are <1e-4; bundle summary slaTotals equal export arm slaTotals",
+    "SLA ordering from bundle summaries matches curation contrast in all 4: replay_01 v22c_cm64<rpq<fixed_c2; replay_02 v22c_cm64<fixed_c2<rpq<v22c_trust_off; replay_03 v22c_cm64<v22c_m1<fixed_c2<rpq; replay_04 fixed_c2<rpq<v22c_cm64 (honest Module D contrast)",
+    "Locked-token scan of every bundle raw text (lowercased, word-boundary patterns for n64/n100/test): crossnode=0, ghent_unseen=0, iot_sensor_test=0, test_N32=0, n64=0, n100=0, test-as-word=0, /test/=0 in all 4 bundles; sourceSplit only Val-160 (3x sourceDataPath data/traces/v35_val_*) and Fixed Module D (1x generated in-memory local make_probe_v2(6,506) replica)",
+    "Verification receipt latest observed (bytes 8188, sha256 4e2ad7b2f6dea72fdd82caab281edc716ee9f4317f02a484bd1ba08a0c10b306, date 2026-12-29T12:54:25.001Z, wall 0.9962190000000001): overall_pass=true, defects=[], checks 15/15 true; every input hash (weights, manifest, 4 bundles, 7 engine sources, export receipt 59bfd046cb769ed06993af51198938c5ae6e5bd9eb7f569132e1d79211e79212) recomputed from disk matches (mismatch map all False)",
+    "Suite A from verification receipt cross-checked against my bundle recomputation: all 4 pass, live scalars 294+1386+1386+112=3178 recomputed per live frame as 2+2N, live frames total 71, per-bundle max_abs_diff_overall 6.938893903907228e-17 / 1.1102230246251565e-16 / 1.1102230246251565e-16 / 6.245004513516506e-17, overall max 1.1102230246251565e-16 <1e-10, conservation maxima as above <1e-5, locked tokens [], size targets met (raw total 507223, gzipSync total 132756)",
+    "Suite B from verification receipt: 8 matrix cells N=6/16/32/64 x A/B x256 ticks all pass, left/right conservation max errors 0, streams_identical all true, nan_inf_count_total 0; jump landings [0,64,128] all tick%64==0 pass; 4 fault-injection abs_deltas recomputed abs(treatment-baseline) exactly (8.364471977603078, 65.2172490447635, 29.436897866057418, 0.04125406283774946) all >0 pass; shadow observer noise0 max_g14=0 mismatch_ticks=0, noise07 max_g14=0.07968562776880712 mismatch_ticks=1 max_mismatch_nodes=1 seed13 attempts6, pass=true",
+    "Suite C from latest verification receipt: warmup 200 timed 2000, N=6/32/64 results recorded in numbers_from_disk; ordering p50<=p95<=p99<=max holds, all mean/p50/p95/p99/max finite positive, ticks_per_sec==1000/mean_ms and budget_16_67ms_pct==mean_ms/16.67*100 recomputed exactly, target_under_1ms true and every mean and max <1ms (maxima 0.13419999999996435/0.31780000000003383/0.86200000000008) and <16.67ms; temp_cleanup_ok=true",
+    "Phase-1 regression receipt (refreshed, bytes 21351): overall_pass=true, defects=[], checks 26/26, 16 scenarios all pass, max_abs_diff_required_overall == 3.3306690738754696e-16, step0 pass with max_abs_diff_actions 0.0 over 8 cases, totals 497120+1096+152360=650576, nan_inf_count=0, wall_s=6.296256999994512>0; its engine source hashes all match current disk including unchanged Phase-1 rpq/shadowNetV2/types",
+    "Exporter source audit: BLOCKED_TOKENS=(test,crossnode,ghent_unseen,iot_sensor_test,n64,n100) at line61, assert_safe_path (segment test + token substring on lowercased slash path) applied at sha256_file, episode dir/file reads, spec/checkpoint/manifest/receipt/traces/out paths (lines 125,311,623,628,840-909) and _assert_safe_text on episodeKey/sourceSplitDetail; no import/execution of any locked-test evaluator script (grep found none), no v2/tests runtime open (Module D probe is a local replica, lines 215-226, comments lines 63-65); PYTHONDONTWRITEBYTECODE set line28 and sys.dont_write_bytecode line32; grep of web_demo/src for loadFactor|rateOfEdge|dropRateOfEdge|downMeanOfEdge found no matches",
+    "Verification receipt changed mid-audit due to parallel bf-qa-code rerun (first observed wall 0.9391092 then 0.9962190000000001 at 12:54:25Z); scientific content (diffs/counts/checks/matrix/faults/shadow) identical across observed versions, only wall/date/perf samples refresh; latest observed version is recorded here"
+  ],
+  "unverified": [
+    "Actual browser rendering/UI interaction not exercised (read-only, no dev server/browser run); App.tsx and Phase-2 engine sources were read/hash-checked but live UI behaviour was not executed by this auditor",
+    "TS execution numbers in the verification receipt (Suite A live parity max diffs, Suite B matrix/fault/shadow values, Suite C perf timings) were not independently re-executed by this auditor per the no-build/no-run mandate; they are verified for internal consistency, input-hash binding to on-disk bundles/weights/engine sources, and arithmetic recomputation (live scalar counts, fault deltas, perf ticks/budget identities, jump landings), while all bundle-data quantities (hashes, frames, shapes, conservation, SLA ordering, gzip sizes, locked-token scan) were fully recomputed from disk in Python for every frame/arm, not sampled",
+    "Module D in-memory probe generation was not re-run; replay_04 bundle data was fully verified as stored, and its provenance (local make_probe_v2(6,506) replica, no on-disk trace file) was source-audited in the exporter",
+    "Verification and Phase-1 parity receipts may refresh again after this snapshot if bf-qa-code reruns; primary records final hashes, and any refresh should change only wall/date/timing samples"
+  ],
+  "not_done": [
+    "git add/commit/push intentionally not done (HEAD unchanged at 83c42534e7eb3c2ecabb29e167bed02bc1dca683, diffs empty, all Phase-2 files left untracked under web_demo/)",
+    "Phase 3 UI and beyond not done / not in scope",
+    "No builds, tests, export, or verifier executed by this auditor; no locked-test dataset read, listed, loaded, or evaluated"
+  ],
+  "verdict": "PASS",
+  "independent_code_qa": {
+    "schema": "v2_web_demo_phase2_qa_code_verdict",
+    "version": "1.0",
+    "task": "WebDemo-P2-ReplayAndSandbox",
+    "agent": "bf-qa-code",
+    "model": "opencode-go/muse-ember-1.1#max",
+    "wall_s": 150.0,
+    "date_utc": "2026-12-29T12:54:56Z",
+    "commands": [
+      {
+        "cmd": "npm run typecheck (cwd C:\\MMT_261\\web_demo)",
+        "rc": 0,
+        "summary": "tsc --noEmit completed RC=0, zero TypeScript errors."
+      },
+      {
+        "cmd": "npm run build (cwd C:\\MMT_261\\web_demo)",
+        "rc": 0,
+        "summary": "vite v8.4.6 built in 129ms, 23 modules, zero Vite errors; dist/traces manifest+4 bundles byte-equal to public/traces and dist/models/v22c_pilot_best.json 164059 bytes sha256 55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a."
+      },
+      {
+        "cmd": "node web_demo/tests/verify_phase2_replay_and_sandbox.mjs (cwd C:\\MMT_261)",
+        "rc": 0,
+        "summary": "stdout {\"ok\":true,\"receipt\":\"C:\\\\MMT_261\\\\web_demo\\\\reports\\\\phase2_verification_receipt.json\",\"wall_s\":0.9962190000000001,\"max_abs_diff_overall\":1.1102230246251565e-16,\"defects\":0}; shell wall 1.053s."
+      },
+      {
+        "cmd": "git rev-parse HEAD; git branch --show-current; git log -1 --oneline; git diff --name-only; git diff --cached --name-only; git status --porcelain=v1 -uall counts",
+        "rc": 0,
+        "summary": "HEAD 83c42534e7eb3c2ecabb29e167bed02bc1dca683 branch v2-adapter-ai log 83c4253; DIFF_COUNT=0 CACHED_COUNT=0 OUTSIDE=154 TOTAL=187; no __pycache__ in status."
+      },
+      {
+        "cmd": ".venv_rl\\Scripts\\python.exe inline audits (PYTHONDONTWRITEBYTECODE=1): v1 freeze utf-8-sig recompute, checkpoint compare, Phase-1 engine hashes, manifest/bundle/dist hash+size+gzip recompute, Val episode traffic||capacity||outages concat hashes, receipt/spec parsing, locked-token scan of traces/src",
+        "rc": 0,
+        "summary": "v1 11/11 match 0 mismatches; checkpoint byte-identical; Phase-1 engine hashes unchanged (rpq 7dbcb9ef/shadowNetV2 89a8ec9e/types fe1e6ac9); manifest_match True and dist_equal True for all 4 bundles; totals raw 507223 gzip 134679; all 3 Val concat hashes True; traces+src locked-token hits []."
+      },
+      {
+        "cmd": "Get-FileHash web_demo/reports/phase2_verification_receipt.json; Test-Path web_demo/.parity_build and phase1 fixtures",
+        "rc": 0,
+        "summary": "Receipt after rerun sha256 4e2ad7b2f6dea72fdd82caab281edc716ee9f4317f02a484bd1ba08a0c10b306 bytes 8188; PARITY_BUILD_ABSENT=True FIXTURES_ABSENT=True."
+      }
+    ],
+    "checks": {
+      "typecheck_rc0": true,
+      "build_rc0": true,
+      "dist_traces_match_public": true,
+      "dist_checkpoint_sha_bytes_match": true,
+      "phase2_verifier_rc0": true,
+      "verification_receipt_overall_pass": true,
+      "verification_receipt_defects_empty": true,
+      "verification_receipt_wall_s_positive": true,
+      "verification_all_checks_true": true,
+      "suite_a_4_bundles_valid": true,
+      "suite_a_live_parity_below_1e_minus_10": true,
+      "suite_a_conservation_and_sizes_pass": true,
+      "suite_a_locked_tokens_zero_in_traces": true,
+      "suite_b_8_cells_conservation_below_1e_minus_10": true,
+      "suite_b_identical_exogenous_streams": true,
+      "suite_b_jump_ticks_pass": true,
+      "suite_b_fault_injection_4_measurable": true,
+      "suite_b_shadow_observer_noise0_and_noise007": true,
+      "suite_c_perf_below_16_67ms": true,
+      "suite_c_perf_target_below_1ms": true,
+      "temp_cleanup_ok": true,
+      "parity_build_absent": true,
+      "phase1_fixtures_absent": true,
+      "phase1_regression_receipt_on_disk_pass": true,
+      "phase1_engine_hashes_unchanged": true,
+      "git_diff_empty": true,
+      "git_cached_empty": true,
+      "v1_freeze_11_of_11": true,
+      "checkpoint_byte_identical_frozen": true,
+      "untracked_outside_web_demo_154": true,
+      "allowed_files_only_inside_web_demo": true,
+      "no_pycache_web_demo_or_leaked": true,
+      "exporter_assert_safe_path_guard": true,
+      "exporter_no_locked_eval_import": true,
+      "exporter_module_d_local_replica": true,
+      "val_episode_concat_hashes_match": true,
+      "manifest_bundle_hashes_sizes_match_disk": true,
+      "exporter_expected_sla_diff_zero": true,
+      "size_targets_met_n32_n6_raw_gzip": true,
+      "replay_types_strict_validators": true,
+      "restore_hidden_state_runtime_h": true,
+      "sandbox_single_stream_believed_true_separation": true,
+      "sandbox_5pillar_identity_and_p2": true,
+      "shadow_race_identical_streams_presets_jump": true,
+      "index_retains_phase1_exports": true,
+      "verifier_compiles_actual_ts_via_esbuild": true,
+      "spec_ready_for_wave_2": true,
+      "export_receipt_overall_pass_locked_none": true
+    },
+    "immutability": {
+      "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+      "branch": "v2-adapter-ai",
+      "git_diff_count": 0,
+      "git_cached_diff_count": 0,
+      "untracked_outside_web_demo": 154,
+      "untracked_total": 187,
+      "v1_freeze_checked": 11,
+      "v1_freeze_mismatches": [],
+      "checkpoint_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "checkpoint_bytes": 164059,
+      "phase1_engine_hashes_unchanged": true,
+      "allowed_files_only": true,
+      "locked_test_refs_found": []
+    },
+    "receipt_after_rerun": {
+      "path": "web_demo/reports/phase2_verification_receipt.json",
+      "bytes": 8188,
+      "sha256": "4e2ad7b2f6dea72fdd82caab281edc716ee9f4317f02a484bd1ba08a0c10b306",
+      "wall_s": 0.9962190000000001,
+      "overall_pass": true,
+      "defects": [],
+      "max_abs_diff_overall": 1.1102230246251565e-16,
+      "checks_total": 15,
+      "checks_true": 15
+    },
+    "observations": [
+      "Re-runs: typecheck rc0; build rc0 (23 modules) with dist/traces/{manifest 4168 c58764bb, replay_01 70834 02f437e8, replay_02 200257 b8680083, replay_03 202803 ae8df9dd, replay_04 33329 1fcdc2c7} each byte-identical to web_demo/public/traces/* and manifest sha/bytes matching manifest entries; Phase-2 verifier rc0 refreshed receipt (wall_s 0.996219, max_abs_diff 1.11e-16, defects 0) with 15/15 checks true incl temp_cleanup_ok and .parity_build absent after run.",
+      "Suite A from refreshed receipt: 4 bundles pass live TS parity over every liveModelInput frame (max_abs_diff_overall per bundle <=1.11e-16 <1e-10, scalars 294/1386/1386+ModuleD), conservation_max_abs_err ~1e-06 (rounding), locked_test_tokens_found [] per bundle. Suite B: 8 cells N=6,16,32,64 x Cond A/B x256 ticks conservation err 0, streams_identical true, nan_inf 0; jump landings [0,64,128] all_on_64; 4 fault injections measurable (outageStorm delta 8.36, derating 65.22, backlogBurst 29.44, trust-off 0.041); Shadow Observer noise0 mismatch 0/pass and noise0.07 g14 pass. Suite C: 200 warmup+2000 timed, means N6 0.0226ms N32 0.0640ms N64 0.1173ms all <16.67ms and <1ms.",
+      "Immutability: HEAD/branch unchanged, tracked+cached diffs empty, V1 freeze 11/11 match, public checkpoint byte-identical to v2/checkpoints (164059, 55c14de8...), untracked outside web_demo still 154 (33 inside web_demo = Phase-1 19 + phase1_qa_receipt + Phase-2 traces/exporter/engine/test/reports only), Phase-1 engine hashes recomputed rpq.ts 7dbcb9ef2543c77573c551151ca3ce678efbe9dcc643097452991d782a4558e8, shadowNetV2.ts 89a8ec9ed260d39c332ba2f1525a209da4e0915512426175d92fcdc08f89bae1, types.ts fe1e6ac96821de2680d99feec9b168acf43fc9cfa69992085bc7bf112a07ba85 unchanged, index.ts retains Phase-1 exports (lines 1-4) plus Phase-2 barrels (lines 5-7), no __pycache__ under web_demo, .parity_build and Phase-1 fixtures absent. Phase-1 regression receipt on disk: overall_pass true, 26/26 checks, max_abs_diff_required_overall 3.3306690738754696e-16, step0 actions 0.0.",
+      "Zero locked access: exporter assert_safe_path (export_web_replays.py:89-105) rejects 'test' segment and blocked tokens on every opened path, applied before episode reads (623,628) and writes (840-877); BLOCKED_TOKENS line 61 and verifier token list are guard definitions only (src and public/traces scans hits []); exporter_has_eval_v2_final_locked False, v2/tests mentions are comments stating runtime opens nothing there; Module D is local make_module_d_probe_local replica (225-271) with expected SLA crosscheck max_abs_expected_sla_diff 0.0 <=1e-4 proving exactness; bundles carry only Val-160 (3) and Fixed Module D (1) meta.sourceSplit; Val concat SHA256 traffic||capacity||outages recomputed from data/traces/v35_val_* episode dirs matches receipt/spec for ep014/ep001/ep012 (94ad9e5d/1d4903e6/75005c0a).",
+      "Exporter correctness: mirrors val_selector run_env_eval — obs_from_env+mask (351-352), hPrev snapshot (353), GRU h update every macro (376), trust bounds 0.65*rb_base/min(0.45,rb_base+0.10) vs [0,0.45] off (377-381), cadence holds t%m_rb/m_node with held offsets/deltas (383-392), env._ub.step then _advance_clock order (426-427), rb_c clip [-0.20,0.65] and dn/db clip [-2,2] (419-425), 5-pillar conservation gates (454-455,664-669), liveModelInput full-precision gObs/nodeObs/hPrev/rbBase/bCap on decision ticks only (403-416), sparse frame ticks strictly ascending first 0 last horizon-1 (649-655), sizes raw 507223<1.2MiB gzip 134679<350KiB N32<400KB N6<150KB, receipt wall_s 16.641 overall_pass true locked none guard applied defects [].",
+      "Engine review: replayTypes.ts strictly ascending sparse frames 0..horizon-1 first 0 last horizon-1 (541-602), 5-pillar tol 1e-5 (338,384), liveModelInput rules mRb/mNode=64 trust true full g18/nodeNx10/h32 (393-429), manifest exactly 4 bundles (441-443), loaders validate (640-650); restoreHiddenStateForReplay restores runtime private h Float64Array(32) with finite checks (663-690) without editing shadowNetV2.ts and exercised via compiled bundle by verifier (runLiveReplayDecision lines 558-561) achieving <1e-10; sandboxEnv mulberry32 single stream fixed per-node order fresh/burst/telemetry always consumed (576-602,811-818), believed-vs-true causal obs (620-714,846-897), g10 Cond-B formula (685) g14 EMA (844), dual-queue arbitration + finite-buffer drops (899-962), 5-pillar exact sum (1042-1057), P2 estimator no RNG (147-241), default bCap CondB round(N*62.5) (379-384) config clamps (401-402); shadowRace identical shared config/faults both envs (98-124), 4 presets (31-57), jumpToNextDecisionTick strictly advancing tick%64===0 (196-202), stepTicks (178-188).",
+      "Verifier review: compiles actual src/engine/index.ts via esbuild to .parity_build/engine_p2.mjs (1222-1231, no duplicate JS engine), Suite A validates manifest/bundles vs on-disk hashes/sizes/schema/conservation/provenance and live parity, Suite B/C as above, receipt engine_source_files hashes recomputed vs disk all True; phase2_w1_spec.json wall_s 432.989 verdict READY_FOR_WAVE_2 defects []; phase2_replay_export_receipt.json sha256 59bfd046cb769ed06993af51198938c5ae6e5bd9eb7f569132e1d79211e79212 overall_pass true wall_s 16.641 defects [] locked_test_access none. Note: gzip recomputed with Python gzip level9 totals 134679 equal receipt totals (per-bundle gzip in verifier differs by compressor settings but totals/targets met)."
+    ],
+    "defects": [],
+    "verdict": "PASS"
+  },
+  "unified_verdict": {
+    "pass": true,
+    "defects": [],
+    "qa_code_verdict": "PASS",
+    "qa_audit_verdict": "PASS",
+    "both_agents_pass": true,
+    "written_by": "primary-agent",
+    "written_utc": "2026-12-29T12:59:00Z",
+    "edit_deny_fallback_note": "bf-qa-audit read-only JSON output recorded by primary agent verbatim into web_demo/reports/phase2_qa_receipt.json; bf-qa-code verdict attached under independent_code_qa.",
+    "final_input_sha256": {
+      "web_demo/reports/phase2_w1_spec.json": "099a8b4c22784e2b8912818d032394d5e740f36ea5f73e9f92e8916a0e70d9fe",
+      "web_demo/reports/phase2_replay_export_receipt.json": "59bfd046cb769ed06993af51198938c5ae6e5bd9eb7f569132e1d79211e79212",
+      "web_demo/reports/phase2_verification_receipt.json": "4e2ad7b2f6dea72fdd82caab281edc716ee9f4317f02a484bd1ba08a0c10b306",
+      "web_demo/reports/phase1_ts_parity_receipt.json": "5f19db85ed21bd6110f20d28a442cb205a5fc3e6e88cade920b1628cb8ef202b",
+      "web_demo/public/traces/manifest.json": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+      "web_demo/public/traces/replay_01_condA_outage_rescue.json": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+      "web_demo/public/traces/replay_02_condB_safe_trust_region.json": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+      "web_demo/public/traces/replay_03_condB_cadence_m64_vs_m1.json": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+      "web_demo/public/traces/replay_04_moduleD_4phase_shift.json": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+      "web_demo/public/models/v22c_pilot_best.json": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "web_demo/src/engine/replayTypes.ts": "77a07f69b4864828b1cba6971a145ea7154ac3f4fa913ccca47832e9339844b7",
+      "web_demo/src/engine/sandboxEnv.ts": "f9eaa6ec7a6ba041f3805337d25fb5a4b321ea4c4ec631320c4726ab7d6d7969",
+      "web_demo/src/engine/shadowRace.ts": "682c2a3cd848828d2c73387891893c8ff0f76dc3aaff262c712c07460e84edcf",
+      "web_demo/src/engine/index.ts": "5af9772679a6253b0d6347520dde1eca28a9dcdaeb23b5d3a9d3d0d33d5a4c84",
+      "web_demo/src/engine/rpq.ts": "7dbcb9ef2543c77573c551151ca3ce678efbe9dcc643097452991d782a4558e8",
+      "web_demo/src/engine/shadowNetV2.ts": "89a8ec9ed260d39c332ba2f1525a209da4e0915512426175d92fcdc08f89bae1",
+      "web_demo/src/engine/types.ts": "fe1e6ac96821de2680d99feec9b168acf43fc9cfa69992085bc7bf112a07ba85",
+      "web_demo/scripts/export_web_replays.py": "8da1f8b972d7a397b54c2ef843b3274ca9dfb55e69bfa6b346ed54de6b79eee2",
+      "web_demo/tests/verify_phase2_replay_and_sandbox.mjs": "3a80e5cb5a0a53fb16042ad17a41ccba4101b3ef84a7d4c42736fb2b5e8fe4a3"
+    }
+  }
+}

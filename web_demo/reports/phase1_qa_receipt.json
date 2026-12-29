@@ -1,0 +1,407 @@
+{
+  "schema": "v2_web_demo_phase1_qa_receipt",
+  "version": "1.0",
+  "task": "WebDemo-P1-TSEngineAndParity",
+  "phase": 1,
+  "agent": "bf-qa-audit",
+  "model": "opencode-go/muse-ember-1.1#max",
+  "wall_s": 216.013385,
+  "date_utc": "2026-12-29T12:04:58.0133850Z",
+  "read_only": true,
+  "pass": true,
+  "defects": [],
+  "receipts_read": [
+    {
+      "path": "web_demo/reports/phase1_w1_spec.json",
+      "bytes": 24178,
+      "sha256": "6f127c2e61894069bc5b3b7f58d9e7a4fc1363364020bf206f5921f160df7878"
+    },
+    {
+      "path": "web_demo/reports/phase1_ts_parity_receipt.json",
+      "bytes": 20987,
+      "sha256": "f3d1b59f42e3c8f5537ed7a63c48c493d493541f00d64f764eb6b5ac312854cc"
+    },
+    {
+      "path": "web_demo/public/models/v22c_pilot_best.json",
+      "bytes": 164059,
+      "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a"
+    },
+    {
+      "path": "v2/checkpoints/v22c_pilot_best.json",
+      "bytes": 164059,
+      "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a"
+    }
+  ],
+  "numbers_from_disk": {
+    "w1_wall_s": 30.756995,
+    "parity_wall_s": 6.791871399997035,
+    "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+    "git_diff_count": 0,
+    "v1_freeze_checked": 11,
+    "v1_freeze_mismatches": 0,
+    "checkpoint_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+    "checkpoint_bytes": 164059,
+    "actor_param_count_python": 6023,
+    "actor_param_count_ts": 6023,
+    "scenario_scalar_values_checked": 497120,
+    "step0_scalar_values_checked": 1096,
+    "knockout_scalar_values_checked": 152360,
+    "total_scalar_values_checked": 650576,
+    "max_abs_diff_required_overall": 3.3306690738754696e-16,
+    "max_abs_diff_by_N": {
+      "6": {
+        "delta_rb": 2.220446049250313e-16,
+        "rb_eff": 5.551115123125783e-17,
+        "delta_n": 4.163336342344337e-17,
+        "delta_b": 8.326672684688674e-17,
+        "h_next": 3.3306690738754696e-16,
+        "max_abs_diff_required": 3.3306690738754696e-16,
+        "scalar_values_checked": 31720
+      },
+      "32": {
+        "delta_rb": 1.1102230246251565e-16,
+        "rb_eff": 8.326672684688674e-17,
+        "delta_n": 6.938893903907228e-17,
+        "delta_b": 9.71445146547012e-17,
+        "h_next": 2.220446049250313e-16,
+        "max_abs_diff_required": 2.220446049250313e-16,
+        "scalar_values_checked": 85800
+      },
+      "64": {
+        "delta_rb": 1.6653345369377348e-16,
+        "rb_eff": 0.0,
+        "delta_n": 5.551115123125783e-17,
+        "delta_b": 1.1102230246251565e-16,
+        "h_next": 2.220446049250313e-16,
+        "max_abs_diff_required": 2.220446049250313e-16,
+        "scalar_values_checked": 152360
+      },
+      "100": {
+        "delta_rb": 1.6653345369377348e-16,
+        "rb_eff": 0.0,
+        "delta_n": 6.938893903907228e-17,
+        "delta_b": 1.249000902703301e-16,
+        "h_next": 2.220446049250313e-16,
+        "max_abs_diff_required": 2.220446049250313e-16,
+        "scalar_values_checked": 227240
+      }
+    },
+    "step0": {
+      "pass": true,
+      "cases_count": 8,
+      "max_abs_diff_actions": 0.0,
+      "max_abs_diff_h_next": 1.6653345369377348e-16,
+      "n_scalar_values_checked": 1096
+    },
+    "knockout_checks": [
+      {
+        "check_id": "ablation_rb_only_N64_CondB_M64",
+        "pass": true,
+        "max_abs_diff_required": 2.220446049250313e-16
+      },
+      {
+        "check_id": "ablation_node_only_N64_CondB_M64",
+        "pass": true,
+        "max_abs_diff_required": 2.220446049250313e-16
+      },
+      {
+        "check_id": "ablation_trust_region_off_N64_CondB_M64",
+        "pass": true,
+        "max_abs_diff_required": 2.220446049250313e-16
+      },
+      {
+        "check_id": "contract_trust_region_on_clamp_flags_N64_CondB_M64",
+        "pass": true,
+        "max_abs_diff_required": 2.220446049250313e-16
+      }
+    ],
+    "nan_inf_count": 0,
+    "latency_by_N": {
+      "6": {
+        "mean_ms": 0.01473433000000012,
+        "p50_ms": 0.014799999999979718,
+        "p95_ms": 0.020499999999969987,
+        "p99_ms": 0.02580000000000382,
+        "amortized_per64_ms": 0.00023022390625000188,
+        "amortized_per64_us": 0.2302239062500019
+      },
+      "32": {
+        "mean_ms": 0.04257300000000092,
+        "p50_ms": 0.03919999999993706,
+        "p95_ms": 0.051000000000044565,
+        "p99_ms": 0.09910000000002128,
+        "amortized_per64_ms": 0.0006652031250000144,
+        "amortized_per64_us": 0.6652031250000144
+      },
+      "64": {
+        "mean_ms": 0.07753618000000076,
+        "p50_ms": 0.07149999999978718,
+        "p95_ms": 0.09739999999987958,
+        "p99_ms": 0.20529999999962456,
+        "amortized_per64_ms": 0.0012115028125000119,
+        "amortized_per64_us": 1.2115028125000118
+      },
+      "100": {
+        "mean_ms": 0.11897030999999988,
+        "p50_ms": 0.11179999999967549,
+        "p95_ms": 0.15059999999994034,
+        "p99_ms": 0.2647999999999229,
+        "amortized_per64_ms": 0.0018589110937499982,
+        "amortized_per64_us": 1.8589110937499982
+      }
+    },
+    "checks_total": 26,
+    "checks_true": 26,
+    "overall_pass": true,
+    "defects_count": 0,
+    "temp_cleanup_ok": true
+  },
+  "checks": {
+    "files_exist_under_web_demo": true,
+    "fixtures_absent": true,
+    "parity_build_absent": true,
+    "dist_exists": true,
+    "vite_env_dts_exists": true,
+    "git_diff_empty": true,
+    "git_diff_cached_empty": true,
+    "head_matches_expected": true,
+    "branch_v2_adapter_ai": true,
+    "modified_tracked_zero": true,
+    "untracked_outside_webdemo_154": true,
+    "ls_others_outside_154": true,
+    "no_pycache_in_webdemo": true,
+    "v1_freeze_11_of_11": true,
+    "checkpoint_bytes_164059": true,
+    "checkpoint_sha_matches_expected": true,
+    "checkpoint_equals_frozen": true,
+    "w1_strict_json": true,
+    "w1_wall_pos": true,
+    "w1_verdict_ready_for_wave_2": true,
+    "w1_defects_empty": true,
+    "w1_nan_tokens_only_in_strings": true,
+    "parity_strict_json_parse_constant": true,
+    "parity_wall_pos": true,
+    "engine_source_hashes_match": true,
+    "provenance_non_fixture_inputs_match": true,
+    "overall_pass_true": true,
+    "checks_26_all_true": true,
+    "scenarios_16_all_pass_below_1e12": true,
+    "byN_recomputed_match": true,
+    "perN_scalars_sum_497120": true,
+    "overall_byfield_recomputed_match": true,
+    "step0_pass_exact_zero_actions": true,
+    "knockout_4_pass_each_38090": true,
+    "clamp_contract_pass_at_least_one_event": true,
+    "total_650576": true,
+    "nan_inf_zero": true,
+    "latency_ordering_and_amortized": true,
+    "latency_warmup5000_timed10000": true,
+    "fixtures_synthetic_seed2026": true,
+    "locked_test_access_none": true,
+    "no_locked_literals_in_webdemo": true,
+    "no_leakage_fields_in_engine_src": true,
+    "verify_script_dont_write_bytecode": true,
+    "verify_script_synthetic_via_ref_helpers": true,
+    "temp_cleanup_ok": true
+  },
+  "locked_test_access": "none",
+  "verified": [
+    "wall_s measured from first observed parity receipt completion anchor 2026-12-29T12:01:22Z to final verification timestamp 2026-12-29T12:04:58.0133850Z (216.013385s); date_utc is that final timestamp",
+    "HEAD==83c42534e7eb3c2ecabb29e167bed02bc1dca683 on branch v2-adapter-ai; git diff --name-only=[] and git diff --cached --name-only=[]; modified tracked files=0",
+    "All 18 expected deliverable files plus src/vite-env.d.ts exist under web_demo/ (git ls-files --others inside web_demo =19 files); web_demo/dist exists; reports/phase1_ts_parity_fixtures.json absent and web_demo/.parity_build absent; no __pycache__ under web_demo/",
+    "Untracked outside web_demo =154 via both git status --porcelain and git ls-files --others --exclude-standard, matching the 154 pre-existing baseline; inside web_demo collapsed to one status entry",
+    "V1 freeze guard recomputed utf-8-sig: 11/11 models/*.json SHA-256 match, 0 mismatches",
+    "Checkpoint web_demo/public/models/v22c_pilot_best.json and v2/checkpoints/v22c_pilot_best.json both 164059 bytes SHA-256 55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a, byte-identical to frozen source; actor counts python=6023 and TS=6023 in parity receipt checkpoint block",
+    "w1 spec receipt strict-parses (parse_constant raising), wall_s=30.756995>0, node v24.21.0 / npm 11.19.0 recorded, checkpoint sha/bytes/6023 params, fixtures counts 497120/1096, immutability snapshot git_diff=[] freeze 11/11 locked_test_access=none, verdict READY_FOR_WAVE_2, defects=[]; three textual NaN hits are inside JSON string values only (nanoTime note and clip-semantics prose), not JSON tokens",
+    "Parity receipt latest observed version (date 2026-12-29T12:03:02Z, wall_s=6.791871399997035, bytes 20987, sha256 f3d1b59f42e3c8f5537ed7a63c48c493d493541f00d64f764eb6b5ac312854cc) strict-parses, overall_pass=true, defects=[], checks 26/26 true, provenance agent/model/script/runner present, toolchain present, engine entry web_demo/src/engine/index.ts compiled_by esbuild executed_by_runner=true",
+    "Engine source hashes for index.ts/rpq.ts/shadowNetV2.ts/types.ts recomputed from disk match receipt; provenance inputs for both checkpoints and verify_ts_parity.py/run_ts_parity.mjs match receipt sha256 and bytes (fixtures input is deleted by design, see unverified)",
+    "Parity recomputed from parity.scenarios: 16 scenarios all pass and all max diffs <1e-12; per-N max_abs_diff_by_field recomputed equals parity.by_N for N=6/32/64/100; overall by-field maxima recomputed equals receipt (max required overall 3.3306690738754696e-16); per-N scalars 31720+85800+152360+227240=497120",
+    "step0_zero_head_rpq pass=true, 8 cases all pass, details sum 1096, max_abs_diff_actions exactly 0.0, max_abs_diff_h_next 1.6653345369377348e-16 <1e-12",
+    "knockout_and_ablation pass=true, 4 checks each 38090 scalars (sum 152360), each max_abs_diff_required 2.220446049250313e-16 <1e-12; clamp-flag contract pass=true with total_clamp_event_count=3, clamp_low_count=3, clamp_flag_mismatch_count=0",
+    "Totals 497120+1096+152360=650576 and nan_inf_count=0 recomputed/confirmed",
+    "Latency rechecked from latest receipt: N=6/32/64/100, warmup 5000 timed 10000 each, all min/p50/mean/p95/p99/max finite positive with min<=p50<=p95<=p99<=max, amortized_per64_ms==mean_ms/64 and amortized_per64_us==amortized_per64_ms*1000 exactly (errors 0.0); values recorded in numbers_from_disk.latency_by_N",
+    "Fixtures metadata: synthetic_only=true, locked_test_access=none, seed=2026, 16 scenarios/8 trajectories/8 step0/4 knockout, deleted_after_verify=true; temp_cleanup_ok=true and both temp paths absent on disk",
+    "Source audit: verify_ts_parity.py sets PYTHONDONTWRITEBYTECODE and sys.dont_write_bytecode (lines 28/32/139), SEED=2026 (line 100), builds fixtures via ref.build_synthetic_features from v2/tests/verify_java_bridge_parity.py with default_rng(SEED), writes only under web_demo/ (fixtures tmp, .parity_build, receipt) and deletes them; grep of web_demo/ for crossnode|ghent_unseen|iot_sensor_test|test_N32 found no matches; grep of web_demo/src for loadFactor|rateOfEdge|dropRateOfEdge|downMeanOfEdge found no matches",
+    "Parity receipt changed mid-audit due to parallel bf-qa-code rerun: first observed version wall 8.119055800008937 with different latency values, latest observed version above; scientific diffs/counts/checks were identical across both versions as observed"
+  ],
+  "unverified": [
+    "Visual browser rendering and UI interaction (App.tsx live self-test in a browser) not exercised headlessly in this read-only audit; App.tsx/engine sources were read but no build/dev server/browser run was performed by this auditor",
+    "Deleted fixtures file web_demo/reports/phase1_ts_parity_fixtures.json (recorded sha256 c766cde6e377325a4940de7573c4acd4d9226de993ed0063198ab2231e7d1a58, 11012915 bytes in receipt provenance) cannot be recomputed from disk because it was deleted after verify as designed; only its absence and receipt-internal metadata were verified",
+    "Contents of web_demo/dist were verified only for existence, not hashed file-by-file",
+    "Final parity receipt hash at primary-agent write time may differ again if bf-qa-code reruns verify_ts_parity.py after this audit; numbers here are the latest observed version at 2026-12-29T12:04:58Z and primary records final hashes"
+  ],
+  "not_done": [
+    "git add/commit/push intentionally not done (HEAD unchanged, diffs empty, new web_demo files left untracked)",
+    "Phase 2+ UI not in scope and not done",
+    "No builds, tests, or parity scripts run by this auditor (read-only mandate); no locked-test path (test, crossnode, ghent_unseen, iot_sensor_test, test_N32, N64, N100 as locked datasets) read, loaded, or evaluated"
+  ],
+  "verdict": "PASS",
+  "independent_code_qa": {
+    "schema": "v2_web_demo_phase1_qa_code_verdict",
+    "version": "1.0",
+    "task": "WebDemo-P1-TSEngineAndParity",
+    "agent": "bf-qa-code",
+    "model": "opencode-go/muse-ember-1.1#max",
+    "wall_s": 60.0,
+    "date_utc": "2026-12-29T12:03:28Z",
+    "commands": [
+      {
+        "cmd": "npm run typecheck (cwd C:\\MMT_261\\web_demo)",
+        "rc": 0,
+        "summary": "tsc --noEmit completed with zero TypeScript errors (RC=0)."
+      },
+      {
+        "cmd": "npm run build (cwd C:\\MMT_261\\web_demo)",
+        "rc": 0,
+        "summary": "vite v8.4.6 built in 137ms, 20 modules transformed, zero Vite errors; dist/index.html and dist/models/v22c_pilot_best.json present."
+      },
+      {
+        "cmd": ".venv_rl\\Scripts\\python.exe web_demo/tests/verify_ts_parity.py (cwd C:\\MMT_261)",
+        "rc": 0,
+        "summary": "[ts-parity] PASS wall_s=6.792 max_abs_diff=3.331e-16 step0_actions=0.000e+00; shell wall 6.995s; esbuild rc=0, runner rc=0."
+      },
+      {
+        "cmd": "git rev-parse HEAD; git branch --show-current; git log -1 --oneline; git diff --name-only; git diff --cached --name-only; git status --porcelain=v1 -uall counts",
+        "rc": 0,
+        "summary": "HEAD 83c42534e7eb3c2ecabb29e167bed02bc1dca683, branch v2-adapter-ai, log '83c4253 docs(paper-v2): add complete V2 paper, vector PDF/SVG figures, and flagship README'; diff and cached diff both empty; 173 total untracked entries, 154 outside web_demo/"
+      },
+      {
+        "cmd": ".venv_rl\\Scripts\\python.exe inline audit: v1_freeze_guard.json utf-8-sig SHA-256 recompute, receipt parsing, provenance/engine-source hash recompute, spec parsing, checkpoint byte compare",
+        "rc": 0,
+        "summary": "v1_checked 11 mismatches []; receipt 26 checks all true, 16 scenarios all pass, scalars 497120+1096+152360=650576, nan_inf 0, latency Ns 6/32/64/100; all on-disk input and engine-source hashes match receipt (deleted fixture input absent by design); checkpoint byte-identical True."
+      },
+      {
+        "cmd": "Get-FileHash web_demo/reports/phase1_ts_parity_receipt.json, web_demo/public/models/v22c_pilot_best.json, v2/checkpoints/v22c_pilot_best.json, web_demo/dist/models/v22c_pilot_best.json; Test-Path fixture/.parity_build absence",
+        "rc": 0,
+        "summary": "Receipt sha256 f3d1b59f42e3c8f5537ed7a63c48c493d493541f00d64f764eb6b5ac312854cc bytes 20987; checkpoint copies 55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a bytes 164059; fixtures_absent=True parity_build_absent=True."
+      }
+    ],
+    "checks": {
+      "typecheck_rc0_zero_errors": true,
+      "build_rc0_zero_errors": true,
+      "dist_checkpoint_exists_164059": true,
+      "dist_checkpoint_sha256_match": true,
+      "parity_rc0": true,
+      "receipt_overall_pass": true,
+      "receipt_defects_empty": true,
+      "receipt_wall_s_positive": true,
+      "receipt_26_checks_all_true": true,
+      "receipt_16_scenarios_all_pass": true,
+      "per_N_max_abs_diff_below_1e_minus_12": true,
+      "step0_8_of_8_actions_exact_zero": true,
+      "knockout_ablation_4_of_4_pass": true,
+      "nan_inf_count_zero": true,
+      "scalar_counts_497120_1096_152360_eq_650576": true,
+      "latency_benchmark_N6_32_64_100_present": true,
+      "temp_fixtures_absent_after_rerun": true,
+      "temp_parity_build_absent_after_rerun": true,
+      "git_diff_empty": true,
+      "git_cached_diff_empty": true,
+      "head_matches_expected": true,
+      "branch_v2_adapter_ai": true,
+      "v1_freeze_11_of_11_match": true,
+      "checkpoint_byte_identical_to_frozen": true,
+      "untracked_outside_web_demo_equals_baseline_154": true,
+      "no_pycache_leaks": true,
+      "no_locked_test_refs_in_web_demo_src_tests": true,
+      "verify_script_seed2026_synthetic_only": true,
+      "verify_script_imports_frozen_reference_readonly": true,
+      "verify_script_python_dont_write_bytecode": true,
+      "engine_dims_18_10_12_32_24": true,
+      "engine_gru_fused_rz_bias_first_transposed": true,
+      "engine_clip_sigmoid_tanh_semantics": true,
+      "engine_head13_resid_scale": true,
+      "engine_node_mlp_mask_pooling": true,
+      "engine_rb_base_per_term_order": true,
+      "engine_safe_trust_region_bounds": true,
+      "engine_cadence_sample_and_hold": true,
+      "engine_knockout_pre_cadence": true,
+      "engine_fresh_copy_output_arrays": true,
+      "engine_constructor_validation_6023_breakdown": true,
+      "engine_no_caller_mutation": true,
+      "engine_reset_and_clone_zero_heads": true,
+      "engine_float64_only_no_float32": true,
+      "engine_no_runtime_deps": true,
+      "engine_no_causal_leakage_refs": true,
+      "vite_base_dot_slash_react_tailwind": true,
+      "tsconfig_strict_no_unused": true,
+      "package_scripts_dev_build_preview_typecheck": true,
+      "app_fetch_models_crypto_subtle_sha_badge": true,
+      "app_real_engine_step0_zero_head_selftest": true,
+      "app_displays_param_count_breakdown_from_engine": true,
+      "dist_build_output_exists": true,
+      "runner_executes_compiled_ts_via_esbuild": true,
+      "runner_16x130_8_step0_4_knockout": true,
+      "runner_warmed_latency_5000_10000_nearest_rank_sink": true,
+      "receipt_engine_source_hashes_match_disk": true,
+      "receipt_input_hashes_match_disk_except_deleted_fixture_by_design": true,
+      "verify_hard_gate_below_1e_minus_12": true,
+      "spec_json_valid_ready_for_wave_2": true,
+      "spec_wall_s_positive_defects_empty": true
+    },
+    "immutability": {
+      "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+      "branch": "v2-adapter-ai",
+      "git_log_oneline": "83c4253 docs(paper-v2): add complete V2 paper, vector PDF/SVG figures, and flagship README",
+      "git_diff_count": 0,
+      "git_cached_diff_count": 0,
+      "git_status_total_entries": 173,
+      "git_status_outside_web_demo_count": 154,
+      "git_status_inside_web_demo_count": 19,
+      "v1_freeze_checked": 11,
+      "v1_freeze_mismatches": [],
+      "checkpoint_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "checkpoint_bytes": 164059,
+      "checkpoint_byte_identical_to_v2_frozen": true,
+      "locked_test_refs_found": []
+    },
+    "receipt_after_rerun": {
+      "path": "web_demo/reports/phase1_ts_parity_receipt.json",
+      "bytes": 20987,
+      "sha256": "f3d1b59f42e3c8f5537ed7a63c48c493d493541f00d64f764eb6b5ac312854cc",
+      "wall_s": 6.791871399997035,
+      "overall_pass": true,
+      "defects": [],
+      "max_abs_diff_required_overall": 3.3306690738754696e-16,
+      "max_abs_diff_by_N": {
+        "6": 3.3306690738754696e-16,
+        "32": 2.220446049250313e-16,
+        "64": 2.220446049250313e-16,
+        "100": 2.220446049250313e-16
+      }
+    },
+    "observations": [
+      "Typecheck rc=0 and build rc=0 independently re-run in web_demo; dist/models/v22c_pilot_best.json verified 164059 bytes SHA-256 55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a matching expected.",
+      "Parity re-run rc=0 refreshed receipt (wall_s 6.791871399997035); receipt read from disk: overall_pass true, defects [], 26/26 checks true, 16/16 scenarios pass, step-0 8/8 actions max_abs_diff exactly 0.0, knockout/ablation 4/4 pass including trust-off [0,0.45] and clamp-flag contract, nan_inf_count 0, scalars 497120+1096+152360=650576, latency present for N=6/32/64/100, and web_demo/reports/phase1_ts_parity_fixtures.json plus web_demo/.parity_build confirmed absent after run.",
+      "Immutability: HEAD and branch unchanged, tracked diff/cached diff empty, V1 freeze 11/11 SHA-256 match (0 drift), public checkpoint byte-identical to v2/checkpoints/v22c_pilot_best.json, untracked outside web_demo/ remains baseline 154 with no __pycache__ leaks; 19 untracked files inside web_demo/ match the allowed Phase-1 file list (node_modules/dist ignored).",
+      "Locked-test scan: grep for crossnode|ghent_unseen|iot_sensor_test|test_N32 in web_demo/src and web_demo/tests returned no matches; verify_ts_parity.py sets PYTHONDONTWRITEBYTECODE=1 (lines 28,139), SEED=2026 (line 100), loads v2/tests/verify_java_bridge_parity.py read-only (line 64), uses seed-2026 synthetic fixtures plus frozen checkpoint only.",
+      "Engine static review vs Java semantics: types.ts G_DIM=18 LOCAL_DIM=10 Z_CTX_DIM=12 GRU_HIDDEN=32 NODE_HIDDEN=24 RB_HEAD_OUT=13; shadowNetV2.ts fuses W_RZ/b_RZ in r,z order with transposes from torch [out,in], bias-first left-to-right accumulation, ternary clip, sigmoid 1/(1+exp(-o)), tanh, head column 12 = mu_rb scaled by residScale (line 673), node MLP mask multiplication (lines 697-698); rpq.ts rb_base per-term expm1/clip order and safe trust bounds bCap>0 vs <=0 vs trustRegionOn=false [0,0.45]; step() cadence tick%mRb/mNode with fresh bounds each tick, rbEff clip recomputation, deltaRbExec clip [-0.20,0.65], node clip [-2,2]; knockout applied in forwardInternal before cadence (rb_only zeroes node raws lines 705-708, node_only zeroes mu_rb line 712); fresh Float64Array copies for deltaN/deltaB/hNext (lines 538-543,703-709) prevent scratch aliasing; constructor validates schema/dims/exact keys/shapes/finiteness and breakdown 4992/33/396/602 total 6023 (lines 279-318); reset() lines 417-429 and cloneWithZeroOutputHeads() lines 439-441 present; no Float32Array and no loadFactor/rateOfEdge/dropRateOfEdge/downMeanOfEdge references in web_demo/src.",
+      "Scaffold review: vite.config.ts base './' with react() and tailwindcss() plugins; tsconfig.json strict+noUnusedLocals+noUnusedParameters; package.json scripts dev/build/preview/typecheck; App.tsx fetches `${import.meta.env.BASE_URL}models/v22c_pilot_best.json`, computes real crypto.subtle SHA-256 vs expected 55c14de8..., instantiates ShadowNetV2Engine, uses cloneWithZeroOutputHeads live step-0 self-test, and surfaces engine actorParamCount/paramBreakdown; dist output present (index.html, assets, models/v22c_pilot_best.json).",
+      "Harness review: run_ts_parity.mjs bundles web_demo/src/engine/index.ts via esbuild to .parity_build/engine.mjs (lines 180-203), covers 16 scenarios x130 ticks, 8 step-0, 4 knockout/ablation, 5000 warmup + 10000 timed performance.now latency with sink and amortized /64 (lines 38-39,401-455); verify_ts_parity.py hard-gates <1e-12 (observed 3.33e-16), deletes temp fixture (line 1714) and .parity_build via shutil.rmtree (line 1719), writes strict receipt with wall_s and input sha256s; recomputed on-disk hashes for verify_ts_parity.py, run_ts_parity.mjs, checkpoint, and all four src/engine/*.ts files match receipt provenance/engine.source_files (fixture input absent only because deleted by design after verify).",
+      "web_demo/reports/phase1_w1_spec.json exists, strict JSON parses, sha256 6f127c2e61894069bc5b3b7f58d9e7a4fc1363364020bf206f5921f160df7878 bytes 24178, wall_s 30.756995 > 0, verdict READY_FOR_WAVE_2, defects []."
+    ],
+    "defects": [],
+    "verdict": "PASS"
+  },
+  "unified_verdict": {
+    "pass": true,
+    "defects": [],
+    "qa_code_verdict": "PASS",
+    "qa_audit_verdict": "PASS",
+    "both_agents_pass": true,
+    "written_by": "primary-agent",
+    "written_utc": "2026-12-29T12:07:00Z",
+    "edit_deny_fallback_note": "bf-qa-audit read-only JSON output recorded by primary agent into web_demo/reports/phase1_qa_receipt.json; bf-qa-code verdict attached under independent_code_qa.",
+    "final_input_sha256": {
+      "web_demo/reports/phase1_w1_spec.json": "6f127c2e61894069bc5b3b7f58d9e7a4fc1363364020bf206f5921f160df7878",
+      "web_demo/reports/phase1_ts_parity_receipt.json": "f3d1b59f42e3c8f5537ed7a63c48c493d493541f00d64f764eb6b5ac312854cc",
+      "web_demo/public/models/v22c_pilot_best.json": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "web_demo/src/engine/index.ts": "43d270d1cebffc894be95938c454e5b535e4779c0c6088a043d0d5398c14a474",
+      "web_demo/src/engine/rpq.ts": "7dbcb9ef2543c77573c551151ca3ce678efbe9dcc643097452991d782a4558e8",
+      "web_demo/src/engine/shadowNetV2.ts": "89a8ec9ed260d39c332ba2f1525a209da4e0915512426175d92fcdc08f89bae1",
+      "web_demo/src/engine/types.ts": "fe1e6ac96821de2680d99feec9b168acf43fc9cfa69992085bc7bf112a07ba85",
+      "web_demo/tests/verify_ts_parity.py": "090e512598ff15663ddb76d6aa1443ea940d6384ba2ee95aca12b653cad8dca5",
+      "web_demo/tests/run_ts_parity.mjs": "7d8cf1e8e401b1344d66d2cdde7f2ca07e7f51910106cd40fd30b319e97170d9"
+    }
+  }
+}

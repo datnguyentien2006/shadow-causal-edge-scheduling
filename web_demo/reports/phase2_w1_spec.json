@@ -1,0 +1,931 @@
+{
+  "schema": "v2_web_demo_phase2_w1_spec",
+  "task": "WebDemo-P2-ReplayAndSandbox",
+  "wave": 1,
+  "agent": "bf-work-research",
+  "model": "opencode-go/muse-ember-1.1#max",
+  "wall_s": 432.989,
+  "start_utc": "2026-12-29T12:30:05.2509064Z",
+  "end_utc": "2026-12-29T12:37:18.2395071Z",
+  "read_only": true,
+  "mutations": "none",
+  "primary_integrity_patch": {
+    "note": "Primary agent recomputed SHA-256 on disk for every referenced source/episode path; three corrupted hash strings from the agent's JSON transport were corrected before writing. All other fields are verbatim from bf-work-research.",
+    "corrections": [
+      {
+        "json_path": "source_files_sha256['v2/env/vec_edge_env.py']",
+        "returned_value": "e71451f19ef7c4ed7d8025e0a0c4293a7ad8035fc1b0f0e6a52488cf9d0cd9f",
+        "corrected_value": "e71451f19ef7c4ed7d77855e0a0c4293a7ad8035fc1b0f0e6a52488cf9d0cd9f",
+        "disk_bytes": 14536
+      },
+      {
+        "json_path": "source_files_sha256['v2/reports/v211_poc_524k_module_d.json']",
+        "returned_value": "23f0c76a9c94371843f1d5586f6518tol47560",
+        "corrected_value": "23f0c76a9c94371843f1d5586f6518bf4288696a94be082b334471dc42c47560",
+        "disk_bytes": 24187
+      },
+      {
+        "json_path": "episode_selection.episodes[2].source_data_sha256",
+        "returned_value": "75005c0a7504eaadc28942b015f2bf7004bffde3d56554005",
+        "corrected_value": "75005c0a7504eaadc28942b015f2bf7004bffde3d26385b8e05209dd56254005",
+        "note": "SHA-256(traffic.csv || capacity.csv || outages.csv) for data/traces/v35_val_N32_faulty/ep012; matches returned source_data_sha256_definition full hash."
+      }
+    ],
+    "written_utc": "2026-12-29T12:41:00Z"
+  },
+  "immutability_snapshot": {
+    "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+    "branch": "v2-adapter-ai",
+    "git_diff_name_only": [],
+    "git_diff_cached_name_only": [],
+    "v1_freeze_checked": 11,
+    "v1_freeze_mismatches": [],
+    "phase1_engine_sha256": {
+      "web_demo/public/models/v22c_pilot_best.json": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "web_demo/src/engine/rpq.ts": "7dbcb9ef2543c77573c551151ca3ce678efbe9dcc643097452991d782a4558e8",
+      "web_demo/src/engine/shadowNetV2.ts": "89a8ec9ed260d39c332ba2f1525a209da4e0915512426175d92fcdc08f89bae1",
+      "web_demo/src/engine/index.ts": "43d270d1cebffc894be95938c454e5b535e4779c0c6088a043d0d5398c14a474",
+      "web_demo/src/engine/types.ts": "fe1e6ac96821de2680d99feec9b168acf43fc9cfa69992085bc7bf112a07ba85"
+    },
+    "untracked_outside_web_demo": 154,
+    "untracked_inside_web_demo": 20,
+    "locked_test_access": "none",
+    "files_read": [
+      "web_demo/src/engine/shadowNetV2.ts",
+      "web_demo/src/engine/types.ts",
+      "web_demo/src/engine/rpq.ts",
+      "web_demo/src/engine/index.ts",
+      "web_demo/reports/phase1_w1_spec.json",
+      "v2/eval/val_selector_v22.py",
+      "v2/eval/eval_v22_pilot.py",
+      "v2/eval/eval_val_v2.py",
+      "v2/eval/eval_v2_final_locked_test.py (source code only, not executed)",
+      "v2/env/v1_unified_njit.py",
+      "v2/env/unified_batch.py",
+      "v2/env/vec_edge_env.py",
+      "v2/env/shadow_observer.py",
+      "v2/models/json_codec.py",
+      "v2/models/rb_base.py",
+      "v2/models/shadownet_v2.py",
+      "v2/tests/run_module_d_v21.py",
+      "v2/tests/audit_v212_m2a_m3_headroom_domain.py",
+      "v2/tests/verify_java_bridge_parity.py",
+      "v2/java_bridge/ShadowNetV2Inference.java",
+      "v2/v1_freeze_guard.json",
+      "models/param_edge_backfill_s202.json",
+      "models/param_edge_balanced_s202.json",
+      "models/param_edge_backfill_s303.json",
+      "models/param_edge_backfill_s101.json",
+      "models/param_edge_balanced_s101.json",
+      "models/param_edge_balanced_s303.json",
+      "models/param_edge_fresh_s101.json",
+      "models/param_edge_fresh_s202.json",
+      "models/param_edge_balanced_s404.json",
+      "models/param_edge_balanced_s505.json",
+      "models/param_edge_fresh_s303.json",
+      "v2/reports/v22c_eval_trackA_best.json",
+      "v2/reports/v22c_eval_trackB_best.json",
+      "v2/reports/v212_audit_m2a_m3.json",
+      "v2/reports/v211_poc_524k_module_d.json",
+      "v2/checkpoints/v22c_pilot_best.json",
+      "data/traces/v35_val_N6_faulty/ep014",
+      "data/traces/v35_val_N32_derated/ep001",
+      "data/traces/v35_val_N32_faulty/ep012",
+      "data/traces/v35_val_N6_faulty/ep001",
+      "data/traces/v35_val_N6_faulty/ep002",
+      "data/traces/v35_val_N6_faulty/ep004",
+      "data/traces/v35_val_N6_faulty/ep005",
+      "data/traces/v35_val_N6_faulty/ep007",
+      "data/traces/v35_val_N6_faulty/ep010",
+      "data/traces/v35_val_N6_faulty/ep011",
+      "data/traces/v35_val_N32_derated/ep005",
+      "data/traces/v35_val_N32_derated/ep008",
+      "data/traces/v35_val_N32_derated/ep009",
+      "data/traces/v35_val_N32_derated/ep010",
+      "data/traces/v35_val_N32_derated/ep011",
+      "data/traces/v35_val_N32_derated/ep018",
+      "data/traces/v35_val_N32_faulty/ep003",
+      "data/traces/v35_val_N32_faulty/ep004",
+      "data/traces/v35_val_N32_faulty/ep005",
+      "data/traces/v35_val_N32_faulty/ep009",
+      "data/traces/v35_val_N32_faulty/ep015",
+      "data/traces/v35_val_N32_faulty/ep017"
+    ]
+  },
+  "gru_cadence": {
+    "h_updates_every_tick": true,
+    "h_updates_only_at_decision_ticks": false,
+    "eval_m64_policy_call_schedule": "Policy/actor forward is called at EVERY macro step t (t=0,1,2,...; 1310 macros for Val ticks=6550/K=5), regardless of cadence. M_rb=M_node=64 only gates whether the newly computed mu_rb offset and delta_n/delta_b replace the held values at that macro (t%64==0).",
+    "cadence_hold_semantics": "Before hold logic: out=policy(g,x,mask,h); h_new=out.h; h=h_new for alive envs (every macro). Then dec_rb_now=alive&(t%cadence_rb==0): held_rb_offset=clip(rb_base+mu_rb,low,high)-rb_base only on decision macros; rb_det=clip(rb_base_t+held_rb_offset,low_t,high_t) recomputed EVERY macro with current rb_base_t and current trust bounds. Node: held_dn/db updated only at t%cadence_node==0, executed dn/db are the held arrays every macro. M1 (1,1) makes every macro a decision macro. RPQ (policy=None) never runs GRU.",
+    "ts_engine_step_semantics": "ShadowNetV2Engine.step() calls forwardInternal() unconditionally every step() call (shadowNetV2.ts:504); forwardInternal always computes hNew from private h and does h.set(hNew) (ts:701), including forwardRaw(). step() then applies cadence holds: rbDecision=tick%mRb==0 (ts:518) updates heldRbOffset, nodeDecision=tick%mNode==0 (ts:530) updates heldDeltaN/B; rbEff/deltaN/deltaB returned every tick use held values between decisions. Trust bounds recomputed per step from supplied rbBase+bCap (ts:509-526).",
+    "evidence": [
+      {
+        "file": "web_demo/src/engine/shadowNetV2.ts",
+        "lines": "160-166,417-429,443-456,458-580,582-724",
+        "note": "private h Float64Array(32)+held outputs; reset zeroes h/helds; forwardRaw->forwardInternal; step() line504 unconditional forwardInternal, lines518/530 decision flags only gate held updates, line701 h.set(hNew) in forwardInternal every call; no public h setter/getter except returned hNext copies"
+      },
+      {
+        "file": "v2/eval/val_selector_v22.py",
+        "lines": "328-368",
+        "note": "run_env_eval loop: policy(g,x,mask,h) every macro (328), h updated line342, trust bounds lines336-341, decision/hold lines350-362, rb_det line368, env step line387; header lines8-18 documents residual-hold semantics"
+      },
+      {
+        "file": "v2/eval/val_selector_v22.py",
+        "lines": "210-271,508-572",
+        "note": "NumpyActorPolicy/TorchActorPolicy __call__ always return h; load_policy .json path uses json_codec float64 ref; eval_slots/eval_episode_arrays pass cadence_rb/node overrides to run_env_eval"
+      },
+      {
+        "file": "v2/eval/eval_v22_pilot.py",
+        "lines": "434-449,565-574",
+        "note": "cadence_by_mode: every_step fixed (1,1), cadence_matched v22c (64,64); passed as cadence_rb/node overrides"
+      },
+      {
+        "file": "v2/eval/eval_val_v2.py",
+        "lines": "141-166",
+        "note": "legacy run_group also calls policy every macro and h=np.where(alive,h_new,h) line155 (no cadence hold in this older path)"
+      },
+      {
+        "file": "v2/eval/eval_v2_final_locked_test.py",
+        "lines": "80-93,216-238,752-762",
+        "note": "SOURCE ONLY (not executed): V22C_VARIANTS cm64=(full,64,64,True), m1=(full,1,1,True); _run_v22c_pass calls VS.run_env_eval with those cadences - same every-macro policy/h semantics as val_selector"
+      },
+      {
+        "file": "v2/java_bridge/ShadowNetV2Inference.java",
+        "lines": "372-401,409-489,503-602",
+        "note": "step() always calls forwardRaw (448) which updates internal GRU h; javadoc lines415-422: decision ticks update held offset/deltas, every tick rbEff recomputed; forwardInternal returns copy of updated h (598)"
+      },
+      {
+        "file": "v2/tests/verify_java_bridge_parity.py",
+        "lines": "103-104,427-505,594-599",
+        "note": "CADENCES M64(64,64)/M1(1,1); _policy_step every macro, h=h_next line505 regardless of cadence, held offset/deltas only on decisions lines475-489"
+      }
+    ],
+    "replay_contract": "Exporter must save liveModelInput for EVERY macro tick t=0..1309 (Val) / 0..479 (Module D), not only decision frames: {tick/t (macro index), gObs float64[18] exactly as fed to policy (observer output pre-engine-clip; engine clips to [-10,10] internally), nodeObs float64[N][10], mask float64[N], rbBase float64 (Python rb_base_np value; TS step requires it explicitly), bCap scalar, mRb, mNode, trustRegionOn}. Browser reproduction with ONLY public API: new ShadowNetV2Engine(weightsJson) (constructor resets h=0, helds=0), then call engine.step({tick:t,gObs,nodeObs,mask,rbBase,bCap,mRb,mNode,trustRegionOn}) at every saved macro in order. step() internally advances GRU every call and applies 64-holds/trust exactly like Python, yielding rbEff/deltaRbExec/deltaN/deltaB to float64 parity (<1e-10 target needs identical float64 inputs; save JSON with repr/full precision or binary float64). Do NOT call step only at t%64==0 (GRU would miss 63 updates and diverge), and do NOT substitute forwardRaw for step (forwardRaw advances h but applies no cadence/trust/hold; use it only if replicating hold logic manually). hPrev[32] alone is NOT sufficient under public API because private h has no setter; a sparse decision-frame scheme would require an engine API change. Feasible compact form: per-tick stream compressed (e.g. binary Float64/base64 or delta+quantization-free encoding) replayed in full; size approx Val N32: 1310*(18+320+32+3) floats ~ 3.9MB binary. Fixed-C2/RPQ arms need no GRU stream. Save also per-tick executed rbBase/trust bounds or recompute bounds via rpq.ts computeSafeTrustRegionBounds(rbBase,bCap) - note bounds use CURRENT tick rbBase, not decision-tick rbBase."
+  },
+  "episode_selection": {
+    "val_slot_catalog_summary": {
+      "definition": "Val-160 = 4 suites x 20 episodes (ep000-ep019) x 2 conditions (A,B) = 160 slots. Suites: v35_val_N6_derated, v35_val_N6_faulty, v35_val_N32_derated, v35_val_N32_faulty. Track A = 80 Cond-A slots, Track B = 80 Cond-B slots (v2/eval/eval_v22_pilot.py:57-81 load_val_slots from v2/reports/v212_audit_m2a_m3.json part1_per_slot). Each on-disk episode dir data/traces/<suite>/<ep>/{traffic.csv,capacity.csv,outages.csv,meta.json}; slot key '<ep>|<suite>|<cond>'; Cond is a runtime kwarg (eval_val_v2._cond_kw), not separate data: A={} ideal/b_cap0, B={imperfect delay3/loss2/grant1/edge_buffer_capacity2000/coupled_stall (eval_val_v2.py:119-122)}.",
+      "counts_by_stratum": {
+        "N6_derated_A": 20,
+        "N6_derated_B": 20,
+        "N6_faulty_A": 20,
+        "N6_faulty_B": 20,
+        "N32_derated_A": 20,
+        "N32_derated_B": 20,
+        "N32_faulty_A": 20,
+        "N32_faulty_B": 20,
+        "total": 160
+      },
+      "horizon": "ticks=6550 env ticks (dt=0.1s, 655s), K_MACRO=5 => 1310 macros; M64 decisions at macro t=0,64,...,1280 (21 decisions), M1 decisions=1310",
+      "receipts": "v2/reports/v212_audit_m2a_m3.json part1_per_slot (RPQ + static rb grid incl rb0.2=Fixed-C2 delta0, lines30/178-202 of audit generator); v2/reports/v22c_eval_trackA_best.json (Cond-A cm64+m1 trustON full, rb_trust_region_finite_buffer=true); v2/reports/v22c_eval_trackB_best.json (Cond-B same + module_d). Selector-40 panel (val_selector load_slots, 8 strata x5) is a subset concept - full-160 pilot above is the episode source here.",
+      "duplicate_trace_warning": "Some ep dirs across derated/faulty suites share traffic/outage templates (eval_val_v2.py:224-228 dedup note); content hashes differ by capacity series. Selected eps below have distinct 3-file content SHA256 (traffic+capacity+outages concatenated, in that order)."
+    },
+    "module_d_definition": {
+      "params": {
+        "T_P": 2400,
+        "PH": 600,
+        "PHASE_MACROS": 120,
+        "CAP_TOT": 120.0,
+        "BACK_FRAC": 0.5,
+        "BETA_P3": 15.0,
+        "probe_seeds": {
+          "N6": 506,
+          "N24": 524
+        },
+        "probe_source": "v2/tests/run_module_d_v21.py make_probe_v2 (reused verbatim by eval_v22_pilot.module_d_eval:331)"
+      },
+      "instantiate_N6": "batch=make_probe_v2(6,506) (run_module_d_v21.py:51-87): rng=np.random.default_rng(506); CAP_TOT=120 tokens/tick all ticks, ticks1200-1799 x0.75=90 (line54); base=CAP_TOT/6=20; overloaded=choice(6,size=1) determined by seed506 stream -> [3] (meta verified); arrivals per tick Poisson: P1 (t<600) rate0.55*base=11/node fresh + BACK_FRAC*rate back; P2 (600-1199) healthy 11, overloaded node3 1.35*base=27 (line64 - NOTE header comment says 1.6x but code is 1.35x); P3 (1200-1799) 0.50*base=10; P4 (>=1800) 0.45*base=9. outages array (1,6,2400) ones except node3 down t650-689 and t1250-1599 (lines76-78; header windows 700-1000/1300-1700 are stale). b_cap=round(15*20)=300 finite whole episode, condB=0/delay0/loss0 ideal telemetry, seed in VecEdgeEnv specs=0. Evaluated via VS.eval_episode_arrays(batch,ticks=2400,phase_macros=120) => 480 macros, phases end macro120/240/360/480.",
+      "phase_schedule": [
+        {
+          "phase": 1,
+          "env_ticks": "0-599",
+          "name": "calm",
+          "fresh_rate_per_node": "0.55*base=11",
+          "capacity": 120,
+          "outages": "none"
+        },
+        {
+          "phase": 2,
+          "env_ticks": "600-1199",
+          "name": "localized overload",
+          "fresh_rate_per_node": "healthy11, node3 overloaded27",
+          "capacity": 120,
+          "outages": "node3 down 650-689"
+        },
+        {
+          "phase": 3,
+          "env_ticks": "1200-1799",
+          "name": "buffer crisis / derated",
+          "fresh_rate_per_node": "0.50*base=10",
+          "capacity": 90,
+          "outages": "node3 down 1250-1599"
+        },
+        {
+          "phase": 4,
+          "env_ticks": "1800-2399",
+          "name": "recovery",
+          "fresh_rate_per_node": "0.45*base=9",
+          "capacity": 120,
+          "outages": "none (all up)"
+        }
+      ],
+      "backfill_semantics": "arrivals_back Poisson(BACK_FRAC*fresh_rate) merged into single emission stream; kernel classifies packets generated while link DOWN as backfill Qb at sendup - overloaded node reconnects with real Qb backlog (run_module_d_v21.py:12-21,71-74)"
+    },
+    "episodes": [
+      {
+        "id": "replay_01_condA_outage_rescue",
+        "title": "Outage rescue: rb=0 protects fresh",
+        "subtitle": "N6 faulty Cond-A, unbounded buffer - Fixed-C2 wastes tokens on backlog while fresh waits",
+        "source_split": "Val-160",
+        "source_split_detail": "v35_val / faulty / A (suite v35_val_N6_faulty)",
+        "episode_key": "ep014|v35_val_N6_faulty|A",
+        "slot_key": "ep014|v35_val_N6_faulty|A",
+        "slot_index": 14,
+        "seed": {
+          "meta_episode_index": 14,
+          "env_spec_seed": 0,
+          "note": "VecEdgeEnv.reset_from_v1_paths sets spec seed=0 (vec_edge_env.py:172); kernel RNG seed=_java_random_seed(0*7919+13) (unified_batch.py:319). No per-episode RNG seed in meta."
+        },
+        "source_data_path": "data/traces/v35_val_N6_faulty/ep014",
+        "source_data_sha256": "94ad9e5d0e2cddf9710151fcd71587b8e3dff22ac1830fbd70f80b78bb28763a",
+        "source_data_sha256_definition": "SHA256(traffic.csv_bytes || capacity.csv_bytes || outages.csv_bytes) in that order",
+        "N": 6,
+        "cond": "A",
+        "b_cap": 0,
+        "horizon_ticks": 1310,
+        "horizon_note": "1310 macro steps x K=5 = 6550 env ticks (dt0.1)",
+        "phases": null,
+        "arms": [
+          "fixed_c2",
+          "rpq",
+          "v22c_cm64"
+        ],
+        "trace_summary": {
+          "capacity_eff_tokens_per_tick": {
+            "min": 90,
+            "max": 90,
+            "mean": 90.0
+          },
+          "outage_intervals": 68,
+          "edges_with_outages": 6,
+          "meta": {
+            "episode_index": 14,
+            "num_edges": 6,
+            "ticks": 6550,
+            "capacity_C": 1200.0,
+            "capacity_mode": "faulty",
+            "beta": 47.775
+          }
+        },
+        "expected_full_episode_metrics": {
+          "metrics_source": "fixed_c2=audit static rb0.2 (delta_rb=0, rb=0.20) part1_per_slot; rpq=audit rpq; v22c_cm64=trackA_best cadence_matched/full trustON (b_cap0 so trust bounds [0,0.45], trust inert). Ages for fixed/rpq not in audit receipt (null).",
+          "fixed_c2": {
+            "slaTotal": 34.31240131858944,
+            "slaV3": 34.31240131858944,
+            "fresh": 27.73136445717615,
+            "back": 1.5112742806332757,
+            "plr_off": 0.0,
+            "plr_on": 0.0,
+            "undel": 5.069762580780019,
+            "plr": 0.0,
+            "backDelivered": 0.8986047483843996,
+            "meanRb": 0.2,
+            "worstAgeFinal": null,
+            "meanAgeFinal": null
+          },
+          "rpq": {
+            "slaTotal": 16.786326015709513,
+            "slaV3": 16.786326015709513,
+            "fresh": 0.359323397080119,
+            "back": 9.391520377168995,
+            "plr_off": 0.0,
+            "plr_on": 0.0,
+            "undel": 7.0354822414604,
+            "plr": 0.0,
+            "backDelivered": 0.859290355170792,
+            "meanRb": null,
+            "worstAgeFinal": null,
+            "meanAgeFinal": null
+          },
+          "v22c_cm64": {
+            "slaTotal": 16.69691515820672,
+            "slaV3": 16.69691515820672,
+            "fresh": 0.3600838763632014,
+            "back": 9.30134904038312,
+            "plr_off": 0.0,
+            "plr_on": 0.0,
+            "undel": 7.0354822414604,
+            "plr_total": 0.0,
+            "meanRb": 0.0,
+            "meanMuRb": -0.3163467247693138,
+            "meanHeldRbOffset": 0.0,
+            "p0Frac": 1.0,
+            "stdDn": 0.018602428971951124,
+            "meanAbsDn": 0.08043718276303688,
+            "worstAgeFinal": 8.092857142857156,
+            "meanAgeFinal": 1.4270676691729516,
+            "decisionRbSteps": 21,
+            "decisionNodeSteps": 21,
+            "conservationErr": 0.0
+          }
+        },
+        "selection_rationale": "crispest fresh rescue in N6_faulty_A: v22c/RPQ slaTotal 16.70/16.79 vs Fixed-C2 34.31 (Fixed worse by 17.62), driven by fresh pillar 0.36 vs 27.73 (77x) at constant capacity 90/tick isolating outages; tradeoff visible in back pillar 9.30 vs 1.51. v22c beats RPQ by only 0.089 (node-delta effect, meanRb=0 both) - honest near-equivalence, story is rb=0 vs rb=0.2.",
+        "key_moments": [
+          {
+            "tick": 10,
+            "label": "first outage onset",
+            "note": "edge0 down 10-60 (env ticks); edges3/5/4 follow 140-190/280-330/290-350"
+          },
+          {
+            "tick": 5530,
+            "label": "late outage cluster",
+            "note": "edge1 down 5530-5620, edge2 5540-5600 - fresh queues spike under Fixed-C2 quota rb=0.2"
+          },
+          {
+            "tick": 0,
+            "label": "macro decision t=0",
+            "note": "M64 decision; held offset stays 0 (rb_base=0 Cond-A unbounded, mu negative) for all 21 decisions"
+          }
+        ],
+        "replay_spec": "VecEdgeEnv(n_envs=1,n_max=64,ticks=6550).reset_from_v1_paths([(Path('data/traces/v35_val_N6_faulty/ep014'), eval_val_v2._cond_kw('A')={})]) - ideal telemetry, b_cap0, delay0/loss0/grant0, coupled_stall False, ttl0. Arms: fixed_c2 via env.step_baseline('fixed_c2') loop; rpq via VS.run_env_eval(env,policy=None,mode='rpq',cadence 1/1); v22c_cm64 via VS.run_env_eval(env,VS.NumpyActorPolicy(json_codec.load_from_json('v2/checkpoints/v22c_pilot_best.json')[0]),mode='full',cadence_rb=64,cadence_node=64,rb_trust_region=True). Loop macros t=0..1309 (ticks//5), obs via eval_val_v2.obs_from_env each macro (inside run_env_eval). Kernel seed spec=0."
+      },
+      {
+        "id": "replay_02_condB_safe_trust_region",
+        "title": "Trust region floor prevents rb collapse",
+        "subtitle": "N32 derated Cond-B finite buffer - trust-ON beats RPQ/Fixed; trust-OFF collapses rb to ~0 and backlog explodes",
+        "source_split": "Val-160",
+        "source_split_detail": "v35_val / derated / B (suite v35_val_N32_derated, b_cap=2000)",
+        "episode_key": "ep001|v35_val_N32_derated|B",
+        "slot_key": "ep001|v35_val_N32_derated|B",
+        "slot_index": 1,
+        "seed": {
+          "meta_episode_index": 1,
+          "env_spec_seed": 0
+        },
+        "source_data_path": "data/traces/v35_val_N32_derated/ep001",
+        "source_data_sha256": "1d4903e618f4a35c7af8a107bcd8750b8a4e78cd79fcf1fade8f18fef7f309b7",
+        "source_data_sha256_definition": "SHA256(traffic.csv || capacity.csv || outages.csv)",
+        "N": 32,
+        "cond": "B",
+        "b_cap": 2000,
+        "horizon_ticks": 1310,
+        "horizon_note": "1310 macros x5 = 6550 env ticks",
+        "phases": null,
+        "arms": [
+          "fixed_c2",
+          "rpq",
+          "v22c_cm64",
+          "v22c_trust_off"
+        ],
+        "trace_summary": {
+          "capacity_eff_tokens_per_tick": {
+            "min": 96,
+            "max": 96,
+            "mean": 96.0
+          },
+          "outage_intervals": 290,
+          "edges_with_outages": 26,
+          "meta": {
+            "episode_index": 1,
+            "num_edges": 32,
+            "ticks": 6550,
+            "capacity_C": 1200.0,
+            "capacity_mode": "derated",
+            "beta": 47.775
+          }
+        },
+        "expected_full_episode_metrics": {
+          "metrics_source": "fixed/rpq from audit part1 (rb0.2 / rpq); v22c_cm64 trustON from trackB_best cadence_matched/full; v22c_trust_off computed in-memory Wave-1 exact replay (VecEdgeEnv+VS.run_env_eval rb_trust_region=False cadence64/64, JSON NumPy policy) and trustON re-verified identical to receipt slaV3=40.14763374512409. Import torch not needed (NumpyActorPolicy directly).",
+          "fixed_c2": {
+            "slaTotal": 41.33511625253968,
+            "slaV3": 41.33511625253968,
+            "fresh": 21.255424672698698,
+            "back": 1.4137069882825681,
+            "plr_off": 4.586022424059202,
+            "plr_on": 0.2633540699235569,
+            "undel": 13.81660809757565,
+            "plr": 0.03232917662655172,
+            "backDelivered": 0.723667838048487,
+            "meanRb": 0.2,
+            "worstAgeFinal": null,
+            "meanAgeFinal": null
+          },
+          "rpq": {
+            "slaTotal": 41.35229808904768,
+            "slaV3": 41.35229808904768,
+            "fresh": 23.39632284907487,
+            "back": 1.0989562704567886,
+            "plr_off": 4.338441432120371,
+            "plr_on": 0.2498342887937914,
+            "undel": 12.26874324860186,
+            "plr": 0.030588504806094416,
+            "backDelivered": 0.7546251350279628,
+            "meanRb": null,
+            "worstAgeFinal": null,
+            "meanAgeFinal": null
+          },
+          "v22c_cm64": {
+            "slaTotal": 40.14763374512409,
+            "slaV3": 40.14763374512409,
+            "fresh": 21.0614632442814,
+            "back": 1.2660363215688402,
+            "plr_off": 4.482370768730999,
+            "plr_on": 0.26842398784721894,
+            "undel": 13.069339422695636,
+            "plr_total": 4.750794756578218,
+            "meanRb": 0.16504959294302315,
+            "meanMuRb": -0.3540083069212109,
+            "meanHeldRbOffset": -0.07442207981611937,
+            "p0Frac": 0.003816793893129771,
+            "stdDn": 0.013979970089631198,
+            "meanAbsDn": 0.0713956508831697,
+            "worstAgeFinal": 53.185353535353556,
+            "meanAgeFinal": 2.8700868055556263,
+            "decisionRbSteps": 21,
+            "decisionNodeSteps": 21,
+            "conservationErr": 0.0
+          },
+          "v22c_trust_off": {
+            "slaTotal": 73.71972030425965,
+            "slaV3": 73.71972030425965,
+            "fresh": 2.493139159465663,
+            "back": 17.996675417640475,
+            "plr_off": 11.082840581125259,
+            "plr_on": 4.553912943876009,
+            "undel": 37.59315220215224,
+            "plr_total": 15.636753525001268,
+            "meanRb": 0.013564961832061068,
+            "meanMuRb": -0.3790932171019515,
+            "meanHeldRbOffset": -0.3060403053435115,
+            "p0Frac": 0.8648854961832061,
+            "stdDn": 0.009399034306788616,
+            "meanAbsDn": 0.07512615419271966,
+            "worstAgeFinal": 8.190909090909145,
+            "meanAgeFinal": 0.5569223484849175,
+            "decisionRbSteps": 21,
+            "decisionNodeSteps": 21,
+            "conservationErr": 0.0,
+            "note": "trust OFF bounds [0,0.45]: latent mu~-0.38 drives executed rb to 0 on 86.5% macros; fresh improves (2.49) but back/undel/plr explode - trust LOW bound 0.65*rb_base is the active safety mechanism here, not the high bound"
+          }
+        },
+        "selection_rationale": "Largest min-margin win in N32_derated_B: trustON cm64 40.148 beats RPQ 41.352 (-1.205) AND Fixed 41.335 (-1.187). Exact trust-off replay degrades to 73.720 (+33.57 vs trustON): undel 13.07->37.59, back 1.27->18.00, plr_on 0.27->4.55, meanRb 0.165->0.0136 - visually unambiguous safe-region effect.",
+        "key_moments": [
+          {
+            "tick": 10,
+            "label": "early outage onset",
+            "note": "edges 7,16,25 down 10-60; belief/telemetry delay3+loss2 in Cond-B"
+          },
+          {
+            "tick": 0,
+            "label": "trust floor binds at decisions",
+            "note": "every M64 decision (macro320=envtick1600 etc): held offset floored at clip(rb_base+mu,0.65*rb_base,min(0.45,rb_base+0.10))-rb_base; without floor rb collapses to 0"
+          },
+          {
+            "tick": 5540,
+            "label": "late outage cluster",
+            "note": "edges0,9,18,27 down 5540-5600 (also 5250 cluster) - finite b_cap2000 overflow risk, plr pillars move"
+          }
+        ],
+        "replay_spec": "VecEdgeEnv(1,n_max=64,ticks=6550).reset_from_v1_paths([(Path('data/traces/v35_val_N32_derated/ep001'), eval_val_v2._cond_kw('B')=dict(control_plane_mode='imperfect',telemetry_delay_ticks=3,telemetry_loss_pct=2,grant_delay_ticks=1,edge_buffer_capacity=2000,coupled_stall=True))]). Arms: fixed step_baseline; rpq policy=None; v22c_cm64 VS.run_env_eval(mode='full',cadence_rb=64,cadence_node=64,rb_trust_region=True) + NumpyActorPolicy from v2/checkpoints/v22c_pilot_best.json; v22c_trust_off identical except rb_trust_region=False. Fresh env per arm."
+      },
+      {
+        "id": "replay_03_condB_cadence_m64_vs_m1",
+        "title": "Cadence: holding 64 steps beats re-deciding every step",
+        "subtitle": "N32 faulty Cond-B - M64 beats M1 and RPQ at same trust/checkpoint",
+        "source_split": "Val-160",
+        "source_split_detail": "v35_val / faulty / B (suite v35_val_N32_faulty, b_cap=2000)",
+        "episode_key": "ep012|v35_val_N32_faulty|B",
+        "slot_key": "ep012|v35_val_N32_faulty|B",
+        "slot_index": 12,
+        "seed": {
+          "meta_episode_index": 12,
+          "env_spec_seed": 0
+        },
+        "source_data_path": "data/traces/v35_val_N32_faulty/ep012",
+        "source_data_sha256": "75005c0a7504eaadc28942b015f2bf7004bffde3d26385b8e05209dd56254005",
+        "source_data_sha256_definition": "SHA256(traffic.csv || capacity.csv || outages.csv)",
+        "N": 32,
+        "cond": "B",
+        "b_cap": 2000,
+        "horizon_ticks": 1310,
+        "horizon_note": "1310 macros x5 = 6550 env ticks; M64 decisions every 64 macros = 320 env ticks",
+        "phases": null,
+        "arms": [
+          "fixed_c2",
+          "rpq",
+          "v22c_cm64",
+          "v22c_m1"
+        ],
+        "trace_summary": {
+          "capacity_eff_tokens_per_tick": {
+            "min": 72,
+            "max": 90,
+            "mean": 81.7557
+          },
+          "outage_intervals": 280,
+          "edges_with_outages": 25,
+          "meta": {
+            "episode_index": 12,
+            "num_edges": 32,
+            "ticks": 6550,
+            "capacity_C": 1200.0,
+            "capacity_mode": "faulty",
+            "beta": 47.775
+          }
+        },
+        "expected_full_episode_metrics": {
+          "metrics_source": "fixed/rpq audit part1; cm64+m1 trackB_best cadence_matched/every_step full trustON",
+          "fixed_c2": {
+            "slaTotal": 110.0646926989534,
+            "slaV3": 110.0646926989534,
+            "fresh": 65.32565969561614,
+            "back": 1.6404203587869546,
+            "plr_off": 9.510746989038747,
+            "plr_on": 7.907720239974739,
+            "undel": 25.680145415536813,
+            "plr": 0.11612311486008992,
+            "backDelivered": 0.4863970916892637,
+            "meanRb": 0.2,
+            "worstAgeFinal": null,
+            "meanAgeFinal": null
+          },
+          "rpq": {
+            "slaTotal": 110.85042913238966,
+            "slaV3": 110.85042913238966,
+            "fresh": 66.38672611619099,
+            "back": 1.4496440176003318,
+            "plr_off": 9.46676665614146,
+            "plr_on": 8.00272903604132,
+            "undel": 25.54456330641557,
+            "plr": 0.11646330461455186,
+            "backDelivered": 0.4891087338716887,
+            "meanRb": null,
+            "worstAgeFinal": null,
+            "meanAgeFinal": null
+          },
+          "v22c_cm64": {
+            "slaTotal": 109.10606957157367,
+            "slaV3": 109.10606957157367,
+            "fresh": 64.25151553398989,
+            "back": 1.8432220830095383,
+            "plr_off": 9.51046506382787,
+            "plr_on": 7.679924669583653,
+            "undel": 25.820942221162728,
+            "plr_total": 17.19038973341152,
+            "meanRb": 0.13886467873993266,
+            "meanMuRb": -0.3602630715049405,
+            "meanHeldRbOffset": -0.06506281259064454,
+            "p0Frac": 0.003816793893129771,
+            "stdDn": 0.01805058583546149,
+            "meanAbsDn": 0.06371234610622557,
+            "worstAgeFinal": 26.25,
+            "meanAgeFinal": 4.037775297619135,
+            "decisionRbSteps": 21,
+            "decisionNodeSteps": 21,
+            "conservationErr": 0.0
+          },
+          "v22c_m1": {
+            "slaTotal": 109.31027115757121,
+            "slaV3": 109.31027115757121,
+            "fresh": 64.0090573537829,
+            "back": 1.9076274710636407,
+            "plr_off": 9.663550453335738,
+            "plr_on": 7.475528891695611,
+            "undel": 26.254506987693315,
+            "plr_total": 17.139079345031348,
+            "meanRb": 0.13231628923072614,
+            "meanMuRb": -0.360435526829412,
+            "meanHeldRbOffset": -0.0712472326626987,
+            "p0Frac": 0.003816793893129771,
+            "stdDn": 0.01656938833188074,
+            "meanAbsDn": 0.06060254376782424,
+            "worstAgeFinal": 26.436666666666838,
+            "meanAgeFinal": 3.947443181818258,
+            "decisionRbSteps": 1310,
+            "decisionNodeSteps": 1310,
+            "conservationErr": 0.0
+          }
+        },
+        "selection_rationale": "cm64 109.106 beats m1 109.310 (-0.204 with 21 vs 1310 decisions) AND rpq 110.850 (-1.744) AND fixed 110.065 (-0.959) - cleanest min-margin in N32_faulty_B excluding ep003 whose Cond-B metrics are identical to its derated twin (duplicate template). Faulty capacity (72-90, mean81.8) gives high plr_total ~17.2 making cadence effect legible.",
+        "key_moments": [
+          {
+            "tick": 10,
+            "label": "fault onset",
+            "note": "edges6,15,24 down 10-60; edge0/9/18/27 at 140-190 - faulty capacity drops to 72 min"
+          },
+          {
+            "tick": 320,
+            "label": "first held block rolls",
+            "note": "macro64=env tick320: 2nd M64 decision; between decisions GRU still updates every macro but executed offset/deltas held (vs M1 re-reads)"
+          },
+          {
+            "tick": 5540,
+            "label": "late cluster",
+            "note": "edges7,16,25 down 5530-5620 - plr_on/off pillars dominate slaTotal"
+          }
+        ],
+        "replay_spec": "VecEdgeEnv(1,n_max=64,ticks=6550).reset_from_v1_paths([(Path('data/traces/v35_val_N32_faulty/ep012'), _cond_kw('B'))]) as replay_02. v22c_m1 = VS.run_env_eval(mode='full',cadence_rb=1,cadence_node=1,rb_trust_region=True) same JSON policy; v22c_cm64 cadence 64/64 trustON. Fixed/RPQ as before. Fresh env per arm."
+      },
+      {
+        "id": "replay_04_moduleD_4phase_shift",
+        "title": "Module D: four unseen phase shifts",
+        "subtitle": "Fixed synthetic N6 probe - calm -> localized overload -> derated crisis -> recovery",
+        "source_split": "Fixed Module D",
+        "source_split_detail": "make_probe_v2 N=6 seed506 (synthetic, not Val trace)",
+        "episode_key": "module_d|N6|seed506",
+        "slot_key": null,
+        "slot_index": null,
+        "seed": {
+          "probe_seed": 506,
+          "env_spec_seed": 0,
+          "overloaded_nodes": [
+            3
+          ],
+          "b_cap_p3": 300
+        },
+        "source_data_path": "generated in-memory: v2/tests/run_module_d_v21.py make_probe_v2(6,506) (no on-disk trace file; deterministic np.random.default_rng(506) Poisson stream)",
+        "source_data_sha256": null,
+        "N": 6,
+        "cond": "A (condB=0 ideal)",
+        "b_cap": 300,
+        "horizon_ticks": 480,
+        "horizon_note": "480 macro steps x5 = T_P2400 env ticks; phases 120 macros each",
+        "phases": [
+          {
+            "phase": 1,
+            "env_ticks": "0-599",
+            "macro_end": 120,
+            "name": "calm rho0.55",
+            "capacity": 120,
+            "outages": "none"
+          },
+          {
+            "phase": 2,
+            "env_ticks": "600-1199",
+            "macro_end": 240,
+            "name": "localized overload node3 x1.35",
+            "capacity": 120,
+            "outages": "node3 650-689"
+          },
+          {
+            "phase": 3,
+            "env_ticks": "1200-1799",
+            "macro_end": 360,
+            "name": "buffer crisis cap x0.75",
+            "capacity": 90,
+            "outages": "node3 1250-1599"
+          },
+          {
+            "phase": 4,
+            "env_ticks": "1800-2399",
+            "macro_end": 480,
+            "name": "recovery rho0.45",
+            "capacity": 120,
+            "outages": "none"
+          }
+        ],
+        "arms": [
+          "fixed_c2",
+          "rpq",
+          "v22c_cm64"
+        ],
+        "expected_full_episode_metrics": {
+          "metrics_source": "rpq+v22c_cm64 exact from trackB_best module_d.results/rpq N6 (trustON cm64); fixed_c2 exact in-memory Wave-1 replay (env.step_baseline fixed_c2 on make_probe_v2(6,506), 480 macros) - matches prior rounded receipt v211_poc_524k_module_d.json fixed total55.7163. Phase cum values below.",
+          "fixed_c2": {
+            "slaTotal": 55.71634409982355,
+            "slaV3": 55.71634409982355,
+            "fresh": 0.7874500667282713,
+            "back": 2.146974814368382,
+            "plr_off": 4.2003004761783505,
+            "plr_on": 0.8944259122507703,
+            "undel": 47.687192830297775,
+            "meanRb": 0.2,
+            "worstAgeFinal": 0.09833333333332916,
+            "meanAgeFinal": 0.09416666666666629,
+            "phases_cum_slaV3": [
+              0.177323492997885,
+              51.61058118322417,
+              56.43102658741326,
+              55.71634409982355
+            ]
+          },
+          "rpq": {
+            "slaTotal": 58.13095753266677,
+            "slaV3": 58.13095753266677,
+            "fresh": 0.5609513822598263,
+            "back": 4.226627276854488,
+            "plr_off": 4.241679610908813,
+            "plr_on": 0.9447174760001018,
+            "undel": 48.15698178664354,
+            "meanRb": 0.04699861111111113,
+            "meanMuRb": 0.0,
+            "p0Frac": 0.8520833333333333,
+            "worstAgeFinal": 0.09833333333332916,
+            "meanAgeFinal": 0.09416666666666629,
+            "phases_cum_slaV3": [
+              0.177323492997885,
+              54.005323955894355,
+              59.06853018514503,
+              58.13095753266677
+            ],
+            "phases_peak_qb": [
+              0.0,
+              90.0,
+              29.0,
+              0.0
+            ]
+          },
+          "v22c_cm64": {
+            "slaTotal": 58.26728261130996,
+            "slaV3": 58.26728261130996,
+            "fresh": 0.5632300704906361,
+            "back": 4.372769106649617,
+            "plr_off": 4.241679610908813,
+            "plr_on": 0.9326220366173512,
+            "undel": 48.15698178664354,
+            "meanRb": 0.031677221509938444,
+            "meanMuRb": -0.3153733869548887,
+            "p0Frac": 0.8520833333333333,
+            "worstAgeFinal": 0.09833333333332916,
+            "meanAgeFinal": 0.09416666666666629,
+            "phases_cum_slaV3": [
+              0.17732346604643134,
+              54.00726701261779,
+              59.86512763428845,
+              58.26728261130996
+            ],
+            "phases_peak_qb": [
+              0.0,
+              85.0,
+              99.0,
+              0.0
+            ],
+            "phases_mean_rb": [
+              0.0,
+              0.0,
+              0.12670888603975378,
+              0.0
+            ]
+          }
+        },
+        "selection_rationale": "Only fixed 4-phase unseen probe: RPQ cum SLA jumps 0.177 (P1) -> 54.005 (P2, undel pillar saturates 50, peakQb90) -> 59.069 (P3 derated) -> 58.131 (P4 recovery, sla falls as backDelivered rises); Fixed total 55.716 actually beats RPQ/v22c (58.13/58.27) - pedagogically honest that constant rb0.2 drains backlog in P3/P4 while RPQ rb=0 in P2 lets undel saturate. Compact 480 macros vs 1310 Val.",
+        "key_moments": [
+          {
+            "tick": 600,
+            "label": "P2 localized overload begins",
+            "note": "node3 rate 11->27/tick; down 650-689 creates Qb backlog; RPQ cum sla 0.177->54.005 by macro240"
+          },
+          {
+            "tick": 1200,
+            "label": "P3 buffer crisis",
+            "note": "capacity 120->90 (x0.75) ticks1200-1799, node3 down 1250-1599, peakQb RPQ29/cm64 99"
+          },
+          {
+            "tick": 1800,
+            "label": "P4 recovery",
+            "note": "all links up, rate9/node; cum sla falls (RPQ 59.069->58.131) as undel pillar recovers 48.37->48.16"
+          }
+        ],
+        "replay_spec": "batch=run_module_d_v21.make_probe_v2(6,506) -> dict arrivals_new/arrivals_back (1,6,2400) int32 Poisson, capacity (1,2400) float32 120/90, outages (1,6,2400) int8, b_cap=[300], active_n=[6], condB=[0], delay/loss0. Env VecEdgeEnv(1,n_max=48,ticks=2400).reset_from_episode_arrays(batch subset keys) - kernel buffer_cap fixed300 at configure. Arms: fixed env.step_baseline('fixed_c2') per macro; rpq VS.eval_episode_arrays(batch,policy=None,mode='rpq',ticks=2400,phase_macros=120); v22c_cm64 eval_episode_arrays(policy=NumpyActorPolicy(JSON),mode='full',cadence_rb=64,cadence_node=64,rb_trust_region=True,ticks=2400,phase_macros=120). Phase records every 120 macros via run_env_eval boundary logic (val_selector:389-477)."
+      }
+    ]
+  },
+  "evaluation_api": {
+    "engine_entry": "v2/env/vec_edge_env.VecEdgeEnv (ONE engine: unified_batch.UnifiedBatch -> v1_unified_njit.step_batch_unified_njit prange kernel). v1_unified_njit.py owns njit step/allocator/metrics helpers; unified_batch.py:426 metrics() computes pillars; vec_edge_env.py:284 _macro_outputs exposes cumulative sla_v3/pillars.",
+    "instantiate_val_episode": "env=VecEdgeEnv(n_envs=1,n_max=64,ticks=6550); env.reset_from_v1_paths([(Path('data/traces/<suite>/<ep>'), eval_val_v2._cond_kw(cond))]) (vec_edge_env.py:149-185; loads traffic/capacity/outages via ml/env/backfill_twin load_episode/load_capacity, n=meta num_edges, b_cap from kw). Batched: n_envs=E chunked by N class (val_selector eval_slots:508-543, E_batch=8 default).",
+    "instantiate_module_d": "env=VecEdgeEnv(1,n_max=48,ticks=2400); env.reset_from_episode_arrays({arrivals_new,arrivals_back,outages,capacity,b_cap,active_n,condB,delay_ticks,loss_pct}) (vec_edge_env.py:62-138; counts->timestamps base=tick*DT step=DT/count merged new+back, class by link state at sendup).",
+    "run_policy_loop": "Canonical: v2/eval/val_selector_v22.run_env_eval(env,policy,mode,cadence_rb,cadence_node,phase_macros=None,rb_trust_region) (val_selector_v22.py:275-479). Per macro t: g,x=eval_val_v2.obs_from_env(env,ema,prev); mask=env.node_mask; policy/RPQ/step_baseline action; env._ub.step(rb_c,dn_c,db_c) or env.step/ step_baseline; env._advance_clock(). Loop max_iter=ticks//5+5 break when done_flag.all(). Per-tick observables available inside loop: g(18),x(N,10),mask, env.sh_qn/sh_qb/sh_hn/sh_hb/sh_up/last_recv (shadow views vec:263-281 sync), env._ub.link_up (TRUE up/down), sh_bel (believed), base_tokens[tick] capacity, ki counters, _ub.metrics(e) cumulative pillars, ages env.sh_hn[e,:n]. Exporter must snapshot these ITSELF per macro (run_env_eval only returns aggregates+phase_records).",
+    "arms_mapping": {
+      "fixed_c2": "env.step_baseline('fixed_c2') (vec:234-235) = code8 delta0 => rb0.20 beta_occ0 beta_age0.75 dn=db=0 every macro; audit static 'rb0.2' identical (audit gen lines178-202 rb_vec=0)",
+      "rpq": "run_env_eval policy=None mode='rpq': rb_base_np(g,x,mask) every macro, dn=db=0, h untouched zeros (val_selector:321-326,343-348)",
+      "v22c_cm64": "run_env_eval policy=NumpyActorPolicy, mode='full', cadence_rb=64,cadence_node=64, rb_trust_region=True",
+      "v22c_m1": "same, cadence 1/1, trustON",
+      "v22c_trust_off": "same as cm64 but rb_trust_region=False (bounds [0,0.45] every macro)"
+    },
+    "checkpoint_loading": "Frozen JSON v2/checkpoints/v22c_pilot_best.json (schema shadownet_v2.0, dims 18/10/12/22/32/24/2, base_policy resid_scale=1.0, metadata update40/tag u40/rb_trust_region=true, sha256_self 9103db2695c3e6d75bd262f9123f8648e7d687befd2cabc83623b2689668a567). Torch-free exact path: v2/models/json_codec.load_from_json(path)->ShadowNetV2Numpy(doc) float64 fused forward (json_codec:100-241, validates sha256_self weights-only + dims); wrap VS.NumpyActorPolicy(ref) (val_selector:210-227) callable (g,x,mask,h)->{mu_rb,rb_base,delta_n,delta_b,h}. VS.load_policy(json) also works but imports torch first (val_selector:230-245) - avoid for pure-NumPy exporter. GRU state: caller-owned h (E,32) float64 zeros at episode start, threaded every macro, frozen for dead envs (h=np.where(alive,h_new,h)); critic GRU never exported/used for actor h.",
+    "horizon_semantics": "Env ticks = DT0.1 kernel ticks (6550 Val / 2400 ModuleD); macro step = K_MACRO=5 env ticks (vec K_MACRO=5, unified k_macro=5). Policy/obs cadence is per MACRO (1310 Val macros). run_env_eval t index is macro index; phase_macros=120 => boundaries every 600 env ticks. done_flag when ki_tick>=ticks or finished (vec:258-261).",
+    "per_tick_retrieval_for_exporter": "Replicate run_env_eval loop body (copy, do not fork kernel) and per macro record: tick_env=env.tick, macro t, true capacity env._ub.base_tokens[0,tick] (or tick_tokens after step), true link env._ub.link_up[0,:n], believed env.sh_up/sh_bel, shadow queues env.sh_qn/sh_qb, head ages sh_hn/sh_hb, arrivals generated counters ki, executed rb_det/dn/db, metrics cumulative env._ub.metrics(0) (call once per macro is O(N) for left-count - acceptable at 1310x for exporter, or snapshot counters ki/summ arrays). Restoration caution: metrics() left-count scans u_live up to ki_next_uid - fine offline."
+  },
+  "observation_and_pillars": {
+    "global_features_g0_g17": {
+      "source": "v2/env/shadow_observer.py observe() lines31-174 (njit), fed by eval_val_v2.obs_from_env (eval_val_v2.py:47-89) from SHADOW buffers only; all outputs _clip10 to [-10,10] (NaN/Inf->0, lines20-28); C_NOM=1200, EMA_ALPHA=0.05",
+      "g0": "mean_occ = mean_i (sh_qn+sh_qb)/cap_b if cap_b>0 else 0 (lines59-65,141)",
+      "g1": "max_occ over active nodes (lines61-63,142)",
+      "g2": "std_occ = sqrt(mean_i(occ-mean_occ)^2) population (lines66,81,93,110,143)",
+      "g3": "mean_qn = mean_i log1p(sh_qn/1200) (lines82,94,144)",
+      "g4": "mean_qb = mean_i log1p(sh_qb/1200) (lines83,95,145)",
+      "g5": "std of log1p(sh_qn/1200) across nodes: sqrt(mean(dev^2)) (lines101-107,146) [variable named var_qn but sqrt applied]",
+      "g6": "std of log1p(sh_qb/1200) (lines102-107,147)",
+      "g7": "growth_n = mean_i(sh_qn-prev_sh_qn) raw packets/macro (lines84,108,148)",
+      "g8": "growth_b = mean_i(sh_qb-prev_sh_qb) (lines85,109,149)",
+      "g9": "frac_silent = fraction nodes with silent=tick-last_recv_tick>5 (lines86-97,150)",
+      "g10": "finite-buffer indicator: clip10(log1p(cap_b)/log1p(8000)) (line151); cap_b=0 =>0. eval_val override identical for finite, forced 0 unbounded (eval_val:74-80). rb_base reconstructs bcap=expm1(clip(g10,0,1)*log1p(8000)) (rb_base.py:50-51)",
+      "g11": "log(max(1,n_active))/log(100) (line152)",
+      "g12": "ema_state[0] delay norm: EMA0.05 of mean_lag/30 over received heartbeats lag=heart_recv-heart_sent (lines116-125,153)",
+      "g13": "ema_state[1] jitter: EMA0.05 of |mean_lag-prev_mean_lag|/30 (lines124,154)",
+      "g14": "telemetry imperfection/loss proxy: ema_state[2] EMA0.05 of fraction nodes with tick-last_recv>10 (stale heartbeat) (lines126-136,155). Causal shadow counter only - NOT true loss_pct/config. RPQ fires if g14>0.001",
+      "g15": "ema_state[3] sink ratio: EMA0.05 of deliv_delta/tokens_delta (lines137-140,156)",
+      "g16": "max_silent/300, silent=tick-last_recv_tick (lines86-90,157)",
+      "g17": "mean_age_b = mean_i log1p(max(0,sh_head_b_age)+max(0,silent)*dt)/4, dt=0.1 (lines91,97,158)"
+    },
+    "local_features_x0_x9": {
+      "source": "shadow_observer.py:159-173 per active node, then eval_val_v2.py:74-84 finite/unbounded overrides (exporter MUST use obs_from_env, not raw observe, for eval parity)",
+      "x0": "log1p(sh_qn/1200) clip10 (line164)",
+      "x1": "log1p(sh_qb/1200) clip10 (line165) - rb_base inverts: qb_i=1200*expm1(clip(x1,-10,10))*mask",
+      "x2": "FIN eval path: clip(sh_qb/b_cap,0,2) (eval_val:84); unbounded: 0 (eval_val:77). (Raw observer line166 gives occ=(qn+qb)/cap clip10, overridden for finite in eval - do not use raw)",
+      "x3": "sh_qn-prev_sh_qn raw (line167)",
+      "x4": "sh_qb-prev_sh_qb raw (line168)",
+      "x5": "log1p(max(0,sh_head_n_age))/4 (line169) seconds->compressed",
+      "x6": "log1p(max(0,sh_head_b_age))/4 (line170)",
+      "x7": "(tick-last_recv)/300 (line171)",
+      "x8": "REAL RUNTIME FORMULA: clip10(sh_qn / max(1.0,float(tick))) (shadow_observer.py:172) - shadow new-queue length per elapsed env tick (tick=env.tick macro-counter value at obs time, 0 at first obs => x8=sh_qn). NOT a derivative/age/rate estimate. This is what frozen v22c checkpoint was evaluated with via obs_from_env.",
+      "x9": "clip10((occ-mean_occ)/(std_occ+1e-4)) (line173); unbounded forced 0 in eval path (eval_val:78)"
+    },
+    "rb_base_formula": "v2/models/rb_base.py:39-62 (also TS rpq.ts:44-80, Java RuleProactiveQueue): qb=sum_i 1200*expm1(clip(x1))*mask; bcap=expm1(clip(g10,0,1)*log1p8000); ratio=qb/max(bcap,1) if g10>1e-6 else 0; active=(ratio>0.35)|(g14>0.001); rb_base=0.15+0.20*min(1,ratio) if active else 0. Checkpoint base_policy adds resid_scale=1.0 (json_codec export override, shadownet_v2.py:98 RESID_SCALE=1.0): mu_rb=1.0*tanh(head_rb(h)), latent rb_base+mu clipped [0,0.45] in policy forward; run_env_eval then trust/cadence-clips executed rb.",
+    "pillars_sla_v3": {
+      "source": "v2/env/unified_batch.py metrics() lines426-471 (V1 formulas verbatim); exposed per macro cumulatively by vec_edge_env._macro_outputs lines284-317",
+      "fresh": "pillar_fresh = new_mean/0.5 + newP95/2.0 + 25*freshSloMissRate; new_mean=sum_new_delays/deliv_new (s), newP95=p95 reservoir sample (unified:418-424,438,440), freshSloMissRate=fresh_miss_new/deliv_new where fresh miss=delivered NEW with delay>1.0s (kernel ki[40] v1_unified:639-640; si[21] unified:443)",
+      "back": "pillar_back = back_mean/30 + backP95/60 + drain_mean/30; back_mean=sum_back_delays/deliv_back, backP95 reservoir, drain_mean=kf_drain_time_sum/drains (unified:439,441,444,448)",
+      "plr_off": "150 * (drop_offline/gen_total); drop_offline=ki[41] drops while link DOWN at drop (admission overflow classification v1_unified:599-604 + TTL expiry offline lines305-309); gen=gen_new+gen_back",
+      "plr_on": "150 * (drop_online/gen_total); drop_online=ki[42] drops while link UP (admission overflow when buffer full but link up + TTL online)",
+      "undel": "50*(1-backDelivered); backDelivered=deliv_back/gen_back (1.0 if gen_back=0) (unified:442,449)",
+      "slaTotal": "slaV3 = fresh+back+150*plr_off_rate+150*plr_on_rate+50*(1-backDelivered) by construction line449 - identity exact (rename pillar_* values are already weighted points; rates plr_off/plr_on in metrics dict are unweighted fractions, pillar_plr_* are weighted)",
+      "accumulation": "NOT summed per tick by browser: computed from cumulative counters/sums/reservoirs over whole episode at readout. Per-macro info sla_v3 is cumulative-to-date; reward=-(sla_t-sla_{t-1}) telescopes (vec:312-316). Phase pillar_phase = cum diff (val_selector:447-457). Sandbox live display can recompute metrics() per macro from kernel counters if using frozen kernel; pure-TS sandbox must accumulate equivalent counters (delays, p95 reservoirs are HARD to replicate exactly in TS - exporter premium: precompute per-macro cumulative pillars from Python and ship as ground-truth overlay, TS sandbox approximates)."
+    },
+    "age_tracking": {
+      "worst_age_final": "max_i sh_hn[i] at final readout (val_selector:409-410); sh_hn = now - shadow_head_new_gen_time, non-finite->0, max(0,.) (vec:272-277) in SECONDS (now=kf_now seconds). NEW-queue head age only.",
+      "mean_age_final": "mean_i sh_hn[i] final (val_selector:411)",
+      "worst_age_max": "NOT stored per-episode in receipts: aggregates compute max over SLOTS of worst_node_age_final (pilot agg lines115-118; selector _group_stats:666-667). Exporter wanting max-over-time must track max_t max_i sh_hn during replay; do not confuse with receipt worst_age_max aggregates.",
+      "phase_ages": "phase_records worst_node_age/mean_node_age at phase boundary from sh_hn snapshot (val_selector:458-459, ModuleD _phase_record run_module_d:112-113)"
+    },
+    "rb_delta_to_capacity_mapping": {
+      "kernel_code8": "unified_batch.step_code lines333-386: rb=clip(0.2+delta_rb,0,0.85) (delta_rb=rb_det-0.2, rb_det in [0,0.45] => rb in [0,0.45] for V2 arms; Fixed delta0=>0.2), seg_frac=rb, beta_occ(seg_p2)=0, beta_age(seg_p3)=0.75, seg_dn/db per edge",
+      "back_quota_first": "Per kernel tick tokens=capacity that tick (coupled-stall adjusted CondB): quota_back=floor(rb*tokens+0.5) capped [0,tokens] (v1_unified:975-979). Candidates: believed-up (CondB shadow) or link-up (CondA), back_len>0. w_back_i=(1+0*20*occ^4+0.75*log1p(age_back_head)/4)*exp(delta_b_i) (line1010; occ=bc/b_cap or bc/1200 but beta_occ=0 kills term). raw=quota*w/sumW, alloc=floor capped bc_i, post-cap remainder largest-frac desc tie edge-asc +1 while alloc<bc (lines1024-1056), pop BACK FIFO front gen-time order.",
+      "new_phase": "Remaining tokens: candidates believed/link-up with new>0. w_new_i=((1+4*age_new_head)+0*40*occN^4)*exp(delta_n_i), occN=(nc+bc)/b_cap finite else0 (lines1110-1114; beta_occ0 kills occ term). Same floor+post-cap largest-remainder capped nc, pop NEW FIFO, snapshot-fill rollover by (head asc, edge asc) (lines1138-1238). If no NEW candidates: oldest-global NEW merge-grant (shadow heads CondB) lines1124-1137.",
+      "back_spillover": "Any tokens still remaining after accounted back+new: oldest-global BACK merge-grant (lines1241-1256). Accounted vs live: CondB grants decided on shadow counts/heads, live pops clipped to live queue length (shadow grant fns lines411-485) - accounted tokens can be lost from live perspective (grant to believed queue).",
+      "delta_semantics": "delta_n/delta_b multiply per-node weights via exp() (v2 residual hook unified_batch:15-16,327-329; vec_edge_env:11-13 docstring says w*exp(dn)/exp(db) in ONE place but kernel code is *exp(seg_dn) for NEW (1114) and *exp(seg_db) for BACK (1010) separately - TRUST KERNEL CODE). Zero deltas => weights unchanged, Fixed-C2 bit-exact. Deltas clipped [-2,2] before kernel (val_selector:385-386 / vec step:198-199). Masked nodes delta=0 via policy mask multiply (json_codec:208).",
+      "finite_buffer": "buffer_cap per-edge kernel cap = b_cap (2000 CondB / 0 unbounded CondA / 300 ModuleD-N6). Admission at sendup: if new_len+back_len>=buffer_cap>0 drop packet (v1_unified:595-604), classified plr_off if generated while link DOWN (is_new=0) else plr_on. b_cap=0 disables admission drops (TTL=0 in eval so no drops at all CondA). NOTE b_cap is per-EDGE queue cap, not total. Task 'N*62.5' coincidence: 32*62.5=2000 but frozen _cond_kw hardcodes 2000 (eval_val:122).",
+      "outage_derating_capacity": "True link_up from outages.csv intervals (DOWN=[t_start,t_end) env ticks converted *DT). Capacity tokens from capacity.csv eff_tokens per tick, floor(x+0.5) int (unified:302-304), padded last value; fallback TOKENS=120/tick if no series (unified:31,308). CondB coupled_stall: if backlog write rate over W1=1s (10 ticks) > knee=0.6*1200=720/s, tokens scaled 1/(1+(wr-knee)/knee) or paused to 0 stochastically via splitmix hash (v1_unified:669-704) - sandbox must include for CondB fidelity or ship precomputed effective capacity per tick from exporter (RECOMMENDED: ship base_tokens[tick] array).",
+      "backlog_burst": "No exogenous backlog bursts in Val traces: arrivals are single stream; DOWN generation => backfill class at sendup (v1_unified:586-612), queue persists FIFO until granted. ModuleD array mode merges arrivals_new+arrivals_back counts into emission timestamps then same classification (vec:89-102)."
+    },
+    "shadow_observer_telemetry": {
+      "true_vs_believed": "Kernel housekeeping (v1_unified:267-409): mode_imp=0 (CondA) shadow snapshot = live queues/heads/link every tick (believed=true instantly). mode_imp=1 (CondB): periodic reports created only if link_up, dropped with loss_pct=2 via deterministic splitmix(tick,e) hash<200/10000 (lines351-354), delayed delay_ticks=3 ticks in pend_* arrays, applied on arrival (377-388); sh_bel=1 iff last applied report link=1 AND tick-arrival<=1.0s (389-408). Observer (shadow_observer) sees ONLY sh_* frozen queues/head ages/last_recv/sink/token counters (guard doc lines3-8).",
+      "causal_boundary": "Policy may see: g/x from shadow queues, shadow head ages, heartbeat lag/staleness EMAs, sink/token counters, b_cap, node_mask, tick. Policy must NEVER see: true live queues, true link_up/outages, true capacity future, arrivals future, seed, SimParams/loadFactor equivalents. Allocator (not policy) in CondB uses believed-up+shadow heads (kernel mode_imp branches) - sandbox must keep allocator-belief separate from policy obs.",
+      "g14_generation": "g14 = EMA of stale-heartbeat fraction (tick-last_recv>10) where last_recv=sh_gentick of last APPLIED report (vec:279-280) - delayed/lost reports inflate g14 causally."
+    },
+    "sandbox_defaults": {
+      "dt_and_macro": "DT=0.1s, K_MACRO=5 ticks/macro, sensor0.005 ingest0.0015 net0.0002 uplink0.01 eps0.001 (unified:24-31,259-262)",
+      "capacity_scale": "C_NOM=1200 (feature scale), nominal TOKENS=120/tick fallback; Val traces carry per-tick eff_tokens ~45-108 (episode-dependent) - always ship trace capacity, do not synthesize 120 in replay mode. rho=0.84: not a frozen constant in inspected eval path (generator-side); do not hardcode in sandbox replay.",
+      "condB_exact": "delay_ticks=3, loss_pct=2, grant_delay_ticks=1 (grant_delay_s=0.1), coupled_stall=True, b_cap2000 (eval_val:120-122). 'telemetry noise 0.07' does NOT appear in frozen eval path inspected - treat as sandbox-only proposal, not parity default.",
+      "horizon": "Val 6550 ticks/1310 macros; ModuleD 2400/480. Policy decision ticks are MACRO indices t (t%64), env ticks = t*5."
+    }
+  },
+  "source_files_sha256": {
+    "v2/env/v1_unified_njit.py": "1a64014f34286dc4654947dad41c1e34a5689253ecdf82465280e9cbc1fc3ee3",
+    "v2/env/shadow_observer.py": "bf6bebd03fce64ff1561160fbbfe4a2f3b4c9172ac05d1e62f93c83db2aef0aa",
+    "v2/env/vec_edge_env.py": "e71451f19ef7c4ed7d77855e0a0c4293a7ad8035fc1b0f0e6a52488cf9d0cd9f",
+    "v2/env/unified_batch.py": "cdd06cb80d9bcea4ce29213bb7f90da87dc011ce3446179bd01cb95fb931d95b",
+    "v2/eval/val_selector_v22.py": "d68777e4015f50f1b8336643dac9b4129838b0916e2405e3d598aa0d0b340601",
+    "v2/eval/eval_v22_pilot.py": "598af599aba22d907fa3096aebeeb2780ee17bf9597bc51c54bee1b11a8bfb72",
+    "v2/eval/eval_val_v2.py": "518c4f9afc8a564d594be25af5430eec7954069130b6d2a630d8b3970c6f0484",
+    "v2/eval/eval_v2_final_locked_test.py": "source-only inspected, hash not required for replay (do not execute)",
+    "v2/models/json_codec.py": "39212b2dedd0688a194bd06f447557ed1046b2831d9adb128149162790760fee",
+    "v2/models/rb_base.py": "26bf3a1b2a16f516e911706b46137c1f42467220e85b341a7036756a98346fe0",
+    "v2/models/shadownet_v2.py": "68bdd34adbeae60c3a4c92b0dc90b2a76872343887f1ef03748ae1ea54d8eab2",
+    "v2/checkpoints/v22c_pilot_best.json": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+    "v2/reports/v22c_eval_trackA_best.json": "5917fe7cff27cc4092cb4bcb134c02179bb5c9b4a918a40e57888f0989585dd1",
+    "v2/reports/v22c_eval_trackB_best.json": "34529df3c4f1207ad773a7efb45bc8d464a8b206785333a9775c041eaba9dd5a",
+    "v2/reports/v212_audit_m2a_m3.json": "c620833a776c70fb701a3b4e219e35a2a290d1fccaf40efeb9b86526ae7b497a",
+    "v2/reports/v211_poc_524k_module_d.json": "23f0c76a9c94371843f1d5586f6518bf4288696a94be082b334471dc42c47560",
+    "v2/tests/run_module_d_v21.py": "0b3dbc2ee05d2d039e4a21858d9912d6bd5c6fe51ac3b2bc1755913f255daa55",
+    "v2/tests/audit_v212_m2a_m3_headroom_domain.py": "cfb246f2a5254798af83e47c863982975f6024512bef191821f47bd9079f8300",
+    "v2/tests/verify_java_bridge_parity.py": "84cf1421d101986d089dd25228796b0c0dc956ce76d50044e13549b096f1d8ce",
+    "v2/java_bridge/ShadowNetV2Inference.java": "ada3c5a487bb413057d8a241418fbfd76ff3e77e750c9dcd717b4db9b361aa2a",
+    "v2/v1_freeze_guard.json": "1f7d6e73253c750254416c400029458502e9c4ddc9d414622a3c514cea3897ac",
+    "web_demo/public/models/v22c_pilot_best.json": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+    "web_demo/src/engine/rpq.ts": "7dbcb9ef2543c77573c551151ca3ce678efbe9dcc643097452991d782a4558e8",
+    "web_demo/src/engine/shadowNetV2.ts": "89a8ec9ed260d39c332ba2f1525a209da4e0915512426175d92fcdc08f89bae1",
+    "web_demo/src/engine/index.ts": "43d270d1cebffc894be95938c454e5b535e4779c0c6088a043d0d5398c14a474",
+    "web_demo/src/engine/types.ts": "fe1e6ac96821de2680d99feec9b168acf43fc9cfa69992085bc7bf112a07ba85",
+    "data/traces/v35_val_N6_faulty/ep014 (traffic+capacity+outages concat)": "94ad9e5d0e2cddf9710151fcd71587b8e3dff22ac1830fbd70f80b78bb28763a",
+    "data/traces/v35_val_N32_derated/ep001 (concat)": "1d4903e618f4a35c7af8a107bcd8750b8a4e78cd79fcf1fade8f18fef7f309b7",
+    "data/traces/v35_val_N32_faulty/ep012 (concat)": "75005c0a7504eaadc28942b015f2bf7004bffde3d26385b8e05209dd56254005"
+  },
+  "notes_and_risks": [
+    "GRU CADENCE (top risk): h updates EVERY macro; M64 holds only executed offset/deltas. Browser must replay all 1310/480 macros via step() - decision-frame-only inputs + hPrev are infeasible (no public h setter).",
+    "Float64 JSON precision: export liveModelInput with full repr precision (17 sig digits) or binary Float64; rounded 6dp inputs will drift h over 1310 steps beyond 1e-10. TS engine fused-loop summation order differs from NumPy matmul - Phase-1 parity fixtures claim <1e-6 vs torch/JSON; Wave-2 must re-verify <1e-10 claim per-field on selected episodes (rb_eff/delta_n/delta_b) and report actual max diff, not assume.",
+    "Trust bounds use CURRENT rbBase_t each macro (low=0.65*rb_base if bcap>0 else0, high=min(0.45,rb_base+0.10) if bcap>0 else0.45); held offset was computed at decision tick with that tick bounds - replicating with decision-tick rb_base held fixed is WRONG.",
+    "rb_base must be passed to TS step() explicitly; TS forwardInternal recomputes rbBase internally for raw deltaRb but step() trust/hold uses options.rbBase - mismatch silently changes rbEff. Save Python rb_base_np per tick.",
+    "Wheel/allocator order (kernel code8): BACK quota floor(rb*tokens+0.5) first, then NEW proportional, then BACK oldest-global spillover; weights exp(delta_b)/exp(delta_n) separately (ignore vec docstring exp(dn)/exp(db) phrasing). Largest-remainder tie-breaks: frac desc, edge asc; snapshot-fill head asc edge asc, NaN last.",
+    "Pillars are cumulative-counter functions (delays+p95 reservoirs+drop counters), not per-tick sums. Exact TS sandbox replication of p95 reservoir (12000 samples, JavaRandom reservoir stream kernel lines635-648) is fragile - ship Python-computed per-macro cumulative pillars/ages as overlay; sandbox physics may diverge if reimplemented.",
+    "x2 override trap: eval path x2=clip(sh_qb/b_cap,0,2) (finite) /0 (unbounded), NOT observer occ=(qn+qb)/cap. x8=sh_qn/max(1,tick). Using raw observe() without eval_val overrides breaks parity.",
+    "CondB coupled-stall token derating (splitmix hash pause/scale) + shadow-grant clipping make tokens depend on backlog write history - ship effective base_tokens[tick] per episode from exporter instead of recomputing capacity.csv alone.",
+    "ModuleD doc/code drift: header says P2 1.6x + outages700-1000/1300-1700 + cap x0.5; CODE is 1.35x, outages650-689/1250-1599, cap x0.75 ticks1200-1799. Trust code (make_probe_v2 lines54,64,76-78).",
+    "Slot indexing: Val slot key ep|suite|cond; episode_index in meta = ep number; env kernel seed always spec0 (not meta). Decisions: macro t%64==0 => env ticks 0,320,640,... (21 for Val). Phase boundaries ModuleD macro120 = env tick600.",
+    "Receipt age fields: worst_node_age_final/mean_node_age_final are FINAL shadow NEW-head ages (seconds); worst_age_max in aggregates is max-over-slots of final, not max-over-time. Fixed/RPQ ages absent from audit receipt - exporter must recompute if UI needs them (do not null-fill silently in UI).",
+    "Duplicate templates: some derated/faulty ep twins share traffic/outages with different capacity series (ep003 CondB identical metrics observed) - selected eps verified distinct by content hash; exporter should assert hash before generation.",
+    "eval_v2_final_locked_test.py was read as SOURCE ONLY for cadence semantics (lines80-93,216-238,752-762); do not import/execute it in Wave-2 exporter (locked-test entry point). Reuse val_selector run_env_eval instead."
+  ],
+  "verdict": "READY_FOR_WAVE_2",
+  "defects": []
+}

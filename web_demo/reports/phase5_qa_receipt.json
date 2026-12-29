@@ -1,0 +1,492 @@
+{
+  "schema": "v2_web_demo_phase5_qa_receipt",
+  "version": "1.0",
+  "task": "WebDemo-P5-DeployPagesAndLink",
+  "phase": 5,
+  "agent": "bf-qa-audit",
+  "model": "opencode-go/muse-ember-1.1#max",
+  "wall_s": 66.828536,
+  "start_utc": "2026-12-29T14:33:23.0354962Z",
+  "end_utc": "2026-12-29T14:34:29.864032Z",
+  "date_utc": "2026-12-29T14:34:29.864032Z",
+  "read_only": true,
+  "pass": true,
+  "defects": [],
+  "receipts_read": [
+    {
+      "path": "web_demo/reports/phase5_w1_deploy_audit.json",
+      "bytes": 17564,
+      "sha256": "f82018e984e849c2cb9f404699f0b4f13fd79149d82a1356d7f8750971eb581c"
+    },
+    {
+      "path": "web_demo/reports/phase5_verification_receipt.json",
+      "bytes": 43493,
+      "sha256": "903dfb915a4b6ba9a4c0b5f9e1f8027d1009e622a7ee4155b1f22ac236df1dbb"
+    },
+    {
+      "path": "web_demo/reports/phase1_ts_parity_receipt.json",
+      "bytes": 21349,
+      "sha256": "aa68de4d17d8674b78f7426adca9566f03e680fe9071a9027f51dc9909f9d426"
+    },
+    {
+      "path": "web_demo/reports/phase2_verification_receipt.json",
+      "bytes": 8192,
+      "sha256": "262d4cfa02e38d1cff05a2ac3789ca963accf482fbaa0ea3f932ff658836dbb1"
+    },
+    {
+      "path": "web_demo/reports/phase3_verification_receipt.json",
+      "bytes": 9700,
+      "sha256": "fe42dda9a281b5d14069002b574ab2e3c8c7516beb493a5746860d5a6159d79a"
+    },
+    {
+      "path": "web_demo/reports/phase4_verification_receipt.json",
+      "bytes": 33881,
+      "sha256": "82b086e950780df8d58fba800f7a9260ce44bd3eb512671362edffbe6c29ceba"
+    },
+    {
+      "path": "web_demo/reports/phase4_qa_receipt.json",
+      "bytes": 32197,
+      "sha256": "aa15e393a55c56e7a2a141e3838b02d10169b08b7cc7f977410979cbdfc78f52"
+    },
+    {
+      "path": "web_demo/reports/phase4_w1_ux_audit.json",
+      "bytes": 38795,
+      "sha256": "bd21b444ff8c414b4442019d68a31a1d5e73ebc0c2054d2bc87d8a4d086d5b2e"
+    },
+    {
+      "path": "web_demo/reports/phase1_qa_receipt.json",
+      "bytes": 25157,
+      "sha256": "c67a30544447d7ff1a684e8797d2d34b4182501de0ba2396004fb68b49e58416"
+    },
+    {
+      "path": "web_demo/reports/phase2_qa_receipt.json",
+      "bytes": 36421,
+      "sha256": "7cf2d47478a521759575df0ac477a2a9616cdacfde0a7bec932a0f71844031c6"
+    },
+    {
+      "path": "web_demo/reports/phase3_qa_receipt.json",
+      "bytes": 34999,
+      "sha256": "74ba79450e6913c626ff63f7e5ccc84e5b089ce8ce40bdad86a7f159aef5fb0e"
+    },
+    {
+      "path": "web_demo/reports/phase2_replay_export_receipt.json",
+      "bytes": 10152,
+      "sha256": "59bfd046cb769ed06993af51198938c5ae6e5bd9eb7f569132e1d79211e79212"
+    },
+    {
+      "path": "web_demo/README.md",
+      "bytes": 3776,
+      "sha256": "5e560b5e78220f334bd77a24485365f94a5c700526becf07167951721227f475"
+    },
+    {
+      "path": "README.md",
+      "bytes": 32429,
+      "sha256": "a4de9ea38a1ed9ff000cae874930f386c0c67f94b08ade4835471a36f81b4d2f"
+    },
+    {
+      "path": ".github/workflows/deploy-web-demo.yml",
+      "bytes": 1983,
+      "sha256": "842c67489026627876144d4ef2c31c1c6d7812c0a6626c0d17979297d1f1d815"
+    },
+    {
+      "path": "web_demo/tests/verify_phase5_deploy_readiness.mjs",
+      "bytes": 67733,
+      "sha256": "2cb452ca7d9a9afeb01ab095c68d97a0b21047c58282c5aa4b0c520a299af1f6"
+    },
+    {
+      "path": "web_demo/vite.config.ts",
+      "bytes": 210,
+      "sha256": "5e5e15d9a9c01d45918afbf7e899728ab55b0652560a63f11d59adda3504cf8d"
+    },
+    {
+      "path": "web_demo/dist/index.html",
+      "bytes": 1423,
+      "sha256": "723840ce18b6ca4fa579c4f12b87de30054d9eb425575bd74b0cb4b98d98b4e9"
+    },
+    {
+      "path": "web_demo/package.json",
+      "bytes": 584,
+      "sha256": "2ea574485d899cefcac12c90cbebd665a8e3699bb1753647a436fc2820b9c4ca"
+    },
+    {
+      "path": "web_demo/package-lock.json",
+      "bytes": 59991,
+      "sha256": "e191d36624669bdc9d3a174321261cd0fbd905bc05b5ae144995dd6d90fae673"
+    },
+    {
+      "path": "web_demo/.gitignore",
+      "bytes": 59,
+      "sha256": "be167f56ab727f7deee28c26f95d9821c711ac0f149398d697f692164afebf95"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 1475,
+      "sha256": "e704a0f858d0a81e5dd9b90d0ea5871d8657dd014d9e550c9dcef96c77dbc6a8"
+    },
+    {
+      "path": "web_demo/public/traces/manifest.json",
+      "bytes": 4168,
+      "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3"
+    },
+    {
+      "path": "web_demo/public/models/v22c_pilot_best.json",
+      "bytes": 164059,
+      "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a"
+    },
+    {
+      "path": "v2/v1_freeze_guard.json",
+      "bytes": 1622,
+      "sha256": "1f7d6e73253c750254416c400029458502e9c4ddc9d414622a3c514cea3897ac"
+    },
+    {
+      "path": "docs/V2_FINAL_PAPER_EVIDENCE_BUNDLE.md",
+      "bytes": 50654,
+      "sha256": "51c75982a96c50eddad5923aa34227671c6783148754b4fc47a5bf00a2a57d3b"
+    }
+  ],
+  "numbers_from_disk": {
+    "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+    "branch": "v2-adapter-ai",
+    "actor_params": 6023,
+    "model_file": "v22c_pilot_best.json",
+    "model_bytes": 164059,
+    "model_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+    "python_ts_max_abs_diff": 3.3306690738754696e-16,
+    "python_ts_scalars": 650576,
+    "live_replay_max_abs_diff": 1.1102230246251565e-16,
+    "live_replay_decision_frames": 71,
+    "perf_N64_phase2_qa_mean_ms": 0.11727654999999908,
+    "perf_N64_current_phase2_verification_mean_ms": 0.1263710000000009,
+    "http_requests_total": 19,
+    "http_200": 9,
+    "http_404": 10,
+    "relative_refs": 2,
+    "root_absolute_refs": 0,
+    "built_js_root_absolute_fetch_url_count": 0,
+    "external_cdn_total": 0,
+    "v1_guard_checked": 11,
+    "v1_guard_matched": 11,
+    "frozen13_checked": 13,
+    "frozen13_matched": 13,
+    "web_demo_untracked_final": 58,
+    "outside_web_demo_untracked_final": 155,
+    "outside_preexisting_excluding_workflow": 154,
+    "intended_commit_paths_at_final_check": 60,
+    "intended_plus_this_qa_receipt_once_persisted": 61,
+    "phase5_verification_wall_s_final": 1.0241037,
+    "phase1_verification_wall_s": 7.170674900000449,
+    "phase2_verification_wall_s": 0.9849260000000001,
+    "phase3_verification_wall_s": 0.4489647,
+    "phase4_verification_wall_s": 0.21260160000000003
+  },
+  "checks": {
+    "deployment_config_subpath": {
+      "pass": true,
+      "workflow": "all required triggers, permissions, concurrency, Node 22 npm cache lockfile, npm ci/typecheck/build, inline model SHA + manifest + 4 traces gate, Pages actions, deploy environment; no secrets/write-all/contents write",
+      "vite_base": "./ at web_demo/vite.config.ts:6",
+      "dist_index_relative_refs": [
+        "./assets/index-1PuRtVLk.js",
+        "./assets/index-_n5xO1PE.css"
+      ],
+      "runtime_fetch": "BASE_URL relative ./models and ./traces",
+      "http_from_phase5_receipt": {
+        "requests": 19,
+        "http_200_subpath": 9,
+        "negative_404": 10,
+        "relative_refs": 2,
+        "root_absolute_refs": 0,
+        "built_js_root_absolute_fetch_url_count": 0,
+        "external_cdn_total": 0,
+        "server_closed": true,
+        "temp_cleanup": true,
+        "pass": true
+      },
+      "phase5_verification_final_observed": {
+        "bytes": 43493,
+        "sha256": "903dfb915a4b6ba9a4c0b5f9e1f8027d1009e622a7ee4155b1f22ac236df1dbb",
+        "wall_s": 1.0241037,
+        "date": "2026-12-29T14:33:38.431Z",
+        "overall_pass": true,
+        "defects": [],
+        "inputs_n": 27,
+        "inputs_mismatches_recomputed_final": [],
+        "outputs_dist_n": 9,
+        "outputs_dist_mismatches_recomputed_final": [],
+        "refresh_observed_mid_audit": true
+      }
+    },
+    "readme_claims_audit": {
+      "pass": true,
+      "root_readme": {
+        "old_sha256": "9943d222e69e7e5f824e535b622c87fe57ca42753591dc16c098493d0fe49b5c",
+        "new_sha256": "a4de9ea38a1ed9ff000cae874930f386c0c67f94b08ade4835471a36f81b4d2f",
+        "new_bytes": 32429,
+        "added_lines": 8,
+        "deleted_lines": 0,
+        "additions_only": true,
+        "old_lines_exact_subsequence_in_new": true,
+        "existing_content_preserved": true
+      },
+      "claims": {
+        "params_6023": true,
+        "model_164059_B_164_KB": true,
+        "float64": true,
+        "python_ts_3_33e_16_over_650576_scalars": true,
+        "live_replay_1_11e_16_over_71_frames": true,
+        "zero_backend_zero_fake_rules": true,
+        "bundles_4_val160_plus_moduleD_zero_locked_access": true,
+        "perf_0_117_ms_N64_traced_to_phase2_qa_receipt": true,
+        "fps60_sandbox_shadow_race": true,
+        "tour_4step_en_vi": true,
+        "python_java_transitive_triangle": true,
+        "all_5_verifier_commands_exist": true
+      }
+    },
+    "commit_hygiene_allowlist": {
+      "pass": true,
+      "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+      "branch": "v2-adapter-ai",
+      "diff_name_only": [
+        "README.md"
+      ],
+      "diff_cached_name_only": [],
+      "tags_unchanged": {
+        "v2-paper-lock-2026": "71f848495b888662249ee1f68dda9c9e132b46a2",
+        "v2-paper-release-2026": "83c42534e7eb3c2ecabb29e167bed02bc1dca683"
+      },
+      "outside_web_demo_untracked": "155 total = 154 pre-existing (v2/checkpoints 85, v2/reports 68, shadownet-v2-canary.ipynb 1) + workflow only new path",
+      "web_demo_untracked_clean": 58,
+      "check_ignore": {
+        "node_modules": "ignored",
+        "dist": "ignored",
+        ".parity_build": "ignored",
+        "reports/*_fixtures.json": "ignored",
+        "package-lock.json": "NOT ignored",
+        "workflow": "NOT ignored",
+        "web_demo/README.md": "NOT ignored"
+      },
+      "package_lock": {
+        "exists": true,
+        "ignored": false,
+        "lockfileVersion": 3,
+        "packages_including_root": 110,
+        "bytes": 59991,
+        "sha256": "e191d36624669bdc9d3a174321261cd0fbd905bc05b5ae144995dd6d90fae673"
+      },
+      "package_json_sha256": "2ea574485d899cefcac12c90cbebd665a8e3699bb1753647a436fc2820b9c4ca",
+      "tracked_dist_or_node_modules": [],
+      "temp_artifacts_absent": true,
+      "intended_commit_paths_at_final_check": 60,
+      "after_phase5_qa_receipt_persisted": 61
+    },
+    "immutability_and_receipts": {
+      "pass": true,
+      "v1_guard": "11/11 recomputed",
+      "frozen13": "13/13 recomputed",
+      "tracked_diffs_only_README_md": true,
+      "tracked_diff_in_v2_docs_paper_v2_V1": 0,
+      "phase_verification_receipts_all_pass": true,
+      "phase5_receipt_inputs_match_disk_final": true,
+      "encodings": {
+        "web_demo_README_utf8_no_bom_lf": true,
+        "workflow_no_tabs": true,
+        "root_README_additions_only": true
+      }
+    }
+  },
+  "verified": [
+    "Workflow deploy-web-demo.yml satisfies zero-token least-privilege GitHub Pages requirements incl triggers, permissions, concurrency, Node 22 npm cache lockfile, npm ci/typecheck/build, inline model SHA + manifest + 4 traces gate, configure-pages@v5, upload-pages-artifact@v3 path web_demo/dist, deploy-pages@v4 environment URL; no secrets/write-all/contents write.",
+    "Subpath correctness: vite base './', dist relative refs only (2 relative/0 root-absolute), runtime BASE_URL relative fetches, built JS root-absolute fetch 0, external CDN 0, phase5 receipt 19 HTTP requests = 9 200 + 10 negative 404, server closed, inputs/outputs match disk final.",
+    "Root README additions-only diff 8 insertions 0 deletions; old sha 9943d222... -> new a4de9ea3...; old lines exact subsequence; existing numbers/tables/SVG/citations preserved.",
+    "All added README/web_demo README numbers traced to on-disk receipts: 6023 params, 164059 B/164 KB, float64, 3.3306690738754696e-16/650576, 1.1102230246251565e-16/71, 4 bundles Val-160 x3 + Fixed Module D x1 zero locked access, 0.117 ms traced to frozen phase2_qa_receipt (refreshed phase2 verification timing sample 0.126 ms noted), transitive parity triangle, all 5 verifier scripts/commands exist.",
+    "Git hygiene: HEAD 83c42534... branch v2-adapter-ai tracked diff only README.md cached empty; tags peeled/tag objects unchanged; 154 pre-existing outside untracked remain + workflow only new outside path; clean web_demo 58 excludes node_modules/dist/.parity_build/fixtures/pycache; package-lock exists lockfileVersion 3 unignored; no dist/node_modules tracked; temp artifacts absent.",
+    "Immutability: V1 11/11 recomputed; frozen13 13/13; Phase1/2/3/4/5 verification receipts overall_pass true defects [] wall_s>0; Phase4 receipts preserved; README UTF-8 no BOM LF, workflow no tabs."
+  ],
+  "unverified": [
+    "Actual GitHub Actions run, GitHub Pages deployment, and network fetch of https://datnguyentien2006.github.io/shadow-causal-edge-scheduling/ not performed by read-only audit; local evidence is the Phase-5 subpath HTTP test receipt.",
+    "Browser live rendering/FPS not exercised; 60 FPS claim traced to source comments/requestAnimationFrame and Phase2/3/4 budgets.",
+    "Exact 0.117 ms/tick at N=64 is timing-sample dependent: traces to frozen phase2_qa_receipt mean 0.11727655 ms; refreshed phase2 verification receipt reports 0.126371 ms; both <1 ms and <16.67 ms.",
+    "Phase5 verification receipt refreshed mid-audit: first observed wall_s 0.6198458 date 14:32:25.157Z, final observed wall_s 1.0241037 date 14:33:38.431Z sha 903dfb91... 43493 B."
+  ],
+  "not_done": [
+    "No builds/tests/verifiers/trainings/servers run by bf-qa-audit.",
+    "No file edits/writes, no git add/commit/push/tag/history changes by bf-qa-audit.",
+    "No locked-test split data/files opened.",
+    "No GitHub Actions workflow run, Pages deployment, or live URL fetch.",
+    "No commit/push performed; pre-commit audit only."
+  ],
+  "verdict": "PASS",
+  "independent_code_qa": {
+    "schema": "v2_web_demo_phase5_qa_code_verdict",
+    "version": "1.0",
+    "task": "WebDemo-P5-DeployPagesAndLink",
+    "agent": "bf-qa-code",
+    "model": "opencode-go/muse-ember-1.1#max",
+    "wall_s": 62,
+    "date_utc": "2026-12-29T14:34:25Z",
+    "commands": [
+      {
+        "command": "cd C:\\MMT_261\\web_demo; npm run typecheck",
+        "rc": 0,
+        "stdout_summary": "tsc --noEmit completed, RC=0"
+      },
+      {
+        "command": "cd C:\\MMT_261\\web_demo; npm run build",
+        "rc": 0,
+        "stdout_summary": "vite v8.4.6 built in 295ms, 35 modules; index-_n5xO1PE.css 41.67kB; index-1PuRtVLk.js 429.77kB"
+      },
+      {
+        "command": "cd C:\\MMT_261; node web_demo\\tests\\verify_phase5_deploy_readiness.mjs",
+        "rc": 0,
+        "stdout_summary": "overall_pass=true defects_count=0 wall_s=1.0241037 checks all true"
+      },
+      {
+        "command": "git rev-parse HEAD; git branch --show-current; git diff --name-only; git diff --cached --name-only; git status",
+        "rc": 0,
+        "stdout_summary": "HEAD 83c42534... branch v2-adapter-ai diff=[README.md] cached=[] status 157 lines; outside excluding web_demo/.github/README=154"
+      },
+      {
+        "command": "python recompute v2/v1_freeze_guard.json vs models/",
+        "rc": 0,
+        "stdout_summary": "TOTAL 11 MATCH 11"
+      },
+      {
+        "command": "python recompute frozen13 vs phase4_w1_ux_audit freeze snapshot",
+        "rc": 0,
+        "stdout_summary": "FROZEN_MATCH 13/13"
+      }
+    ],
+    "checks": {
+      "workflow_static": {
+        "pass": true,
+        "evidence": "name/triggers/branches v2-adapter-ai/paths/workflow_dispatch/permissions contents read+pages write+id-token write/concurrency pages cancel false/checkout@v4/setup-node@v4 Node 22 npm cache lockfile path/npm ci+typecheck+build working-directory web_demo/integrity gate SHA 55c14... + manifest + 4 traces/configure-pages@v5/upload-pages-artifact@v3 path web_demo/dist/deploy needs build github-pages environment page_url/deploy-pages@v4 id deployment; no secrets/write-all/contents write"
+      },
+      "http_subpath": {
+        "pass": true,
+        "evidence": "phase5 receipt: prefix /shadow-causal-edge-scheduling/, server_started/closed true, 19 requests all pass: 9 HTTP 200 (index, JS, CSS, model, manifest, 4 traces) + 10 negative 404 outside/traversal; model 164059/sha 55c14de8, traces byte-identical public"
+      },
+      "dist_audit": {
+        "pass": true,
+        "evidence": "dist/index.html refs ./assets/index-1PuRtVLk.js and ./assets/index-_n5xO1PE.css; 0 root-absolute; model+traces match public; 0 fetch('/models|/traces in built JS; relative model/manifest present; 0 CDN hosts; budgets JS 429775/123729, CSS 41678/8033; base './'"
+      },
+      "readme_root": {
+        "pass": true,
+        "evidence": "git diff additions-only 8 added 0 removed; badge + Live Interactive Demo section link canonical trailing-slash URL; 6023/3.33e-16/650576/1.11e-16/71/0.117 verified on disk; existing content preserved"
+      },
+      "readme_web_demo": {
+        "pass": true,
+        "evidence": "web_demo/README.md 3776B lines 1-103; live URL, base './', architecture/parity, local commands, all 5 verifier filenames, no CDN"
+      },
+      "verifier_quality": {
+        "pass": true,
+        "evidence": "Node built-ins only; real subpath HTTP server with strict prefix/traversal guards and close in finally; hash/budget/workflow/readme/git checks; canonical receipt with inputs/outputs hashes; node --check rc 0"
+      },
+      "commit_allowlist": {
+        "pass": true,
+        "evidence": "clean web_demo untracked 58 + workflow + README; outside baseline excluding workflow 154; no tracked dist/node_modules; check-ignore lockfile/workflow/web_demo README unignored; node_modules/dist/.parity_build/fixtures ignored; no secrets"
+      },
+      "phase1_to_4_receipts_on_disk": {
+        "pass": true,
+        "evidence": "phase1/2/3/4/5 verification receipts overall_pass=true defects=[]"
+      }
+    },
+    "immutability": {
+      "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+      "branch": "v2-adapter-ai",
+      "diff_name_only": [
+        "README.md"
+      ],
+      "diff_cached_name_only": [],
+      "tracked_diffs_outside_readme": 0,
+      "outside_baseline_excluding_workflow": 154,
+      "v1_freeze_guard": "11/11",
+      "frozen13": "13/13",
+      "tags": {
+        "v2-paper-lock-2026": {
+          "peeled_commit": "71f848495b888662249ee1f68dda9c9e132b46a2",
+          "tag_object": "fbb337dbdfe1fe0a7466ad029dcdcee86c0de9a4",
+          "type": "tag"
+        },
+        "v2-paper-release-2026": {
+          "peeled_commit": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+          "tag_object": "44674d61a21212cd091e7f3ad45bcb04eb27310b",
+          "type": "tag"
+        }
+      },
+      "package_json_sha256": "2ea574485d899cefcac12c90cbebd665a8e3699bb1753647a436fc2820b9c4ca",
+      "package_lock_sha256": "e191d36624669bdc9d3a174321261cd0fbd905bc05b5ae144995dd6d90fae673",
+      "temp_artifacts": {
+        "web_demo/.parity_build_exists": false,
+        "phase1_ts_parity_fixtures_exists": false,
+        "pycache_dirs": 0
+      },
+      "staged": false
+    },
+    "receipt_after_rerun": {
+      "path": "web_demo/reports/phase5_verification_receipt.json",
+      "sha256": "903dfb915a4b6ba9a4c0b5f9e1f8027d1009e622a7ee4155b1f22ac236df1dbb",
+      "wall_s": 1.0241037,
+      "date": "2026-12-29T14:33:38.431Z",
+      "overall_pass": true,
+      "defects": 0,
+      "checks": {
+        "workflow": true,
+        "http_subpath": true,
+        "dist_audit": true,
+        "readme": true,
+        "git_hygiene": true,
+        "temp_cleanup": true
+      }
+    },
+    "observations": [
+      "All required commands executed from on-disk stdout/receipts; no dispatch-supplied numbers used.",
+      "YAML parser unavailable in venv; workflow verified by full manual read lines 1-70 plus structural verifier checks (no_tabs=true, all tokens pass).",
+      "Dist asset names from independent build match refreshed receipt outputs.",
+      "No locked-test split data accessed; no source edits; no git staging/commit."
+    ],
+    "defects": [],
+    "verdict": "PASS"
+  },
+  "unified_verdict": {
+    "pass": true,
+    "defects": [],
+    "qa_code_verdict": "PASS",
+    "qa_audit_verdict": "PASS",
+    "both_agents_pass": true,
+    "written_by": "primary-agent",
+    "written_utc": "2026-12-29T14:35:27.556528Z",
+    "edit_deny_fallback_note": "Read-only bf-qa-audit JSON verdict recorded by primary agent into web_demo/reports/phase5_qa_receipt.json (structured verbatim-faithful fields/numbers) with bf-qa-code verdict embedded under independent_code_qa. Neither QA agent modified source files.",
+    "audit_read_refresh_note": "bf-qa-audit observed phase5_verification_receipt refreshed mid-audit by bf-qa-code rerun; final observed hash 903dfb91... and wall_s 1.0241037 are recorded in receipts_read and independent_code_qa.receipt_after_rerun.",
+    "final_input_sha256": {
+      "web_demo/reports/phase5_w1_deploy_audit.json": "f82018e984e849c2cb9f404699f0b4f13fd79149d82a1356d7f8750971eb581c",
+      "web_demo/reports/phase5_verification_receipt.json": "903dfb915a4b6ba9a4c0b5f9e1f8027d1009e622a7ee4155b1f22ac236df1dbb",
+      "web_demo/reports/phase1_ts_parity_receipt.json": "aa68de4d17d8674b78f7426adca9566f03e680fe9071a9027f51dc9909f9d426",
+      "web_demo/reports/phase2_verification_receipt.json": "262d4cfa02e38d1cff05a2ac3789ca963accf482fbaa0ea3f932ff658836dbb1",
+      "web_demo/reports/phase3_verification_receipt.json": "fe42dda9a281b5d14069002b574ab2e3c8c7516beb493a5746860d5a6159d79a",
+      "web_demo/reports/phase4_verification_receipt.json": "82b086e950780df8d58fba800f7a9260ce44bd3eb512671362edffbe6c29ceba",
+      "web_demo/reports/phase4_qa_receipt.json": "aa15e393a55c56e7a2a141e3838b02d10169b08b7cc7f977410979cbdfc78f52",
+      "web_demo/reports/phase4_w1_ux_audit.json": "bd21b444ff8c414b4442019d68a31a1d5e73ebc0c2054d2bc87d8a4d086d5b2e",
+      ".github/workflows/deploy-web-demo.yml": "842c67489026627876144d4ef2c31c1c6d7812c0a6626c0d17979297d1f1d815",
+      "README.md": "a4de9ea38a1ed9ff000cae874930f386c0c67f94b08ade4835471a36f81b4d2f",
+      "web_demo/README.md": "5e560b5e78220f334bd77a24485365f94a5c700526becf07167951721227f475",
+      "web_demo/vite.config.ts": "5e5e15d9a9c01d45918afbf7e899728ab55b0652560a63f11d59adda3504cf8d",
+      "web_demo/package.json": "2ea574485d899cefcac12c90cbebd665a8e3699bb1753647a436fc2820b9c4ca",
+      "web_demo/package-lock.json": "e191d36624669bdc9d3a174321261cd0fbd905bc05b5ae144995dd6d90fae673",
+      "web_demo/index.html": "cdd301732d7794c1da60e81370eb4cdfb5481de8dff9fceec07ced7410fd8cce",
+      "web_demo/.gitignore": "be167f56ab727f7deee28c26f95d9821c711ac0f149398d697f692164afebf95",
+      "web_demo/dist/index.html": "723840ce18b6ca4fa579c4f12b87de30054d9eb425575bd74b0cb4b98d98b4e9",
+      "web_demo/dist/assets/index-1PuRtVLk.js": "8f60e5e34923a92af30fc9d5b7416fe96115071901892a6d5d531ff42df4063b",
+      "web_demo/dist/assets/index-_n5xO1PE.css": "595ee59f7cfd13310515acf30cc0b2b40b677be1fcbbf0eca2ca4eff8c6db15c",
+      "web_demo/dist/models/v22c_pilot_best.json": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "web_demo/dist/traces/manifest.json": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+      "web_demo/dist/traces/replay_01_condA_outage_rescue.json": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+      "web_demo/dist/traces/replay_02_condB_safe_trust_region.json": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+      "web_demo/dist/traces/replay_03_condB_cadence_m64_vs_m1.json": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+      "web_demo/dist/traces/replay_04_moduleD_4phase_shift.json": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+      "web_demo/public/models/v22c_pilot_best.json": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "web_demo/public/traces/manifest.json": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+      "web_demo/tests/verify_phase5_deploy_readiness.mjs": "2cb452ca7d9a9afeb01ab095c68d97a0b21047c58282c5aa4b0c520a299af1f6",
+      "v2/v1_freeze_guard.json": "1f7d6e73253c750254416c400029458502e9c4ddc9d414622a3c514cea3897ac"
+    }
+  }
+}

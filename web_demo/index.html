@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Shadow-Causal Edge Scheduling V2 — Interactive AI Visualizer (iFogSim2)</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('sce-theme');
+          if (stored === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+            document.documentElement.style.background = '#F8FAFC';
+            if (document.body) {
+              document.body.style.background = '#F8FAFC';
+            }
+          } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+            document.documentElement.style.background = '#0B1120';
+            if (document.body) {
+              document.body.style.background = '#0B1120';
+            }
+          }
+        } catch (err) {
+          /* storage unavailable: keep the default dark class */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

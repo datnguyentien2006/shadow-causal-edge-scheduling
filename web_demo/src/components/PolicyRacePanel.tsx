@@ -1,0 +1,433 @@
+import type { JSX } from 'react';
+import type { SimulationController } from '../hooks/useSimulationController';
+import { replayArmLabel } from '../hooks/useSimulationController';
+import type { KnockoutMode } from '../engine';
+import { useLocale } from '../i18n/LocaleContext';
+
+export interface PolicyRacePanelProps {
+  controller: SimulationController;
+}
+
+const segBase =
+  'px-2 py-1 rounded-md text-xs font-medium border transition-colors tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500';
+const segOn =
+  'bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100';
+const segOff =
+  'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600 dark:hover:bg-slate-700';
+
+export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Element {
+  const { t, td } = useLocale();
+  const snap = controller.snapshot;
+  const replay = controller.replay;
+  const sandbox = controller.sandbox;
+  const bundle = replay.bundle;
+
+  const leftSla = snap ? snap.left.cumSla : 0;
+  const rightSla = snap ? snap.right.cumSla : 0;
+  const deltaSla = rightSla - leftSla;
+  const leftWorst = snap ? snap.left.worstAge : 0;
+  const rightWorst = snap ? snap.right.worstAge : 0;
+  const deltaWorst = rightWorst - leftWorst;
+  const deltaClass =
+    deltaSla < -1e-12
+      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300'
+      : deltaSla > 1e-12
+        ? 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-300'
+        : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200';
+
+  const leftLabel = td(snap ? snap.left.label : sandbox.leftLabel);
+  const rightLabel = td(snap ? snap.right.label : sandbox.rightLabel);
+  const provenance =
+    controller.mode === 'replay'
+      ? snap && snap.brain.usedLiveTsEngine
+        ? t('Live TS float64 engine · interpolated between sparse keyframes')
+        : t('Exact frozen replay · interpolated between sparse keyframes')
+      : t('Live TS float64 engine · in-browser sandbox');
+
+  const deltaText =
+    deltaSla > 0
+      ? t('+{value} pts', { value: Math.abs(deltaSla).toFixed(2) })
+      : deltaSla < 0
+        ? t('-{value} pts', { value: Math.abs(deltaSla).toFixed(2) })
+        : t('0.00 pts');
+  const pctText = ((): string => {
+    if (!Number.isFinite(deltaSla) || !Number.isFinite(leftSla) || Math.abs(leftSla) < 1e-12) {
+      return '—';
+    }
+    const pct = (deltaSla / leftSla) * 100;
+    const sign = pct > 0 ? '+' : pct < 0 ? '-' : '';
+    return t('{pct}% vs Left', { pct: `${sign}${Math.abs(pct).toFixed(1)}` });
+  })();
+
+  const knockoutOptions: { value: KnockoutMode; label: string }[] = [
+    { value: 'full', label: t('Full') },
+    { value: 'rb_only', label: t('RB only') },
+    { value: 'node_only', label: t('Node only') },
+  ];
+
+  return (
+    <div className="flex flex-col gap-3 p-3">
+      <section
+        aria-label={t('Shadow Race Scoreboard')}
+        className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold tracking-wide">{t('Shadow Race Scoreboard')}</h2>
+          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+            {controller.mode === 'replay' ? t('Frozen replay') : t('Live sandbox')}
+          </span>
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <div className="rounded-lg border border-slate-200 bg-slate-50 p-2 dark:border-slate-700 dark:bg-slate-800/60">
+            <div className="truncate text-xs font-medium text-slate-600 dark:text-slate-300">
+              {leftLabel}
+            </div>
+            <div className="mt-1 text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {t('SLA_v3')}
+            </div>
+            <div className="text-2xl font-semibold tabular-nums">{leftSla.toFixed(2)}</div>
+            <div className="mt-1 space-y-0.5 text-[11px] tabular-nums text-slate-600 dark:text-slate-300">
+              <div>{t('rb_eff {value}', { value: snap ? snap.left.rbEff.toFixed(3) : '0.000' })}</div>
+              <div>{t('Worst Age {value}s', { value: leftWorst.toFixed(2) })}</div>
+            </div>
+          </div>
+          <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-2 dark:border-emerald-700 dark:bg-emerald-500/10">
+            <div className="truncate text-xs font-medium text-emerald-800 dark:text-emerald-200">
+              {rightLabel}
+            </div>
+            <div className="mt-1 text-[11px] uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+              {t('SLA_v3')}
+            </div>
+            <div className="text-2xl font-semibold tabular-nums text-emerald-900 dark:text-emerald-100">
+              {rightSla.toFixed(2)}
+            </div>
+            <div className="mt-1 space-y-0.5 text-[11px] tabular-nums text-emerald-900 dark:text-emerald-100">
+              <div>{t('rb_eff {value}', { value: snap ? snap.right.rbEff.toFixed(3) : '0.000' })}</div>
+              <div>{t('Worst Age {value}s', { value: rightWorst.toFixed(2) })}</div>
+            </div>
+          </div>
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <span
+            className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold tabular-nums ${deltaClass}`}
+          >
+            {t('ΔSLA (Right − Left) {delta}', { delta: deltaText })}
+          </span>
+          <span className="text-xs tabular-nums text-slate-600 dark:text-slate-300">{pctText}</span>
+        </div>
+        <p className="mt-2 text-xs tabular-nums text-slate-600 dark:text-slate-300">
+          {t('Worst Node Age: L {left}s vs R {right}s (Δ {delta}s)', {
+            left: leftWorst.toFixed(2),
+            right: rightWorst.toFixed(2),
+            delta: `${deltaWorst >= 0 ? '+' : '-'}${Math.abs(deltaWorst).toFixed(2)}`,
+          })}
+        </p>
+        <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{provenance}</p>
+      </section>
+
+      {controller.mode === 'replay' ? (
+        <>
+          <section aria-label={t('Replay scenarios')}>
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {t('Paper replay scenarios')}
+            </h3>
+            <div className="mt-2 flex flex-col gap-2">
+              {replay.bundlesMeta.length === 0 && (
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {t('Loading scenario list…')}
+                </p>
+              )}
+              {replay.bundlesMeta.map((entry) => {
+                const meta = replay.scenarioMeta[entry.id];
+                const active = entry.id === replay.bundleId;
+                return (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    aria-label={td(entry.title)}
+                    onClick={() => replay.setBundleId(entry.id)}
+                    className={`rounded-lg border p-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+                      active
+                        ? 'border-sky-500 bg-sky-50 ring-2 ring-sky-300 dark:border-sky-400 dark:bg-sky-500/10 dark:ring-sky-500/40'
+                        : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800'
+                    }`}
+                  >
+                    <span className="block text-xs font-semibold">{td(entry.title)}</span>
+                    <span className="mt-0.5 block text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
+                      {t('N={n} · Cond {cond} · {frames} frames', {
+                        n: entry.N,
+                        cond: entry.cond,
+                        frames: entry.frameCount,
+                      })}
+                      {replay.loadingBundle && active ? ` ${t('· loading…')}` : ''}
+                    </span>
+                    {meta && (
+                      <span className="mt-1 inline-block rounded bg-slate-900 px-1.5 py-0.5 text-[11px] font-medium text-white dark:bg-slate-100 dark:text-slate-900">
+                        {td(meta.badge)}
+                      </span>
+                    )}
+                    {meta && (
+                      <span className="mt-1 block text-[11px] leading-snug text-slate-600 dark:text-slate-300">
+                        {td(meta.honestNote)}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          <section aria-label={t('Replay arm selectors')} className="grid grid-cols-2 gap-2">
+            <label className="block text-xs">
+              <span className="font-medium text-slate-600 dark:text-slate-300">{t('Left arm')}</span>
+              <select
+                value={replay.leftArm}
+                disabled={!bundle || replay.loadingBundle}
+                onChange={(e) => replay.setLeftArm(e.target.value as typeof replay.leftArm)}
+                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-600 dark:bg-slate-800"
+              >
+                {(bundle ? bundle.meta.arms : []).map((arm) => (
+                  <option key={arm} value={arm}>
+                    {td(replayArmLabel(arm))}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="block text-xs">
+              <span className="font-medium text-slate-600 dark:text-slate-300">{t('Right arm')}</span>
+              <select
+                value={replay.rightArm}
+                disabled={!bundle || replay.loadingBundle}
+                onChange={(e) => replay.setRightArm(e.target.value as typeof replay.rightArm)}
+                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-600 dark:bg-slate-800"
+              >
+                {(bundle ? bundle.meta.arms : []).map((arm) => (
+                  <option key={arm} value={arm}>
+                    {td(replayArmLabel(arm))}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </section>
+
+          {bundle && (
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              {t('Sparse keyframe replay ({count} frames) · smooth interpolation between frames', {
+                count: bundle.frames.length,
+              })}
+            </p>
+          )}
+
+          {bundle && (
+            <section aria-label={t('Key moments')}>
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                {t('Key moments')}
+              </h3>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {bundle.keyMoments.map((moment) => (
+                  <button
+                    key={`${moment.tick}-${moment.label}`}
+                    type="button"
+                    title={td(moment.note)}
+                    aria-label={t('Key moment at t={tick}', { tick: moment.tick })}
+                    onClick={() => replay.jumpToKeyMoment(moment.tick)}
+                    className="rounded-full border border-slate-300 bg-white px-2 py-1 text-[11px] hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700"
+                  >
+                    {td(moment.label)} <span className="tabular-nums">t={moment.tick}</span>
+                  </button>
+                ))}
+              </div>
+              {replay.scenarioMeta[bundle.meta.id] && (
+                <p className="mt-2 rounded-md bg-amber-50 px-2 py-1.5 text-[11px] leading-snug text-amber-900 dark:bg-amber-500/10 dark:text-amber-100">
+                  {td(replay.scenarioMeta[bundle.meta.id].honestNote)}
+                </p>
+              )}
+            </section>
+          )}
+        </>
+      ) : (
+        <>
+          <section aria-label={t('Sandbox presets')}>
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {t('Sandbox presets')}
+            </h3>
+            <div className="mt-2 flex flex-col gap-2">
+              {sandbox.presetList.map((preset) => {
+                const active = preset.id === sandbox.presetId;
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    aria-label={td(preset.label)}
+                    onClick={() => sandbox.selectPreset(preset.id)}
+                    className={`rounded-lg border p-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+                      active
+                        ? 'border-sky-500 bg-sky-50 ring-2 ring-sky-300 dark:border-sky-400 dark:bg-sky-500/10 dark:ring-sky-500/40'
+                        : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800'
+                    }`}
+                  >
+                    <span className="block text-xs font-semibold">{td(preset.label)}</span>
+                    <span className="mt-0.5 block text-[11px] text-slate-600 dark:text-slate-300">
+                      {td(preset.blurb)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-2 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+              {td(sandbox.activePreset.blurb)}.{' '}
+              {t('Controllers: {left} vs {right}.', {
+                left: td(sandbox.leftLabel),
+                right: td(sandbox.rightLabel),
+              })}
+            </p>
+            <p className="mt-1 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+              {t('Click any edge node in the stage to toggle its outage (or use Outage Storm).')}
+            </p>
+          </section>
+
+          <section
+            aria-label={t('Fault injection deck')}
+            className="rounded-lg border border-slate-200 bg-white p-2 dark:border-slate-700 dark:bg-slate-900"
+          >
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {t('Fault injection deck')}
+            </h3>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                aria-pressed={sandbox.outageStormActive}
+                onClick={() => sandbox.setOutageStormActive(!sandbox.outageStormActive)}
+                className={`${segBase} ${sandbox.outageStormActive ? segOn : segOff}`}
+              >
+                {t('Outage Storm {state}', {
+                  state: sandbox.outageStormActive ? t('ON') : t('OFF'),
+                })}
+              </button>
+              <button
+                type="button"
+                aria-pressed={sandbox.backlogBurstActive}
+                onClick={() => sandbox.setBacklogBurstActive(!sandbox.backlogBurstActive)}
+                className={`${segBase} ${sandbox.backlogBurstActive ? segOn : segOff}`}
+              >
+                {t('Backlog Burst {state}', {
+                  state: sandbox.backlogBurstActive ? t('ON') : t('OFF'),
+                })}
+              </button>
+              <button
+                type="button"
+                aria-pressed={sandbox.trustRegionOn}
+                onClick={() => sandbox.setTrustRegionOn(!sandbox.trustRegionOn)}
+                className={`${segBase} ${sandbox.trustRegionOn ? segOn : segOff}`}
+              >
+                {t('Safe Trust-Region {state}', {
+                  state: sandbox.trustRegionOn ? t('ON') : t('OFF'),
+                })}
+              </button>
+            </div>
+
+            <div className="mt-3 space-y-2 text-xs tabular-nums">
+              <label className="block">
+                <span className="flex justify-between">
+                  <span>{t('Capacity Derating')}</span>
+                  <span>{sandbox.deratingFactor.toFixed(2)}</span>
+                </span>
+                <input
+                  type="range"
+                  min={0.55}
+                  max={1.0}
+                  step={0.01}
+                  value={sandbox.deratingFactor}
+                  aria-label={t('Capacity Derating')}
+                  onChange={(e) => sandbox.setDeratingFactor(Number(e.target.value))}
+                  className="mt-1 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                />
+              </label>
+              <label className="block">
+                <span className="flex justify-between">
+                  <span>{t('Load ρ')}</span>
+                  <span>{sandbox.baseRho.toFixed(2)}</span>
+                </span>
+                <input
+                  type="range"
+                  min={0.55}
+                  max={1.15}
+                  step={0.01}
+                  value={sandbox.baseRho}
+                  aria-label={t('Load ρ')}
+                  onChange={(e) => sandbox.setBaseRho(Number(e.target.value))}
+                  className="mt-1 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                />
+              </label>
+              <label className="block">
+                <span className="flex justify-between">
+                  <span>{t('Shadow Fog g14')}</span>
+                  <span>{sandbox.telemetryNoiseG14.toFixed(2)}</span>
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={0.25}
+                  step={0.01}
+                  value={sandbox.telemetryNoiseG14}
+                  aria-label={t('Shadow Fog g14')}
+                  onChange={(e) => sandbox.setTelemetryNoiseG14(Number(e.target.value))}
+                  className="mt-1 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                />
+              </label>
+            </div>
+          </section>
+
+          <section aria-label={t('Network controls')} className="space-y-2 text-xs">
+            <div>
+              <span className="font-medium text-slate-600 dark:text-slate-300">N</span>
+              <div className="mt-1 flex gap-1">
+                {([6, 16, 32, 64] as const).map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => sandbox.setN(value)}
+                    className={`${segBase} ${sandbox.N === value ? segOn : segOff}`}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <span className="font-medium text-slate-600 dark:text-slate-300">{t('Cond')}</span>
+              <div className="mt-1 flex gap-1">
+                {(['A', 'B'] as const).map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-label={t('Cond {value}', { value })}
+                    onClick={() => sandbox.setCond(value)}
+                    className={`${segBase} ${sandbox.cond === value ? segOn : segOff}`}
+                  >
+                    {t('Cond {value}', { value })}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <span className="font-medium text-slate-600 dark:text-slate-300">{t('Knockout')}</span>
+              <div className="mt-1 flex gap-1">
+                {knockoutOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => sandbox.setKnockoutMode(option.value)}
+                    className={`${segBase} ${sandbox.knockoutMode === option.value ? segOn : segOff}`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+    </div>
+  );
+}

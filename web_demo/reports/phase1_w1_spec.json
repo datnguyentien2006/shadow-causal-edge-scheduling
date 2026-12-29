@@ -1,0 +1,535 @@
+{
+  "schema": "v2_web_demo_phase1_w1_spec",
+  "task": "WebDemo-P1-TSEngineAndParity",
+  "wave": 1,
+  "agent": "bf-work-research",
+  "model": "opencode-go/muse-ember-1.1#max",
+  "wall_s": 30.756995,
+  "start_utc": "2026-12-29T11:53:27.4147480Z",
+  "end_utc": "2026-12-29T11:53:58.1717430Z",
+  "read_only": true,
+  "mutations": "none",
+  "toolchain": {
+    "node_paths": [
+      "C:\\Program Files\\nodejs\\node.exe"
+    ],
+    "node_version": "v24.21.0",
+    "npm_paths": [
+      "C:\\Program Files\\nodejs\\npm",
+      "C:\\Program Files\\nodejs\\npm.cmd"
+    ],
+    "npm_version": "11.19.0",
+    "node_major": 24,
+    "node_ge_18": true,
+    "program_files_nodejs_node_exe_exists": true,
+    "npm_registry": "https://registry.npmjs.org/"
+  },
+  "checkpoint": {
+    "path": "v2/checkpoints/v22c_pilot_best.json",
+    "bytes": 164059,
+    "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+    "sha256_self": "9103db2695c3e6d75bd262f9123f8648e7d687befd2cabc83623b2689668a567",
+    "top_level_keys": [
+      "action_bounds",
+      "activation",
+      "base_c2",
+      "base_policy",
+      "dims",
+      "gru",
+      "gru_gate_order",
+      "head_ctx",
+      "head_rb",
+      "metadata",
+      "node_mlp",
+      "obs_clip",
+      "schema_version",
+      "sha256_self",
+      "weights_layout"
+    ],
+    "schema_version": "shadownet_v2.0",
+    "dims": {
+      "g_dim": 18,
+      "local_dim": 10,
+      "z_ctx_dim": 12,
+      "node_input_dim": 22,
+      "gru_hidden": 32,
+      "node_hidden": 24,
+      "delta_out": 2
+    },
+    "base_policy": {
+      "kind": "rule_proactive_queue_v1",
+      "ratio_threshold": 0.35,
+      "g14_threshold": 0.001,
+      "rb_lo": 0.15,
+      "rb_slope": 0.2,
+      "resid_scale": 1.0,
+      "rb_min": 0.0,
+      "rb_max": 0.45
+    },
+    "base_c2": {
+      "rb": 0.2,
+      "beta_occ": 0.0,
+      "beta_age": 0.75
+    },
+    "action_bounds": {
+      "rb": [
+        0.0,
+        0.45
+      ],
+      "delta_n": [
+        -2.0,
+        2.0
+      ],
+      "delta_b": [
+        -2.0,
+        2.0
+      ]
+    },
+    "obs_clip": [
+      -10.0,
+      10.0
+    ],
+    "gru_gate_order": [
+      "r",
+      "z",
+      "n"
+    ],
+    "activation": "tanh",
+    "weights_layout": "torch Linear [out,in]; forward y = x @ W.T + b",
+    "metadata": {
+      "update": 40,
+      "source": "v22_multiep_pilot",
+      "mode": "pilot",
+      "version": "v22c",
+      "J_sel": 43.7402048611396,
+      "guards_pass": true,
+      "tag": "u40",
+      "rb_trust_region": true
+    },
+    "tensor_shapes": {
+      "gru": {
+        "W_ir": [
+          32,
+          18
+        ],
+        "b_ir": [
+          32
+        ],
+        "W_hr": [
+          32,
+          32
+        ],
+        "b_hr": [
+          32
+        ],
+        "W_iz": [
+          32,
+          18
+        ],
+        "b_iz": [
+          32
+        ],
+        "W_hz": [
+          32,
+          32
+        ],
+        "b_hz": [
+          32
+        ],
+        "W_in": [
+          32,
+          18
+        ],
+        "b_in": [
+          32
+        ],
+        "W_hn": [
+          32,
+          32
+        ],
+        "b_hn": [
+          32
+        ]
+      },
+      "head_rb": {
+        "W": [
+          1,
+          32
+        ],
+        "b": [
+          1
+        ]
+      },
+      "head_ctx": {
+        "W": [
+          12,
+          32
+        ],
+        "b": [
+          12
+        ]
+      },
+      "node_mlp": {
+        "W1": [
+          24,
+          22
+        ],
+        "b1": [
+          24
+        ],
+        "W2": [
+          2,
+          24
+        ],
+        "b2": [
+          2
+        ]
+      }
+    },
+    "param_breakdown": {
+      "gru": 4992,
+      "head_rb": 33,
+      "head_ctx": 396,
+      "node_mlp": 602
+    },
+    "actor_param_count": 6023,
+    "all_finite": true
+  },
+  "forward_contract": {
+    "dims_constants": {
+      "G_DIM": 18,
+      "LOCAL_DIM": 10,
+      "Z_CTX_DIM": 12,
+      "NODE_IN": 22,
+      "GRU_HIDDEN": 32,
+      "NODE_HIDDEN": 24,
+      "DELTA_OUT": 2,
+      "RB_HEAD_OUT": 13,
+      "OBS_CLIP": [
+        -10,
+        10
+      ],
+      "BASE_RB_OFFSET": 0.2,
+      "RB_MODEL_BOUNDS": [
+        0,
+        0.45
+      ],
+      "DELTA_RB_EXEC_BOUNDS": [
+        -0.2,
+        0.65
+      ],
+      "NODE_DELTA_BOUNDS": [
+        -2,
+        2
+      ],
+      "EXPECTED_ACTOR_PARAM_COUNT": 6023,
+      "source_refs": [
+        "v2/java_bridge/ShadowNetV2Inference.java:38-59",
+        "v2/java_bridge/RuleProactiveQueue.java:27-49",
+        "v2/checkpoints/v22c_pilot_best.json:dims/base_policy/action_bounds/obs_clip",
+        "v2/tests/verify_java_bridge_parity.py:55-69"
+      ]
+    },
+    "observations": "g clipped to [-10,10]; every x[n][i] clipped to [-10,10]; mask used as-is (not clipped); step uses all-ones mask of length N. Refs: v2/java_bridge/ShadowNetV2Inference.java:19-20,506-516,571,600; v2/models/json_codec.py:148-149.",
+    "gru": "GRU(32) gate ordering r,z,n: fused W_RZ [50][64] (task notation W_RZ [64][50] transposed in storage orientation per Java double[50][64]) as specified in Java (wRz[j][k]=W_ir[k][j], wRz[j][32+k]=W_iz[k][j], wRz[18+j][k]=W_hr[k][j], wRz[18+j][32+k]=W_hz[k][j]); b_RZ[k]=b_ir[k]+b_hr[k], b_RZ[32+k]=b_iz[k]+b_hz[k]; o[k]=b_RZ[k]+sum_j gh[j]*wRz[j][k] where gh=[g_clip(18)|h_prev(32)] preserves order and Java accumulation is bias-first acc=bRz[k] then += gh[j]*wRz[j][k] j=0..49; s[k]=1/(1+exp(-o[k])); r=s[0..31], z=s[32..63]; pin[k]=b_in[k]+sum_j gClip[j]*W_in[k][j] (Java bias-first, wInT[j][k]=W_in[k][j]); phn[k]=b_hn[k]+sum_j h[j]*W_hn[k][j] (Java bias-first, wHnT[j][k]=W_hn[k][j]); cand=tanh(pin[k]+r[k]*phn[k]); h_next[k]=cand+z[k]*(h[k]-cand). Refs: v2/java_bridge/ShadowNetV2Inference.java:61-62,74-80,212-246,518-554; v2/models/json_codec.py:120-126,189-194,212-218.",
+    "shared_head": "oh[j]=bH[j]+sum_k hNext[k]*wH[k][j] for j=0..12 where wH[:,0..11]=head_ctx.W.T, wH[:,12]=head_rb.W.T; bH[0..11]=head_ctx.b, bH[12]=head_rb.b[0]; z_ctx[j]=tanh(oh[j]) j=0..11; mu_rb=resid_scale*tanh(oh[12]), resid_scale=1.0 from checkpoint base_policy. Java accumulation bias-first. Refs: v2/java_bridge/ShadowNetV2Inference.java:82-84,248-260,556-567; v2/models/json_codec.py:128-129,195-197,219-226.",
+    "node_mlp": "Per node shared weights: nodeHidden[j]=tanh(b1[j]+sum_i xRow[i]*w1x[i][j]+sum_k zCtx[k]*w1z[k][j]) with w1x[i][j]=node_mlp.W1[j][i] (i=0..9), w1z[k][j]=node_mlp.W1[j][10+k] (k=0..11); Java accumulation bias-first then x block then z block in that order. raw0=b2[0]+sum_j nodeHidden[j]*node_mlp.W2[0][j]; raw1=b2[1]+sum_j nodeHidden[j]*node_mlp.W2[1][j]; delta_n=2*tanh(raw0)*mask; delta_b=2*tanh(raw1)*mask. Refs: v2/java_bridge/ShadowNetV2Inference.java:86-91,262-278,569-592; v2/models/json_codec.py:132-137,206-208,229-233.",
+    "rb_base": "RuleProactiveQueue exact Java order: qb=0.0; for n=0..N-1: qb += 1200.0 * expm1(clip(x[n][1],-10,10)) * mask[n]; g10raw=clip(g[10],-10,10); g14raw=clip(g[14],-10,10); bcap=expm1(clip(g10raw,0,1)*log1p(8000.0)); ratio=(g10raw>1e-6)?qb/max(bcap,1.0):0.0; active=(ratio>0.35)||(g14raw>0.001); rb_base = active ? 0.15+0.20*min(1.0,ratio) : 0.0. Constants rb_lo/rb_slope/ratio_threshold/g14_threshold from checkpoint base_policy (Java DEFAULT_POLICY defaults identical). Refs: v2/java_bridge/RuleProactiveQueue.java:8-18,26-44,96-131; v2/java_bridge/ShadowNetV2Inference.java:600.",
+    "rb_base_python_nuance": "Python single-step reference ShadowNetV2Numpy.forward computes qb = float(np.expm1(x0[:,1]) @ m0) * 1200.0 (v2/models/json_codec.py:198), i.e. sum-then-multiply and masked dot, whereas Java multiplies 1200.0 per-term before left-to-right accumulation (RuleProactiveQueue.java:123) and Python batched path computes (C_NOM_RB * np.expm1(x_local[...,1]) * node_mask).sum(1) (json_codec.py:221). Java parity achieved 3.33e-16 max abs diff across 16 scenarios; RuleProactiveQueue.java:20-23 notes ~1e-13 single-step vs batched difference, far inside 1e-6 gate. TS must replicate Java per-term order for bit-exactness to Java.",
+    "raw_model_delta_rb": "delta_rb = clip(rb_base+mu_rb, rb_min=0.0, rb_max=0.45) - 0.20. Refs: v2/java_bridge/ShadowNetV2Inference.java:30-31,469,601; v2/models/json_codec.py:205,227-228.",
+    "safe_trust_region_bounds": "if trustRegionOn && bCap>0: low=0.65*rb_base, high=min(0.45, rb_base+0.10); else (bCap<=0 or trustRegionOn=false): low=0.0, high=0.45. Refs: v2/java_bridge/RuleProactiveQueue.java:42-44,142-153; v2/java_bridge/ShadowNetV2Inference.java:411-414,451-460; v2/tests/verify_java_bridge_parity.py:468-473.",
+    "two_timescale_sample_and_hold_cadence": "rbDecision=(tick % mRb === 0); if rbDecision heldRbOffset = clip(rb_base+mu_rb, low, high) - rb_base; every tick rbEff = clip(rb_base + heldRbOffset, low, high) (recomputed with fresh rb_base and fresh bounds); delta_rb_exec = clip(rbEff - 0.20, -0.20, 0.65). nodeDecision=(tick % mNode === 0); if nodeDecision heldDeltaN[i]=clip(rawDeltaN[i],-2,2), heldDeltaB[i]=clip(rawDeltaB[i],-2,2); else persist previous held arrays; every tick deltaN[i]=clip(heldDeltaN[i],-2,2), deltaB[i]=clip(heldDeltaB[i],-2,2). Initial heldRbOffset=0.0, heldDeltaN/B zeros on reset. Floats double throughout. Refs: v2/java_bridge/ShadowNetV2Inference.java:97-103,297-309,415-423,462-484; v2/tests/verify_java_bridge_parity.py:447-506.",
+    "knockout_semantics": {
+      "full": "normal forward+cadence",
+      "rb_only": "zero the node heads (delta_n_raw=delta_b_raw=0 before cadence/clip; matches zeroing node_mlp.W2,b2 after validation). Refs: v2/java_bridge/ShadowNetV2Inference.java:134-138,201-210; v2/tests/verify_java_bridge_parity.py:312-325",
+      "node_only": "zero the RB residual head (mu_rb=0 before delta_rb clip; matches zeroing head_rb.W,b after validation). Refs: v2/java_bridge/ShadowNetV2Inference.java:134-138,201-205; v2/tests/verify_java_bridge_parity.py:312-325"
+    }
+  },
+  "fixtures_contract": {
+    "SEED": 2026,
+    "seed": 2026,
+    "NS": [
+      6,
+      32,
+      64,
+      100
+    ],
+    "ns": [
+      6,
+      32,
+      64,
+      100
+    ],
+    "CONDITIONS": [
+      "A",
+      "B"
+    ],
+    "conditions": [
+      "A",
+      "B"
+    ],
+    "CADENCE_LIST": [
+      [
+        "M64",
+        64,
+        64
+      ],
+      [
+        "M1",
+        1,
+        1
+      ]
+    ],
+    "cadence_list": [
+      [
+        "M64",
+        64,
+        64
+      ],
+      [
+        "M1",
+        1,
+        1
+      ]
+    ],
+    "TICKS": 130,
+    "ticks": 130,
+    "B_CAP_BY_CONDITION": {
+      "A": 0.0,
+      "B": 2000.0
+    },
+    "b_cap_by_condition": {
+      "A": 0.0,
+      "B": 2000.0
+    },
+    "trajectories": 8,
+    "scenarios": 16,
+    "step0_zero_head_rpq_cases": 8,
+    "source_refs_constants": "v2/tests/verify_java_bridge_parity.py:100-132",
+    "expected_output_fields": [
+      "mu_rb",
+      "rb_base",
+      "delta_rb",
+      "rb_eff",
+      "delta_rb_exec",
+      "delta_n_raw",
+      "delta_b_raw",
+      "delta_n",
+      "delta_b",
+      "h_next"
+    ],
+    "scalar_output_fields": [
+      "mu_rb",
+      "rb_base",
+      "delta_rb",
+      "rb_eff",
+      "delta_rb_exec"
+    ],
+    "delta_array_fields": [
+      "delta_n_raw",
+      "delta_b_raw",
+      "delta_n",
+      "delta_b"
+    ],
+    "step0_expected_fields": [
+      "rb_base",
+      "rb_eff",
+      "delta_rb",
+      "delta_rb_exec",
+      "delta_n",
+      "delta_b",
+      "h_next"
+    ],
+    "output_fields_ref": "v2/tests/verify_java_bridge_parity.py:108-131",
+    "scenario_scalar_count": 497120,
+    "scenario_scalar_count_verified": 497120,
+    "scenario_scalar_arithmetic": "per-step scalars = 5 scalar fields + 4*N delta-array elements + 32 h_next = 37+4N; per N: 2 conditions x 2 cadences x 130 ticks. N=6:61*130*4=31720; N=32:165*130*4=85800; N=64:293*130*4=152360; N=100:437*130*4=227240; total=497120. Matches v2/reports/v2_java_bridge_parity_receipt.json parity.python_independent_recheck.n_scalar_values_checked=497120.",
+    "step0_scalar_count": 1096,
+    "step0_scalar_count_verified": 1096,
+    "step0_scalar_arithmetic": "per-case scalars = 4 scalar fields (rb_base,rb_eff,delta_rb,delta_rb_exec) + 2*N (delta_n,delta_b) + 32 h_next = 36+2N, x 2 conditions per N. N=6:48*2=96; N=32:100*2=200; N=64:164*2=328; N=100:236*2=472; total=1096. Matches receipt parity.step0_zero_head_rpq.n_scalar_values_checked=1096.",
+    "rng_consumption_order": [
+      "N6_CondA",
+      "N6_CondB",
+      "N32_CondA",
+      "N32_CondB",
+      "N64_CondA",
+      "N64_CondB",
+      "N100_CondA",
+      "N100_CondB"
+    ],
+    "rng_ref": "v2/tests/verify_java_bridge_parity.py:554-565 build_fixtures: single rng=np.random.default_rng(SEED) at line 555; outer loop for n_nodes in NS (562), inner for condition in CONDITIONS (563), sequential build_synthetic_features(rng,...) call (565) consumes RNG in that order.",
+    "build_synthetic_features_structure": [
+      "v2/tests/verify_java_bridge_parity.py:353-424; helpers _smooth_scalar 328-338 (center+0.26*span*sin(theta+phase)+0.08*span*sin(2theta+0.5phase)+noise_frac*span*standard_normal, clipped) and _smooth_node 341-350 (per-node base uniform + amp*sin(theta+phase) + noise*standard_normal((ticks,N)), clipped).",
+      "theta=2*pi*arange(ticks)/ticks float64 (354); x=zeros((ticks,N,10)) float64 (355).",
+      "x[:,:,0]=_smooth_node(0.05,0.90,base_margin=0.08,amp_frac=0.06,noise_frac=0.005) (356).",
+      "x[:,:,1]: CondA _smooth_node(-0.30,0.80,0.10,0.08,0.006) (358); CondB trend=0.5*(1-cos(theta)), span=1.35, node_gain~U[0.85,1.0], node_phase~U[0,2pi], vals=0.05+span*trend*gain+0.010*span*sin(theta+phase)*(0.25+0.75*trend)+0.002*span*standard_normal, clip[0.05,1.40] (360-373).",
+      "x[:,:,2]=_smooth_node(0.0,2.0,0.10,0.08,0.008); x[:,:,3]=_smooth_node(-0.4,0.4,...); x[:,:,4]=_smooth_node(-0.4,0.4,...); x[:,:,5]=_smooth_node(0.0,1.0,...); x[:,:,6]=_smooth_node(0.0,1.0,...); x[:,:,7]=_smooth_node(0.0,0.6,...); x[:,:,8]=_smooth_node(0.0,1.0,...); x[:,:,9]=_smooth_node(-2.0,2.0,...) all with margins 0.10/0.08/0.008 (374-381).",
+      "g=zeros((ticks,18)) (383); g0=_smooth_scalar(0.05,0.95), g1=(0.10,1.00), g2=(0.00,0.50), g3=(0.00,1.00), g4=(0.00,1.00), g5=(0.00,0.50), g6=(0.00,0.50), g7=(0.00,0.60), g8=(0.00,1.00), g9=(0.00,0.30) (384-393).",
+      "CondA: g[:,10]=0.0 and g[:,14]=0.0 (394-396, re-asserted after clip at 417-419). CondB: g10=clip(0.15+0.70*(0.5+0.5*cos(theta))+0.004*standard_normal,0.15,0.85); g14=clip(0.22*(0.5-0.5*cos(theta))+0.0008*standard_normal,0.0,0.22); then g[0,10]=0.85, g[0,14]=0.0 (398-409).",
+      "g11=log(N)/log(100) constant (410); g12=_smooth_scalar(-1,1), g13=_smooth_scalar(-1,1), g15=_smooth_scalar(-1,1), g16=_smooth_scalar(0,0.5), g17=_smooth_scalar(0,1) (411-415); g=clip(g,-3,3) (416) then CondA g10/g14 re-zeroed (417-419); mask=ones(N) float64 (420); finite asserts (421-423)."
+    ],
+    "step0_g10_g14_zero": true,
+    "step0_ref": "v2/tests/verify_java_bridge_parity.py:513-514 asserts, 632-655 build (g[10]=0.0 line 638, g[14]=0.0 line 639 from first trajectory step copy), 509-551 compute_step0_zero_head asserts rb_base==0.0, mu_rb==0.0, delta arrays exact 0.0, rb_eff==0.0, delta_rb==delta_rb_exec==-0.20.",
+    "expected_counts": {
+      "M64": {
+        "dec_rb": 3,
+        "hold_rb": 127,
+        "dec_node": 3,
+        "hold_node": 127
+      },
+      "M1": {
+        "dec_rb": 130,
+        "hold_rb": 0,
+        "dec_node": 130,
+        "hold_node": 0
+      }
+    },
+    "expected_counts_ref": "v2/tests/verify_java_bridge_parity.py:594-599 (ticks 0,64,128 decisions for M64) and 447-489 counting logic.",
+    "condA_note": "CondA rb_base==0.0 always because g10=g14=0 forces ratio=0 and active=false (394-396,417-419,600-603 assert all expected rb_base==0.0 for CondA).",
+    "zero_head_note": "Zero-head policy zeroes head_rb.W,b and node_mlp.W2,b2 AFTER validation (deepcopy doc, zeros_like, recompute sha256_self, construct new policy). Java equivalent zeroes after shape/count validation. Refs: v2/tests/verify_java_bridge_parity.py:312-325; v2/java_bridge/ShadowNetV2Inference.java:188-210.",
+    "sha256": {
+      "v2/tests/verify_java_bridge_parity.py": "84cf1421d101986d089dd25228796b0c0dc956ce76d50044e13549b096f1d8ce",
+      "v2/java_bridge/RuleProactiveQueue.java": "3fafd96611ee0f6ae63950821932976ab6f9bac1ac5ed4194ba50f5d7544e5f1",
+      "v2/java_bridge/ShadowNetV2Inference.java": "ada3c5a487bb413057d8a241418fbfd76ff3e77e750c9dcd717b4db9b361aa2a",
+      "v2/models/json_codec.py": "39212b2dedd0688a194bd06f447557ed1046b2831d9adb128149162790760fee"
+    }
+  },
+  "immutability_snapshot": {
+    "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+    "branch": "v2-adapter-ai",
+    "git_diff_name_only": [],
+    "git_diff_cached_name_only": [],
+    "untracked_total": 154,
+    "untracked_note": "git status --porcelain count = 154 and git ls-files --others --exclude-standard count = 154 at inspection time; git diff and git diff --cached both empty.",
+    "web_demo_exists": false,
+    "freeze_guard": {
+      "path": "v2/v1_freeze_guard.json",
+      "encoding": "utf-8-sig",
+      "v1_freeze_guard_checked": 11,
+      "v1_freeze_guard_mismatches": [],
+      "checked_files": [
+        "models/param_edge_backfill_s202.json",
+        "models/param_edge_balanced_s202.json",
+        "models/param_edge_backfill_s303.json",
+        "models/param_edge_backfill_s101.json",
+        "models/param_edge_balanced_s101.json",
+        "models/param_edge_balanced_s303.json",
+        "models/param_edge_fresh_s101.json",
+        "models/param_edge_fresh_s202.json",
+        "models/param_edge_balanced_s404.json",
+        "models/param_edge_balanced_s505.json",
+        "models/param_edge_fresh_s303.json"
+      ],
+      "paper_manifest_sha256_guard": "99D2C63410AFA2EFB21905E9DC7ABD2AC41A37ED01300F4B4A3B274803AD41A4",
+      "paper_manifest_match_check": "not_checked_no_file_found: recursive search for paper_manifest* (excluding vendor and locked-test path segments) found no file; guard value recorded above exactly as in v2/v1_freeze_guard.json."
+    },
+    "locked_test_access": "none",
+    "files_read": [
+      "v2/checkpoints/v22c_pilot_best.json",
+      "v2/java_bridge/ShadowNetV2Inference.java",
+      "v2/java_bridge/RuleProactiveQueue.java",
+      "v2/tests/verify_java_bridge_parity.py",
+      "v2/models/json_codec.py",
+      "v2/v1_freeze_guard.json",
+      "v2/reports/v2_java_bridge_parity_receipt.json",
+      "models/param_edge_backfill_s202.json",
+      "models/param_edge_balanced_s202.json",
+      "models/param_edge_backfill_s303.json",
+      "models/param_edge_backfill_s101.json",
+      "models/param_edge_balanced_s101.json",
+      "models/param_edge_balanced_s303.json",
+      "models/param_edge_fresh_s101.json",
+      "models/param_edge_fresh_s202.json",
+      "models/param_edge_balanced_s404.json",
+      "models/param_edge_balanced_s505.json",
+      "models/param_edge_fresh_s303.json"
+    ]
+  },
+  "calibration_reference": {
+    "source": "v2/reports/v2_java_bridge_parity_receipt.json",
+    "java_parity_max_abs_diff_overall_by_field": {
+      "mu_rb": 2.220446049250313e-16,
+      "rb_base": 1.1102230246251565e-16,
+      "delta_rb": 2.220446049250313e-16,
+      "rb_eff": 8.326672684688674e-17,
+      "delta_rb_exec": 8.326672684688674e-17,
+      "delta_n_raw": 6.938893903907228e-17,
+      "delta_b_raw": 1.1102230246251565e-16,
+      "delta_n": 6.938893903907228e-17,
+      "delta_b": 1.1102230246251565e-16,
+      "h_next": 3.3306690738754696e-16
+    },
+    "max_abs_diff_overall_by_field": {
+      "mu_rb": 2.220446049250313e-16,
+      "rb_base": 1.1102230246251565e-16,
+      "delta_rb": 2.220446049250313e-16,
+      "rb_eff": 8.326672684688674e-17,
+      "delta_rb_exec": 8.326672684688674e-17,
+      "delta_n_raw": 6.938893903907228e-17,
+      "delta_b_raw": 1.1102230246251565e-16,
+      "delta_n": 6.938893903907228e-17,
+      "delta_b": 1.1102230246251565e-16,
+      "h_next": 3.3306690738754696e-16
+    },
+    "step0": {
+      "pass": true,
+      "cases_count": 8,
+      "max_abs_diff_actions": 0.0,
+      "max_abs_diff_h_next": 1.6653345369377348e-16,
+      "n_scalar_values_checked": 1096
+    },
+    "latency_by_N": {
+      "6": {
+        "warmup_iters": 5000,
+        "timed_iters": 20000,
+        "mean_ms": 0.011327354999999982,
+        "p50_ms": 0.009,
+        "p95_ms": 0.018,
+        "p99_ms": 0.0327,
+        "amortized_per64_ms": 0.00017698992187499971
+      },
+      "32": {
+        "warmup_iters": 5000,
+        "timed_iters": 20000,
+        "mean_ms": 0.03846202000000049,
+        "p50_ms": 0.0312,
+        "p95_ms": 0.0613,
+        "p99_ms": 0.0945,
+        "amortized_per64_ms": 0.0006009690625000077
+      },
+      "64": {
+        "warmup_iters": 5000,
+        "timed_iters": 20000,
+        "mean_ms": 0.07241969499999901,
+        "p50_ms": 0.0583,
+        "p95_ms": 0.1207,
+        "p99_ms": 0.1765,
+        "amortized_per64_ms": 0.0011315577343749845
+      },
+      "100": {
+        "warmup_iters": 5000,
+        "timed_iters": 20000,
+        "mean_ms": 0.10950237499999942,
+        "p50_ms": 0.0892,
+        "p95_ms": 0.1872,
+        "p99_ms": 0.2666,
+        "amortized_per64_ms": 0.0017109746093749909
+      }
+    },
+    "latency_note": "Reference only; Java warmed-JVM System.nanoTime, 5000 warmup + 20000 timed per N, amortized_per64_ms = mean_ms/64."
+  },
+  "notes_and_risks": [
+    "Bias-first vs bias-last summation order: Java accumulates acc=bias then adds products left-to-right (e.g. ShadowNetV2Inference.java:526-529,536-539,558-561,574-580,583-589). TS must start from bias and add in the same index order; NumPy matvec+ bias (json_codec.py:189,195,206) sums products first then adds bias, causing <=~1e-16 differences. Do not use pairwise/Kahan/FMA-style reassociation if bit-exact Java parity is required.",
+    "Math.exp/Math.tanh/Math.expm1/Math.log1p in JS vs Java Math.* and NumPy exp/tanh/expm1/log1p may differ by 1 ulp; parity gate is 1e-6 (verify_java_bridge_parity.py:132) but bit-exact claims require accepting ~3.33e-16 calibration diffs, not bitwise equality across runtimes.",
+    "Single-step vs batched rb_base: replicate JAVA per-term order qb += 1200*expm1(clip(x[n][1]))*mask[n] (RuleProactiveQueue.java:117-124), NOT Python single-step float(expm1(x0[:,1]) @ m0)*1200 (json_codec.py:198) and NOT batched sum after scaling identically without verifying order; differences are tiny but affect bit-exactness.",
+    "Use Float64Array everywhere for weights, activations, hidden state and held values; never Float32Array/number coercion through 32-bit. JSON.parse in JS yields decimal-to-double correctly-rounded values for checkpoint literals, but do not round-trip through string formatting with limited precision.",
+    "Clip semantics: Java RuleProactiveQueue.clip (171-173) is value<lo?lo:(value>hi?hi:value), so NaN propagates as NaN. JS Math.min/Math.max propagate NaN differently in chains; implement ternary clip explicitly to match. Mask is NOT clipped (ShadowNetV2Inference.java:571).",
+    "GRU fused layout transposition pitfall: checkpoint stores torch Linear [out,in]; Java builds wRz[50][64], wInT[18][32], wHnT[32][32], wH[32][13], w1x/w1z transposed slices. Getting any transpose wrong changes gate order r/z and head column 12 (mu_rb). Gate order is [r,z,n] (checkpoint gru_gate_order, ShadowNetV2Inference.java:21-24).",
+    "Sigmoid must be 1/(1+Math.exp(-o)) exactly (ShadowNetV2Inference.java:533), not a stable-branch sigmoid, for parity; inputs here are clipped so overflow behaviour matches Java for tested ranges.",
+    "Cadence statefulness: heldRbOffset and heldDeltaN/B persist across ticks and are NOT recomputed from raw each tick except on decision ticks; rbEff uses FRESH rb_base+bounds each tick with the held offset (ShadowNetV2Inference.java:462-484). Reset zeroes h, heldRbOffset, held deltas (297-309).",
+    "Trust-region bounds use fresh rb_base and bCap each tick; when trustRegionOn=false bounds are [0,0.45] regardless of bCap (ShadowNetV2Inference.java:451-460). CondA bCap=0 gives [0,0.45] and rb_base=0.",
+    "Knockout hooks must zero pre-cadence raw values (mu_rb=0 before clip for node_only; delta raw=0 before cadence/clip for rb_only) to match zeroed-heads semantics, not zero executed outputs after cadence."
+  ],
+  "verdict": "READY_FOR_WAVE_2",
+  "defects": []
+}

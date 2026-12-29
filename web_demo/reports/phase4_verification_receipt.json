@@ -1,0 +1,990 @@
+{
+  "schema": "v2_web_demo_phase4_verification_receipt",
+  "version": "1.0",
+  "task": "WebDemo-P4-WalkthroughPolish",
+  "agent": "bf-work-impl-b",
+  "model": "opencode-go/muse-ember-1.1#max",
+  "date": "2026-12-29T14:32:46.686Z",
+  "wall_s": 0.21260160000000003,
+  "provenance": {
+    "branch": "v2-adapter-ai",
+    "head_from_audit": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+    "audit": "web_demo/reports/phase4_w1_ux_audit.json",
+    "verifier": "web_demo/tests/verify_phase4_walkthrough_i18n.mjs",
+    "build_dir_cleaned": true
+  },
+  "inputs": {
+    "files": [
+      {
+        "path": "src/i18n/translations.ts",
+        "sha256": "72d7dbf737769b01caafa0ba3cccf778d13e28fc46add5cdcd1f1671e615a121",
+        "bytes": 62088,
+        "missing": false
+      },
+      {
+        "path": "src/i18n/LocaleContext.tsx",
+        "sha256": "ca391a66d9c1bb25a521e0a32b9728b9c367e6243fa1911d0f02fc0cd6a7b4eb",
+        "bytes": 2536,
+        "missing": false
+      },
+      {
+        "path": "src/walkthrough/walkthroughSteps.ts",
+        "sha256": "14c2a8f983979f43e81d19bfefc1f6f1520d65004303e57baca6aac0ac79a64a",
+        "bytes": 5911,
+        "missing": false
+      },
+      {
+        "path": "src/components/WalkthroughBanner.tsx",
+        "sha256": "20aff885f9db123ce6dbfda7a762d5b496c2c6458fafeed78378c57b81c41587",
+        "bytes": 6417,
+        "missing": false
+      },
+      {
+        "path": "src/components/PaperInfoDrawer.tsx",
+        "sha256": "04e2b6c88361fbc8db40a5d6e0ff486f0bf2e955155892215fc2b39ad1455620",
+        "bytes": 11377,
+        "missing": false
+      },
+      {
+        "path": "src/index.css",
+        "sha256": "f32d1d0b39d20b465b0bbf4559e0490b0586b054902a3efacb45edf9d9c4eeea",
+        "bytes": 2806,
+        "missing": false
+      },
+      {
+        "path": "src/main.tsx",
+        "sha256": "e382f70d48273da19637d314dd0b0ccfbf755930feb9216bc50e31e2ef694fe1",
+        "bytes": 415,
+        "missing": false
+      },
+      {
+        "path": "src/App.tsx",
+        "sha256": "702b8175a4c839b903df748190661b0a9bcc1894bf6f47ce2514d4711e5228ff",
+        "bytes": 14133,
+        "missing": false
+      },
+      {
+        "path": "src/components/TopBar.tsx",
+        "sha256": "9018172ef711f66746c54afb8044578ab7113d8e13aad68000075c9d8947c8aa",
+        "bytes": 12476,
+        "missing": false
+      },
+      {
+        "path": "src/components/ArbitrationStage.tsx",
+        "sha256": "86566203e72cbfc48b51ac144326794e834796fe51c31542536bc76fb0b896c8",
+        "bytes": 43614,
+        "missing": false
+      },
+      {
+        "path": "src/components/BrainInspector.tsx",
+        "sha256": "19cdf744ad76f4a345da1b294f684abd671b0471875985384ba2966980cbbd3e",
+        "bytes": 18930,
+        "missing": false
+      },
+      {
+        "path": "src/components/PolicyRacePanel.tsx",
+        "sha256": "c794847328114cf4e800c6502d440cb977d88ff098453c3dada594e788b43413",
+        "bytes": 20640,
+        "missing": false
+      },
+      {
+        "path": "src/components/TelemetryStrip.tsx",
+        "sha256": "7d406d2dff46669719aec1b377be9d2e73eed2e5f4b3f31b4ee34490e7450346",
+        "bytes": 10925,
+        "missing": false
+      },
+      {
+        "path": "src/components/PlaybackBar.tsx",
+        "sha256": "fea837c31a824fe9065a3004a7c6f5e2c5b1e371ecac0899d268a0d8f55a2033",
+        "bytes": 8435,
+        "missing": false
+      },
+      {
+        "path": "src/hooks/useSimulationController.ts",
+        "sha256": "d64dd7ce38f9d945707b39e34693937557531ef189b24efe706168224f8d763b",
+        "bytes": 63735,
+        "missing": false
+      },
+      {
+        "path": "package.json",
+        "sha256": "2ea574485d899cefcac12c90cbebd665a8e3699bb1753647a436fc2820b9c4ca",
+        "bytes": 584,
+        "missing": false
+      },
+      {
+        "path": "public/traces/manifest.json",
+        "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+        "bytes": 4168,
+        "missing": false
+      },
+      {
+        "path": "public/models/v22c_pilot_best.json",
+        "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+        "bytes": 164059,
+        "missing": false
+      },
+      {
+        "path": "public/traces/replay_01_condA_outage_rescue.json",
+        "sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+        "bytes": 70834,
+        "missing": false
+      },
+      {
+        "path": "public/traces/replay_02_condB_safe_trust_region.json",
+        "sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+        "bytes": 200257,
+        "missing": false
+      },
+      {
+        "path": "public/traces/replay_03_condB_cadence_m64_vs_m1.json",
+        "sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+        "bytes": 202803,
+        "missing": false
+      },
+      {
+        "path": "public/traces/replay_04_moduleD_4phase_shift.json",
+        "sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+        "bytes": 33329,
+        "missing": false
+      },
+      {
+        "path": "src/engine/types.ts",
+        "sha256": "fe1e6ac96821de2680d99feec9b168acf43fc9cfa69992085bc7bf112a07ba85",
+        "bytes": 2967,
+        "missing": false
+      },
+      {
+        "path": "src/engine/rpq.ts",
+        "sha256": "7dbcb9ef2543c77573c551151ca3ce678efbe9dcc643097452991d782a4558e8",
+        "bytes": 3365,
+        "missing": false
+      },
+      {
+        "path": "src/engine/shadowNetV2.ts",
+        "sha256": "89a8ec9ed260d39c332ba2f1525a209da4e0915512426175d92fcdc08f89bae1",
+        "bytes": 24160,
+        "missing": false
+      },
+      {
+        "path": "src/engine/replayTypes.ts",
+        "sha256": "77a07f69b4864828b1cba6971a145ea7154ac3f4fa913ccca47832e9339844b7",
+        "bytes": 25474,
+        "missing": false
+      },
+      {
+        "path": "src/engine/sandboxEnv.ts",
+        "sha256": "f9eaa6ec7a6ba041f3805337d25fb5a4b321ea4c4ec631320c4726ab7d6d7969",
+        "bytes": 38243,
+        "missing": false
+      },
+      {
+        "path": "src/engine/shadowRace.ts",
+        "sha256": "682c2a3cd848828d2c73387891893c8ff0f76dc3aaff262c712c07460e84edcf",
+        "bytes": 7116,
+        "missing": false
+      },
+      {
+        "path": "src/engine/index.ts",
+        "sha256": "5af9772679a6253b0d6347520dde1eca28a9dcdaeb23b5d3a9d3d0d33d5a4c84",
+        "bytes": 284,
+        "missing": false
+      },
+      {
+        "path": "reports/phase4_w1_ux_audit.json",
+        "sha256": "bd21b444ff8c414b4442019d68a31a1d5e73ebc0c2054d2bc87d8a4d086d5b2e",
+        "bytes": 38795,
+        "missing": false
+      },
+      {
+        "path": "tests/verify_phase4_walkthrough_i18n.mjs",
+        "sha256": "9273a52fe01f0e20f2f294a0b99c2a84ec3e50b55326d77329d12f5448e17007",
+        "bytes": 40659,
+        "missing": false
+      }
+    ]
+  },
+  "i18n": {
+    "key_count_en": 332,
+    "key_count_vi": 332,
+    "missing_in_vi": [],
+    "extra_in_vi": [],
+    "empty_en": [],
+    "empty_vi": [],
+    "keys_equal": true,
+    "diacritics_vi_count": 290,
+    "domain_coverage_checked": 56,
+    "domain_coverage_missing": [],
+    "pass": true
+  },
+  "walkthrough": {
+    "step_count": 4,
+    "steps": [
+      {
+        "number": 1,
+        "spotlightZone": "stage",
+        "secondaryZones": [
+          "brain"
+        ],
+        "bundleId": "replay_01_condA_outage_rescue",
+        "leftArm": "fixed_c2",
+        "rightArm": "v22c_cm64",
+        "keyMomentTick": 2,
+        "keyMomentFrameIndex": 1,
+        "presetId": null,
+        "translation_keys": {
+          "titleKey": {
+            "key": "Step 1 · Outage Rescue — rb = 0 protects fresh traffic",
+            "en": true,
+            "vi": true
+          },
+          "bodyKey": {
+            "key": "Cond A, N=6, replay_01. During edge outages Fixed-C2 still reserves rb = 0.20 of capacity for backlog, so fresh queues wait behind a fixed quota. ShadowNet-V2.2c instead drives rb_eff toward 0 and spends the freed capacity on fresh arrivals.",
+            "en": true,
+            "vi": true
+          },
+          "takeawayKey": {
+            "key": "SLA_v3 ends at 16.70 for V2.2c versus 34.31 for Fixed-C2 (−51.3%); versus RPQ (16.79) it is a near tie, about 0.09 pts.",
+            "en": true,
+            "vi": true
+          },
+          "metricKey": {
+            "key": "34.31 → 16.70 · −51.3% vs Fixed-C2",
+            "en": true,
+            "vi": true
+          },
+          "tryItKey": null,
+          "honestNoteKey": {
+            "key": "Honest note: the headline contrasts V2.2c with Fixed-C2; against RPQ the margin is only about 0.09 pts, so read this as outage protection, not dominance over every baseline.",
+            "en": true,
+            "vi": true
+          }
+        },
+        "frames": 24,
+        "frame_tick_at_key_index": 2,
+        "bindings_match_expected": true,
+        "pass": true
+      },
+      {
+        "number": 2,
+        "spotlightZone": "brain",
+        "secondaryZones": [
+          "race"
+        ],
+        "bundleId": "replay_02_condB_safe_trust_region",
+        "leftArm": "v22c_trust_off",
+        "rightArm": "v22c_cm64",
+        "keyMomentTick": 64,
+        "keyMomentFrameIndex": 2,
+        "presetId": null,
+        "translation_keys": {
+          "titleKey": {
+            "key": "Step 2 · Safe Trust-Region Shield — the floor stops collapse",
+            "en": true,
+            "vi": true
+          },
+          "bodyKey": {
+            "key": "Cond B, N=32, replay_02. Without the shield, trust-OFF lets rb collapse to 0 under a finite buffer and backlog explodes. With trust-ON, rb_eff is clamped inside [0.65·rb_base, min(0.45, rb_base+0.10)], so the neural offset can help but never starve the system.",
+            "en": true,
+            "vi": true
+          },
+          "takeawayKey": {
+            "key": "SLA_v3: trust-OFF 73.72 versus trust-ON 40.15 (+33.57 pts saved), also ahead of RPQ 41.35 and Fixed-C2 41.34.",
+            "en": true,
+            "vi": true
+          },
+          "metricKey": {
+            "key": "73.72 → 40.15 · +33.57 pts saved vs Trust-OFF",
+            "en": true,
+            "vi": true
+          },
+          "tryItKey": null,
+          "honestNoteKey": {
+            "key": "Honest note: against Fixed-C2 the gain shrinks to about 1.19 pts — the large headline isolates the safety floor, not a general margin.",
+            "en": true,
+            "vi": true
+          }
+        },
+        "frames": 24,
+        "frame_tick_at_key_index": 64,
+        "bindings_match_expected": true,
+        "pass": true
+      },
+      {
+        "number": 3,
+        "spotlightZone": "telemetry",
+        "secondaryZones": [
+          "brain"
+        ],
+        "bundleId": "replay_03_condB_cadence_m64_vs_m1",
+        "leftArm": "v22c_m1",
+        "rightArm": "v22c_cm64",
+        "keyMomentTick": 64,
+        "keyMomentFrameIndex": 2,
+        "presetId": null,
+        "translation_keys": {
+          "titleKey": {
+            "key": "Step 3 · Two-Timescale Cadence — M=64 holds, M=1 chatters",
+            "en": true,
+            "vi": true
+          },
+          "bodyKey": {
+            "key": "Cond B, N=32, replay_03. The 6,023-parameter actor is consulted once every 64 ticks (0.665 µs per tick amortized) and its offset is held between decisions, which avoids chattering on noisy telemetry. Frame 2 (tick 64) is the first held block rolling over.",
+            "en": true,
+            "vi": true
+          },
+          "takeawayKey": {
+            "key": "On this bundle M=64 ends at 109.11 versus M=1 at 109.31 — a modest 0.20 pts gap. Across 440 one-shot held-out slots the cadence gain is −0.185 pts in favor of M=64.",
+            "en": true,
+            "vi": true
+          },
+          "metricKey": {
+            "key": "109.11 vs 109.31 · −0.20 pts (modest)",
+            "en": true,
+            "vi": true
+          },
+          "tryItKey": null,
+          "honestNoteKey": {
+            "key": "Honest note: do not oversell cadence — the held-out gap is small; the win is stability and cheaper inference, not a large SLA margin.",
+            "en": true,
+            "vi": true
+          }
+        },
+        "frames": 24,
+        "frame_tick_at_key_index": 64,
+        "bindings_match_expected": true,
+        "pass": true
+      },
+      {
+        "number": 4,
+        "spotlightZone": "stage",
+        "secondaryZones": [
+          "race"
+        ],
+        "bundleId": null,
+        "leftArm": null,
+        "rightArm": null,
+        "keyMomentTick": null,
+        "keyMomentFrameIndex": null,
+        "presetId": "large_n_extrapolation",
+        "translation_keys": {
+          "titleKey": {
+            "key": "Step 4 · Zero-Shot Scale-Up — trained small, runs at N=64",
+            "en": true,
+            "vi": true
+          },
+          "bodyKey": {
+            "key": "Live sandbox, Cond B, N=64. The permutation-invariant NodeMLP was trained only at N=6 and N=32, yet it runs zero-shot here at 0.117 ms per tick in your browser (measured mean 0.1173 ms at N=64 on the desktop rig).",
+            "en": true,
+            "vi": true
+          },
+          "takeawayKey": {
+            "key": "Zero-shot scaling holds: −0.166 pts versus RPQ on the held-out large-scale evaluation (p_Holm = 8.08e-7), with live dual-race inference at 0.117 ms per tick.",
+            "en": true,
+            "vi": true
+          },
+          "metricKey": {
+            "key": "−0.166 pts vs RPQ at N=64/100 · p_Holm = 8.08e-7",
+            "en": true,
+            "vi": true
+          },
+          "tryItKey": {
+            "key": "Try clicking an edge node!",
+            "en": true,
+            "vi": true
+          },
+          "honestNoteKey": {
+            "key": "Honest limits: replay_04 (Module D, four-phase shift) is a trade-off, not a win — V2.2c 58.27 vs RPQ 58.13 (+0.14), Fixed-C2 55.72 lowest. On Ghent 4G unseen data V2.2c is +2.9916 worse than Fixed-C2 on SLA. Full details: Paper & Parity.",
+            "en": true,
+            "vi": true
+          }
+        },
+        "frames": null,
+        "frame_tick_at_key_index": null,
+        "bindings_match_expected": true,
+        "pass": true
+      }
+    ],
+    "navigation": {
+      "pass": true,
+      "details": {
+        "next(1)": 2,
+        "next(2)": 3,
+        "next(3)": 4,
+        "next(4)": null,
+        "next(0)": null,
+        "prev(1)": null,
+        "prev(2)": 1,
+        "prev(3)": 2,
+        "prev(4)": 3,
+        "getByNumber(1)": 1,
+        "getByNumber(2)": 2,
+        "getByNumber(3)": 3,
+        "getByNumber(4)": 4,
+        "getByNumber(99)": null
+      }
+    },
+    "preset3_unchanged": true,
+    "pass": true
+  },
+  "a11y_polish": {
+    "paper_drawer": {
+      "exists": true,
+      "role_dialog": true,
+      "aria_modal": true,
+      "escape_close": true,
+      "backdrop_close": true,
+      "focus_handling": true
+    },
+    "arbitration_stage": {
+      "prefers_reduced_motion": true,
+      "match_media": true,
+      "uses_locale": true,
+      "localized_canvas": true,
+      "keyboard_outage_alternative": true
+    },
+    "index_css": {
+      "prefers_reduced_motion": true,
+      "focus_visible": true
+    },
+    "app_keyboard": {
+      "space": true,
+      "arrow_right": true,
+      "digits_1_to_4": true,
+      "key_g": true,
+      "key_l": true,
+      "key_t": true,
+      "key_i": true,
+      "escape": true
+    },
+    "app_render": {
+      "walkthrough_banner": true,
+      "paper_drawer": true
+    },
+    "topbar": {
+      "language_toggle": true,
+      "guided_tour": true,
+      "paper_and_parity": true
+    },
+    "playback_no_duplicate_listener": true,
+    "no_external_cdn_source": true,
+    "locked_token_scan": {
+      "files_scanned": 23,
+      "hits": [],
+      "excluded_word_test": [
+        {
+          "file": "src/engine/replayTypes.ts",
+          "token": "word:test",
+          "kind": "regex_method_call",
+          "context": "'string' || !SHA256_RE.test(value)) { fail(`${n"
+        },
+        {
+          "file": "src/hooks/useSimulationController.ts",
+          "token": "word:test",
+          "kind": "required_badge_copy",
+          "context": "badge: '4-Phase Stress Test · Honest Trade-off',"
+        },
+        {
+          "file": "src/i18n/translations.ts",
+          "token": "word:test",
+          "kind": "required_badge_copy",
+          "context": "ap.\", \"4-Phase Stress Test · Honest Trade-off\": \"4"
+        },
+        {
+          "file": "src/i18n/translations.ts",
+          "token": "word:test",
+          "kind": "required_badge_copy",
+          "context": "e-off\": \"4-Phase Stress Test · Honest Trade-off\","
+        },
+        {
+          "file": "src/i18n/translations.ts",
+          "token": "word:test",
+          "kind": "required_badge_copy",
+          "context": "ịp.\", \"4-Phase Stress Test · Honest Trade-off\": \"Ứ"
+        }
+      ],
+      "pass": true
+    },
+    "pass": true
+  },
+  "dist_bundle": {
+    "index_exists": true,
+    "assets": [
+      {
+        "ref": "./assets/index-1PuRtVLk.js",
+        "path": "dist/assets/index-1PuRtVLk.js",
+        "exists": true,
+        "bytes": 429775,
+        "sha256": "8f60e5e34923a92af30fc9d5b7416fe96115071901892a6d5d531ff42df4063b"
+      },
+      {
+        "ref": "./assets/index-_n5xO1PE.css",
+        "path": "dist/assets/index-_n5xO1PE.css",
+        "exists": true,
+        "bytes": 41678,
+        "sha256": "595ee59f7cfd13310515acf30cc0b2b40b677be1fcbbf0eca2ca4eff8c6db15c"
+      }
+    ],
+    "js_raw_bytes": 429775,
+    "js_gzip_bytes": 123729,
+    "css_raw_bytes": 41678,
+    "css_gzip_bytes": 8033,
+    "js_budget_pass": true,
+    "css_budget_pass": true,
+    "model_sha_matches": true,
+    "traces_match": [
+      {
+        "file": "manifest.json",
+        "exists": true,
+        "sha_matches_public": true,
+        "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+        "public_sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3"
+      },
+      {
+        "file": "replay_01_condA_outage_rescue.json",
+        "exists": true,
+        "sha_matches_public": true,
+        "sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+        "public_sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b"
+      },
+      {
+        "file": "replay_02_condB_safe_trust_region.json",
+        "exists": true,
+        "sha_matches_public": true,
+        "sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+        "public_sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73"
+      },
+      {
+        "file": "replay_03_condB_cadence_m64_vs_m1.json",
+        "exists": true,
+        "sha_matches_public": true,
+        "sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+        "public_sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8"
+      },
+      {
+        "file": "replay_04_moduleD_4phase_shift.json",
+        "exists": true,
+        "sha_matches_public": true,
+        "sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+        "public_sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7"
+      }
+    ],
+    "relative_asset_paths": true,
+    "no_external_cdn": true,
+    "package_dependencies": [
+      "react",
+      "react-dom"
+    ],
+    "package_new_dependencies": [],
+    "pass": true,
+    "model_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a"
+  },
+  "checks": {
+    "i18n": {
+      "key_count_en": 332,
+      "key_count_vi": 332,
+      "missing_in_vi": [],
+      "extra_in_vi": [],
+      "empty_en": [],
+      "empty_vi": [],
+      "keys_equal": true,
+      "diacritics_vi_count": 290,
+      "domain_coverage_checked": 56,
+      "domain_coverage_missing": [],
+      "pass": true
+    },
+    "walkthrough": {
+      "step_count": 4,
+      "steps": [
+        {
+          "number": 1,
+          "spotlightZone": "stage",
+          "secondaryZones": [
+            "brain"
+          ],
+          "bundleId": "replay_01_condA_outage_rescue",
+          "leftArm": "fixed_c2",
+          "rightArm": "v22c_cm64",
+          "keyMomentTick": 2,
+          "keyMomentFrameIndex": 1,
+          "presetId": null,
+          "translation_keys": {
+            "titleKey": {
+              "key": "Step 1 · Outage Rescue — rb = 0 protects fresh traffic",
+              "en": true,
+              "vi": true
+            },
+            "bodyKey": {
+              "key": "Cond A, N=6, replay_01. During edge outages Fixed-C2 still reserves rb = 0.20 of capacity for backlog, so fresh queues wait behind a fixed quota. ShadowNet-V2.2c instead drives rb_eff toward 0 and spends the freed capacity on fresh arrivals.",
+              "en": true,
+              "vi": true
+            },
+            "takeawayKey": {
+              "key": "SLA_v3 ends at 16.70 for V2.2c versus 34.31 for Fixed-C2 (−51.3%); versus RPQ (16.79) it is a near tie, about 0.09 pts.",
+              "en": true,
+              "vi": true
+            },
+            "metricKey": {
+              "key": "34.31 → 16.70 · −51.3% vs Fixed-C2",
+              "en": true,
+              "vi": true
+            },
+            "tryItKey": null,
+            "honestNoteKey": {
+              "key": "Honest note: the headline contrasts V2.2c with Fixed-C2; against RPQ the margin is only about 0.09 pts, so read this as outage protection, not dominance over every baseline.",
+              "en": true,
+              "vi": true
+            }
+          },
+          "frames": 24,
+          "frame_tick_at_key_index": 2,
+          "bindings_match_expected": true,
+          "pass": true
+        },
+        {
+          "number": 2,
+          "spotlightZone": "brain",
+          "secondaryZones": [
+            "race"
+          ],
+          "bundleId": "replay_02_condB_safe_trust_region",
+          "leftArm": "v22c_trust_off",
+          "rightArm": "v22c_cm64",
+          "keyMomentTick": 64,
+          "keyMomentFrameIndex": 2,
+          "presetId": null,
+          "translation_keys": {
+            "titleKey": {
+              "key": "Step 2 · Safe Trust-Region Shield — the floor stops collapse",
+              "en": true,
+              "vi": true
+            },
+            "bodyKey": {
+              "key": "Cond B, N=32, replay_02. Without the shield, trust-OFF lets rb collapse to 0 under a finite buffer and backlog explodes. With trust-ON, rb_eff is clamped inside [0.65·rb_base, min(0.45, rb_base+0.10)], so the neural offset can help but never starve the system.",
+              "en": true,
+              "vi": true
+            },
+            "takeawayKey": {
+              "key": "SLA_v3: trust-OFF 73.72 versus trust-ON 40.15 (+33.57 pts saved), also ahead of RPQ 41.35 and Fixed-C2 41.34.",
+              "en": true,
+              "vi": true
+            },
+            "metricKey": {
+              "key": "73.72 → 40.15 · +33.57 pts saved vs Trust-OFF",
+              "en": true,
+              "vi": true
+            },
+            "tryItKey": null,
+            "honestNoteKey": {
+              "key": "Honest note: against Fixed-C2 the gain shrinks to about 1.19 pts — the large headline isolates the safety floor, not a general margin.",
+              "en": true,
+              "vi": true
+            }
+          },
+          "frames": 24,
+          "frame_tick_at_key_index": 64,
+          "bindings_match_expected": true,
+          "pass": true
+        },
+        {
+          "number": 3,
+          "spotlightZone": "telemetry",
+          "secondaryZones": [
+            "brain"
+          ],
+          "bundleId": "replay_03_condB_cadence_m64_vs_m1",
+          "leftArm": "v22c_m1",
+          "rightArm": "v22c_cm64",
+          "keyMomentTick": 64,
+          "keyMomentFrameIndex": 2,
+          "presetId": null,
+          "translation_keys": {
+            "titleKey": {
+              "key": "Step 3 · Two-Timescale Cadence — M=64 holds, M=1 chatters",
+              "en": true,
+              "vi": true
+            },
+            "bodyKey": {
+              "key": "Cond B, N=32, replay_03. The 6,023-parameter actor is consulted once every 64 ticks (0.665 µs per tick amortized) and its offset is held between decisions, which avoids chattering on noisy telemetry. Frame 2 (tick 64) is the first held block rolling over.",
+              "en": true,
+              "vi": true
+            },
+            "takeawayKey": {
+              "key": "On this bundle M=64 ends at 109.11 versus M=1 at 109.31 — a modest 0.20 pts gap. Across 440 one-shot held-out slots the cadence gain is −0.185 pts in favor of M=64.",
+              "en": true,
+              "vi": true
+            },
+            "metricKey": {
+              "key": "109.11 vs 109.31 · −0.20 pts (modest)",
+              "en": true,
+              "vi": true
+            },
+            "tryItKey": null,
+            "honestNoteKey": {
+              "key": "Honest note: do not oversell cadence — the held-out gap is small; the win is stability and cheaper inference, not a large SLA margin.",
+              "en": true,
+              "vi": true
+            }
+          },
+          "frames": 24,
+          "frame_tick_at_key_index": 64,
+          "bindings_match_expected": true,
+          "pass": true
+        },
+        {
+          "number": 4,
+          "spotlightZone": "stage",
+          "secondaryZones": [
+            "race"
+          ],
+          "bundleId": null,
+          "leftArm": null,
+          "rightArm": null,
+          "keyMomentTick": null,
+          "keyMomentFrameIndex": null,
+          "presetId": "large_n_extrapolation",
+          "translation_keys": {
+            "titleKey": {
+              "key": "Step 4 · Zero-Shot Scale-Up — trained small, runs at N=64",
+              "en": true,
+              "vi": true
+            },
+            "bodyKey": {
+              "key": "Live sandbox, Cond B, N=64. The permutation-invariant NodeMLP was trained only at N=6 and N=32, yet it runs zero-shot here at 0.117 ms per tick in your browser (measured mean 0.1173 ms at N=64 on the desktop rig).",
+              "en": true,
+              "vi": true
+            },
+            "takeawayKey": {
+              "key": "Zero-shot scaling holds: −0.166 pts versus RPQ on the held-out large-scale evaluation (p_Holm = 8.08e-7), with live dual-race inference at 0.117 ms per tick.",
+              "en": true,
+              "vi": true
+            },
+            "metricKey": {
+              "key": "−0.166 pts vs RPQ at N=64/100 · p_Holm = 8.08e-7",
+              "en": true,
+              "vi": true
+            },
+            "tryItKey": {
+              "key": "Try clicking an edge node!",
+              "en": true,
+              "vi": true
+            },
+            "honestNoteKey": {
+              "key": "Honest limits: replay_04 (Module D, four-phase shift) is a trade-off, not a win — V2.2c 58.27 vs RPQ 58.13 (+0.14), Fixed-C2 55.72 lowest. On Ghent 4G unseen data V2.2c is +2.9916 worse than Fixed-C2 on SLA. Full details: Paper & Parity.",
+              "en": true,
+              "vi": true
+            }
+          },
+          "frames": null,
+          "frame_tick_at_key_index": null,
+          "bindings_match_expected": true,
+          "pass": true
+        }
+      ],
+      "navigation": {
+        "pass": true,
+        "details": {
+          "next(1)": 2,
+          "next(2)": 3,
+          "next(3)": 4,
+          "next(4)": null,
+          "next(0)": null,
+          "prev(1)": null,
+          "prev(2)": 1,
+          "prev(3)": 2,
+          "prev(4)": 3,
+          "getByNumber(1)": 1,
+          "getByNumber(2)": 2,
+          "getByNumber(3)": 3,
+          "getByNumber(4)": 4,
+          "getByNumber(99)": null
+        }
+      },
+      "preset3_unchanged": true,
+      "pass": true
+    },
+    "a11y_polish": {
+      "paper_drawer": {
+        "exists": true,
+        "role_dialog": true,
+        "aria_modal": true,
+        "escape_close": true,
+        "backdrop_close": true,
+        "focus_handling": true
+      },
+      "arbitration_stage": {
+        "prefers_reduced_motion": true,
+        "match_media": true,
+        "uses_locale": true,
+        "localized_canvas": true,
+        "keyboard_outage_alternative": true
+      },
+      "index_css": {
+        "prefers_reduced_motion": true,
+        "focus_visible": true
+      },
+      "app_keyboard": {
+        "space": true,
+        "arrow_right": true,
+        "digits_1_to_4": true,
+        "key_g": true,
+        "key_l": true,
+        "key_t": true,
+        "key_i": true,
+        "escape": true
+      },
+      "app_render": {
+        "walkthrough_banner": true,
+        "paper_drawer": true
+      },
+      "topbar": {
+        "language_toggle": true,
+        "guided_tour": true,
+        "paper_and_parity": true
+      },
+      "playback_no_duplicate_listener": true,
+      "no_external_cdn_source": true,
+      "locked_token_scan": {
+        "files_scanned": 23,
+        "hits": [],
+        "excluded_word_test": [
+          {
+            "file": "src/engine/replayTypes.ts",
+            "token": "word:test",
+            "kind": "regex_method_call",
+            "context": "'string' || !SHA256_RE.test(value)) { fail(`${n"
+          },
+          {
+            "file": "src/hooks/useSimulationController.ts",
+            "token": "word:test",
+            "kind": "required_badge_copy",
+            "context": "badge: '4-Phase Stress Test · Honest Trade-off',"
+          },
+          {
+            "file": "src/i18n/translations.ts",
+            "token": "word:test",
+            "kind": "required_badge_copy",
+            "context": "ap.\", \"4-Phase Stress Test · Honest Trade-off\": \"4"
+          },
+          {
+            "file": "src/i18n/translations.ts",
+            "token": "word:test",
+            "kind": "required_badge_copy",
+            "context": "e-off\": \"4-Phase Stress Test · Honest Trade-off\","
+          },
+          {
+            "file": "src/i18n/translations.ts",
+            "token": "word:test",
+            "kind": "required_badge_copy",
+            "context": "ịp.\", \"4-Phase Stress Test · Honest Trade-off\": \"Ứ"
+          }
+        ],
+        "pass": true
+      },
+      "pass": true
+    },
+    "paper_facts": {
+      "found": {
+        "cm64_36.3388": true,
+        "rpq_36.4398": true,
+        "fixed_37.8201": true,
+        "parity_py_ts_3.33e-16": true,
+        "live_parity_1.11e-16": true,
+        "params_6023": true,
+        "latency_0.117": true,
+        "amortized_0.665": true,
+        "static_frontier_-12.42": true,
+        "ghent_delta_2.9916": true,
+        "replay04_cm64_58.27": true,
+        "replay04_rpq_58.13": true,
+        "replay04_fixed_55.72": true,
+        "crossnode_delta_0.2897": true,
+        "large_scale_delta_0.1663": true,
+        "holm_8.08e-7": true,
+        "sha_prefix_55c14de8": true
+      },
+      "ghent_word_near_delta": true,
+      "no_locked_ghent_token": true,
+      "pass": true
+    },
+    "frozen_files": {
+      "checked": 13,
+      "mismatches": [],
+      "pass": true
+    },
+    "dist_bundle": {
+      "index_exists": true,
+      "assets": [
+        {
+          "ref": "./assets/index-1PuRtVLk.js",
+          "path": "dist/assets/index-1PuRtVLk.js",
+          "exists": true,
+          "bytes": 429775,
+          "sha256": "8f60e5e34923a92af30fc9d5b7416fe96115071901892a6d5d531ff42df4063b"
+        },
+        {
+          "ref": "./assets/index-_n5xO1PE.css",
+          "path": "dist/assets/index-_n5xO1PE.css",
+          "exists": true,
+          "bytes": 41678,
+          "sha256": "595ee59f7cfd13310515acf30cc0b2b40b677be1fcbbf0eca2ca4eff8c6db15c"
+        }
+      ],
+      "js_raw_bytes": 429775,
+      "js_gzip_bytes": 123729,
+      "css_raw_bytes": 41678,
+      "css_gzip_bytes": 8033,
+      "js_budget_pass": true,
+      "css_budget_pass": true,
+      "model_sha_matches": true,
+      "traces_match": [
+        {
+          "file": "manifest.json",
+          "exists": true,
+          "sha_matches_public": true,
+          "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+          "public_sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3"
+        },
+        {
+          "file": "replay_01_condA_outage_rescue.json",
+          "exists": true,
+          "sha_matches_public": true,
+          "sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+          "public_sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b"
+        },
+        {
+          "file": "replay_02_condB_safe_trust_region.json",
+          "exists": true,
+          "sha_matches_public": true,
+          "sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+          "public_sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73"
+        },
+        {
+          "file": "replay_03_condB_cadence_m64_vs_m1.json",
+          "exists": true,
+          "sha_matches_public": true,
+          "sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+          "public_sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8"
+        },
+        {
+          "file": "replay_04_moduleD_4phase_shift.json",
+          "exists": true,
+          "sha_matches_public": true,
+          "sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+          "public_sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7"
+        }
+      ],
+      "relative_asset_paths": true,
+      "no_external_cdn": true,
+      "package_dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "package_new_dependencies": [],
+      "pass": true,
+      "model_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a"
+    },
+    "temp_cleanup_ok": true
+  },
+  "defects": [],
+  "overall_pass": true
+}

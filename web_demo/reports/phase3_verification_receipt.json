@@ -1,0 +1,298 @@
+{
+  "schema": "v2_web_demo_phase3_verification_receipt",
+  "version": "1.0",
+  "task": "WebDemo-P3-ArbitrationStageUI",
+  "date_utc": "2026-12-29T14:32:43.602Z",
+  "wall_s": 0.4489647,
+  "overall_pass": true,
+  "defects": [],
+  "inputs_sha256": {
+    "web_demo/src/engine/types.ts": "fe1e6ac96821de2680d99feec9b168acf43fc9cfa69992085bc7bf112a07ba85",
+    "web_demo/src/engine/rpq.ts": "7dbcb9ef2543c77573c551151ca3ce678efbe9dcc643097452991d782a4558e8",
+    "web_demo/src/engine/shadowNetV2.ts": "89a8ec9ed260d39c332ba2f1525a209da4e0915512426175d92fcdc08f89bae1",
+    "web_demo/src/engine/replayTypes.ts": "77a07f69b4864828b1cba6971a145ea7154ac3f4fa913ccca47832e9339844b7",
+    "web_demo/src/engine/sandboxEnv.ts": "f9eaa6ec7a6ba041f3805337d25fb5a4b321ea4c4ec631320c4726ab7d6d7969",
+    "web_demo/src/engine/shadowRace.ts": "682c2a3cd848828d2c73387891893c8ff0f76dc3aaff262c712c07460e84edcf",
+    "web_demo/src/engine/index.ts": "5af9772679a6253b0d6347520dde1eca28a9dcdaeb23b5d3a9d3d0d33d5a4c84",
+    "web_demo/public/models/v22c_pilot_best.json": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+    "web_demo/public/traces/manifest.json": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+    "web_demo/public/traces/replay_01_condA_outage_rescue.json": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+    "web_demo/public/traces/replay_02_condB_safe_trust_region.json": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+    "web_demo/public/traces/replay_03_condB_cadence_m64_vs_m1.json": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+    "web_demo/public/traces/replay_04_moduleD_4phase_shift.json": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7"
+  },
+  "freeze_check": {
+    "v1_freeze_checked": 11,
+    "v1_freeze_mismatches": [],
+    "engine_hashes_unchanged": true,
+    "contract_hashes_checked": 13
+  },
+  "checks": {
+    "replay_load_valid": true,
+    "interpolation_pass": true,
+    "live_parity_pass": true,
+    "sandbox_presets_pass": true,
+    "fault_injection_pass": true,
+    "dist_pass": true,
+    "freeze_pass": true,
+    "locked_token_scan_pass": true,
+    "temp_cleanup_ok": true
+  },
+  "locked_token_scan": {
+    "files_scanned": 23,
+    "hits": [],
+    "excluded_word_test_occurrences": [
+      {
+        "file": "src/engine/replayTypes.ts",
+        "token": "word:test",
+        "kind": "regex_method_call",
+        "context": "'string' || !SHA256_RE.test(value)) { fail(`${n"
+      },
+      {
+        "file": "src/hooks/useSimulationController.ts",
+        "token": "word:test",
+        "kind": "required_badge_copy",
+        "context": "badge: '4-Phase Stress Test · Honest Trade-off',"
+      },
+      {
+        "file": "src/i18n/translations.ts",
+        "token": "word:test",
+        "kind": "required_badge_copy",
+        "context": "ap.\", \"4-Phase Stress Test · Honest Trade-off\": \"4"
+      },
+      {
+        "file": "src/i18n/translations.ts",
+        "token": "word:test",
+        "kind": "required_badge_copy",
+        "context": "e-off\": \"4-Phase Stress Test · Honest Trade-off\","
+      },
+      {
+        "file": "src/i18n/translations.ts",
+        "token": "word:test",
+        "kind": "required_badge_copy",
+        "context": "ịp.\", \"4-Phase Stress Test · Honest Trade-off\": \"Ứ"
+      }
+    ],
+    "pass": true
+  },
+  "suite_a_replay_interpolation": {
+    "bundles_checked": 4,
+    "samples_checked": 400,
+    "all_finite": true,
+    "max_pillar_conservation_err": 0.0000010000000116860974,
+    "load_valid": true,
+    "pass": true,
+    "per_bundle": [
+      {
+        "id": "replay_01_condA_outage_rescue",
+        "frames": 24,
+        "live_frames": 21,
+        "samples": 115,
+        "pass": true
+      },
+      {
+        "id": "replay_02_condB_safe_trust_region",
+        "frames": 24,
+        "live_frames": 21,
+        "samples": 115,
+        "pass": true
+      },
+      {
+        "id": "replay_03_condB_cadence_m64_vs_m1",
+        "frames": 24,
+        "live_frames": 21,
+        "samples": 115,
+        "pass": true
+      },
+      {
+        "id": "replay_04_moduleD_4phase_shift",
+        "frames": 12,
+        "live_frames": 8,
+        "samples": 55,
+        "pass": true
+      }
+    ],
+    "total_frames": 84,
+    "total_live_frames": 71
+  },
+  "suite_b_live_replay_parity": {
+    "live_decision_frames_checked": 71,
+    "scalar_comparisons": 3249,
+    "max_abs_diff_overall": 1.1102230246251565e-16,
+    "per_bundle": [
+      {
+        "id": "replay_01_condA_outage_rescue",
+        "live_frames": 21,
+        "max_abs_diff": 6.938893903907228e-17,
+        "pass": true
+      },
+      {
+        "id": "replay_02_condB_safe_trust_region",
+        "live_frames": 21,
+        "max_abs_diff": 1.1102230246251565e-16,
+        "pass": true
+      },
+      {
+        "id": "replay_03_condB_cadence_m64_vs_m1",
+        "live_frames": 21,
+        "max_abs_diff": 1.1102230246251565e-16,
+        "pass": true
+      },
+      {
+        "id": "replay_04_moduleD_4phase_shift",
+        "live_frames": 8,
+        "max_abs_diff": 6.245004513516506e-17,
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "suite_c_sandbox_presets": {
+    "ticks_per_preset": 192,
+    "presets": [
+      {
+        "id": "outage_rescue",
+        "label": "Outage Rescue (N=6, Cond A)",
+        "N": 6,
+        "cond": "A",
+        "left": {
+          "policy": "fixed_c2",
+          "label": "Fixed-C2"
+        },
+        "right": {
+          "policy": "v22c_cm64",
+          "label": "V2.2c (M=64)",
+          "trustRegionOn": true,
+          "knockoutMode": "full"
+        },
+        "sla_left": 80.23029649954373,
+        "sla_right": 50.187084883499324,
+        "delta_sla": -30.043211616044402,
+        "delta_worst_age": -9.149999999999984,
+        "conservation_max_err": 0,
+        "nan_inf_count": 0,
+        "streams_identical": true,
+        "probe_engine_max_diff": 0.22062087326126847,
+        "brain_snapshot_exact": true,
+        "pass": true
+      },
+      {
+        "id": "condb_buffer_stress",
+        "label": "Cond-B Buffer Stress (N=32, ρ=0.95 + Backlog Burst)",
+        "N": 32,
+        "cond": "B",
+        "left": {
+          "policy": "v22c_cm64",
+          "label": "V2.2c Trust-OFF",
+          "trustRegionOn": false,
+          "knockoutMode": "full"
+        },
+        "right": {
+          "policy": "v22c_cm64",
+          "label": "V2.2c Trust-ON",
+          "trustRegionOn": true,
+          "knockoutMode": "full"
+        },
+        "sla_left": 57.39824686749427,
+        "sla_right": 51.04519473621204,
+        "delta_sla": -6.353052131282233,
+        "delta_worst_age": 12.799999999999963,
+        "conservation_max_err": 0,
+        "nan_inf_count": 0,
+        "streams_identical": true,
+        "probe_engine_max_diff": 0.13501406197739943,
+        "brain_snapshot_exact": true,
+        "pass": true
+      },
+      {
+        "id": "cadence_m64_vs_m1",
+        "label": "Two-Timescale Cadence (N=32, Cond B)",
+        "N": 32,
+        "cond": "B",
+        "left": {
+          "policy": "v22c_m1",
+          "label": "V2.2c (M=1)",
+          "trustRegionOn": true,
+          "knockoutMode": "full"
+        },
+        "right": {
+          "policy": "v22c_cm64",
+          "label": "V2.2c (M=64)",
+          "trustRegionOn": true,
+          "knockoutMode": "full"
+        },
+        "sla_left": 0.21026381662451754,
+        "sla_right": 0.21059270858396634,
+        "delta_sla": 0.000328891959448796,
+        "delta_worst_age": 0,
+        "conservation_max_err": 0,
+        "nan_inf_count": 0,
+        "streams_identical": true,
+        "probe_engine_max_diff": 0.07453721049852419,
+        "brain_snapshot_exact": true,
+        "pass": true
+      },
+      {
+        "id": "large_n_extrapolation",
+        "label": "Large-N Extrapolation (N=64, Cond B)",
+        "N": 64,
+        "cond": "B",
+        "left": {
+          "policy": "rpq",
+          "label": "RPQ"
+        },
+        "right": {
+          "policy": "v22c_cm64",
+          "label": "V2.2c (M=64)",
+          "trustRegionOn": true,
+          "knockoutMode": "full"
+        },
+        "sla_left": 0.5893907245399307,
+        "sla_right": 0.25910015348722115,
+        "delta_sla": -0.33029057105270954,
+        "delta_worst_age": -0.3999999999999999,
+        "conservation_max_err": 0,
+        "nan_inf_count": 0,
+        "streams_identical": true,
+        "probe_engine_max_diff": 0.04580884142377794,
+        "brain_snapshot_exact": true,
+        "pass": true
+      }
+    ],
+    "brain_snapshot_consistency_pass": true,
+    "outage_rescue_right_wins": true,
+    "probe_brain_note": "probe_engine_max_diff is informational only; Brain gauge uses snapshot-exact rbEff/deltaRb/top-deltaN; probe supplies muRb/hL2Norm/inferenceMs live diagnostics",
+    "fault_injection_sla_delta_condb": 26.510826040677706,
+    "fault_injection_sla_delta_sum_condb": 83.41245668450466,
+    "live_fault_streams_identical": true,
+    "live_fault_sla_before": 1.357020676027314,
+    "live_fault_sla_after": 79.18997708055937,
+    "fault_injection_pass": true,
+    "pass": true
+  },
+  "suite_d_dist_bundle": {
+    "index_html_exists": true,
+    "model_sha_ok": true,
+    "traces_ok": true,
+    "js_raw_bytes": 429775,
+    "js_gzip_bytes": 123729,
+    "css_raw_bytes": 41678,
+    "js_raw_budget_bytes": 512000,
+    "js_gzip_budget_bytes": 163840,
+    "assets": [
+      {
+        "file": "assets/index-1PuRtVLk.js",
+        "bytes": 429775,
+        "gzip_bytes": 123729
+      },
+      {
+        "file": "assets/index-_n5xO1PE.css",
+        "bytes": 41678,
+        "gzip_bytes": 8033
+      }
+    ],
+    "no_external_cdn": true,
+    "pass": true
+  },
+  "temp_cleanup_ok": true
+}
