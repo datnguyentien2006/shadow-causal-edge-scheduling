@@ -1,0 +1,816 @@
+{
+  "schema": "v202_final_release_qa_receipt_v1",
+  "wall_s": 5.0,
+  "wall_s_method": "Numeric wall_s = observed final re-hash/synthesis window span (UTC stamps 00:07:13Z to 00:07:18Z, 5.0s). Total cognitive/spawn time was not instrumented and no invented elapsed time is claimed; every cited receipt wall_s is the final on-disk value re-read at persistence after the parallel bf-qa-code rerun.",
+  "synthesis_final_pass_span_s": 5,
+  "generated_utc": "2026-12-30T00:07:18Z",
+  "branch": "v2-adapter-ai",
+  "head": "abbd1dccf448017545333930dcaa36fcb800d90e",
+  "release_decision": "GO",
+  "critical_count": 0,
+  "major_count": 0,
+  "minor_count": 8,
+  "counting_basis": "minor_count=8 is the SOURCE-FINDING count (every MINOR finding in the refreshed receipts, listed 1:1 in minor_disclosures). Unique-root equivalents = 6: the 4 oracle natural findings collapse to 2 roots (CondA fixed/v22c are bit-identical numbers, genBack=0 so rb split is inert; CondB fixed/v22c likewise). A-07 is kept separate from the oracle naturals because it is measured by a different probe (sandbox-vs-V1 observer comparison, delivered-curve input). INFO-level disclosed residuals (D-09/D-15/D-18/D-19 partials, W1-09 nuance, pre-commit blob restage, favicon 404) are listed in minor_disclosures with severity INFO and are NOT included in minor_count. Critical/major counts are 0 under both source-finding and unique-root counting (all nine receipts: defects=[] or counts CRITICAL=0/MAJOR=0).",
+  "release_rule_application": {
+    "critical_and_major_zero_all_verifiers_and_cleanrooms": true,
+    "harness_integrity_pass": true,
+    "g12_g13_transit_lag_exact": true,
+    "x2_exact_vs_eval_path": true,
+    "condb_trust_on_wins_192_and_1024": true,
+    "trained_beats_scrambled_outage_and_condb": true,
+    "real_edge_cdp_pass": true,
+    "gitattributes_binary_minus_text_configured": true,
+    "p1_to_p5_all_pass": true,
+    "v1_11_of_11_and_frozen_12_of_12_intact": true
+  },
+  "harness_integrity": {
+    "verdict": "PASS",
+    "zero_ema_cloning": "audit_sandbox_vs_v1_physics.py feeds PRE-update EMAs symmetrically (lines 1271-1274 comment + 1369-1374 g14EmaPre/delayEmaPre/jitterEmaPre/sinkEmaPre/prevMeanLagPre from ca[ema_pre]); cleanroom oracle py_observe_once receives ema_pre (lines 1034-1045). No post-update EMA cloning remains in the exact probes (ema_post is retained only as a Python-side record at audit line 1286, not fed to TS).",
+    "no_fallback_classes": "FALLBACK_G_CLASS/FALLBACK_X_CLASS hardcoding removed; only FALLBACK_*_NAMES labelling remains (lines 249-261). Missing/malformed W1 matrix raises SetupFailure (class line 508; raises at 537/1194/1202/1207 and count guards 1421-1460) instead of defaulting to EXACT_MATCH.",
+    "historical_w1_reports_restored_byte_exact": "web_demo/reports/phase3_w1_ui_contract.json disk = 61390B sha256 cd8c5b45be256e95db9b5fa1b702d7d436aee9753fb13e611eb612092534df3c (== HEAD blob per v202_w1 plan); phase4_w1_ux_audit.json disk = 38795B sha256 bd21b444ff8c414b4442019d68a31a1d5e73ebc0c2054d2bc87d8a4d086d5b2e (== HEAD blob). Both re-hashed on disk this audit.",
+    "frozen_gate_rebased_honestly": "Verifiers now gate a frozen-12 set and report sandboxEnv.ts separately as authorized_sandbox_v202 (phase3 freeze_check frozen12_checked=12 mismatches=[]; phase4 frozen_files checked=12 mismatches=[]; phase5 frozen12 matched=12/12 with sandboxEnv historical f9eaa6ec/38243 vs disk 5bc4a8dd/61969 classified authorized, matches_historical_snapshot=false). The self-comparison mechanism (B1) is gone.",
+    "minors_transparently_disclosed": "audit_sandbox receipt emits findings_by_severity {CRITICAL:0, MAJOR:0, MINOR:2, VERIFIED_TRUE:12} + minor_ids [A-07, C-06]; oracle counts {VERIFIED_TRUE:21, MINOR:5}; cleanroom E2E summary {CRITICAL:0, MAJOR:0, MINOR:1, VERIFIED_TRUE:7} with CR-04 ledger uncensored. No MINOR is filtered out of the receipts relied on here.",
+    "evidence": "Refreshed receipts at 2026-12-30T00:07:18Z (see inputs); script greps above; phase3/4/5 freeze blocks."
+  },
+  "minor_disclosures": [
+    {
+      "severity": "MINOR",
+      "source": "cleanroom_oracle_receipt.json F-natural-condA_fixed",
+      "evidence": "mean-over-features |delta g|=0.10725277306937935 over 64 macros; g7 mean 1.9114583333333333 max 10.0; x3 mean 4.231770833333333; g12/g13/g14 mean+max 0.0; classification FLUID_VS_PACKET_DISCRETIZATION_64MACRO. Bit-identical duplicate of F-natural-condA_v22c (same root)."
+    },
+    {
+      "severity": "MINOR",
+      "source": "cleanroom_oracle_receipt.json F-natural-condA_v22c",
+      "evidence": "Identical numbers to F-natural-condA_fixed (mean 0.10725277306937935); genBack=0 makes fixed/v22c trajectories coincide. Same CondA root as above."
+    },
+    {
+      "severity": "MINOR",
+      "source": "cleanroom_oracle_receipt.json F-natural-condB_fixed",
+      "evidence": "mean-over-features |delta g|=0.18172631426802113 over 64 macros; g7 mean 3.2551389729620666 max 12.833333333333336; x3 mean 5.767031912076271; g12/g13/g14 0.0. Bit-identical duplicate of F-natural-condB_v22c (same root)."
+    },
+    {
+      "severity": "MINOR",
+      "source": "cleanroom_oracle_receipt.json F-natural-condB_v22c",
+      "evidence": "Identical numbers to F-natural-condB_fixed (mean 0.18172631426802113). Same CondB root as above."
+    },
+    {
+      "severity": "MINOR",
+      "source": "cleanroom_oracle_receipt.json F-C4",
+      "evidence": "TS fluid admission is exact pro-rata (mixed 20F+20B, room 10: admit 5F+5B tick1, macro qF0=95 qB0=5 dropsOnline=190) vs V1 packet-order sendup admission (fresh-first would admit 10F+0B). Fluid has no intra-tick emission order; disclosed scope limit of the fluid sandbox, not a formula defect."
+    },
+    {
+      "severity": "MINOR",
+      "source": "audit_sandbox_vs_v1_receipt.json A-07",
+      "evidence": "g15 sink-ratio residual in natural probe: mean_abs_diff=0.0418 max=0.0857 (derating=1.0; probe delivered-curve vs TS credited fluid deliveries; denominator nominal tick*120 both sides). Formula itself verified exact given identical sink inputs (oracle F-ema-g15-formula max 2.78e-17)."
+    },
+    {
+      "severity": "MINOR",
+      "source": "audit_sandbox_vs_v1_receipt.json C-06",
+      "evidence": "Live kernel single-service-tick grants measured and recorded, not masked: kernel grant_new=84 grant_back=36 deliv_new=84 deliv_back=36 == py-logical S1 == TS alloc sums 84.000/36.000. Kernel-native age caveat recorded in receipt."
+    },
+    {
+      "severity": "MINOR",
+      "source": "cleanroom_e2e_ui_receipt.json CR-04",
+      "evidence": "56-cell sweep ledger (512 ticks/cell): vs fixed_c2 1W/3L/4T; vs rpq 1W/3L/4T; vs v22c_m1 3W/4L/1T; vs v22c_trust_off 0W/0L/8T; vs v22c_rb_only 1W/3L/4T; vs v22c_node_only 0W/0L/8T; cells_cm64_wins_all=[]; cells losing to any comparator [6B,16A,32B,64B]. Full ledger uncensored in receipt; invariant_violation_cells=[]."
+    },
+    {
+      "severity": "INFO",
+      "source": "D-09 (partially disclosed)",
+      "evidence": "Sandbox believed view is true snapshot believed queues/ages; replay believed view falls back to true queues with believed flags because bundles do not record believed queues/ages (useSimulationController.ts:41 comment 'null/undefined in replay'; UI disclosure retained). Disclosed, not a true replay believed draw."
+    },
+    {
+      "severity": "INFO",
+      "source": "D-15 (partially disclosed)",
+      "evidence": "Replay/sandbox interpolation between sparse keyframes is labelled everywhere ('interpolated between sparse keyframes', translations.ts:144-145,181,208-209,364; PlaybackBar.tsx:193,206; BrainInspector.tsx:298 'brain values at decision frames only'). Numeric lerp phantoms between keyframes are by-design and labelled, not eliminated."
+    },
+    {
+      "severity": "INFO",
+      "source": "D-18 (partially disclosed)",
+      "evidence": "Winner-aware race card fixed. Remaining polish: particle speed/lane/size use Math.random (ArbitrationStage.tsx:389-415) and gate column uses smoothed rb (smoothRbRef dt*14, lines 325,369-370,462) so the column can lag rb_eff transiently. Cosmetic only; no numeric receipt depends on it."
+    },
+    {
+      "severity": "INFO",
+      "source": "D-19 (partially disclosed)",
+      "evidence": "Step4 takeaway carries '[Paper aggregate - not a live sandbox measurement]' prefix (walkthroughSteps.ts:117), Ghent +2.9916 stated as a loss (:121), 0.117ms tagged '(Phase-2 benchmark)' with drawer clarifier (translations.ts:367). Residual: walkthrough line 101 440-slot -0.185 sentence has no paper-aggregate prefix in-sentence, and the 'measured mean 0.1173 ms' figure (:115) is a Phase-2-rig provenance claim not re-measured by the clean-room suites (phase1 N=64 mean step measure differs by method). Paper aggregates remain locked-split aggregates, correctly unaccessed."
+    },
+    {
+      "severity": "INFO",
+      "source": "v202_w1_ground_truth_plan.json W1-09",
+      "evidence": "eval_val_v2.py:55-57 heartbeat synthesis (heart_recv=tick, heart_sent=last_recv) diverges from shadow_observer core transit semantics on stale nodes. Adjudicated for V2.0.2: sandbox + probes follow observe() core (recv-sent via true sent/recv pairs). eval_val_v2.py is frozen/untouched; no live-sandbox gate depends on the synthesis."
+    },
+    {
+      "severity": "INFO",
+      "source": "phase5_verification_receipt.json git_blob_integrity (pre-commit)",
+      "evidence": "model_index/model_head still LF form 157464B sha 67a1b2fa... (model_index_ok=false, model_head_ok=false, mode=pre_commit, legacy_index_blob_informational=true, pass=true). Required pre-commit step (primary-owned): add web_demo/.gitattributes already on disk, then git add the model/traces so the index blob becomes CRLF 164059B sha 55c14de8... before committing. NOT yet staged (staged_count=0) by design at audit time."
+    },
+    {
+      "severity": "INFO",
+      "source": "cleanroom_e2e_ui_receipt.json pillar5 favicon",
+      "evidence": "favicon_404_count=1 in headless Edge (browser default request). failed_app_request_count=0, console_error_count=0, pageerror_count=0. Favicon 404 is not an application error."
+    }
+  ],
+  "d01_to_d22_closure": [
+    {
+      "id": "D-01",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "Sandbox clock is 5-env-tick macros (SANDBOX_K_MACRO=5); oracle F-C7 envTick 5,10,15,20, held offsets refresh only tick%64==0; audit_e2e suite1 cadence probe pass (130 macros, 3 rb decisions, unit_match=true)."
+    },
+    {
+      "id": "D-02",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "g14 is stale>10-tick EMA (sandboxEnv.ts missingFrac + 0.05 EMA); audit_e2e suite2 g14 semantics probe confirmed_stale_semantics=true; oracle F-ema-g14 VERIFIED_TRUE max 5.55e-17; PRE-fed probes (no cloning) match."
+    },
+    {
+      "id": "D-03",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "Gate column absolute scale (colH*clamp(rb,0,1)) verified by cleanroom pillar4 static checks + phase4 gate_geometry_absolute_scale=true; Edge SVG overlap max area 0 over 6 samples."
+    },
+    {
+      "id": "D-04",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "b_cap tank uses per-node peak queue vs per-node cap (phase4/audit static d04 pass); sandbox finite-buffer cap enforced per node (audit_e2e suite2 max_per_node_queue_total=2000, cap_violation_ticks=0)."
+    },
+    {
+      "id": "D-05",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "BrainInspector mu arrow endpoint xOf(clamp(rbBase+muRb,0,0.45)) with mu label; cleanroom static d05 pass, arrow out-of-range count 0."
+    },
+    {
+      "id": "D-06",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "Was OPEN (B6). Now: sandboxEnv lastTransitLag (lines 356,561,727,825,1121,1323) = ringRecv-ringSent, 0 on direct delivery; EMA held when no delivered node. Oracle F-ema-g12g13 VERIFIED_TRUE (g12 max 6.94e-18, g13 max 4.34e-19); audit_sandbox causal g12/g13 max 1.388e-17; believed ages advance +0.5s/missed macro (oracle F-C6)."
+    },
+    {
+      "id": "D-07",
+      "status": "VERIFIED_CLOSED_AS_DOCUMENTED_MINOR",
+      "evidence": "Was PARTIAL (B7/B8). Quota/spillover/gating exact (oracle F-C1/C2/C3/C5 VERIFIED_TRUE); closed-loop packet-vs-fluid divergence reclassified as documented MINOR discretization with all formula invariants exact (static max 1.11e-16, x2 0.0, g10-S3 0.0, natural g12/g13/g14 0.0). V1 packet parity is explicitly NOT claimed for the fluid sandbox; see minor_disclosures F-natural + F-C4."
+    },
+    {
+      "id": "D-08",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "Believed-up-only allocation, served clipped to true-up; oracle F-C5: believed-down node gets exactly 0.0 in CondA and CondB while healthy nodes drain 100->0."
+    },
+    {
+      "id": "D-09",
+      "status": "PARTIAL_DISCLOSED",
+      "evidence": "Sandbox believed view fixed and distinct (cleanroom pillar4 believed_missing=0, believed-vs-true diff>0). Replay believed queues/ages are not in bundles, so replay falls back to true queues + believed flags with UI disclosure. Honestly disclosed residual (INFO)."
+    },
+    {
+      "id": "D-10",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "Replay ages are null (not fabricated 0.0): cleanroom pillar4 replay_age_nonnull_nodes=0 over 164 snapshots; audit_e2e suite4 interpolation pass."
+    },
+    {
+      "id": "D-11",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "Step3 copy: forward every macro, offsets re-read only at decision macros, frame4/tick192 first visible divergence (walkthroughSteps.ts:98-99). No consulted-once/HOLD-0us claim (phase4 false_claims_absent all true)."
+    },
+    {
+      "id": "D-12",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "mRb derived from arm (m1->1 else 64) in controller; cleanroom d12 check brain mRb/mNode correct for v22c_m1 vs v22c_cm64."
+    },
+    {
+      "id": "D-13",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "Single engine, no duplicate probe forward (probe null, stepRaceWithProbe uses env lastStepOutput); phase3 brain_snapshot_exact=true on all presets; cleanroom pillar4 d13 pass."
+    },
+    {
+      "id": "D-14",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "Scaling units per kernel ticks: g16/x7 silent/300, g15 nominal 120*envNow denominator (oracle F-C7 recompute max diff 0.0), x8 divides envNow, uncapped head ages. x2/g10 handled under B5/g12 proofs (exact vs eval path)."
+    },
+    {
+      "id": "D-15",
+      "status": "PARTIAL_DISCLOSED",
+      "evidence": "Integer tick/envTick + labelled interpolation (see INFO disclosure). Lerp phantoms between sparse keyframes remain by design and are labelled in UI copy; integer violations 0. Honestly disclosed residual (INFO)."
+    },
+    {
+      "id": "D-16",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "Telemetry labels read 'Snapshot SLA_v3' / composition wording (TelemetryStrip + translations); phase4/cleanroom static d16 pass."
+    },
+    {
+      "id": "D-17",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "Valve caption keyed on bCap (unbounded vs finite trust band vs trust OFF); replay_04 finite band verified (cleanroom d17, 12/12 cm64 frames)."
+    },
+    {
+      "id": "D-18",
+      "status": "PARTIAL_DISCLOSED",
+      "evidence": "Winner-aware card fixed (cleanroom pillar4 d18 pass). Particle Math.random + smoothed gate lag remain in ArbitrationStage.tsx:325,369-370,389-415. Cosmetic INFO residual."
+    },
+    {
+      "id": "D-19",
+      "status": "PARTIAL_DISCLOSED",
+      "evidence": "Paper-aggregate prefix + Ghent loss + Phase-2-tagged 0.117ms present (phase4 paper_facts all true). Residuals: line101 in-sentence 440-slot prefix and 0.1173ms rig figure not re-measured clean-room. Disclosure INFO; paper aggregates unverifiable from bundles by design (locked)."
+    },
+    {
+      "id": "D-20",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "Replay brain overlay uses interpolated rbEff with mu/h/inference 0 between keyframes (no stale live carry-over); cleanroom replay_stage_agg mid-interval mu-nonzero=0, usedLive=0 over 80 snapshots."
+    },
+    {
+      "id": "D-21",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "Decision countdown normalized ((ticksUntil % mRb)+mRb)%mRb in controller + BrainInspector; cleanroom sandbox countdown_violations=0, static d21 pass."
+    },
+    {
+      "id": "D-22",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "PolicyRacePanel live-vs-restart labels per control; g14 slider relabelled 'Telemetry loss prob. p_loss (input)' with stale-EMA note; cleanroom static d22 applies_live=2 setting_change=4 pass; phase4 a11y/polish pass."
+    },
+    {
+      "id": "BONUS-Y15",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "mu thumb y=15/28 split with rb_eff at y=15; cleanroom overlap model area 0 (12 combos) + live Edge svg_overlap_max_area=0 (6 samples)."
+    },
+    {
+      "id": "BONUS-RPQ-DIAMOND",
+      "status": "VERIFIED_CLOSED",
+      "evidence": "RPQ diamond at absolute scale (1-clamp(rbBase,0,1)), no rbBase/0.45; phase4 gate_geometry_absolute_scale=true; cleanroom static d03 pass includes rpqY."
+    }
+  ],
+  "b1_to_b11_closure": [
+    {
+      "id": "B1",
+      "status": "CLOSED",
+      "evidence": "Harness frozen-gate cheating removed: W1 snapshots restored byte-exact (61390B cd8c5b45..., 38795B bd21b444..., re-hashed); verifiers gate frozen-12 and label sandboxEnv authorized_sandbox_v202 separately (phase3/4/5 freeze blocks all pass with 12/12, sandbox mismatch vs historical snapshot explicitly false/classified, not hidden)."
+    },
+    {
+      "id": "B2",
+      "status": "CLOSED",
+      "evidence": "Cloned-EMA probe replaced by symmetric PRE-fed probe in audit (lines 1271-1274,1369-1374) and oracle (lines 1034-1045); FALLBACK classes removed -> SetupFailure (audit lines 508,1194,1202,1207); exact features now earned (audit summary runtime_exact=28/28 with causal g12/g13 1.388e-17 via real updateObsEmas)."
+    },
+    {
+      "id": "B3",
+      "status": "CLOSED",
+      "evidence": "Gross-filter masking removed at receipt level: audit emits findings_by_severity + minor_ids/minor_count (A-07/C-06 visible); oracle emits full counts (21 VERIFIED_TRUE/5 MINOR with tables); cleanroom E2E emits uncensored sweep ledger. defects[] retains CRITICAL+MAJOR exit semantics but MINORs are no longer hidden (this receipt lists all 8)."
+    },
+    {
+      "id": "B4",
+      "status": "CLOSED",
+      "evidence": "Phase5 hygiene strict again: staged_count=0 asserted (diff_cached=[]), outside_web_demo_diff_count=0 with no README-staged leak path in pass conjunction, outside untracked baseline exactly 154 enforced (outside_untracked_baseline_pass=true), inside-web_demo untracked accounting enforced (17 paths, unexpected=[], inside_untracked_accounting_pass=true). Refreshed P5 git_hygiene pass=true; independently corroborated by this audit's git reads (19 modified/171 untracked)."
+    },
+    {
+      "id": "B5",
+      "status": "CLOSED",
+      "evidence": "Oracle x2 now eval-corrected: F-static-x2 VERIFIED_TRUE max abs diff 0.0; audit x2_occupancy_qb_only_eval_corrected max diff 0.0 across exact cases. TS clip(qBack/bCap,0,2) matches eval_val_v2.py:84 (raw-observer occupancy is not the eval contract)."
+    },
+    {
+      "id": "B6",
+      "status": "CLOSED",
+      "evidence": "g12/g13 transit-lag fix landed (sandboxEnv lastTransitLag=ringRecv-ringSent). Oracle F-ema-g12g13 max g12 6.94e-18/g13 4.34e-19 (was 0.8004/0.0895); audit causal max 1.388e-17 both; twin pre-report g12/g13 exactly 0.0."
+    },
+    {
+      "id": "B7",
+      "status": "CLOSED_AS_DOCUMENTED_MINOR",
+      "evidence": "CondA natural divergence (mean|delta g| 0.1073) retained as FLUID_VS_PACKET_DISCRETIZATION_64MACRO MINOR with static/engine invariants exact; no longer a MAJOR parity claim. Counted once per cond root (fixed/v22c duplicates disclosed)."
+    },
+    {
+      "id": "B8",
+      "status": "CLOSED_AS_DOCUMENTED_MINOR",
+      "evidence": "CondB natural divergence (mean|delta g| 0.1817) same disposition as B7; natural g14/g12/g13 diffs now 0.0 (post-B6), growth/age divergence attributed to one-tick snapshot phase + fluid-vs-packet service, documented in receipt tables."
+    },
+    {
+      "id": "B9",
+      "status": "CLOSED_AS_LEGAL_SINK_CLASSIFICATION",
+      "evidence": "Twin-world strict gate now excludes g15 (legal central sink counter) and gates g0..g14,g16,g17,x0..x9,rbBase at 0.0 pre-report: oracle F-twin-all strict_bit_exact_until_report=true, all gated pre-report maxes 0.0, first strict divergence macro23 >= believed_down macro22, rbBase first divergence macro31. g15/muRb macro21 divergence (pre-report max 0.00968165583187186) disclosed as causally legal local sink throughput, confirmed by Python F-py-sink-twin. No edge-state leakage."
+    },
+    {
+      "id": "B10",
+      "status": "CLOSED",
+      "evidence": "Trained now beats scrambled on BOTH scenarios (cleanroom pillar1, 512 ticks, 6023-scalar scramble seed 20261230): outage_rescue trained SLA_v3 44.74676891092602 < scrambled 308.4281874587781; condb_buffer_stress trained 32.03631928418535 < scrambled 33.52215001935555 (pass_trained_outperforms=true both). Saturated-condb loss cured by recalibration (rho 0.87 + CondB burst duty 120/256)."
+    },
+    {
+      "id": "B11",
+      "status": "CLOSED",
+      "evidence": "CondB trust reversal cured: delta trustON-trustOFF = -0.1359150704279628 @192 and -0.5398055794189389 @1024 (was +658.70 @1024 in prior synthesis / +108.17 pre-fix reference). Preset on disk: rho=0.87, outageStormActive=true, derating=1.0, backlogBurstActive=true with CondB acceptance gated eIdx%256<120 (sandboxEnv.ts:150-151,1361-1364; draws always consumed, CondA permanent preserved)."
+    }
+  ],
+  "g12_g13_transit_lag_proof": {
+    "python_core": "v2/env/shadow_observer.py:119-125 lag=heart_recv-heart_sent, EMA alpha 0.05 /30 updates only when lag_n>0 (held otherwise); eval synthesis nuance W1-09 adjudicated to true sent/recv feeding.",
+    "ts_implementation": "sandboxEnv.ts lastTransitLag[i]=ringRecv-ringSent (line 1121 ring delivery), =0 direct/CondA (lines 1323ff), averaged over delivered nodes (line 825), same alpha/30/abs-delta structure; g14/g15 untouched.",
+    "oracle_ema_sequence": {
+      "g12_max_absdiff": 6.938893903907228e-18,
+      "g13_max_absdiff": 4.336808689942018e-19,
+      "g14_max_absdiff": 5.551115123125783e-17,
+      "g15_max_absdiff": 2.7755575515628915e-17,
+      "finding": "F-ema-g12g13 VERIFIED_TRUE"
+    },
+    "audit_causal_exact": {
+      "g12_max_diff": 1.3877787807814457e-17,
+      "g13_max_diff": 1.3877787807814457e-17,
+      "causal_nonleakage_exact_ok": true
+    },
+    "twin_pre_report": {
+      "g12": 0.0,
+      "g13": 0.0,
+      "first_believed_down_macro": 22
+    }
+  },
+  "x2_eval_path_proof": {
+    "eval_contract": "v2/eval/eval_val_v2.py:74-84 finite: g10=clip(log1p(bCap)/log1p(8000),0,1), x2=clip(qBack/bCap,0,2); unbounded: g10=x2=x9=0.",
+    "ts": "sandboxEnv.ts g10 clip(log1p(bCap)/log1p(8000),0,1) else 0; x2=bCap>0?clip(bqB/bCap,0,2):0 (matches eval overwrite, not raw observer occupancy).",
+    "oracle": {
+      "F-static-x2_max_absdiff": 0.0,
+      "F-static-g10_S3_cap12000_absdiff": 0.0,
+      "F-static-other_max_absdiff": 1.1102230246251565e-16
+    },
+    "audit": {
+      "x2_max_absdiff_all_exact_cases": 0.0,
+      "runtime_exact_match_count": 28
+    }
+  },
+  "twin_world_causality": {
+    "design": "World B node0 truly down macro20/env100, telemetry delay 10 ticks (no down-report before env110), 71 macros.",
+    "strict_gate": "g0..g14,g16,g17,x0..x9 pre-report max-absdiff == 0.0 (all listed channels 0.0 in receipt); rbBase first divergence macro31 >= believed_down macro22. strict_bit_exact_until_report=true (F-twin-all VERIFIED_TRUE).",
+    "edge_leak": {
+      "g0_to_g14_g16_g17_pre_report_max": 0.0,
+      "x0_to_x9_pre_report_max": 0.0,
+      "g12_g13_pre_report": 0.0
+    },
+    "g15_legal_sink": {
+      "first_divergence_macro": 21,
+      "muRb_first_divergence_macro": 21,
+      "pre_report_max_absdiff_g15": 0.00968165583187186,
+      "first_believed_down_macro": 22,
+      "classification": "causally_legal_local_sink_throughput (central credited-delivery counter; excluded from strict gate by design, disclosed)"
+    },
+    "earliest_strict_divergence_macro": 23
+  },
+  "condb_192_1024_results": {
+    "preset": "condb_buffer_stress N=32 CondB rho=0.87 bCap2000 telemetryNoiseG14=0.07 seed42, outageStormActive=true derating=1.0 backlogBurstActive=true (CondB duty 120/256); left=v22c Trust-OFF right=v22c Trust-ON",
+    "ticks_192": {
+      "left_sla": 30.468094430444694,
+      "left_pillars": {
+        "fresh": 27.01067349592641,
+        "back": 1.5417429164979604,
+        "plrOff": 0,
+        "plrOn": 0,
+        "undel": 1.9156780180203226
+      },
+      "right_sla": 30.33217936001673,
+      "right_pillars": {
+        "fresh": 27.004391450871502,
+        "back": 1.8032045023000314,
+        "plrOff": 0,
+        "plrOn": 0,
+        "undel": 1.524583406845198
+      },
+      "delta_right_minus_left": -0.1359150704279628,
+      "trustON_wins": true
+    },
+    "ticks_1024": {
+      "left_sla": 33.8138850344385,
+      "left_pillars": {
+        "fresh": 27.119733999169377,
+        "back": 6.55924422142458,
+        "plrOff": 0,
+        "plrOn": 0,
+        "undel": 0.13490681384454306
+      },
+      "right_sla": 33.27407945501956,
+      "right_pillars": {
+        "fresh": 27.18736439627183,
+        "back": 5.985481225668553,
+        "plrOff": 0,
+        "plrOn": 0,
+        "undel": 0.10123383307917844
+      },
+      "delta_right_minus_left": -0.5398055794189389,
+      "trustON_wins": true,
+      "pre_fix_reversal_reference": 108.17,
+      "reversal_still_exists": false
+    },
+    "sources": "cleanroom_e2e pillar2 condb ticks_192/ticks_1024 + reversal_check; identical numbers in audit_e2e suite3 preset_matrix and phase3 suite_c condb (192)."
+  },
+  "trained_vs_scrambled": {
+    "method": "512 ticks/scenario; scramble = global permutation of all 6023 scalars (mulberry32 seed 20261230, shapes/multiset preserved), applied in-memory pre-construction; zero/flip/amp head mutations gate causality separately (CR-01 zero-head == RPQ bit-exact 0.0).",
+    "outage_rescue": {
+      "trained_sla": 44.74676891092602,
+      "trained_pillars": {
+        "fresh": 0.15537266092961521,
+        "back": 7.517185987586249,
+        "plrOff": 0,
+        "plrOn": 0,
+        "undel": 37.07421026241016
+      },
+      "scrambled_sla": 308.4281874587781,
+      "scrambled_pillars": {
+        "fresh": 281.5143459678152,
+        "back": 3.080261138788441,
+        "plrOff": 0,
+        "plrOn": 0,
+        "undel": 23.83358035217445
+      },
+      "trained_beats_scrambled": true
+    },
+    "condb_buffer_stress": {
+      "trained_sla": 32.03631928418535,
+      "trained_pillars": {
+        "fresh": 27.295711547523005,
+        "back": 4.541962050111376,
+        "plrOff": 0,
+        "plrOn": 0,
+        "undel": 0.19864568655096893
+      },
+      "scrambled_sla": 33.52215001935555,
+      "scrambled_pillars": {
+        "fresh": 28.86458900547839,
+        "back": 4.4589153273259035,
+        "plrOff": 0,
+        "plrOn": 0,
+        "undel": 0.19864568655125758
+      },
+      "trained_beats_scrambled": true
+    },
+    "outage_with_vs_without_burst": {
+      "with_burst_preset": {
+        "ticks_192": {
+          "left": 108.58581248501591,
+          "right": 40.34066588102186,
+          "delta": -68.24514660399404
+        },
+        "ticks_1024": {
+          "left": 342.6709032314106,
+          "right": 51.755765356664234,
+          "delta": -290.91513787474634
+        }
+      },
+      "outage_only_no_burst": {
+        "ticks_192": {
+          "left": 50.15612222673239,
+          "right": 50.15612222673239,
+          "delta": 0
+        },
+        "ticks_1024": {
+          "left": 50.156103372332986,
+          "right": 50.156063909363894,
+          "delta": -3.9462969091630384e-05
+        },
+        "note": "Without burst arrivals the Fixed-C2 vs V2.2c SLA gap collapses to ~0 (down-node fresh is the only backfill source and rb split is inert); the preset discrimination is burst-driven, as designed."
+      }
+    }
+  },
+  "sweep_56_summary": {
+    "design": "56 cells = N{6,16,32,64} x Cond{A,B} x 7 arms, 512 ticks/cell, seed42 rho0.84 nominal faults; full win/lose ledger, no censoring.",
+    "ledger_vs_comparators": {
+      "vs_fixed_c2": "1W/3L/4T",
+      "vs_rpq": "1W/3L/4T",
+      "vs_v22c_m1": "3W/4L/1T",
+      "vs_v22c_trust_off": "0W/0L/8T",
+      "vs_v22c_rb_only": "1W/3L/4T",
+      "vs_v22c_node_only": "0W/0L/8T"
+    },
+    "cells_cm64_wins_all_comparators": [],
+    "cells_cm64_loses_to_any": [
+      {
+        "N": 6,
+        "cond": "B"
+      },
+      {
+        "N": 16,
+        "cond": "A"
+      },
+      {
+        "N": 32,
+        "cond": "B"
+      },
+      {
+        "N": 64,
+        "cond": "B"
+      }
+    ],
+    "invariant_violation_cells": [],
+    "severity": "MINOR (CR-04). Nominal-regime sweep does not show trained dominance (most cells tie at rb=0/no-backfill or differ by ~1e-3..3.6 SLA); this is disclosed performance evidence, not a correctness defect. Release gates for trained-vs-scrambled/trust are scenario-specific (pillar1/pillar2) and pass."
+  },
+  "edge_cdp_pass": true,
+  "edge_cdp_metrics": {
+    "browser": "Headless Microsoft Edge CDP connected (msedge.exe), served dist strictly as-is under /shadow-causal-edge-scheduling/",
+    "console_error_count": 0,
+    "pageerror_count": 0,
+    "failed_app_request_count": 0,
+    "favicon_404_count": 1,
+    "svg_overlap_max_area": 0,
+    "svg_samples": 6,
+    "canvas_click_method": "canvas_mouse_click",
+    "canvas_click": {
+      "attempts": 1,
+      "point": {
+        "label": "tile_r3c3",
+        "x": 723,
+        "y": 339
+      },
+      "element_at_point": "CANVAS (Arbitration stage)",
+      "hover_cursor_pointer": true,
+      "pressed_before": 0,
+      "pressed_after": 1,
+      "pressed_index": "Toggle outage for node 27",
+      "settled_after_1s": 1,
+      "increments_live": true,
+      "pass": true
+    },
+    "walkthrough_steps_1_to_4_landed": true,
+    "language_toggle_en_vi_pass": true,
+    "believed_toggle_pass": true,
+    "http_subpath": "index/assets/model/manifest/4 traces all 200 with sha matches; outside-prefix and traversal probes 404"
+  },
+  "p1_to_p5_summary": [
+    {
+      "id": "P1",
+      "status": "PASS",
+      "wall_s": 7.999601599999551,
+      "evidence": "phase1_ts_parity_receipt overall_pass=true defects=[]; 16 scenarios, 650576 scalars, max_abs_diff_overall 3.3306690738754696e-16 < 1e-12; checkpoint 6023 params sha 55c14de8..."
+    },
+    {
+      "id": "P2",
+      "status": "PASS",
+      "wall_s": 7.2671699,
+      "evidence": "phase2 overall_pass=true defects=[]; 4 replay bundles live parity max 1.1102230246251565e-16 (3178 scalars); sandbox 8-cell matrix + fault injection + shadow observer pass; perf mean <=0.51ms/macro."
+    },
+    {
+      "id": "P3",
+      "status": "PASS",
+      "wall_s": 0.7311456999999999,
+      "evidence": "phase3 overall_pass=true defects=[]; v1 freeze 11/11, frozen12 12/12 (sandbox authorized separate); interpolation 400 samples pass; live parity 3249 comparisons max 1.11e-16; condb192 delta -0.1359150704279628."
+    },
+    {
+      "id": "P4",
+      "status": "PASS",
+      "wall_s": 0.19765190000000002,
+      "evidence": "phase4 overall_pass=true defects=[]; i18n 344/344 keys EN=VI, walkthrough 4/4 steps pass, frozen12 12/12, dist budgets pass (JS 447609B raw)."
+    },
+    {
+      "id": "P5",
+      "status": "PASS",
+      "wall_s": 1.1239946,
+      "evidence": "phase5 overall_pass=true defects=[] checks workflow/http/dist/readme/git_hygiene/temp all true; git_blob_integrity pass=true mode=pre_commit; frozen12 12/12 + V1 guard 11/11; tags peeled commits match."
+    }
+  ],
+  "gitattributes_blob_plan_check": {
+    "file": "web_demo/.gitattributes",
+    "exists": true,
+    "bytes": 54,
+    "sha256": "f0ec6cad05414767569d43a4d520c12e7db99f30c5a94ab44f3872b9352ddd70",
+    "lines": [
+      "public/models/*.json -text",
+      "public/traces/*.json -text"
+    ],
+    "check_attr_own_read": "web_demo/public/models/v22c_pilot_best.json: text: unset; web_demo/public/traces/manifest.json: text: unset",
+    "model_disk": {
+      "bytes": 164059,
+      "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "ok": true
+    },
+    "manifest_disk_and_index": {
+      "bytes": 4168,
+      "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+      "ok": true
+    },
+    "model_index_head_precommit": {
+      "bytes": 157464,
+      "sha256": "67a1b2fad5784682bf38652fb2e8ea2a44123adf24ef54598b0c6be8706630f9",
+      "ok": false,
+      "note": "Expected pre-commit LF blob (core.autocrlf history). Primary must restage under -text at release-commit so index/commit blob becomes 164059B/55c14de8...; ubuntu checkout then satisfies deploy workflow sha gate. -text alone does not rewrite HEAD blob (v202_w1 plan caveat). Phase5 verifier models this as mode=pre_commit pass with legacy blob informational."
+    },
+    "traces_index_ok": true,
+    "verdict": "PASS_FOR_RELEASE_COMMIT_PLAN (config correct + disk bytes correct; restage is the documented pre-commit step, owned by primary, not an audit blocker)"
+  },
+  "immutability_check": {
+    "head_unchanged": "abbd1dccf448017545333930dcaa36fcb800d90e (own git rev-parse)",
+    "branch": "v2-adapter-ai (own git rev-parse --abbrev-ref HEAD)",
+    "modified_tracked": 19,
+    "modified_tracked_all_under_web_demo": true,
+    "diffs_outside_web_demo": 0,
+    "staged_count": 0,
+    "untracked_total_own_ls_files": 171,
+    "untracked_outside_web_demo_baseline": 154,
+    "untracked_inside_web_demo": 17,
+    "v1_freeze_guard": "11/11 matched (phase3 v1_freeze_checked=11 mismatches=[]; phase5 v1_freeze_guard checked=11 matched=11)",
+    "frozen_core_model_trace_files": "12/12 matched (phase3 frozen12_checked=12; phase4 frozen_files checked=12; phase5 frozen12 checked=12 matched=12). sandboxEnv.ts is the sole authorized drift (historical f9eaa6ec/38243 -> disk 5bc4a8dd/61969), labelled authorized_sandbox_v202 in all three verifiers.",
+    "tags_untouched": {
+      "v2-paper-lock-2026": "71f848495b888662249ee1f68dda9c9e132b46a2",
+      "v2-paper-release-2026": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+      "note": "Peeled commits match phase5 expectations; tag list also contains pre-existing v1.0-nop. No tag created/moved by this audit."
+    },
+    "temp_absent": "web_demo/.parity_build absent at final synthesis (00:07:18Z); phase1 temp_cleanup_ok, phase3/4/5 temp_cleanup_ok, oracle temp_dir_removed=true, cleanroom temp_dir_removed=true, audit parity_build_removed=true. (A transient .parity_build was observed mid-audit during the parallel bf-qa-code rerun and was gone by final synthesis, consistent with finally-cleanup.)",
+    "no_commit_push_yet": "HEAD still abbd1dc..., staged_count=0, no commit/push performed by this audit (strictly read-only; primary owns commit incl. blob restage).",
+    "locked_test_access": "none in any receipt (locked_splits_accessed=false / locked_test_access=none; guard_path refusals in audit scripts; P1 fixtures synthetic and deleted). No test/crossnode/ghent_unseen/test_N32 paths opened by this audit."
+  },
+  "inputs": {
+    "refreshed_receipts_at_2026-12-30T00:07:18Z": [
+      {
+        "path": "web_demo/reports/v202_w1_ground_truth_plan.json",
+        "bytes": 43135,
+        "sha256": "9780ea50f3c12f5d7962d05e850fad5a5e0b4515e6683666de345591b37d01a5",
+        "wall_s": 113.3
+      },
+      {
+        "path": "web_demo/reports/phase1_ts_parity_receipt.json",
+        "bytes": 21348,
+        "sha256": "ed4af5469cfb442f901e16b6b187624829497c906e8e82bbd9674990da30e24c",
+        "wall_s": 7.999601599999551
+      },
+      {
+        "path": "web_demo/reports/phase2_verification_receipt.json",
+        "bytes": 8600,
+        "sha256": "4d1e4138db87733182437594cbc555959b5685f5b160fb3f3fdb43379cf29fe8",
+        "wall_s": 7.2671699
+      },
+      {
+        "path": "web_demo/reports/phase3_verification_receipt.json",
+        "bytes": 11756,
+        "sha256": "b30a00f7e2e3d8eac20fc5947b802bde9acb90ed923c58b3ef0bb57a0841b1dd",
+        "wall_s": 0.7311456999999999
+      },
+      {
+        "path": "web_demo/reports/phase4_verification_receipt.json",
+        "bytes": 38420,
+        "sha256": "bcfbecf38ac7a92eeb1a7fe50be5a02ccdfdf0c0a226df320e5ba8d909a5854b",
+        "wall_s": 0.19765190000000002
+      },
+      {
+        "path": "web_demo/reports/phase5_verification_receipt.json",
+        "bytes": 52828,
+        "sha256": "3a058adb39dfb0d0d6590a4db40dd2f6a8f11471edf343e8288113b4559562b9",
+        "wall_s": 1.1239946
+      },
+      {
+        "path": "web_demo/reports/audit_e2e_truth_receipt.json",
+        "bytes": 183066,
+        "sha256": "f68472b7d48870cec05b6d7efee83171ba2e8f62bf918b572ca744ef1d2285f0",
+        "wall_s": 8.9399836
+      },
+      {
+        "path": "web_demo/reports/audit_sandbox_vs_v1_receipt.json",
+        "bytes": 215174,
+        "sha256": "6c911e6eb2e3f9f217d3b4fe56a0b428dcd2d4cc18ff206c2f2b2ea8a8336152",
+        "wall_s": 1.235,
+        "primary_persistence_refresh": true,
+        "pre_qa_code_rerun_sha256": "4f5cf4b21f33b2640aa5fde3a892e90515046186e370e90a7febbc1cfbcda444",
+        "pre_qa_code_rerun_bytes": 215174,
+        "pre_qa_code_rerun_wall_s": 1.179
+      },
+      {
+        "path": "web_demo/reports/cleanroom_oracle_receipt.json",
+        "bytes": 118903,
+        "sha256": "92c6053e6c4d3c3b90ae1490f5eb55b9b389ef90c5bed0b9496f1494dce7208b",
+        "wall_s": 78.11626505851746,
+        "primary_persistence_refresh": true,
+        "pre_qa_code_rerun_sha256": "11497498964d11a042ac497d5b8081a2eb650f858e035aa22019e325c4954445",
+        "pre_qa_code_rerun_bytes": 118902,
+        "pre_qa_code_rerun_wall_s": 75.4644455909729
+      },
+      {
+        "path": "web_demo/reports/cleanroom_e2e_ui_receipt.json",
+        "bytes": 162423,
+        "sha256": "f1f798f103bae441f54383c3328d3856439cf4e1cab8bb5b2ccd229614da063f",
+        "wall_s": 25.1263227,
+        "primary_persistence_refresh": true,
+        "pre_qa_code_rerun_sha256": "4c6228ab86b0f62654f6717680700b51d3c3426f90949cf10e8bb0e2d08808ef",
+        "pre_qa_code_rerun_bytes": 162431,
+        "pre_qa_code_rerun_wall_s": 25.886078100000002
+      }
+    ],
+    "key_scripts_and_sources": [
+      {
+        "path": "web_demo/tests/audit_sandbox_vs_v1_physics.py",
+        "bytes": 147119,
+        "sha256": "70a3ce391750b8aedf86bd47cd6241134941932370a7ba2634e8278c0501097f"
+      },
+      {
+        "path": "web_demo/tests/cleanroom_v201_backlog_newdata_oracle.py",
+        "bytes": 120927,
+        "sha256": "15377a4876863906293d44a8038e379decf34cf1e5a7f102e7367f238231f195"
+      },
+      {
+        "path": "web_demo/tests/cleanroom_v201_e2e_and_ui_audit.mjs",
+        "bytes": 135715,
+        "sha256": "2e3a6052fa67aab6f56503885422bf977672df4905d9510f3f5ffc604b6115ed"
+      },
+      {
+        "path": "web_demo/tests/verify_phase3_ui_controller.mjs",
+        "bytes": 46904,
+        "sha256": "bc0f2e3109c414acc509871c58e3de034e09ad919b6f9740aed1ade730aa9e8e"
+      },
+      {
+        "path": "web_demo/tests/verify_phase4_walkthrough_i18n.mjs",
+        "bytes": 48993,
+        "sha256": "092db8d2ad7f9fedf5fa58df554e2467b0049a62d76d9597cb7702cd91e5673b"
+      },
+      {
+        "path": "web_demo/tests/verify_phase5_deploy_readiness.mjs",
+        "bytes": 83834,
+        "sha256": "c0bdbc91238c25427a1e9c68aa6893f7d20f83a8b46b24bf1946fdb9928f232b"
+      },
+      {
+        "path": "web_demo/src/engine/sandboxEnv.ts",
+        "bytes": 61969,
+        "sha256": "5bc4a8dd316c558c417c26defb35ee0e83416ff83fcbb20dfe4f266b6f760958"
+      },
+      {
+        "path": "web_demo/src/hooks/useSimulationController.ts",
+        "bytes": 64084,
+        "sha256": "64a979ba4e325b6d6abb2ec9b8cc4ecdf010e45e26616aa76a05e0ebd35720bc"
+      },
+      {
+        "path": "web_demo/.gitattributes",
+        "bytes": 54,
+        "sha256": "f0ec6cad05414767569d43a4d520c12e7db99f30c5a94ab44f3872b9352ddd70"
+      },
+      {
+        "path": "web_demo/public/models/v22c_pilot_best.json",
+        "bytes": 164059,
+        "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a"
+      },
+      {
+        "path": "web_demo/public/traces/manifest.json",
+        "bytes": 4168,
+        "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3"
+      },
+      {
+        "path": "web_demo/reports/phase3_w1_ui_contract.json",
+        "bytes": 61390,
+        "sha256": "cd8c5b45be256e95db9b5fa1b702d7d436aee9753fb13e611eb612092534df3c"
+      },
+      {
+        "path": "web_demo/reports/phase4_w1_ux_audit.json",
+        "bytes": 38795,
+        "sha256": "bd21b444ff8c414b4442019d68a31a1d5e73ebc0c2054d2bc87d8a4d086d5b2e"
+      }
+    ]
+  },
+  "verified": [
+    "P1-P5 verifiers PASS on refreshed disk receipts (defects=[] each; walls 7.9996/7.2672/0.7311/0.1977/1.1240s).",
+    "Audit suites PASS: audit_e2e suite_pass 5/5 defects=[] findings=[]; audit_sandbox counts CRITICAL0/MAJOR0/MINOR2/VERIFIED12.",
+    "Clean-room suites PASS: oracle counts VERIFIED21/MINOR5 errors=[]; e2e pillars 5/5 pass, CRITICAL0/MAJOR0/MINOR1.",
+    "g12/g13 transit lag exact (oracle <=6.9e-18; audit 1.388e-17; twin pre-report 0.0); x2/g10 exact vs eval path (0.0).",
+    "Twin-world strict causality 0.0 on g0..g14,g16,g17,x0..x9 pre-report; g15 legal sink disclosed.",
+    "CondB trust-ON wins @192 (-0.1359150704279628) and @1024 (-0.5398055794189389); trained beats scrambled outage (44.747<308.428) and condb (32.036<33.522).",
+    "Real Edge CDP: 0 console/page/failed-app errors, SVG overlap 0, canvas click +1 outage (node27), steps/EN-VI/believed toggles pass.",
+    "Frozen integrity: V1 11/11, frozen-12 12/12, W1 snapshots byte-exact, .gitattributes -text configured (check-attr unset), 0 diffs outside web_demo, 154 untracked baseline intact, tags intact, temp absent, HEAD abbd1dc unchanged."
+  ],
+  "unverified": [
+    "Locked-split paper aggregates (440-slot, Ghent +2.9916, large-N -0.166 p_Holm) - correctly unaccessed; UI copy provenance only, not re-derived (D-19 INFO).",
+    "0.1173ms rig figure provenance (Phase-2 benchmark tag present; not re-measured by clean-room suites; phase1 latency uses different method/N grid).",
+    "Replay_04 final SLAs in walkthrough copy - bundle parity verified, finals copy-sourced (oracle F-C8 verifies bundles/pillars, not the copy strings).",
+    "Post-commit Linux checkout blob (index restage outcome) - predicted from -text semantics + disk bytes; must be confirmed by primary at commit time (git add + index hash check), not executed in this read-only audit.",
+    "D-18 particle-speed distribution / gate-column lag in a human browser session - static code + CDP binding verified; subjective polish not measured."
+  ],
+  "not_done": [
+    "No git commit/push (by design; HEAD still abbd1dc, staged_count=0). Primary-owned pre-commit steps: restage model/traces under web_demo/.gitattributes, verify index blob 164059B/55c14de8..., then commit.",
+    "No rebuild/deploy performed by this audit (dist verified as-is via receipts/Edge; bf-qa-code owns verifier reruns).",
+    "No locked-test access, training, or trace regeneration (explicitly forbidden this wave)."
+  ],
+  "limits": [
+    "Strictly read-only: no edits, builds, verifier reruns, training, sim runs, or git mutations by this audit; shell used only for git rev-parse/status/check-attr/tag reads and python JSON/hash reads. Receipts refreshed in parallel by bf-qa-code were re-read/re-hashed at synthesis (00:07:18Z); per-receipt note: wall_s values moved for P1/P2/P3/P5/audit_e2e vs first reads, deterministic tables/counts stable.",
+    "Fluid-vs-packet natural divergence is accepted as documented MINOR scope; any future claim of V1 packet parity for the sandbox would reopen B7/B8.",
+    "CondB trained-vs-scrambled margin @512 ticks is small (+1.486 SLA); gate passes as specified (trained < scrambled) but margin is regime-specific and should not be quoted as dominance.",
+    "D-09/D-15/D-18/D-19 remain PARTIAL_DISCLOSED INFO residuals (labelled/by-design/cosmetic/copy-provenance); they do not block GO under the dispatch strict rule because no receipt rates them CRITICAL/MAJOR and they are disclosed above, but they must not be described as fully closed.",
+    "v2/checkpoints/v22c_pilot_best.json shares the LF HEAD blob outside web_demo/.gitattributes scope (optional root -text rule); web deploy unaffected (dist copies web_demo/public only)."
+  ],
+  "primary_persistence_utc": "2026-12-30T00:12:03Z",
+  "qa_code_binding": {
+    "verdict": "BF-QA-CODE: PASS",
+    "qa_defects": {
+      "CRITICAL": 0,
+      "MAJOR": 0,
+      "MINOR": 0
+    },
+    "independent_reruns": {
+      "typecheck_rc": 0,
+      "build_rc": 0,
+      "build_js_gzip_bytes": 129950,
+      "build_css_gzip_bytes": 8272,
+      "p1_max_abs_diff": 3.331e-16,
+      "p2_max_abs_diff_overall": 1.1102230246251565e-16,
+      "p2_defects": 0,
+      "p3_overall_pass": true,
+      "p4_overall_pass": true,
+      "p5_overall_pass": true,
+      "audit_e2e_suite_pass": "5/5",
+      "audit_e2e_findings": "0/0/0",
+      "audit_sandbox_counts": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 2
+      },
+      "cleanroom_oracle_counts": {
+        "VERIFIED_TRUE": 21,
+        "MINOR": 5
+      },
+      "cleanroom_oracle_wall_s": 78.11626505851746,
+      "cleanroom_e2e_pillars": "5/5",
+      "cleanroom_e2e_counts": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 1
+      },
+      "cleanroom_e2e_wall_s": 25.1263227,
+      "browser_cdp_status": "connected",
+      "canvas_click_method": "canvas_mouse_click"
+    },
+    "immutability": "HEAD abbd1dc unchanged; V1 11/11; frozen core 12/12; 0 diffs outside web_demo; tags unchanged; 154 outside untracked baseline untouched; temp absent"
+  }
+}

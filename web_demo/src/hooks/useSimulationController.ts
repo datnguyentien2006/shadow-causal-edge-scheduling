@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ShadowNetV2Engine,
   ShadowRaceRunner,
-  computeRbBase,
   loadReplayBundle,
   loadReplayManifest,
   makeDefaultFaults,
@@ -36,8 +35,14 @@ export interface StageNodeView {
   deltaB: number;
   trueOutage: boolean;
   believedOutage: boolean;
-  ageFresh: number;
-  ageBack: number;
+  /** Sandbox: true head ages. Replay: null (bundles do not record node ages). */
+  ageFresh: number | null;
+  ageBack: number | null;
+  /** Sandbox believed queues/ages when recorded; null/undefined in replay. */
+  believedQFresh?: number | null;
+  believedQBack?: number | null;
+  believedAgeFresh?: number | null;
+  believedAgeBack?: number | null;
 }
 
 export interface StagePillarView {
@@ -199,7 +204,7 @@ export const SANDBOX_PRESETS: readonly SandboxPreset[] = [
   {
     id: 'outage_rescue',
     label: 'Outage Rescue (N=6, Cond A)',
-    blurb: 'Fixed-C2 vs V2.2c — 1 forced outage + 0.80 capacity derating, Cond A (unbounded)',
+    blurb: 'Fixed-C2 vs V2.2c — 1 forced outage + 0.80 capacity derating + backlog burst, Cond A (unbounded)',
     N: 6,
     cond: 'A',
     baseRho: 0.84,
@@ -216,16 +221,16 @@ export const SANDBOX_PRESETS: readonly SandboxPreset[] = [
       outageNodes: [true, false, false, false, false, false],
       outageStormActive: false,
       deratingFactor: 0.8,
-      backlogBurstActive: false,
+      backlogBurstActive: true,
     },
   },
   {
     id: 'condb_buffer_stress',
-    label: 'Cond-B Buffer Stress (N=32, ρ=0.95 + Backlog Burst)',
-    blurb: 'Trust-OFF vs Trust-ON under finite b_cap=2000 + burst',
+    label: 'Cond-B Buffer Stress (N=32, ρ=0.87 + Backlog Burst)',
+    blurb: 'Trust-OFF vs Trust-ON under finite b_cap=2000 + burst + rotating outage storm',
     N: 32,
     cond: 'B',
-    baseRho: 0.95,
+    baseRho: 0.87,
     telemetryNoiseG14: 0.07,
     seed: 42,
     left: {
@@ -243,7 +248,7 @@ export const SANDBOX_PRESETS: readonly SandboxPreset[] = [
     faults: {
       ...makeDefaultFaults(32),
       backlogBurstActive: true,
-      outageStormActive: false,
+      outageStormActive: true,
       deratingFactor: 1.0,
     },
   },
@@ -440,8 +445,12 @@ function buildReplayPolicyView(
       deltaB: deltaB[i],
       trueOutage: frameN.trueOutageMask[i] === 1,
       believedOutage: frameN.believedOutageMask[i] === 1,
-      ageFresh: 0,
-      ageBack: 0,
+      ageFresh: null,
+      ageBack: null,
+      believedQFresh: null,
+      believedQBack: null,
+      believedAgeFresh: null,
+      believedAgeBack: null,
     });
   }
   return {
@@ -496,8 +505,8 @@ export function interpolateReplaySnapshot(
   const frameB = frames[idxB];
   const frameN = frames[nearestIdx];
 
-  const tick = lerp(frameA.tick, frameB.tick, frac);
-  const envTick = lerp(frameA.envTick, frameB.envTick, frac);
+  const tick = Math.round(lerp(frameA.tick, frameB.tick, frac));
+  const envTick = Math.round(lerp(frameA.envTick, frameB.envTick, frac));
   const freshArrival = lerp(frameA.freshArrival, frameB.freshArrival, frac);
   const backfillArrival = lerp(frameA.backfillArrival, frameB.backfillArrival, frac);
   const g14Rate = lerp(frameA.g14Rate, frameB.g14Rate, frac);
@@ -513,25 +522,14 @@ export function interpolateReplaySnapshot(
   }
 
   const rightIsAI = rightArm.startsWith('v22c_');
-  const mRb = 64;
+  const mRb = rightArm.endsWith('_m1') ? 1 : 64;
   const mNode = rightArm.endsWith('_m1') ? 1 : 64;
-  const tickInCycle = (((tick % 64) + 64) % 64);
-  const heartProgress = tickInCycle / 64;
+  const tickInCycle = mRb > 0 ? (((tick % mRb) + mRb) % mRb) : 0;
+  const heartProgress = mRb > 0 ? tickInCycle / mRb : 0;
 
   let directLive: LiveDecisionResult | null = null;
-  let priorLive: LiveDecisionResult | null = null;
   if (liveResults) {
-    const byTick = liveResults.get(frameN.tick);
-    directLive = byTick ?? null;
-    let bestTick = Number.NEGATIVE_INFINITY;
-    for (const key of liveResults.keys()) {
-      if (key <= frameN.tick && key > bestTick) {
-        bestTick = key;
-      }
-    }
-    if (bestTick !== Number.NEGATIVE_INFINITY) {
-      priorLive = liveResults.get(bestTick) ?? null;
-    }
+    directLive = liveResults.get(frameN.tick) ?? null;
   }
   const atLiveKeyframe =
     frameN.isDecisionTick === true &&
@@ -539,23 +537,33 @@ export function interpolateReplaySnapshot(
     directLive !== null &&
     Math.abs(cursor - nearestIdx) < 0.06;
 
+  // Brain overlay honesty (D-20): rbEff ALWAYS equals the interpolated
+  // right-arm rbEff. Between live keyframes the engine-only diagnostics
+  // (mu, hidden norm, inference time) are NOT carried over from a prior
+  // live frame; they read 0 and clamp flags derive from the interpolated
+  // rbEff against the interpolated trust bounds.
+  const trustRegionOnReplay = rightArm !== 'v22c_trust_off';
   let muRb = 0;
-  let deltaRbRaw = 0;
-  let deltaRbApplied = 0;
-  let brainRbEff = right.rbEff;
-  let wasClampedLow = false;
-  let wasClampedHigh = false;
+  let deltaRbRaw = right.deltaRb;
+  let deltaRbApplied = right.deltaRb;
+  const brainRbEff = right.rbEff;
+  let wasClampedLow =
+    trustRegionOnReplay &&
+    right.rbEff <= right.trustLow + 1e-9 &&
+    (right.trustLow > 0 || right.rbBase > 0);
+  let wasClampedHigh =
+    trustRegionOnReplay && right.rbEff >= right.trustHigh - 1e-9;
   let hL2Norm = 0;
   let inferenceMs = 0;
   let isDecisionTickRb = false;
   let isDecisionTickNode = false;
-  let ticksUntilNextRbDecision = 0;
+  let ticksUntilNextRbDecision =
+    mRb > 0 ? (mRb - (((Math.floor(tick) % mRb) + mRb) % mRb)) % mRb : 0;
   if (atLiveKeyframe && directLive) {
     const out = directLive.output;
     muRb = out.muRb;
     deltaRbRaw = out.deltaRbRaw;
     deltaRbApplied = out.deltaRbApplied;
-    brainRbEff = out.rbEff;
     wasClampedLow = out.wasClampedLow;
     wasClampedHigh = out.wasClampedHigh;
     hL2Norm = out.hL2Norm;
@@ -563,20 +571,6 @@ export function interpolateReplaySnapshot(
     isDecisionTickRb = out.isDecisionTickRb;
     isDecisionTickNode = out.isDecisionTickNode;
     ticksUntilNextRbDecision = out.ticksUntilNextRbDecision;
-  } else if (priorLive) {
-    const out = priorLive.output;
-    muRb = out.muRb;
-    deltaRbRaw = out.deltaRbRaw;
-    deltaRbApplied = out.deltaRbApplied;
-    brainRbEff = out.rbEff;
-    wasClampedLow = out.wasClampedLow;
-    wasClampedHigh = out.wasClampedHigh;
-    hL2Norm = out.hL2Norm;
-    inferenceMs = out.inferenceMs;
-    isDecisionTickRb = false;
-    isDecisionTickNode = false;
-    const floorTickMod = ((Math.floor(tick) % 64) + 64) % 64;
-    ticksUntilNextRbDecision = (64 - floorTickMod) % 64;
   }
 
   let mismatchCount = 0;
@@ -749,44 +743,42 @@ export function makeSandboxRace(
       backlogBurstActive: mergedFaults.backlogBurstActive,
     },
   });
-  const rightIsAI =
-    rightSpec.policy === 'v22c_cm64' || rightSpec.policy === 'v22c_m1';
-  const probe = rightIsAI ? new ShadowNetV2Engine(weights) : null;
-  if (probe) {
-    probe.reset();
-  }
-  return { runner, probe, leftSpec, rightSpec };
+  // Single engine source (D-13): no duplicate probe engine. Brain fields
+  // come from the right env's own per-macro engine output
+  // (snapshot.lastStepOutput). `probe` is kept null for handle compat.
+  return { runner, probe: null, leftSpec, rightSpec };
 }
 
 /**
- * Advance one lockstep tick and step the mirror probe on the right env causal
- * observation. The probe is a separate live engine started from the same zero
- * hidden state and stepped once per tick with the same tick index, so its
- * outputs are real float64 engine outputs for the sandbox brain panel.
+ * Optional fields added by the V2.0.1 sandbox snapshot contract (null-safe:
+ * older/fake snapshots may omit them). `lastStepOutput` is the single live
+ * right-arm engine output of the macro that produced the snapshot.
+ */
+export interface SandboxSnapshotExt extends SandboxTickSnapshot {
+  envTick?: number;
+  believedQFresh?: number[];
+  believedQBack?: number[];
+  believedAgeFresh?: number[];
+  believedAgeBack?: number[];
+  lastStepOutput?: StepOutput | null;
+}
+
+/**
+ * Advance one lockstep macro. The duplicate mirror probe is gone (D-13):
+ * `probeOut` is the right env's own engine output for this macro
+ * (race.right.lastStepOutput, null for fixed/rpq arms). The exported
+ * signature is kept for existing callers/tests; the probe/spec args are
+ * ignored.
  */
 export function stepRaceWithProbe(
   runner: ShadowRaceRunner,
-  probe: ShadowNetV2Engine | null,
-  rightSpec: RacePolicySpec,
+  _probe: ShadowNetV2Engine | null,
+  _rightSpec: RacePolicySpec,
 ): { race: ShadowRaceSnapshot; probeOut: StepOutput | null } {
+  void _probe;
+  void _rightSpec;
   const race = runner.stepOneTick();
-  let probeOut: StepOutput | null = null;
-  if (probe) {
-    const obs = runner.right.buildCausalObs();
-    const rbBase = computeRbBase(obs.gObs, obs.nodeObs);
-    const isM1 = rightSpec.policy === 'v22c_m1';
-    probeOut = probe.step({
-      tick: race.tick,
-      gObs: obs.gObs,
-      nodeObs: obs.nodeObs,
-      rbBase,
-      bCap: runner.right.config.bCap,
-      mRb: isM1 ? 1 : 64,
-      mNode: isM1 ? 1 : 64,
-      trustRegionOn: rightSpec.trustRegionOn ?? true,
-      knockoutMode: rightSpec.knockoutMode ?? 'full',
-    });
-  }
+  const probeOut = (race.right as SandboxSnapshotExt).lastStepOutput ?? null;
   return { race, probeOut };
 }
 
@@ -810,6 +802,7 @@ function sandboxSideView(
   isAI: boolean,
 ): StagePolicyView {
   const n = snap.qFresh.length;
+  const ext = snap as SandboxSnapshotExt;
   const nodes: StageNodeView[] = [];
   for (let i = 0; i < n; i += 1) {
     nodes.push({
@@ -823,6 +816,12 @@ function sandboxSideView(
       believedOutage: snap.believedOutageMask[i] === 1,
       ageFresh: snap.ageFresh[i] ?? 0,
       ageBack: snap.ageBack[i] ?? 0,
+      // Believed view (D-09): from the snapshot when recorded, else fall
+      // back to the true queues/ages (honest same-value fallback).
+      believedQFresh: ext.believedQFresh?.[i] ?? snap.qFresh[i] ?? 0,
+      believedQBack: ext.believedQBack?.[i] ?? snap.qBack[i] ?? 0,
+      believedAgeFresh: ext.believedAgeFresh?.[i] ?? snap.ageFresh[i] ?? 0,
+      believedAgeBack: ext.believedAgeBack?.[i] ?? snap.ageBack[i] ?? 0,
     });
   }
   return {
@@ -870,11 +869,12 @@ export function snapshotToStage(
     }
   }
 
-  // Gauge-critical fields are snapshot-exact from the right env so the brain
-  // panel always agrees with the stage and scoreboard. The mirror probe is a
-  // separate engine stepped on the post-tick causal observation, so it can
-  // drift from the env-internal engine; it only supplies diagnostics that the
-  // env snapshot does not carry (muRb, hidden norm, inference timing).
+  // Single engine source (D-13): brain diagnostics come from the one live
+  // right-arm engine output that drove this macro (snapshot
+  // lastStepOutput), falling back to opts.probe for older callers. No
+  // duplicate probe forward is ever run.
+  const liveOut: StepOutput | null =
+    (race.right as SandboxSnapshotExt).lastStepOutput ?? opts.probe ?? null;
   const extremes = topAndSuppressed(race.right.deltaN);
 
   let muRb = 0;
@@ -888,20 +888,12 @@ export function snapshotToStage(
   let isDecisionTickRb = false;
   let isDecisionTickNode = false;
   let ticksUntilNextRbDecision = 0;
-  if (opts.probe) {
-    const out = opts.probe;
+  if (liveOut) {
+    const out = liveOut;
     muRb = out.muRb;
-    wasClampedLow =
-      out.wasClampedLow === true &&
-      Math.abs(race.right.rbEff - race.right.trustLow) < 1e-9;
-    wasClampedHigh =
-      out.wasClampedHigh === true &&
-      Math.abs(race.right.rbEff - race.right.trustHigh) < 1e-9;
-    if (!wasClampedLow && !wasClampedHigh) {
-      deltaRbRaw = race.right.deltaRb;
-    } else {
-      deltaRbRaw = out.deltaRbRaw;
-    }
+    deltaRbRaw = out.deltaRbRaw;
+    wasClampedLow = out.wasClampedLow === true;
+    wasClampedHigh = out.wasClampedHigh === true;
     hL2Norm = out.hL2Norm;
     inferenceMs = out.inferenceMs;
     isDecisionTickRb = out.isDecisionTickRb;
@@ -915,13 +907,17 @@ export function snapshotToStage(
     }
   }
 
-  const isDecisionTick = opts.probe
-    ? opts.probe.isDecisionTickRb
+  const isDecisionTick = liveOut
+    ? liveOut.isDecisionTickRb
     : tick >= 0 && tick % mRb === 0;
 
+  const rightExt = race.right as SandboxSnapshotExt;
   return {
     tick,
-    envTick: tick,
+    envTick:
+      typeof rightExt.envTick === 'number' && Number.isFinite(rightExt.envTick)
+        ? rightExt.envTick
+        : tick,
     phaseLabel: tick < 0 ? 'Awaiting first tick' : 'Sandbox live',
     N: race.right.qFresh.length,
     cond: opts.cond,
@@ -951,7 +947,7 @@ export function snapshotToStage(
       heartProgress,
       tickInCycle,
       active: opts.rightIsAI,
-      usedLiveTsEngine: opts.probe !== null,
+      usedLiveTsEngine: liveOut !== null,
       topDeltaNIdx: extremes.topIdx,
       topDeltaNVal: extremes.topVal,
       suppressedNodeIdx: extremes.supIdx,
@@ -1267,7 +1263,6 @@ export function useSimulationController(): SimulationController {
   const modeRef = useRef<DemoMode>('replay');
   const speedRef = useRef<PlaybackSpeed>(1);
   const runnerRef = useRef<ShadowRaceRunner | null>(null);
-  const probeRef = useRef<ShadowNetV2Engine | null>(null);
   const rightSpecRef = useRef<RacePolicySpec>(getSandboxPreset('outage_rescue').right);
   const leftSpecRef = useRef<RacePolicySpec>(getSandboxPreset('outage_rescue').left);
   const faultsRef = useRef<FaultInjectionState>(
@@ -1477,11 +1472,6 @@ export function useSimulationController(): SimulationController {
     rightSpecRef.current = rightSpec;
     const rightIsAI =
       rightSpec.policy === 'v22c_cm64' || rightSpec.policy === 'v22c_m1';
-    const probe = rightIsAI ? new ShadowNetV2Engine(weights) : null;
-    if (probe) {
-      probe.reset();
-    }
-    probeRef.current = probe;
     historyRef.current = [];
     setSandboxHistory([]);
     sandboxAccRef.current = 0;
@@ -1518,12 +1508,11 @@ export function useSimulationController(): SimulationController {
     if (!runner || count < 1) {
       return;
     }
-    const probe = probeRef.current;
     const rightSpec = rightSpecRef.current;
     const leftSpec = leftSpecRef.current;
     let lastStage: StageSnapshot | null = null;
     for (let stepIdx = 0; stepIdx < count; stepIdx += 1) {
-      const { race, probeOut } = stepRaceWithProbe(runner, probe, rightSpec);
+      const { race, probeOut } = stepRaceWithProbe(runner, null, rightSpec);
       const point = buildTelemetryPointFromRace(race);
       historyRef.current.push(point);
       if (historyRef.current.length > 300) {
@@ -1961,11 +1950,6 @@ export function useSimulationController(): SimulationController {
     rightSpecRef.current = rightSpec;
     const rightIsAI =
       rightSpec.policy === 'v22c_cm64' || rightSpec.policy === 'v22c_m1';
-    const probe = rightIsAI ? new ShadowNetV2Engine(w) : null;
-    if (probe) {
-      probe.reset();
-    }
-    probeRef.current = probe;
     faultsRef.current = cloneFaults(faults);
     historyRef.current = [];
     setSandboxHistory([]);

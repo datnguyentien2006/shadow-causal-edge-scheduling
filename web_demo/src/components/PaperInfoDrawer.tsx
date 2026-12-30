@@ -77,7 +77,14 @@ export function PaperInfoDrawer(props: PaperInfoDrawerProps): JSX.Element | null
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
-          <section aria-label={t("Three-language parity triangle")}>
+          <section aria-label={t("Paper claims are proven in Exact Paper Replay mode and frozen paper receipts — not in this fluid sandbox.")}>
+            <h3 className={headingClass}>{t("V1-Aligned 60-FPS Fluid Sandbox (Live 6,023-param ShadowNet-V2.2c)")}</h3>
+            <p className={bodyClass}>
+              {t("Paper claims are proven in Exact Paper Replay mode and frozen paper receipts — not in this fluid sandbox.")}
+            </p>
+          </section>
+
+          <section className="mt-5" aria-label={t("Three-language parity triangle")}>
             <h3 className={headingClass}>{t("Three-language parity triangle")}</h3>
             <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
               <li className={monoClass}>
@@ -88,6 +95,12 @@ export function PaperInfoDrawer(props: PaperInfoDrawerProps): JSX.Element | null
               </li>
               <li className={monoClass}>
                 {t("Live TypeScript browser replay vs recorded bundles: max abs diff 1.11e-16 over 71 live frames.")}
+              </li>
+              <li className={monoClass}>
+                {t("0.117 ms (Phase-2 benchmark): mean live inference per macro tick in this browser demo (N=64 desktop rig) — not the Paper Java benchmark.")}
+              </li>
+              <li className={monoClass}>
+                {t("0.665 µs/tick (Paper Java benchmark): the paper actor benchmark; here the actor is forwarded every macro and only the executed offset/deltas are held between M64 decisions.")}
               </li>
             </ul>
             <p className={bodyClass}>
@@ -102,8 +115,8 @@ export function PaperInfoDrawer(props: PaperInfoDrawerProps): JSX.Element | null
             </p>
           </section>
 
-          <section className="mt-5" aria-label={t("440-slot one-shot held-out evaluation")}>
-            <h3 className={headingClass}>{t("440-slot one-shot held-out evaluation")}</h3>
+          <section className="mt-5" aria-label={t("440-slot (Paper locked-test aggregate) — one-shot held-out evaluation")}>
+            <h3 className={headingClass}>{t("440-slot (Paper locked-test aggregate) — one-shot held-out evaluation")}</h3>
             <p className={`${bodyClass} tabular-nums`}>
               {t("220 episodes × 2 conditions · 5 splits · 6 frozen policies · 0 NaN.")}
             </p>
@@ -121,7 +134,7 @@ export function PaperInfoDrawer(props: PaperInfoDrawerProps): JSX.Element | null
             <h3 className={headingClass}>{t("Honest limitations — read before citing wins")}</h3>
             <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
               <li className="tabular-nums">
-                {t("Ghent 4G unseen: V2.2c is +2.9916 worse than Fixed-C2 on SLA_v3 (25.1661 vs 22.1745).")}
+                {t("Ghent 4G unseen (Paper unseen-split aggregate): V2.2c is +2.9916 worse than Fixed-C2 on SLA_v3 (25.1661 vs 22.1745).")}
               </li>
               <li className="tabular-nums">
                 {t("Fixed-C2 wins SLA there but pays with worse node-age fairness: worst-final 5.5538 / mean 3.3837 vs V2.2c 5.0234 / 3.0867.")}

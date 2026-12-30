@@ -63,7 +63,9 @@ export function TelemetryStrip({ controller }: TelemetryStripProps): JSX.Element
   const visible: TelemetryPoint[] =
     controller.mode === 'replay' && cursorIndex !== null
       ? points.slice(0, cursorIndex + 1)
-      : points;
+      : snap
+        ? points.filter((p) => p.tick <= snap.tick + 1e-9)
+        : points;
 
   const plotW = VIEW_W - PAD_L - PAD_R;
   const plotH = VIEW_H - PAD_T - PAD_B;
@@ -74,10 +76,15 @@ export function TelemetryStrip({ controller }: TelemetryStripProps): JSX.Element
   }
   const yMax = maxTotal * 1.08;
 
-  const xAt = (idx: number): number => {
-    if (visible.length <= 1) return PAD_L + plotW / 2;
-    return PAD_L + (idx / (visible.length - 1)) * plotW;
+  const tickMin = visible.length > 0 ? visible[0].tick : 0;
+  const tickMax = visible.length > 0 ? visible[visible.length - 1].tick : tickMin;
+  // X axis by tick VALUE (D-15), not array index: sparse replay keyframes
+  // are spaced by their real tick gaps.
+  const xAtTick = (tickValue: number): number => {
+    if (visible.length <= 1 || tickMax <= tickMin) return PAD_L + plotW / 2;
+    return PAD_L + ((tickValue - tickMin) / Math.max(1, tickMax - tickMin)) * plotW;
   };
+  const xAt = (idx: number): number => xAtTick(visible[idx]?.tick ?? tickMin);
   const yAt = (value: number): number =>
     PAD_T + plotH - (value / yMax) * plotH;
 
@@ -118,10 +125,26 @@ export function TelemetryStrip({ controller }: TelemetryStripProps): JSX.Element
   const sumCheckOk = sumCheckErr < 1e-5;
 
   let meanRbEff = snap ? snap.right.rbEff : 0;
-  if (visible.length > 0) {
+  if (visible.length === 1) {
+    meanRbEff = visible[0].right.rbEff;
+  } else if (visible.length > 1) {
+    // Time-weighted (trapezoidal over tick gaps) mean (D-15). Consecutive
+    // sandbox macros have dt=1, so this reduces to the arithmetic mean.
     let acc = 0;
-    for (const point of visible) acc += point.right.rbEff;
-    meanRbEff = acc / visible.length;
+    for (let i = 0; i < visible.length - 1; i += 1) {
+      const gap = visible[i + 1].tick - visible[i].tick;
+      if (gap > 0) {
+        acc += 0.5 * (visible[i].right.rbEff + visible[i + 1].right.rbEff) * gap;
+      }
+    }
+    const span = visible[visible.length - 1].tick - visible[0].tick;
+    if (span > 0) {
+      meanRbEff = acc / span;
+    } else {
+      let sum = 0;
+      for (const point of visible) sum += point.right.rbEff;
+      meanRbEff = sum / visible.length;
+    }
   }
 
   const pillarTotal = pillarSum;
@@ -144,7 +167,7 @@ export function TelemetryStrip({ controller }: TelemetryStripProps): JSX.Element
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-sm font-semibold">
-          {t('SLA_v3 composition — Right policy stacked vs Left dashed')}
+          {t('Snapshot SLA_v3 composition — Right policy stacked vs Left dashed')}
         </h2>
         <span className="text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
           {t('y-max {ymax} pts · {count} pts', {
@@ -261,7 +284,7 @@ export function TelemetryStrip({ controller }: TelemetryStripProps): JSX.Element
 
       <div className="mt-2 grid grid-cols-3 gap-1.5 xl:grid-cols-6">
         <div className={tileClass}>
-          <span className={tileLabel}>{t('Total SLA_v3')}</span>
+          <span className={tileLabel}>{t('Snapshot SLA_v3')}</span>
           <span className={tileValue}>{rightCumSla.toFixed(2)}</span>
         </div>
         <div className={tileClass}>

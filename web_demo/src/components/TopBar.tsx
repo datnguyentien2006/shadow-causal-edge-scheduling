@@ -165,7 +165,7 @@ export function TopBar(props: TopBarProps) {
                 : `${modeButtonBase} text-slate-600 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-700`
             }
           >
-            {t('Interactive iFogSim2 Sandbox')}
+            {t('V1-Aligned 60-FPS Fluid Sandbox (Live 6,023-param ShadowNet-V2.2c)')}
           </button>
         </div>
 

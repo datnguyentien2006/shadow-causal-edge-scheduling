@@ -44,8 +44,11 @@ export function BrainInspector(props: BrainInspectorProps) {
   const bandX1 = xOf(trustHigh);
   const bandMidX = (bandX0 + bandX1) / 2;
   const baseX = xOf(rbBase);
-  const arrowEndX = xOf(Math.min(0.45, Math.max(0, rbBase + brain.deltaRbRaw)));
-  const arrowDir = arrowEndX >= baseX ? 1 : -1;
+  // Arrow endpoint reflects the raw GRU mu proposal (rbBase + muRb clipped
+  // to [0,0.45]); deltaRbRaw already includes the -0.20 centering and must
+  // not be added to rbBase again (D-05).
+  const arrowEndX = xOf(Math.min(0.45, Math.max(0, rbBase + brain.muRb)));
+  const arrowDir = brain.muRb >= 0 ? 1 : -1;
   const thumbX = xOf(brain.rbEff);
   const clamped = brain.wasClampedLow || brain.wasClampedHigh;
   const thumbColor = clamped ? '#F59E0B' : '#10B981';
@@ -53,13 +56,21 @@ export function BrainInspector(props: BrainInspectorProps) {
   const effAnchor = thumbX > 212 ? 'end' : thumbX < 88 ? 'start' : 'middle';
   const effTextX = effAnchor === 'end' ? gaugeX1 : effAnchor === 'start' ? gaugeX0 : effLabelX;
   const rpqLabelX = Math.min(246, Math.max(52, baseX));
-  const arrowLabelX = Math.min(244, Math.max(54, (baseX + arrowEndX) / 2));
+  const arrowLabelX = Math.min(200, Math.max(54, (baseX + arrowEndX) / 2));
+  // Bonus overlap fix: when the thumb is far right, rb_eff and mu labels
+  // would collide at y=15 — drop the mu readout to y=28.
+  const muY = thumbX > 200 ? 28 : 15;
+  // Normalised decision countdown (D-21): 0 at a decision tick, in macros.
+  const countdownN =
+    brain.mRb > 0
+      ? (((brain.ticksUntilNextRbDecision % brain.mRb) + brain.mRb) % brain.mRb)
+      : 0;
 
   const valveCaption =
-    snapshot.cond === 'A' || snapshot.bCap <= 0
-      ? t('Full [0, 0.45] (Cond A unbounded)')
+    snapshot.bCap <= 0
+      ? t('Full [0, 0.45] (unbounded buffer)')
       : brain.trustRegionOn
-        ? t('[0.65·rb_base, min(0.45, rb_base+0.10)] (Cond B)')
+        ? t('[0.65·rb_base, min(0.45, rb_base+0.10)] (finite buffer)')
         : t('Trust OFF · [0, 0.45] unconstrained');
 
   /* ---- Card B: heartbeat ring geometry ---- */
@@ -113,7 +124,7 @@ export function BrainInspector(props: BrainInspectorProps) {
           </text>
           <text
             x={gaugeX1}
-            y={15}
+            y={muY}
             textAnchor="end"
             fontSize="9.5"
             fill="#94A3B8"
@@ -149,7 +160,7 @@ export function BrainInspector(props: BrainInspectorProps) {
             fill="#818CF8"
             className="mono-num"
           >
-            {t('GRU Δrb {value}', { value: fmtSigned(brain.deltaRbRaw) })}
+            {t('GRU mu {value}', { value: fmtSigned(brain.muRb) })}
           </text>
 
           {/* RPQ anchor label */}
@@ -282,6 +293,11 @@ export function BrainInspector(props: BrainInspectorProps) {
           <span className="mono-num text-[11px] text-slate-600 dark:text-slate-300">
             {t('Δrb applied {value}', { value: fmtSigned(brain.deltaRbApplied) })}
           </span>
+          {mode === 'replay' && !brain.usedLiveTsEngine && (
+            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+              {t('Interpolated snapshot · brain values at decision frames only')}
+            </span>
+          )}
         </div>
         <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{valveCaption}</p>
         {!brain.active && (
@@ -383,7 +399,7 @@ export function BrainInspector(props: BrainInspectorProps) {
                 ? t('NON-NEURAL · recorded values')
                 : decisionActive
                   ? t('AI ACTIVE · DECISION · 6,023 params')
-                  : t('HOLD · 0 µs amortized')}
+                  : t('HOLD · offset held (forward every macro)')}
             </p>
             <p className="mono-num text-slate-700 dark:text-slate-200">
               {t('inference {ms} ms', { ms: brain.inferenceMs.toFixed(3) })}
@@ -403,7 +419,7 @@ export function BrainInspector(props: BrainInspectorProps) {
               </div>
             </div>
             <p className="text-slate-600 dark:text-slate-300">
-              {t('next AI decision in {n} ticks', { n: brain.ticksUntilNextRbDecision })}
+              {t('next AI decision in {n} macros', { n: countdownN })}
             </p>
             <p className="mono-num text-slate-600 dark:text-slate-300">
               {t('M_node={m} · node tick {state}', {

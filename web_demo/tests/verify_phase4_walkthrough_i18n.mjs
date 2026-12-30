@@ -16,9 +16,13 @@
 //   dist_bundle: production assets exist, relative paths, JS/CSS raw+gzip
 //     budgets, model/trace hashes match public/, no external CDN, and
 //     package.json carries no new dependencies.
-//   paper_facts: the honest paper numbers must be present somewhere in
-//     web_demo/src/** (drawer/dictionary copy), with the Ghent delta
-//     phrased without the locked-split token.
+//   paper_facts: the honest paper numbers must be present in web_demo/src/**
+//     (drawer/dictionary copy) with their D-19 provenance tags, the false
+//     consulted-once / bare-0µs / untagged-0.665 claims must be absent, and
+//     the Ghent delta must be phrased without the locked-split token.
+//   frozen_files: the 12 truly-frozen core/model/trace files must match the
+//     restored Phase-4 audit snapshot; sandboxEnv.ts is tracked separately
+//     as authorized_sandbox_v202 and never gated on its historical hash.
 //
 // Compiles translations + walkthrough steps + engine + the pure controller
 // helpers with esbuild into web_demo/.parity_build/, imports the bundle,
@@ -82,6 +86,24 @@ const IMPL_A_FILES = [
 const FORBIDDEN_SUBSTRINGS = [
   'crossnode', 'ghent_unseen', 'iot_sensor_test', 'test_n32', 'n64', 'n100',
 ];
+// Truly-frozen 12 in the restored abbd1dc audit snapshot (repo-relative).
+// sandboxEnv.ts is the 13th historical entry, tracked separately below as
+// authorized_sandbox_v202 — never compared to its historical hash.
+const SANDBOX_ENGINE_REL = 'web_demo/src/engine/sandboxEnv.ts';
+const EXPECTED_FROZEN12 = [
+  'web_demo/src/engine/types.ts',
+  'web_demo/src/engine/rpq.ts',
+  'web_demo/src/engine/shadowNetV2.ts',
+  'web_demo/src/engine/replayTypes.ts',
+  'web_demo/src/engine/shadowRace.ts',
+  'web_demo/src/engine/index.ts',
+  'web_demo/public/models/v22c_pilot_best.json',
+  'web_demo/public/traces/manifest.json',
+  'web_demo/public/traces/replay_01_condA_outage_rescue.json',
+  'web_demo/public/traces/replay_02_condB_safe_trust_region.json',
+  'web_demo/public/traces/replay_03_condB_cadence_m64_vs_m1.json',
+  'web_demo/public/traces/replay_04_moduleD_4phase_shift.json',
+];
 const JS_RAW_BUDGET = 500 * 1024;
 const JS_GZIP_BUDGET = 160 * 1024;
 const CSS_RAW_BUDGET = 60 * 1024;
@@ -120,8 +142,10 @@ const EXPECTED_STEP_BINDINGS = [
     bundleId: 'replay_03_condB_cadence_m64_vs_m1',
     leftArm: 'v22c_m1',
     rightArm: 'v22c_cm64',
-    keyMomentTick: 64,
-    keyMomentFrameIndex: 2,
+    // Frame 4 (tick 192) is the first frame where rb_eff AND cumSla both
+    // visibly diverge between M=64 and M=1 (frame 2/tick 64 is identical).
+    keyMomentTick: 192,
+    keyMomentFrameIndex: 4,
     frames: 24,
   },
   { number: 4, presetId: 'large_n_extrapolation' },
@@ -187,6 +211,10 @@ function scanLockedTokens() {
         excluded.push({ file: rel, token: 'word:test', kind: 'regex_method_call', context });
       } else if (/stress\s+test/i.test(windowText)) {
         excluded.push({ file: rel, token: 'word:test', kind: 'required_badge_copy', context });
+      } else if (/locked-test/i.test(windowText)) {
+        // Required D-19 provenance tag only ("440-slot (Paper locked-test
+        // aggregate)"); recorded transparently, never silently skipped.
+        excluded.push({ file: rel, token: 'word:test', kind: 'required_locked_test_tag_copy', context });
       } else {
         hits.push({ file: rel, token: 'word:test', context });
       }
@@ -609,6 +637,13 @@ function runStaticChecks(defects) {
     localized_canvas: (stageText.match(/\.t\(/g) || []).length > 5 && stageText.includes('.td('),
     keyboard_outage_alternative:
       stageText.includes('focus-within:not-sr-only') || stageText.includes('sr-only'),
+    // D-03 geometry: gate column, 45% ceiling and RPQ anchor diamond must all
+    // use the same absolute share scale (0..1), never the old rbBase/0.45.
+    gate_geometry_absolute_scale:
+      stageText.includes('const backH = layout.colH * clamp(smoothRb, 0, 1);') &&
+      stageText.includes('const ceilY = layout.colY + layout.colH * (1 - 0.45);') &&
+      stageText.includes('const rpqY = layout.colY + layout.colH * (1 - clamp(snap.right.rbBase, 0, 1));') &&
+      !stageText.includes('rbBase / 0.45'),
   };
   const css = {
     prefers_reduced_motion: cssText.includes('prefers-reduced-motion'),
@@ -712,8 +747,18 @@ function runPaperFactsChecks(defects) {
     ['parity_py_ts_3.33e-16', /3\.33[0-9]*e-16/],
     ['live_parity_1.11e-16', /1\.11[0-9]*e-16/],
     ['params_6023', /6,023/],
-    ['latency_0.117', /0\.117/],
-    ['amortized_0.665', /0\.665/],
+    // D-19 provenance tags (strict): every headline number must carry its
+    // source tag in src/** copy, in EN and in the VI dictionary values.
+    ['latency_0.117_tagged_phase2', /0\.117\s*ms\s*\(Phase-2 benchmark\)/],
+    ['paper_java_0.665_tagged', /0\.665\s*[µμ]s\/tick\s*\(Paper Java benchmark\)/],
+    ['slots_440_tagged_locked_test', /440-slot\s*\(Paper locked-test aggregate\)/],
+    ['ghent_tagged_unseen_split', /Ghent 4G unseen\s*\(Paper unseen-split aggregate\)/],
+    ['sandbox_label_v202', /V1-Aligned 60-FPS Fluid Sandbox \(Live 6,023-param ShadowNet-V2\.2c\)/],
+    ['sandbox_vs_replay_note', /Paper claims are proven in Exact Paper Replay mode and frozen paper receipts — not in this fluid sandbox/],
+    // Hotfix D-11: the old amortized-microseconds claim was false (the actor
+    // forwards every macro; only the executed offset/deltas are held).
+    // Require the honest forward-every-macro wording in src instead.
+    ['forward_every_macro_honesty', /forward(ed)? every macro/],
     ['static_frontier_-12.42', /[−-]12\.42/],
     ['ghent_delta_2.9916', /2\.9916/],
     ['replay04_cm64_58.27', /58\.27/],
@@ -746,16 +791,85 @@ function runPaperFactsChecks(defects) {
   if (!noLockedGhentToken) {
     defects.push('paper facts: locked Ghent split token must not appear literally in src/**');
   }
+  // Explicit negative scans for the false cadence/latency claims. The bare
+  // zero-microseconds pattern excludes a leading digit/dot so the honest
+  // tagged "0.665 µs/tick (Paper Java benchmark)" provenance is not a hit;
+  // every 0.665 occurrence must carry exactly that tag within its phrase.
+  const consultedOnceAbsent = !/consulted once/i.test(all);
+  if (!consultedOnceAbsent) {
+    defects.push('paper facts: false consulted-once cadence claim present in src/**');
+  }
+  const bareZeroMicroAbsent = !/(?<![0-9.])0\s*[µμ]s\b/.test(all);
+  if (!bareZeroMicroAbsent) {
+    defects.push('paper facts: false bare 0 µs latency claim present in src/**');
+  }
+  const untagged0665Contexts = [];
+  {
+    const re0665 = /0\.665/g;
+    let mm = null;
+    while ((mm = re0665.exec(all)) !== null) {
+      const phrase = all.slice(mm.index, mm.index + 60);
+      if (!/^0\.665\s*[µμ]s\/tick\s*\(Paper Java benchmark\)/.test(phrase)) {
+        untagged0665Contexts.push(all.slice(Math.max(0, mm.index - 24), mm.index + 36).replace(/\s+/g, ' ').trim());
+      }
+    }
+  }
+  const untagged0665Absent = untagged0665Contexts.length === 0;
+  if (!untagged0665Absent) {
+    defects.push(`paper facts: untagged 0.665 claim(s) present in src/**: ${untagged0665Contexts.join(' | ')}`);
+  }
+  // D-19 tags must survive translation: the VI dictionary section itself
+  // (not just the EN keys / call sites elsewhere in src/**) must carry them.
+  const viTags = {
+    latency_0117_tagged_phase2: false,
+    paper_java_0665_tagged: false,
+    slots_440_tagged_locked_test: false,
+    ghent_tagged_unseen_split: false,
+    sandbox_label_v202: false,
+    sandbox_vs_replay_note: false,
+  };
+  try {
+    const transText = fs.readFileSync(path.join(SRC_DIR, 'i18n', 'translations.ts'), 'utf8');
+    const viStart = transText.indexOf('const vi');
+    const viText = viStart >= 0 ? transText.slice(viStart) : '';
+    viTags.latency_0117_tagged_phase2 = /0\.117\s*ms\s*\(Phase-2 benchmark\)/.test(viText);
+    viTags.paper_java_0665_tagged = /0\.665\s*[µμ]s\/tick\s*\(Paper Java benchmark\)/.test(viText);
+    viTags.slots_440_tagged_locked_test = /440-slot\s*\(Paper locked-test aggregate\)/.test(viText);
+    viTags.ghent_tagged_unseen_split = /Ghent 4G unseen\s*\(Paper unseen-split aggregate\)/.test(viText);
+    viTags.sandbox_label_v202 = /V1-Aligned 60-FPS Fluid Sandbox/.test(viText)
+      && /6,023/.test(viText) && /ShadowNet-V2\.2c/.test(viText);
+    viTags.sandbox_vs_replay_note = /Exact Paper Replay/.test(viText) && /frozen paper receipts/.test(viText);
+    for (const [name, ok] of Object.entries(viTags)) {
+      if (!ok) defects.push(`paper facts VI: required D-19 tag missing from VI dictionary (${name})`);
+    }
+  } catch (err) {
+    defects.push(`paper facts VI: cannot read translations.ts: ${err.message}`);
+  }
+  const viTagsPass = Object.values(viTags).every(Boolean);
   return {
     found,
     ghent_word_near_delta: ghentNearDelta,
     no_locked_ghent_token: noLockedGhentToken,
-    pass: Object.values(found).every(Boolean) && ghentNearDelta && noLockedGhentToken,
+    false_claims_absent: {
+      consulted_once: consultedOnceAbsent,
+      bare_zero_microseconds: bareZeroMicroAbsent,
+      untagged_0_665: untagged0665Absent,
+      untagged_0_665_contexts: untagged0665Contexts,
+    },
+    vi_tags: viTags,
+    pass: Object.values(found).every(Boolean) && ghentNearDelta && noLockedGhentToken
+      && consultedOnceAbsent && bareZeroMicroAbsent && untagged0665Absent && viTagsPass,
   };
 }
 
 function runFrozenChecks(defects) {
-  const result = { checked: 0, mismatches: [], pass: false };
+  const result = {
+    checked: 0,
+    mismatches: [],
+    pass: false,
+    snapshot_entries_including_sandbox: 0,
+    authorized_sandbox_v202: null,
+  };
   let audit = null;
   try {
     audit = JSON.parse(fs.readFileSync(AUDIT_PATH, 'utf8'));
@@ -763,12 +877,46 @@ function runFrozenChecks(defects) {
     defects.push(`frozen files: cannot read Phase-4 audit snapshot: ${err.message}`);
     return result;
   }
-  const frozen =
+  // The restored abbd1dc snapshot lists 13 historical entries. sandboxEnv.ts
+  // is the authorized V2.0.2 fluid engine: filter it OUT of the frozen
+  // comparison and track it separately (never compare to its old hash).
+  const snapshot =
     audit && audit.freeze_snapshot && Array.isArray(audit.freeze_snapshot.frozen_13_files)
       ? audit.freeze_snapshot.frozen_13_files
       : [];
-  if (frozen.length !== 13) {
-    defects.push(`frozen files: audit snapshot lists ${frozen.length} files, expected 13`);
+  result.snapshot_entries_including_sandbox = snapshot.length;
+  const normalizeRepoRel = (p) => {
+    const s = String(p || '');
+    return s.startsWith('web_demo/') ? s : `web_demo/${s}`;
+  };
+  const sandboxEntry = snapshot.find((e) => normalizeRepoRel(e.path) === SANDBOX_ENGINE_REL) || null;
+  const frozen = snapshot.filter((e) => normalizeRepoRel(e.path) !== SANDBOX_ENGINE_REL);
+  if (!sandboxEntry) {
+    defects.push(`frozen files: audit snapshot has no separate ${SANDBOX_ENGINE_REL} entry to track`);
+  } else {
+    const info = fileInfo(SANDBOX_ENGINE_REL.slice('web_demo/'.length));
+    if (info.missing) {
+      defects.push(`frozen files: authorized sandbox engine missing on disk: ${SANDBOX_ENGINE_REL}`);
+    }
+    result.authorized_sandbox_v202 = {
+      path: SANDBOX_ENGINE_REL,
+      historical_snapshot_sha256: sandboxEntry.sha256,
+      historical_snapshot_bytes: sandboxEntry.bytes,
+      disk_sha256: info.sha256,
+      disk_bytes: info.bytes,
+      matches_historical_snapshot: !info.missing && info.sha256 === sandboxEntry.sha256 && info.bytes === sandboxEntry.bytes,
+      classification: 'authorized_sandbox_v202',
+    };
+  }
+  const frozenSetOk =
+    frozen.length === 12 &&
+    EXPECTED_FROZEN12.every((p) => frozen.some((e) => normalizeRepoRel(e.path) === p)) &&
+    frozen.every((e) => EXPECTED_FROZEN12.includes(normalizeRepoRel(e.path)));
+  if (!frozenSetOk) {
+    defects.push(
+      `frozen files: audit snapshot minus sandboxEnv.ts must list exactly the frozen 12 `
+      + `(listed ${frozen.length}: ${frozen.map((e) => normalizeRepoRel(e.path)).join(', ') || 'none'})`,
+    );
   }
   for (const entry of frozen) {
     result.checked += 1;
@@ -787,7 +935,14 @@ function runFrozenChecks(defects) {
       defects.push(`frozen file changed: ${entry.path}`);
     }
   }
-  result.pass = result.checked === 13 && result.mismatches.length === 0;
+  result.pass = Boolean(
+    frozenSetOk &&
+    sandboxEntry &&
+    result.authorized_sandbox_v202 &&
+    !fileInfo(SANDBOX_ENGINE_REL.slice('web_demo/'.length)).missing &&
+    result.checked === 12 &&
+    result.mismatches.length === 0,
+  );
   return result;
 }
 

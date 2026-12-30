@@ -42,7 +42,35 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
       ? snap && snap.brain.usedLiveTsEngine
         ? t('Live TS float64 engine · interpolated between sparse keyframes')
         : t('Exact frozen replay · interpolated between sparse keyframes')
-      : t('Live TS float64 engine · in-browser sandbox');
+      : `${t('Live TS float64 engine · in-browser sandbox')} · ${t('V1-Aligned 60-FPS Fluid Sandbox (Live 6,023-param ShadowNet-V2.2c)')}`;
+
+  // Winner-aware right-card theming (D-18): emerald only when right wins.
+  const rightCardClass =
+    deltaSla < -1e-12
+      ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-700 dark:bg-emerald-500/10'
+      : deltaSla > 1e-12
+        ? 'border-rose-300 bg-rose-50 dark:border-rose-700/60 dark:bg-rose-500/10'
+        : 'border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800/60';
+  const rightLabelClass =
+    deltaSla < -1e-12
+      ? 'text-emerald-800 dark:text-emerald-200'
+      : deltaSla > 1e-12
+        ? 'text-rose-800 dark:text-rose-200'
+        : 'text-slate-600 dark:text-slate-300';
+  const rightSubClass =
+    deltaSla < -1e-12
+      ? 'text-emerald-700 dark:text-emerald-300'
+      : deltaSla > 1e-12
+        ? 'text-rose-700 dark:text-rose-300'
+        : 'text-slate-500 dark:text-slate-400';
+  const rightValueClass =
+    deltaSla < -1e-12
+      ? 'text-emerald-900 dark:text-emerald-100'
+      : deltaSla > 1e-12
+        ? 'text-rose-900 dark:text-rose-100'
+        : 'text-slate-900 dark:text-slate-100';
+  const winnerText =
+    deltaSla < -1e-12 ? t('Right wins') : deltaSla > 1e-12 ? t('Left wins') : t('Tie');
 
   const deltaText =
     deltaSla > 0
@@ -83,7 +111,7 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
               {leftLabel}
             </div>
             <div className="mt-1 text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              {t('SLA_v3')}
+              {t('Snapshot SLA_v3')}
             </div>
             <div className="text-2xl font-semibold tabular-nums">{leftSla.toFixed(2)}</div>
             <div className="mt-1 space-y-0.5 text-[11px] tabular-nums text-slate-600 dark:text-slate-300">
@@ -91,17 +119,17 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
               <div>{t('Worst Age {value}s', { value: leftWorst.toFixed(2) })}</div>
             </div>
           </div>
-          <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-2 dark:border-emerald-700 dark:bg-emerald-500/10">
-            <div className="truncate text-xs font-medium text-emerald-800 dark:text-emerald-200">
+          <div className={`rounded-lg border p-2 ${rightCardClass}`}>
+            <div className={`truncate text-xs font-medium ${rightLabelClass}`}>
               {rightLabel}
             </div>
-            <div className="mt-1 text-[11px] uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
-              {t('SLA_v3')}
+            <div className={`mt-1 text-[11px] uppercase tracking-wide ${rightSubClass}`}>
+              {t('Snapshot SLA_v3')}
             </div>
-            <div className="text-2xl font-semibold tabular-nums text-emerald-900 dark:text-emerald-100">
+            <div className={`text-2xl font-semibold tabular-nums ${rightValueClass}`}>
               {rightSla.toFixed(2)}
             </div>
-            <div className="mt-1 space-y-0.5 text-[11px] tabular-nums text-emerald-900 dark:text-emerald-100">
+            <div className={`mt-1 space-y-0.5 text-[11px] tabular-nums ${rightValueClass}`}>
               <div>{t('rb_eff {value}', { value: snap ? snap.right.rbEff.toFixed(3) : '0.000' })}</div>
               <div>{t('Worst Age {value}s', { value: rightWorst.toFixed(2) })}</div>
             </div>
@@ -114,6 +142,11 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
             {t('ΔSLA (Right − Left) {delta}', { delta: deltaText })}
           </span>
           <span className="text-xs tabular-nums text-slate-600 dark:text-slate-300">{pctText}</span>
+          <span
+            className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold ${deltaClass}`}
+          >
+            {winnerText}
+          </span>
         </div>
         <p className="mt-2 text-xs tabular-nums text-slate-600 dark:text-slate-300">
           {t('Worst Node Age: L {left}s vs R {right}s (Δ {delta}s)', {
@@ -284,6 +317,9 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
             <p className="mt-1 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
               {t('Click any edge node in the stage to toggle its outage (or use Outage Storm).')}
             </p>
+            <p className="mt-1 text-[11px] leading-snug text-amber-800 dark:text-amber-300">
+              {t('Paper claims are proven in Exact Paper Replay mode and frozen paper receipts — not in this fluid sandbox.')}
+            </p>
           </section>
 
           <section
@@ -314,17 +350,25 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
                   state: sandbox.backlogBurstActive ? t('ON') : t('OFF'),
                 })}
               </button>
-              <button
-                type="button"
-                aria-pressed={sandbox.trustRegionOn}
-                onClick={() => sandbox.setTrustRegionOn(!sandbox.trustRegionOn)}
-                className={`${segBase} ${sandbox.trustRegionOn ? segOn : segOff}`}
-              >
-                {t('Safe Trust-Region {state}', {
-                  state: sandbox.trustRegionOn ? t('ON') : t('OFF'),
-                })}
-              </button>
+              <span className="flex flex-col gap-0.5">
+                <button
+                  type="button"
+                  aria-pressed={sandbox.trustRegionOn}
+                  onClick={() => sandbox.setTrustRegionOn(!sandbox.trustRegionOn)}
+                  className={`${segBase} ${sandbox.trustRegionOn ? segOn : segOff}`}
+                >
+                  {t('Safe Trust-Region {state}', {
+                    state: sandbox.trustRegionOn ? t('ON') : t('OFF'),
+                  })}
+                </button>
+                <span className="text-[10px] leading-snug text-slate-500 dark:text-slate-400">
+                  {t('Setting change — restarts the run')}
+                </span>
+              </span>
             </div>
+            <p className="mt-1 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+              {t('Applies live — no reset')}
+            </p>
 
             <div className="mt-3 space-y-2 text-xs tabular-nums">
               <label className="block">
@@ -342,6 +386,9 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
                   onChange={(e) => sandbox.setDeratingFactor(Number(e.target.value))}
                   className="mt-1 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                 />
+                <span className="block text-[10px] leading-snug text-slate-500 dark:text-slate-400">
+                  {t('Applies live — no reset')}
+                </span>
               </label>
               <label className="block">
                 <span className="flex justify-between">
@@ -358,10 +405,13 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
                   onChange={(e) => sandbox.setBaseRho(Number(e.target.value))}
                   className="mt-1 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                 />
+                <span className="block text-[10px] leading-snug text-slate-500 dark:text-slate-400">
+                  {t('Setting change — restarts the run')}
+                </span>
               </label>
               <label className="block">
                 <span className="flex justify-between">
-                  <span>{t('Shadow Fog g14')}</span>
+                  <span>{t('Telemetry loss prob. p_loss (input)')}</span>
                   <span>{sandbox.telemetryNoiseG14.toFixed(2)}</span>
                 </span>
                 <input
@@ -370,15 +420,26 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
                   max={0.25}
                   step={0.01}
                   value={sandbox.telemetryNoiseG14}
-                  aria-label={t('Shadow Fog g14')}
+                  aria-label={t('Telemetry loss prob. p_loss (input)')}
                   onChange={(e) => sandbox.setTelemetryNoiseG14(Number(e.target.value))}
                   className="mt-1 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                 />
+                <span className="block text-[10px] leading-snug text-slate-500 dark:text-slate-400">
+                  {t(
+                    'Displayed g14 is the stale>10-tick EMA, not this probability. Cond A ideal forces loss 0.',
+                  )}
+                </span>
+                <span className="block text-[10px] leading-snug text-slate-500 dark:text-slate-400">
+                  {t('Setting change — restarts the run')}
+                </span>
               </label>
             </div>
           </section>
 
           <section aria-label={t('Network controls')} className="space-y-2 text-xs">
+            <p className="text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+              {t('Setting change — restarts the run')}
+            </p>
             <div>
               <span className="font-medium text-slate-600 dark:text-slate-300">N</span>
               <div className="mt-1 flex gap-1">

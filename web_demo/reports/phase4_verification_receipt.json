@@ -4,8 +4,8 @@
   "task": "WebDemo-P4-WalkthroughPolish",
   "agent": "bf-work-impl-b",
   "model": "opencode-go/muse-ember-1.1#max",
-  "date": "2026-12-29T14:32:46.686Z",
-  "wall_s": 0.21260160000000003,
+  "date": "2026-12-30T00:07:01.118Z",
+  "wall_s": 0.19765190000000002,
   "provenance": {
     "branch": "v2-adapter-ai",
     "head_from_audit": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
@@ -17,8 +17,8 @@
     "files": [
       {
         "path": "src/i18n/translations.ts",
-        "sha256": "72d7dbf737769b01caafa0ba3cccf778d13e28fc46add5cdcd1f1671e615a121",
-        "bytes": 62088,
+        "sha256": "bf3c5bb1990a8922d8751a3c5a1c48d1e3fcafa0d65657d15446a4c8eec3cb2e",
+        "bytes": 68264,
         "missing": false
       },
       {
@@ -29,8 +29,8 @@
       },
       {
         "path": "src/walkthrough/walkthroughSteps.ts",
-        "sha256": "14c2a8f983979f43e81d19bfefc1f6f1520d65004303e57baca6aac0ac79a64a",
-        "bytes": 5911,
+        "sha256": "549c31ca691d36a64af07cf2920daa322eb11855fb2e8f657e0771daea61b811",
+        "bytes": 6112,
         "missing": false
       },
       {
@@ -41,8 +41,8 @@
       },
       {
         "path": "src/components/PaperInfoDrawer.tsx",
-        "sha256": "04e2b6c88361fbc8db40a5d6e0ff486f0bf2e955155892215fc2b39ad1455620",
-        "bytes": 11377,
+        "sha256": "a7c4ef9b6a8c679e8d5f280adf60a6c438308dcea985652cf14471c18f5eff13",
+        "bytes": 12446,
         "missing": false
       },
       {
@@ -65,32 +65,32 @@
       },
       {
         "path": "src/components/TopBar.tsx",
-        "sha256": "9018172ef711f66746c54afb8044578ab7113d8e13aad68000075c9d8947c8aa",
-        "bytes": 12476,
+        "sha256": "adc0fbcab551744e279f12bf9a832f201e1adcbe8a26e1c5b42fade7d6c2d07f",
+        "bytes": 12514,
         "missing": false
       },
       {
         "path": "src/components/ArbitrationStage.tsx",
-        "sha256": "86566203e72cbfc48b51ac144326794e834796fe51c31542536bc76fb0b896c8",
-        "bytes": 43614,
+        "sha256": "b2e0600cdbc4f56bfe1728d65f905b3b18fe7059d77cb0ff3dde835afbb77949",
+        "bytes": 46617,
         "missing": false
       },
       {
         "path": "src/components/BrainInspector.tsx",
-        "sha256": "19cdf744ad76f4a345da1b294f684abd671b0471875985384ba2966980cbbd3e",
-        "bytes": 18930,
+        "sha256": "422e52734f2451a0df9a05781df15d6a2f3bd92588e5f3044cf1612561865068",
+        "bytes": 19786,
         "missing": false
       },
       {
         "path": "src/components/PolicyRacePanel.tsx",
-        "sha256": "c794847328114cf4e800c6502d440cb977d88ff098453c3dada594e788b43413",
-        "bytes": 20640,
+        "sha256": "12efe65c717c60908174ff403480b80c70c6f1a09dcf9cafb6c86fdaf32b7c50",
+        "bytes": 23665,
         "missing": false
       },
       {
         "path": "src/components/TelemetryStrip.tsx",
-        "sha256": "7d406d2dff46669719aec1b377be9d2e73eed2e5f4b3f31b4ee34490e7450346",
-        "bytes": 10925,
+        "sha256": "ae2368941e23ebaf175a376145a145d55a297b7581f89a450db8176dbc346dc0",
+        "bytes": 12023,
         "missing": false
       },
       {
@@ -101,8 +101,8 @@
       },
       {
         "path": "src/hooks/useSimulationController.ts",
-        "sha256": "d64dd7ce38f9d945707b39e34693937557531ef189b24efe706168224f8d763b",
-        "bytes": 63735,
+        "sha256": "64a979ba4e325b6d6abb2ec9b8cc4ecdf010e45e26616aa76a05e0ebd35720bc",
+        "bytes": 64084,
         "missing": false
       },
       {
@@ -173,8 +173,8 @@
       },
       {
         "path": "src/engine/sandboxEnv.ts",
-        "sha256": "f9eaa6ec7a6ba041f3805337d25fb5a4b321ea4c4ec631320c4726ab7d6d7969",
-        "bytes": 38243,
+        "sha256": "5bc4a8dd316c558c417c26defb35ee0e83416ff83fcbb20dfe4f266b6f760958",
+        "bytes": 61969,
         "missing": false
       },
       {
@@ -197,21 +197,21 @@
       },
       {
         "path": "tests/verify_phase4_walkthrough_i18n.mjs",
-        "sha256": "9273a52fe01f0e20f2f294a0b99c2a84ec3e50b55326d77329d12f5448e17007",
-        "bytes": 40659,
+        "sha256": "092db8d2ad7f9fedf5fa58df554e2467b0049a62d76d9597cb7702cd91e5673b",
+        "bytes": 48993,
         "missing": false
       }
     ]
   },
   "i18n": {
-    "key_count_en": 332,
-    "key_count_vi": 332,
+    "key_count_en": 344,
+    "key_count_vi": 344,
     "missing_in_vi": [],
     "extra_in_vi": [],
     "empty_en": [],
     "empty_vi": [],
     "keys_equal": true,
-    "diacritics_vi_count": 290,
+    "diacritics_vi_count": 303,
     "domain_coverage_checked": 56,
     "domain_coverage_missing": [],
     "pass": true
@@ -318,8 +318,8 @@
         "bundleId": "replay_03_condB_cadence_m64_vs_m1",
         "leftArm": "v22c_m1",
         "rightArm": "v22c_cm64",
-        "keyMomentTick": 64,
-        "keyMomentFrameIndex": 2,
+        "keyMomentTick": 192,
+        "keyMomentFrameIndex": 4,
         "presetId": null,
         "translation_keys": {
           "titleKey": {
@@ -328,7 +328,7 @@
             "vi": true
           },
           "bodyKey": {
-            "key": "Cond B, N=32, replay_03. The 6,023-parameter actor is consulted once every 64 ticks (0.665 µs per tick amortized) and its offset is held between decisions, which avoids chattering on noisy telemetry. Frame 2 (tick 64) is the first held block rolling over.",
+            "key": "Cond B, N=32, replay_03. The 6,023-parameter actor is forwarded every macro; for M=64 the executed rb offset and node deltas are re-read only at decision macros (t%64==0) and held between, while M=1 re-reads every macro. GRU hidden state updates every macro in both arms. Frame 4 (tick 192) is the first frame where rb_eff and SLA_v3 visibly diverge.",
             "en": true,
             "vi": true
           },
@@ -350,7 +350,7 @@
           }
         },
         "frames": 24,
-        "frame_tick_at_key_index": 64,
+        "frame_tick_at_key_index": 192,
         "bindings_match_expected": true,
         "pass": true
       },
@@ -373,12 +373,12 @@
             "vi": true
           },
           "bodyKey": {
-            "key": "Live sandbox, Cond B, N=64. The permutation-invariant NodeMLP was trained only at N=6 and N=32, yet it runs zero-shot here at 0.117 ms per tick in your browser (measured mean 0.1173 ms at N=64 on the desktop rig).",
+            "key": "Live sandbox, Cond B, N=64. The permutation-invariant NodeMLP was trained only at N=6 and N=32, yet it runs zero-shot here in your browser (0.117 ms (Phase-2 benchmark), measured mean 0.1173 ms at N=64 on the desktop rig).",
             "en": true,
             "vi": true
           },
           "takeawayKey": {
-            "key": "Zero-shot scaling holds: −0.166 pts versus RPQ on the held-out large-scale evaluation (p_Holm = 8.08e-7), with live dual-race inference at 0.117 ms per tick.",
+            "key": "[Paper aggregate — not a live sandbox measurement] Zero-shot scaling holds: −0.166 pts versus RPQ on the held-out large-scale evaluation (p_Holm = 8.08e-7), with live dual-race inference at 0.117 ms (Phase-2 benchmark) per tick.",
             "en": true,
             "vi": true
           },
@@ -393,7 +393,7 @@
             "vi": true
           },
           "honestNoteKey": {
-            "key": "Honest limits: replay_04 (Module D, four-phase shift) is a trade-off, not a win — V2.2c 58.27 vs RPQ 58.13 (+0.14), Fixed-C2 55.72 lowest. On Ghent 4G unseen data V2.2c is +2.9916 worse than Fixed-C2 on SLA. Full details: Paper & Parity.",
+            "key": "Honest limits: replay_04 (Module D, four-phase shift) is a trade-off, not a win — V2.2c 58.27 vs RPQ 58.13 (+0.14), Fixed-C2 55.72 lowest. Ghent 4G unseen (Paper unseen-split aggregate): V2.2c is +2.9916 worse than Fixed-C2 on SLA. Full details: Paper & Parity.",
             "en": true,
             "vi": true
           }
@@ -440,7 +440,8 @@
       "match_media": true,
       "uses_locale": true,
       "localized_canvas": true,
-      "keyboard_outage_alternative": true
+      "keyboard_outage_alternative": true,
+      "gate_geometry_absolute_scale": true
     },
     "index_css": {
       "prefers_reduced_motion": true,
@@ -472,6 +473,18 @@
       "hits": [],
       "excluded_word_test": [
         {
+          "file": "src/components/PaperInfoDrawer.tsx",
+          "token": "word:test",
+          "kind": "required_locked_test_tag_copy",
+          "context": "\"440-slot (Paper locked-test aggregate) — one-shot h"
+        },
+        {
+          "file": "src/components/PaperInfoDrawer.tsx",
+          "token": "word:test",
+          "kind": "required_locked_test_tag_copy",
+          "context": "\"440-slot (Paper locked-test aggregate) — one-shot h"
+        },
+        {
           "file": "src/engine/replayTypes.ts",
           "token": "word:test",
           "kind": "regex_method_call",
@@ -487,7 +500,7 @@
           "file": "src/i18n/translations.ts",
           "token": "word:test",
           "kind": "required_badge_copy",
-          "context": "ap.\", \"4-Phase Stress Test · Honest Trade-off\": \"4"
+          "context": "p.\", \"4-Phase Stress Test · Honest Trade-off\": \"4"
         },
         {
           "file": "src/i18n/translations.ts",
@@ -498,8 +511,32 @@
         {
           "file": "src/i18n/translations.ts",
           "token": "word:test",
+          "kind": "required_locked_test_tag_copy",
+          "context": "\"440-slot (Paper locked-test aggregate) — one-shot h"
+        },
+        {
+          "file": "src/i18n/translations.ts",
+          "token": "word:test",
+          "kind": "required_locked_test_tag_copy",
+          "context": "\"440-slot (Paper locked-test aggregate) — one-shot h"
+        },
+        {
+          "file": "src/i18n/translations.ts",
+          "token": "word:test",
           "kind": "required_badge_copy",
-          "context": "ịp.\", \"4-Phase Stress Test · Honest Trade-off\": \"Ứ"
+          "context": "p.\", \"4-Phase Stress Test · Honest Trade-off\": \"Ứ"
+        },
+        {
+          "file": "src/i18n/translations.ts",
+          "token": "word:test",
+          "kind": "required_locked_test_tag_copy",
+          "context": "\"440-slot (Paper locked-test aggregate) — one-shot h"
+        },
+        {
+          "file": "src/i18n/translations.ts",
+          "token": "word:test",
+          "kind": "required_locked_test_tag_copy",
+          "context": "440-slot (Paper locked-test aggregate)\", \"220 ep"
         }
       ],
       "pass": true
@@ -510,24 +547,24 @@
     "index_exists": true,
     "assets": [
       {
-        "ref": "./assets/index-1PuRtVLk.js",
-        "path": "dist/assets/index-1PuRtVLk.js",
+        "ref": "./assets/index-CjXBnrSH.js",
+        "path": "dist/assets/index-CjXBnrSH.js",
         "exists": true,
-        "bytes": 429775,
-        "sha256": "8f60e5e34923a92af30fc9d5b7416fe96115071901892a6d5d531ff42df4063b"
+        "bytes": 447609,
+        "sha256": "ee0fa99369c19de9ddebf31b4ab627c4c63a89e0602e45ada52eafd7646bb23e"
       },
       {
-        "ref": "./assets/index-_n5xO1PE.css",
-        "path": "dist/assets/index-_n5xO1PE.css",
+        "ref": "./assets/index-DGwsy3NE.css",
+        "path": "dist/assets/index-DGwsy3NE.css",
         "exists": true,
-        "bytes": 41678,
-        "sha256": "595ee59f7cfd13310515acf30cc0b2b40b677be1fcbbf0eca2ca4eff8c6db15c"
+        "bytes": 42769,
+        "sha256": "aa13793ea181bf75de00eaaf44ebf4c2e4cd813d681e323f4f6cd18862b3076f"
       }
     ],
-    "js_raw_bytes": 429775,
-    "js_gzip_bytes": 123729,
-    "css_raw_bytes": 41678,
-    "css_gzip_bytes": 8033,
+    "js_raw_bytes": 447609,
+    "js_gzip_bytes": 128693,
+    "css_raw_bytes": 42769,
+    "css_gzip_bytes": 8158,
     "js_budget_pass": true,
     "css_budget_pass": true,
     "model_sha_matches": true,
@@ -580,14 +617,14 @@
   },
   "checks": {
     "i18n": {
-      "key_count_en": 332,
-      "key_count_vi": 332,
+      "key_count_en": 344,
+      "key_count_vi": 344,
       "missing_in_vi": [],
       "extra_in_vi": [],
       "empty_en": [],
       "empty_vi": [],
       "keys_equal": true,
-      "diacritics_vi_count": 290,
+      "diacritics_vi_count": 303,
       "domain_coverage_checked": 56,
       "domain_coverage_missing": [],
       "pass": true
@@ -694,8 +731,8 @@
           "bundleId": "replay_03_condB_cadence_m64_vs_m1",
           "leftArm": "v22c_m1",
           "rightArm": "v22c_cm64",
-          "keyMomentTick": 64,
-          "keyMomentFrameIndex": 2,
+          "keyMomentTick": 192,
+          "keyMomentFrameIndex": 4,
           "presetId": null,
           "translation_keys": {
             "titleKey": {
@@ -704,7 +741,7 @@
               "vi": true
             },
             "bodyKey": {
-              "key": "Cond B, N=32, replay_03. The 6,023-parameter actor is consulted once every 64 ticks (0.665 µs per tick amortized) and its offset is held between decisions, which avoids chattering on noisy telemetry. Frame 2 (tick 64) is the first held block rolling over.",
+              "key": "Cond B, N=32, replay_03. The 6,023-parameter actor is forwarded every macro; for M=64 the executed rb offset and node deltas are re-read only at decision macros (t%64==0) and held between, while M=1 re-reads every macro. GRU hidden state updates every macro in both arms. Frame 4 (tick 192) is the first frame where rb_eff and SLA_v3 visibly diverge.",
               "en": true,
               "vi": true
             },
@@ -726,7 +763,7 @@
             }
           },
           "frames": 24,
-          "frame_tick_at_key_index": 64,
+          "frame_tick_at_key_index": 192,
           "bindings_match_expected": true,
           "pass": true
         },
@@ -749,12 +786,12 @@
               "vi": true
             },
             "bodyKey": {
-              "key": "Live sandbox, Cond B, N=64. The permutation-invariant NodeMLP was trained only at N=6 and N=32, yet it runs zero-shot here at 0.117 ms per tick in your browser (measured mean 0.1173 ms at N=64 on the desktop rig).",
+              "key": "Live sandbox, Cond B, N=64. The permutation-invariant NodeMLP was trained only at N=6 and N=32, yet it runs zero-shot here in your browser (0.117 ms (Phase-2 benchmark), measured mean 0.1173 ms at N=64 on the desktop rig).",
               "en": true,
               "vi": true
             },
             "takeawayKey": {
-              "key": "Zero-shot scaling holds: −0.166 pts versus RPQ on the held-out large-scale evaluation (p_Holm = 8.08e-7), with live dual-race inference at 0.117 ms per tick.",
+              "key": "[Paper aggregate — not a live sandbox measurement] Zero-shot scaling holds: −0.166 pts versus RPQ on the held-out large-scale evaluation (p_Holm = 8.08e-7), with live dual-race inference at 0.117 ms (Phase-2 benchmark) per tick.",
               "en": true,
               "vi": true
             },
@@ -769,7 +806,7 @@
               "vi": true
             },
             "honestNoteKey": {
-              "key": "Honest limits: replay_04 (Module D, four-phase shift) is a trade-off, not a win — V2.2c 58.27 vs RPQ 58.13 (+0.14), Fixed-C2 55.72 lowest. On Ghent 4G unseen data V2.2c is +2.9916 worse than Fixed-C2 on SLA. Full details: Paper & Parity.",
+              "key": "Honest limits: replay_04 (Module D, four-phase shift) is a trade-off, not a win — V2.2c 58.27 vs RPQ 58.13 (+0.14), Fixed-C2 55.72 lowest. Ghent 4G unseen (Paper unseen-split aggregate): V2.2c is +2.9916 worse than Fixed-C2 on SLA. Full details: Paper & Parity.",
               "en": true,
               "vi": true
             }
@@ -816,7 +853,8 @@
         "match_media": true,
         "uses_locale": true,
         "localized_canvas": true,
-        "keyboard_outage_alternative": true
+        "keyboard_outage_alternative": true,
+        "gate_geometry_absolute_scale": true
       },
       "index_css": {
         "prefers_reduced_motion": true,
@@ -848,6 +886,18 @@
         "hits": [],
         "excluded_word_test": [
           {
+            "file": "src/components/PaperInfoDrawer.tsx",
+            "token": "word:test",
+            "kind": "required_locked_test_tag_copy",
+            "context": "\"440-slot (Paper locked-test aggregate) — one-shot h"
+          },
+          {
+            "file": "src/components/PaperInfoDrawer.tsx",
+            "token": "word:test",
+            "kind": "required_locked_test_tag_copy",
+            "context": "\"440-slot (Paper locked-test aggregate) — one-shot h"
+          },
+          {
             "file": "src/engine/replayTypes.ts",
             "token": "word:test",
             "kind": "regex_method_call",
@@ -863,7 +913,7 @@
             "file": "src/i18n/translations.ts",
             "token": "word:test",
             "kind": "required_badge_copy",
-            "context": "ap.\", \"4-Phase Stress Test · Honest Trade-off\": \"4"
+            "context": "p.\", \"4-Phase Stress Test · Honest Trade-off\": \"4"
           },
           {
             "file": "src/i18n/translations.ts",
@@ -874,8 +924,32 @@
           {
             "file": "src/i18n/translations.ts",
             "token": "word:test",
+            "kind": "required_locked_test_tag_copy",
+            "context": "\"440-slot (Paper locked-test aggregate) — one-shot h"
+          },
+          {
+            "file": "src/i18n/translations.ts",
+            "token": "word:test",
+            "kind": "required_locked_test_tag_copy",
+            "context": "\"440-slot (Paper locked-test aggregate) — one-shot h"
+          },
+          {
+            "file": "src/i18n/translations.ts",
+            "token": "word:test",
             "kind": "required_badge_copy",
-            "context": "ịp.\", \"4-Phase Stress Test · Honest Trade-off\": \"Ứ"
+            "context": "p.\", \"4-Phase Stress Test · Honest Trade-off\": \"Ứ"
+          },
+          {
+            "file": "src/i18n/translations.ts",
+            "token": "word:test",
+            "kind": "required_locked_test_tag_copy",
+            "context": "\"440-slot (Paper locked-test aggregate) — one-shot h"
+          },
+          {
+            "file": "src/i18n/translations.ts",
+            "token": "word:test",
+            "kind": "required_locked_test_tag_copy",
+            "context": "440-slot (Paper locked-test aggregate)\", \"220 ep"
           }
         ],
         "pass": true
@@ -890,8 +964,13 @@
         "parity_py_ts_3.33e-16": true,
         "live_parity_1.11e-16": true,
         "params_6023": true,
-        "latency_0.117": true,
-        "amortized_0.665": true,
+        "latency_0.117_tagged_phase2": true,
+        "paper_java_0.665_tagged": true,
+        "slots_440_tagged_locked_test": true,
+        "ghent_tagged_unseen_split": true,
+        "sandbox_label_v202": true,
+        "sandbox_vs_replay_note": true,
+        "forward_every_macro_honesty": true,
         "static_frontier_-12.42": true,
         "ghent_delta_2.9916": true,
         "replay04_cm64_58.27": true,
@@ -904,35 +983,59 @@
       },
       "ghent_word_near_delta": true,
       "no_locked_ghent_token": true,
+      "false_claims_absent": {
+        "consulted_once": true,
+        "bare_zero_microseconds": true,
+        "untagged_0_665": true,
+        "untagged_0_665_contexts": []
+      },
+      "vi_tags": {
+        "latency_0117_tagged_phase2": true,
+        "paper_java_0665_tagged": true,
+        "slots_440_tagged_locked_test": true,
+        "ghent_tagged_unseen_split": true,
+        "sandbox_label_v202": true,
+        "sandbox_vs_replay_note": true
+      },
       "pass": true
     },
     "frozen_files": {
-      "checked": 13,
+      "checked": 12,
       "mismatches": [],
-      "pass": true
+      "pass": true,
+      "snapshot_entries_including_sandbox": 13,
+      "authorized_sandbox_v202": {
+        "path": "web_demo/src/engine/sandboxEnv.ts",
+        "historical_snapshot_sha256": "f9eaa6ec7a6ba041f3805337d25fb5a4b321ea4c4ec631320c4726ab7d6d7969",
+        "historical_snapshot_bytes": 38243,
+        "disk_sha256": "5bc4a8dd316c558c417c26defb35ee0e83416ff83fcbb20dfe4f266b6f760958",
+        "disk_bytes": 61969,
+        "matches_historical_snapshot": false,
+        "classification": "authorized_sandbox_v202"
+      }
     },
     "dist_bundle": {
       "index_exists": true,
       "assets": [
         {
-          "ref": "./assets/index-1PuRtVLk.js",
-          "path": "dist/assets/index-1PuRtVLk.js",
+          "ref": "./assets/index-CjXBnrSH.js",
+          "path": "dist/assets/index-CjXBnrSH.js",
           "exists": true,
-          "bytes": 429775,
-          "sha256": "8f60e5e34923a92af30fc9d5b7416fe96115071901892a6d5d531ff42df4063b"
+          "bytes": 447609,
+          "sha256": "ee0fa99369c19de9ddebf31b4ab627c4c63a89e0602e45ada52eafd7646bb23e"
         },
         {
-          "ref": "./assets/index-_n5xO1PE.css",
-          "path": "dist/assets/index-_n5xO1PE.css",
+          "ref": "./assets/index-DGwsy3NE.css",
+          "path": "dist/assets/index-DGwsy3NE.css",
           "exists": true,
-          "bytes": 41678,
-          "sha256": "595ee59f7cfd13310515acf30cc0b2b40b677be1fcbbf0eca2ca4eff8c6db15c"
+          "bytes": 42769,
+          "sha256": "aa13793ea181bf75de00eaaf44ebf4c2e4cd813d681e323f4f6cd18862b3076f"
         }
       ],
-      "js_raw_bytes": 429775,
-      "js_gzip_bytes": 123729,
-      "css_raw_bytes": 41678,
-      "css_gzip_bytes": 8033,
+      "js_raw_bytes": 447609,
+      "js_gzip_bytes": 128693,
+      "css_raw_bytes": 42769,
+      "css_gzip_bytes": 8158,
       "js_budget_pass": true,
       "css_budget_pass": true,
       "model_sha_matches": true,

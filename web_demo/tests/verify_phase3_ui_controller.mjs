@@ -6,11 +6,14 @@
 // Suite B: live TypeScript replay parity via evaluateLiveReplayBundle
 //   on every decision frame (gate max_abs_diff_overall < 1e-10).
 // Suite C: sandbox presets through makeSandboxRace + stepRaceWithProbe
-//   (192 ticks each): finiteness, conservation, identical exogenous
+//   (192 macros each; one stepTick() = one macro = 5 env substeps since
+//   Hotfix V2.0.1): finiteness, conservation, identical exogenous
 //   streams, measurable deltas, plus explicit live fault injection.
 // Suite D: production dist assets (hashes, budgets, no external CDN).
-// Freeze: engine/weights/traces hashes vs the Wave-1 contract snapshot,
-//   V1 freeze guard 11/11, and a locked-token scan of web_demo/src.
+// Freeze: 12 truly-frozen core/model/trace hashes vs the restored Wave-1
+//   contract snapshot (sandboxEnv.ts is the authorized V2.0.2 fluid engine,
+//   tracked separately and never gated against its historical hash), V1
+//   freeze guard 11/11, and a locked-token scan of web_demo/src.
 //
 // Compiles the real TypeScript (engine + controller pure helpers) with
 // esbuild into web_demo/.parity_build/, imports it, always removes the
@@ -70,6 +73,25 @@ const ENGINE_FILES = [
   'types.ts', 'rpq.ts', 'shadowNetV2.ts', 'replayTypes.ts',
   'sandboxEnv.ts', 'shadowRace.ts', 'index.ts',
 ];
+// Truly-frozen 12 (abbd1dc snapshot): 6 engine files below plus the model,
+// manifest and 4 replay bundles. sandboxEnv.ts (the 13th historical entry)
+// is the authorized V2.0.2 fluid engine — tracked separately, never gated
+// against its historical hash.
+const SANDBOX_ENGINE_REL = 'web_demo/src/engine/sandboxEnv.ts';
+const EXPECTED_FROZEN12 = [
+  'web_demo/src/engine/types.ts',
+  'web_demo/src/engine/rpq.ts',
+  'web_demo/src/engine/shadowNetV2.ts',
+  'web_demo/src/engine/replayTypes.ts',
+  'web_demo/src/engine/shadowRace.ts',
+  'web_demo/src/engine/index.ts',
+  'web_demo/public/models/v22c_pilot_best.json',
+  'web_demo/public/traces/manifest.json',
+  'web_demo/public/traces/replay_01_condA_outage_rescue.json',
+  'web_demo/public/traces/replay_02_condB_safe_trust_region.json',
+  'web_demo/public/traces/replay_03_condB_cadence_m64_vs_m1.json',
+  'web_demo/public/traces/replay_04_moduleD_4phase_shift.json',
+];
 const FORBIDDEN_SUBSTRINGS = [
   'crossnode', 'ghent_unseen', 'iot_sensor_test', 'test_n32', 'n64', 'n100',
 ];
@@ -78,6 +100,7 @@ const CONSERVATION_GATE = 1e-9;
 const INTERP_CONSERVATION_GATE = 1e-4;
 const JS_RAW_BUDGET = 500 * 1024;
 const JS_GZIP_BUDGET = 160 * 1024;
+// Macros per preset (post-Hotfix: 192 stepTick() calls = 192 macros = 960 env ticks).
 const TICKS_PER_PRESET = 192;
 
 function sha256Hex(buf) {
@@ -579,6 +602,32 @@ function runSuiteC(mod, weights, defects) {
   try {
     const condb = SANDBOX_PRESETS.find((p) => p.id === 'condb_buffer_stress');
     if (!condb) throw new Error('condb_buffer_stress preset missing');
+    // V2.0.2 recalibration golden (impl-a final calibration): ρ=0.87 with
+    // backlog burst + rotating outage storm at derating 1.0. The fault
+    // races below still override faults to isolate the burst variable.
+    const condbCalibrated = Boolean(
+      condb.label === 'Cond-B Buffer Stress (N=32, ρ=0.87 + Backlog Burst)' &&
+      condb.blurb === 'Trust-OFF vs Trust-ON under finite b_cap=2000 + burst + rotating outage storm' &&
+      condb.N === 32 && condb.cond === 'B' && condb.baseRho === 0.87 &&
+      condb.faults && condb.faults.backlogBurstActive === true &&
+      condb.faults.outageStormActive === true && condb.faults.deratingFactor === 1.0,
+    );
+    out.condb_preset_calibration = {
+      label: condb.label, blurb: condb.blurb, baseRho: condb.baseRho,
+      faults: condb.faults ? {
+        backlogBurstActive: condb.faults.backlogBurstActive,
+        outageStormActive: condb.faults.outageStormActive,
+        deratingFactor: condb.faults.deratingFactor,
+      } : null,
+      pass: condbCalibrated,
+    };
+    if (!condbCalibrated) {
+      defects.push(
+        `Suite C condb_buffer_stress calibration drift: label='${condb.label}' blurb='${condb.blurb}' `
+        + `baseRho=${condb.baseRho} faults=${JSON.stringify(condb.faults)} `
+        + `(expected ρ=0.87, burst+storm on, derating 1.0)`,
+      );
+    }
     const nominalFaults = makeDefaultFaults(32);
     const handleA = makeSandboxRace(condb, weights, {
       faults: {
@@ -605,6 +654,7 @@ function runSuiteC(mod, weights, defects) {
     out.fault_injection_sla_delta_condb = safeNum(rightDelta);
     out.fault_injection_sla_delta_sum_condb = safeNum(sumDelta);
     faultPass = Boolean(
+      condbCalibrated &&
       Math.abs(rightDelta) > 0.01 &&
       Number.isFinite(rightDelta) &&
       countNonFinite(raceA) === 0 &&
@@ -821,8 +871,14 @@ function runFreezeAndScan(defects) {
   const freeze = {
     v1_freeze_checked: 0,
     v1_freeze_mismatches: [],
+    // Legacy receipt keys, now gated on the truly-frozen 12 (kept for
+    // downstream compatibility): engine_hashes_unchanged === frozen12 pass,
+    // contract_hashes_checked === number of frozen keys actually hashed.
     engine_hashes_unchanged: false,
     contract_hashes_checked: 0,
+    frozen12_checked: 0,
+    frozen12_mismatches: [],
+    authorized_sandbox_v202: null,
   };
 
   // Contract freeze snapshot (Wave-1 binding baseline).
@@ -835,10 +891,37 @@ function runFreezeAndScan(defects) {
   }
   let engineUnchanged = true;
   let checked = 0;
+  const frozen12Keys = [];
   for (const [relKey, expectedSha] of Object.entries(contractHashes)) {
     const full = path.join(repoRoot, ...relKey.split('/'));
+    if (relKey === SANDBOX_ENGINE_REL) {
+      // Authorized V2.0.2 fluid engine: hash recorded separately, historical
+      // drift expected and never gated (see authorized_sandbox_v202).
+      let actual = null;
+      let bytes = null;
+      if (fs.existsSync(full)) {
+        const buf = fs.readFileSync(full);
+        actual = sha256Hex(buf);
+        bytes = buf.length;
+      } else {
+        defects.push(`Freeze: missing authorized sandbox engine ${relKey}`);
+        engineUnchanged = false;
+      }
+      inputsSha[relKey] = actual;
+      freeze.authorized_sandbox_v202 = {
+        path: relKey,
+        historical_snapshot_sha256: expectedSha,
+        disk_sha256: actual,
+        disk_bytes: bytes,
+        matches_historical_snapshot: actual === expectedSha,
+        classification: 'authorized_sandbox_v202',
+      };
+      continue;
+    }
+    frozen12Keys.push(relKey);
     if (!fs.existsSync(full)) {
       defects.push(`Freeze: missing frozen file ${relKey}`);
+      freeze.frozen12_mismatches.push(relKey);
       engineUnchanged = false;
       inputsSha[relKey] = null;
       continue;
@@ -848,16 +931,34 @@ function runFreezeAndScan(defects) {
     checked += 1;
     if (actual !== expectedSha) {
       defects.push(`Freeze: hash drift for ${relKey}: got ${actual}, expected ${expectedSha}`);
+      freeze.frozen12_mismatches.push(relKey);
       engineUnchanged = false;
     }
   }
+  const frozen12SetOk =
+    frozen12Keys.length === 12 &&
+    EXPECTED_FROZEN12.every((p) => frozen12Keys.includes(p)) &&
+    frozen12Keys.every((p) => EXPECTED_FROZEN12.includes(p));
+  if (!frozen12SetOk) {
+    defects.push(
+      `Freeze: contract snapshot minus ${SANDBOX_ENGINE_REL} must list exactly the frozen 12 `
+      + `(listed ${frozen12Keys.length}: ${frozen12Keys.join(', ') || 'none'})`,
+    );
+    engineUnchanged = false;
+  }
+  if (!freeze.authorized_sandbox_v202) {
+    defects.push(`Freeze: contract snapshot has no separate ${SANDBOX_ENGINE_REL} entry to track`);
+    engineUnchanged = false;
+  }
+  freeze.frozen12_checked = checked;
   freeze.contract_hashes_checked = checked;
-  freeze.engine_hashes_unchanged = Boolean(engineUnchanged && checked === Object.keys(contractHashes).length && checked > 0);
+  freeze.engine_hashes_unchanged = Boolean(engineUnchanged && checked === 12 && frozen12SetOk);
   if (!freeze.engine_hashes_unchanged) {
-    defects.push('Freeze: engine/weights/traces hashes changed vs contract snapshot');
+    defects.push('Freeze: frozen-12 engine/weights/traces hashes changed vs contract snapshot');
   }
 
-  // Engine files + weights + manifest + bundles explicit input hashes.
+  // Engine files (incl. sandboxEnv.ts as authorized_sandbox_v202 input hash)
+  // + weights + manifest + bundles explicit input hashes.
   for (const name of ENGINE_FILES) {
     const key = `web_demo/src/engine/${name}`;
     const full = path.join(webDemoRoot, 'src', 'engine', name);
@@ -905,8 +1006,9 @@ function runFreezeAndScan(defects) {
 
   // Locked-token scan of web_demo/src/** (case-insensitive). Substring
   // tokens must be zero. Standalone word matches are classified
-  // transparently: a regex `.test(` method call and the mandated replay-04
-  // badge copy ("Stress Test") are recorded as excluded occurrences with
+  // transparently: a regex `.test(` method call, the mandated replay-04
+  // badge copy ("Stress Test"), and the required D-19 provenance tag
+  // ("locked-test aggregate") are recorded as excluded occurrences with
   // context instead of being silently skipped; any other standalone
   // occurrence is a hard hit.
   const hits = [];
@@ -935,6 +1037,11 @@ function runFreezeAndScan(defects) {
         excludedWordTest.push({ file: rel, token: 'word:test', kind: 'regex_method_call', context });
       } else if (/stress\s+test/i.test(windowText)) {
         excludedWordTest.push({ file: rel, token: 'word:test', kind: 'required_badge_copy', context });
+      } else if (/locked-test/i.test(windowText)) {
+        // Required D-19 provenance tag only ("440-slot (Paper locked-test
+        // aggregate)"); recorded transparently here, never silently skipped.
+        // The locked split-name substrings remain hard hits below.
+        excludedWordTest.push({ file: rel, token: 'word:test', kind: 'required_locked_test_tag_copy', context });
       } else {
         hits.push({ file: rel, token: 'word:test', context });
       }

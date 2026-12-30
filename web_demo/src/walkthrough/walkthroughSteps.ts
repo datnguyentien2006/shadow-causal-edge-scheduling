@@ -90,13 +90,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     bundleId: "replay_03_condB_cadence_m64_vs_m1",
     leftArm: "v22c_m1",
     rightArm: "v22c_cm64",
-    keyMomentTick: 64,
-    keyMomentFrameIndex: 2,
+    keyMomentTick: 192,
+    keyMomentFrameIndex: 4,
     spotlightZone: "telemetry",
     secondaryZones: ["brain"],
     titleKey: "Step 3 · Two-Timescale Cadence — M=64 holds, M=1 chatters",
     bodyKey:
-      "Cond B, N=32, replay_03. The 6,023-parameter actor is consulted once every 64 ticks (0.665 µs per tick amortized) and its offset is held between decisions, which avoids chattering on noisy telemetry. Frame 2 (tick 64) is the first held block rolling over.",
+      "Cond B, N=32, replay_03. The 6,023-parameter actor is forwarded every macro; for M=64 the executed rb offset and node deltas are re-read only at decision macros (t%64==0) and held between, while M=1 re-reads every macro. GRU hidden state updates every macro in both arms. Frame 4 (tick 192) is the first frame where rb_eff and SLA_v3 visibly diverge.",
     takeawayKey:
       "On this bundle M=64 ends at 109.11 versus M=1 at 109.31 — a modest 0.20 pts gap. Across 440 one-shot held-out slots the cadence gain is −0.185 pts in favor of M=64.",
     metricKey: "109.11 vs 109.31 · −0.20 pts (modest)",
@@ -112,13 +112,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     secondaryZones: ["race"],
     titleKey: "Step 4 · Zero-Shot Scale-Up — trained small, runs at N=64",
     bodyKey:
-      "Live sandbox, Cond B, N=64. The permutation-invariant NodeMLP was trained only at N=6 and N=32, yet it runs zero-shot here at 0.117 ms per tick in your browser (measured mean 0.1173 ms at N=64 on the desktop rig).",
+      "Live sandbox, Cond B, N=64. The permutation-invariant NodeMLP was trained only at N=6 and N=32, yet it runs zero-shot here in your browser (0.117 ms (Phase-2 benchmark), measured mean 0.1173 ms at N=64 on the desktop rig).",
     takeawayKey:
-      "Zero-shot scaling holds: −0.166 pts versus RPQ on the held-out large-scale evaluation (p_Holm = 8.08e-7), with live dual-race inference at 0.117 ms per tick.",
+      "[Paper aggregate — not a live sandbox measurement] Zero-shot scaling holds: −0.166 pts versus RPQ on the held-out large-scale evaluation (p_Holm = 8.08e-7), with live dual-race inference at 0.117 ms (Phase-2 benchmark) per tick.",
     metricKey: "−0.166 pts vs RPQ at N=64/100 · p_Holm = 8.08e-7",
     tryItKey: "Try clicking an edge node!",
     honestNoteKey:
-      "Honest limits: replay_04 (Module D, four-phase shift) is a trade-off, not a win — V2.2c 58.27 vs RPQ 58.13 (+0.14), Fixed-C2 55.72 lowest. On Ghent 4G unseen data V2.2c is +2.9916 worse than Fixed-C2 on SLA. Full details: Paper & Parity.",
+      "Honest limits: replay_04 (Module D, four-phase shift) is a trade-off, not a win — V2.2c 58.27 vs RPQ 58.13 (+0.14), Fixed-C2 55.72 lowest. Ghent 4G unseen (Paper unseen-split aggregate): V2.2c is +2.9916 worse than Fixed-C2 on SLA. Full details: Paper & Parity.",
   },
 ];
 

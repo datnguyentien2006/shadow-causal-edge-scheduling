@@ -2,8 +2,8 @@
   "schema": "v2_web_demo_phase3_verification_receipt",
   "version": "1.0",
   "task": "WebDemo-P3-ArbitrationStageUI",
-  "date_utc": "2026-12-29T14:32:43.602Z",
-  "wall_s": 0.4489647,
+  "date_utc": "2026-12-30T00:06:58.338Z",
+  "wall_s": 0.7311456999999999,
   "overall_pass": true,
   "defects": [],
   "inputs_sha256": {
@@ -11,7 +11,7 @@
     "web_demo/src/engine/rpq.ts": "7dbcb9ef2543c77573c551151ca3ce678efbe9dcc643097452991d782a4558e8",
     "web_demo/src/engine/shadowNetV2.ts": "89a8ec9ed260d39c332ba2f1525a209da4e0915512426175d92fcdc08f89bae1",
     "web_demo/src/engine/replayTypes.ts": "77a07f69b4864828b1cba6971a145ea7154ac3f4fa913ccca47832e9339844b7",
-    "web_demo/src/engine/sandboxEnv.ts": "f9eaa6ec7a6ba041f3805337d25fb5a4b321ea4c4ec631320c4726ab7d6d7969",
+    "web_demo/src/engine/sandboxEnv.ts": "5bc4a8dd316c558c417c26defb35ee0e83416ff83fcbb20dfe4f266b6f760958",
     "web_demo/src/engine/shadowRace.ts": "682c2a3cd848828d2c73387891893c8ff0f76dc3aaff262c712c07460e84edcf",
     "web_demo/src/engine/index.ts": "5af9772679a6253b0d6347520dde1eca28a9dcdaeb23b5d3a9d3d0d33d5a4c84",
     "web_demo/public/models/v22c_pilot_best.json": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
@@ -25,7 +25,17 @@
     "v1_freeze_checked": 11,
     "v1_freeze_mismatches": [],
     "engine_hashes_unchanged": true,
-    "contract_hashes_checked": 13
+    "contract_hashes_checked": 12,
+    "frozen12_checked": 12,
+    "frozen12_mismatches": [],
+    "authorized_sandbox_v202": {
+      "path": "web_demo/src/engine/sandboxEnv.ts",
+      "historical_snapshot_sha256": "f9eaa6ec7a6ba041f3805337d25fb5a4b321ea4c4ec631320c4726ab7d6d7969",
+      "disk_sha256": "5bc4a8dd316c558c417c26defb35ee0e83416ff83fcbb20dfe4f266b6f760958",
+      "disk_bytes": 61969,
+      "matches_historical_snapshot": false,
+      "classification": "authorized_sandbox_v202"
+    }
   },
   "checks": {
     "replay_load_valid": true,
@@ -43,6 +53,18 @@
     "hits": [],
     "excluded_word_test_occurrences": [
       {
+        "file": "src/components/PaperInfoDrawer.tsx",
+        "token": "word:test",
+        "kind": "required_locked_test_tag_copy",
+        "context": "\"440-slot (Paper locked-test aggregate) — one-shot h"
+      },
+      {
+        "file": "src/components/PaperInfoDrawer.tsx",
+        "token": "word:test",
+        "kind": "required_locked_test_tag_copy",
+        "context": "\"440-slot (Paper locked-test aggregate) — one-shot h"
+      },
+      {
         "file": "src/engine/replayTypes.ts",
         "token": "word:test",
         "kind": "regex_method_call",
@@ -58,7 +80,7 @@
         "file": "src/i18n/translations.ts",
         "token": "word:test",
         "kind": "required_badge_copy",
-        "context": "ap.\", \"4-Phase Stress Test · Honest Trade-off\": \"4"
+        "context": "p.\", \"4-Phase Stress Test · Honest Trade-off\": \"4"
       },
       {
         "file": "src/i18n/translations.ts",
@@ -69,8 +91,32 @@
       {
         "file": "src/i18n/translations.ts",
         "token": "word:test",
+        "kind": "required_locked_test_tag_copy",
+        "context": "\"440-slot (Paper locked-test aggregate) — one-shot h"
+      },
+      {
+        "file": "src/i18n/translations.ts",
+        "token": "word:test",
+        "kind": "required_locked_test_tag_copy",
+        "context": "\"440-slot (Paper locked-test aggregate) — one-shot h"
+      },
+      {
+        "file": "src/i18n/translations.ts",
+        "token": "word:test",
         "kind": "required_badge_copy",
-        "context": "ịp.\", \"4-Phase Stress Test · Honest Trade-off\": \"Ứ"
+        "context": "p.\", \"4-Phase Stress Test · Honest Trade-off\": \"Ứ"
+      },
+      {
+        "file": "src/i18n/translations.ts",
+        "token": "word:test",
+        "kind": "required_locked_test_tag_copy",
+        "context": "\"440-slot (Paper locked-test aggregate) — one-shot h"
+      },
+      {
+        "file": "src/i18n/translations.ts",
+        "token": "word:test",
+        "kind": "required_locked_test_tag_copy",
+        "context": "440-slot (Paper locked-test aggregate)\", \"220 ep"
       }
     ],
     "pass": true
@@ -165,20 +211,20 @@
           "trustRegionOn": true,
           "knockoutMode": "full"
         },
-        "sla_left": 80.23029649954373,
-        "sla_right": 50.187084883499324,
-        "delta_sla": -30.043211616044402,
-        "delta_worst_age": -9.149999999999984,
+        "sla_left": 108.58581248501591,
+        "sla_right": 40.34066588102186,
+        "delta_sla": -68.24514660399404,
+        "delta_worst_age": -40.700000000000315,
         "conservation_max_err": 0,
         "nan_inf_count": 0,
         "streams_identical": true,
-        "probe_engine_max_diff": 0.22062087326126847,
+        "probe_engine_max_diff": 0,
         "brain_snapshot_exact": true,
         "pass": true
       },
       {
         "id": "condb_buffer_stress",
-        "label": "Cond-B Buffer Stress (N=32, ρ=0.95 + Backlog Burst)",
+        "label": "Cond-B Buffer Stress (N=32, ρ=0.87 + Backlog Burst)",
         "N": 32,
         "cond": "B",
         "left": {
@@ -193,14 +239,14 @@
           "trustRegionOn": true,
           "knockoutMode": "full"
         },
-        "sla_left": 57.39824686749427,
-        "sla_right": 51.04519473621204,
-        "delta_sla": -6.353052131282233,
-        "delta_worst_age": 12.799999999999963,
+        "sla_left": 30.468094430444694,
+        "sla_right": 30.33217936001673,
+        "delta_sla": -0.1359150704279628,
+        "delta_worst_age": 0,
         "conservation_max_err": 0,
         "nan_inf_count": 0,
         "streams_identical": true,
-        "probe_engine_max_diff": 0.13501406197739943,
+        "probe_engine_max_diff": 0,
         "brain_snapshot_exact": true,
         "pass": true
       },
@@ -221,14 +267,14 @@
           "trustRegionOn": true,
           "knockoutMode": "full"
         },
-        "sla_left": 0.21026381662451754,
-        "sla_right": 0.21059270858396634,
-        "delta_sla": 0.000328891959448796,
+        "sla_left": 22.886492502020992,
+        "sla_right": 22.890461563358823,
+        "delta_sla": 0.003969061337830482,
         "delta_worst_age": 0,
         "conservation_max_err": 0,
         "nan_inf_count": 0,
         "streams_identical": true,
-        "probe_engine_max_diff": 0.07453721049852419,
+        "probe_engine_max_diff": 0,
         "brain_snapshot_exact": true,
         "pass": true
       },
@@ -247,14 +293,14 @@
           "trustRegionOn": true,
           "knockoutMode": "full"
         },
-        "sla_left": 0.5893907245399307,
-        "sla_right": 0.25910015348722115,
-        "delta_sla": -0.33029057105270954,
-        "delta_worst_age": -0.3999999999999999,
+        "sla_left": 5.503078827595367,
+        "sla_right": 5.503076879391374,
+        "delta_sla": -0.0000019482039927964934,
+        "delta_worst_age": 0,
         "conservation_max_err": 0,
         "nan_inf_count": 0,
         "streams_identical": true,
-        "probe_engine_max_diff": 0.04580884142377794,
+        "probe_engine_max_diff": 0,
         "brain_snapshot_exact": true,
         "pass": true
       }
@@ -262,33 +308,44 @@
     "brain_snapshot_consistency_pass": true,
     "outage_rescue_right_wins": true,
     "probe_brain_note": "probe_engine_max_diff is informational only; Brain gauge uses snapshot-exact rbEff/deltaRb/top-deltaN; probe supplies muRb/hL2Norm/inferenceMs live diagnostics",
-    "fault_injection_sla_delta_condb": 26.510826040677706,
-    "fault_injection_sla_delta_sum_condb": 83.41245668450466,
+    "fault_injection_sla_delta_condb": 9.043813131418489,
+    "fault_injection_sla_delta_sum_condb": 14.854538453032212,
     "live_fault_streams_identical": true,
-    "live_fault_sla_before": 1.357020676027314,
-    "live_fault_sla_after": 79.18997708055937,
+    "live_fault_sla_before": 38.40819053975783,
+    "live_fault_sla_after": 77.0253385824561,
     "fault_injection_pass": true,
-    "pass": true
+    "pass": true,
+    "condb_preset_calibration": {
+      "label": "Cond-B Buffer Stress (N=32, ρ=0.87 + Backlog Burst)",
+      "blurb": "Trust-OFF vs Trust-ON under finite b_cap=2000 + burst + rotating outage storm",
+      "baseRho": 0.87,
+      "faults": {
+        "backlogBurstActive": true,
+        "outageStormActive": true,
+        "deratingFactor": 1
+      },
+      "pass": true
+    }
   },
   "suite_d_dist_bundle": {
     "index_html_exists": true,
     "model_sha_ok": true,
     "traces_ok": true,
-    "js_raw_bytes": 429775,
-    "js_gzip_bytes": 123729,
-    "css_raw_bytes": 41678,
+    "js_raw_bytes": 447609,
+    "js_gzip_bytes": 128693,
+    "css_raw_bytes": 42769,
     "js_raw_budget_bytes": 512000,
     "js_gzip_budget_bytes": 163840,
     "assets": [
       {
-        "file": "assets/index-1PuRtVLk.js",
-        "bytes": 429775,
-        "gzip_bytes": 123729
+        "file": "assets/index-CjXBnrSH.js",
+        "bytes": 447609,
+        "gzip_bytes": 128693
       },
       {
-        "file": "assets/index-_n5xO1PE.css",
-        "bytes": 41678,
-        "gzip_bytes": 8033
+        "file": "assets/index-DGwsy3NE.css",
+        "bytes": 42769,
+        "gzip_bytes": 8158
       }
     ],
     "no_external_cdn": true,

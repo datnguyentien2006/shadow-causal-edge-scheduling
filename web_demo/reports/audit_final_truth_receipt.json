@@ -1,0 +1,1158 @@
+{
+  "schema": "v2_web_demo_audit_final_truth_receipt",
+  "version": "1.0",
+  "task": "WebDemo-Adversarial-EndToEnd-Audit final truth synthesis",
+  "agent": "bf-qa-audit",
+  "model": "opencode-go/muse-ember-1.1#max",
+  "wall_s": 153.67,
+  "date_utc": "2026-12-29T15:01:02Z",
+  "start_utc": "2026-12-29T14:58:28Z",
+  "read_only": true,
+  "branch": "v2-adapter-ai",
+  "head": "abbd1dccf448017545333930dcaa36fcb800d90e",
+  "overall_verdict": "FAIL",
+  "counts": {
+    "critical": 5,
+    "major": 9,
+    "minor": 8,
+    "total_counted_defects": 22,
+    "rejected_or_downgraded": 2
+  },
+  "scope_note": "Read-only synthesis from on-disk receipts, audit scripts, cited TS/Python sources, public bundles/model/manifest only. ZERO locked-test access: no test/crossnode/ghent_unseen/iot_sensor_test/test_N32/N64/N100 split data and no v2/tests paths opened. No browser rendering run; no edits, builds, trainings or git writes by this agent. bf-qa-code findings integrated post-hoc by primary; see qa_code_integration.",
+  "refresh_note": "audit_e2e_truth_receipt.json and audit_sandbox_vs_v1_receipt.json were refreshed mid-audit by the parallel bf-qa-code rerun (E2E 185479B sha b26a4439.. @14:56:43Z -> 185488B sha 93423af8.. @14:58:44Z, wall 3.536s; sandbox 196372B sha 542c0a38.. @14:57:19Z -> 196377B sha 4741efc4.. @14:58:49Z, wall 1.628s). All material values re-extracted from the refreshed files and are unchanged (suite passes, findings, 71-frame live parity 1.11e-16, 25/28 exact-probe, natural-probe diffs, sweep/preset rows). Final hashes below are the refreshed ones.",
+  "inputs": {
+    "web_demo/reports/audit_w1_semantic_contract_matrix.json": {
+      "sha256": "7299ebb0de1d41c3f3dc598eef09fa25b655d43035c3ba00759c737fd7e7d73f",
+      "bytes": 41655
+    },
+    "web_demo/reports/audit_e2e_truth_receipt.json": {
+      "sha256": "93423af882689b26c987b11e39795ffb64e8419331da8a33d83a7ca12b642e0c",
+      "bytes": 185488,
+      "note": "refreshed mid-audit, see refresh_note"
+    },
+    "web_demo/reports/audit_sandbox_vs_v1_receipt.json": {
+      "sha256": "4741efc4537b73f03cc8dc1476db1b058a57da28c3d8322b82b608960d8caebb",
+      "bytes": 196377,
+      "note": "refreshed mid-audit, see refresh_note"
+    },
+    "web_demo/tests/audit_end_to_end_truth.mjs": {
+      "sha256": "73882d1b4ac45b4c1bde6cc3df077ac79d4690a9d7c206705889c623ce30a1ba",
+      "bytes": 110273
+    },
+    "web_demo/tests/audit_sandbox_vs_v1_physics.py": {
+      "sha256": "f0f972efbc3f6bec1af0971b9039a66ddd0ec2f1d6026a8b081c93ac33c139a5",
+      "bytes": 119132
+    },
+    "web_demo/public/models/v22c_pilot_best.json": {
+      "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "bytes": 164059
+    },
+    "web_demo/public/traces/manifest.json": {
+      "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+      "bytes": 4168
+    },
+    "bundles": {
+      "replay_01_condA_outage_rescue.json": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b (70834B)",
+      "replay_02_condB_safe_trust_region.json": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73 (200257B)",
+      "replay_03_condB_cadence_m64_vs_m1.json": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8 (202803B)",
+      "replay_04_moduleD_4phase_shift.json": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7 (33329B)"
+    },
+    "key_sources_sha256_prefix": {
+      "web_demo/src/engine/sandboxEnv.ts": "f9eaa6ec7a6ba041f3...",
+      "web_demo/src/engine/shadowNetV2.ts": "89a8ec9ed260d39c3...",
+      "web_demo/src/engine/rpq.ts": "7dbcb9ef2543c7757...",
+      "web_demo/src/engine/shadowRace.ts": "682c2a3cd848828d2...",
+      "web_demo/src/hooks/useSimulationController.ts": "d64dd7ce38f9d9457...",
+      "web_demo/src/components/ArbitrationStage.tsx": "86566203e72cbfc48...",
+      "web_demo/src/components/BrainInspector.tsx": "19cdf744ad76f4a34...",
+      "web_demo/src/components/PolicyRacePanel.tsx": "c794847328114cf4e...",
+      "web_demo/src/components/TelemetryStrip.tsx": "7d406d2dff4666971...",
+      "web_demo/src/walkthrough/walkthroughSteps.ts": "14c2a8f983979f43e...",
+      "web_demo/src/i18n/translations.ts": "72d7dbf737769b01c...",
+      "v2/env/shadow_observer.py": "bf6bebd03fce64ff1...",
+      "v2/eval/eval_val_v2.py": "518c4f9afc8a564d5...",
+      "v2/eval/val_selector_v22.py": "d68777e4015f50f1b...",
+      "v2/env/v1_unified_njit.py": "1a64014f34286dc46...",
+      "v2/env/unified_batch.py": "cdd06cb80d9bcea4c...",
+      "v2/models/rb_base.py": "26bf3a1b2a16f516e...",
+      "v2/v1_freeze_guard.json": "1f7d6e73253c75025..."
+    }
+  },
+  "scorecard": {
+    "paper_v1_v2_core": {
+      "verdict": "PASS",
+      "grade": "A (as frozen reference)",
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "summary": "Frozen Python (shadow_observer/eval_val_v2/val_selector_v22/v1_unified_njit/unified_batch/rb_base) taken as ground-truth reference per task; no defect in the Python core was identified by W1/E2E/Python audits. Independent re-validation against paper claims or locked val data was out of scope and prohibited.",
+      "evidence": [
+        "v2/models/rb_base.py:48-55 formula; v2/eval/val_selector_v22.py:328-368 forward-every-macro + trust reprojection; unified_batch.py:56 k_macro=5, :447-449 snapshot SLA pillars"
+      ]
+    },
+    "ts_inference_engine_parity": {
+      "verdict": "PASS",
+      "grade": "A+",
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "summary": "TS ShadowNetV2Engine + rpq.ts reproduce the Python forward/trust mechanics essentially bit-exactly on identical observations. 14/28 observation features are formula-exact; the remaining divergence is in SandboxEnv observation generation/physics and UI, NOT in the inference engine.",
+      "evidence": [
+        "phase1_ts_parity_receipt: 650576 scalars, max_abs_diff_required_overall 3.33e-16 (tol 1e-12), overall_pass true",
+        "sandbox receipt ts_clone_parity: h_next max 3.33e-16 over 48 cases (tol 1e-6); rb_base identical-obs max diff 0.0 over 20 cases",
+        "E2E replay live parity: 71 frames, 3249 scalars, max 1.11e-16 < 1e-10 gate"
+      ]
+    },
+    "exact_paper_replay_mode": {
+      "verdict": "PARTIAL_PASS",
+      "grade": "C+ (data A, presentation D)",
+      "critical": 0,
+      "major": 3,
+      "minor": 2,
+      "summary": "Recorded bundle data and live-engine-on-recorded-obs are exact (71/71 frames, all pillar sums drift <=1e-6, manifest hashes match, all 14 arm finals re-derive). Presentation is defective: per-node ages fabricated 0.0 (D10), Brain mRb hardcoded 64 for the M=1 arm (D12), phantom interpolated states (D15), cumulative naming of snapshot pillars (D16). Shared CRITICAL UI defects D03-D05 also display in replay (counted under ui_visual_semantic_binding). QA-code integration adds D-20 stale Brain overlay vs interpolated band.",
+      "evidence": [
+        "E2E suite4 live_parity pass true; sandbox check_b pass true (pillar_drift_global_max 1.0e-06, final_vs_summary 4.76e-07)",
+        "useSimulationController.ts:443-444 ageFresh/ageBack 0; :516 mRb=64; :499-500 lerped tick/envTick"
+      ]
+    },
+    "interactive_sandbox_vs_v1_physics": {
+      "verdict": "FAIL",
+      "grade": "D",
+      "critical": 2,
+      "major": 4,
+      "minor": 1,
+      "summary": "SandboxEnv is a look-alike fluid re-implementation, not V1 physics: tick=cadence unit conflation (D01), g14 instantaneous-miss semantics (D02), g12/g13 fed by true delivery delays + frozen believed ages (D06), no quota spillover/northbound delay/busy/TTL and wrong drain/P95 estimators (D07), true-up-only candidate gating (D08), duplicate probe diagnostics (D13). Sandbox outcomes (incl. preset/sweep wins) are internal-consistency evidence only, not V1-equivalence evidence.",
+      "evidence": [
+        "sandboxEnv.ts:828,841-844 g14; :833-834 bAge freeze; :958-962 disjoint quotas; :999-1002 drain; :697,800,876-886 tick unit",
+        "Python natural probe: g14 mean diff 0.0738 (py 0.0018 vs ts 0.0756), g12 0.0488; CondA rb_base active agreement 0.4",
+        "Kernel S2/S3 spillover: py 109/120 served vs TS 78/30 quota-only"
+      ]
+    },
+    "ui_visual_semantic_binding": {
+      "verdict": "FAIL",
+      "grade": "D",
+      "critical": 3,
+      "major": 2,
+      "minor": 5,
+      "summary": "Several gauges contradict the numbers they label: gate column encodes rbEff/0.45 against absolute-percent labels (D03), b_cap tank compares cross-node sum to a per-node cap (D04), GRU delta arrow double-counts rbBase and can point opposite mu (D05), believed view flips flags only (D09), consulted-once-per-64/HOLD-0us claim is false (D11). DeltaSLA sign, pillar order and EN/VI terminology are correct. QA-code integration adds D-21 decision countdown inconsistency and D-22 reset/g14-slider clarity.",
+      "evidence": [
+        "ArbitrationStage.tsx:428-430 vs :714-727; :547-551 tank; BrainInspector.tsx:47 vs shadowNetV2.ts:528; walkthroughSteps.ts:99; BrainInspector.tsx:386"
+      ]
+    }
+  },
+  "defect_register": [
+    {
+      "id": "D-01",
+      "severity": "CRITICAL",
+      "dimension": "interactive_sandbox_vs_v1_physics",
+      "title": "Sandbox tick conflates Python macro with env tick (M=64, GRU rate, growth/x8 units)",
+      "source_ids": [
+        "W1-01",
+        "E2E-02",
+        "A-06"
+      ],
+      "evidence": "sandboxEnv.ts:697 denomTick=tickNow+1, :800 tickNow=_tick+1, :876-886 engine tick=tickNow mRb 1/64 per sandbox tick; unified_batch.py:56 k_macro=5; val_selector_v22.py:350 t%cadence over macros. E2E probe: 130 steps, 130 engine calls, h changed 129/129, rb decisions at sandbox ticks 64/128 vs Python 320 env ticks. M=64 sandbox = 6.4s vs Python 32s.",
+      "impact": "Cadence, growth (g7/g8/x3/x4), x8 and GRU rate all run on the wrong timescale in live sandbox; sandbox cadence comparisons are not paper cadence."
+    },
+    {
+      "id": "D-02",
+      "severity": "CRITICAL",
+      "dimension": "interactive_sandbox_vs_v1_physics",
+      "title": "Sandbox g14 is instantaneous miss-rate EMA, not Python stale>10 shadow proxy",
+      "source_ids": [
+        "W1-02",
+        "A-03"
+      ],
+      "evidence": "sandboxEnv.ts:828 missed=telemetryU<pLoss, :841-844 EMA of this-tick staleFrac; shadow_observer.py:133-136 missing iff tick-last_recv>10. Natural probe: mean diff 0.0738 max 0.1715 (py_mean 0.0018 vs ts_mean 0.0756 @ noise 0.07); CondA rb_base active agreement 0.4 (TS fires rb_lo from g14>0.001 almost always).",
+      "impact": "rb_base activation, trust floor and Brain g14 display are driven by a different signal in sandbox; CondA sandbox rb behaviour diverges from Python."
+    },
+    {
+      "id": "D-03",
+      "severity": "CRITICAL",
+      "dimension": "ui_visual_semantic_binding",
+      "title": "Arbitration gate column encodes rbEff/0.45 while labels encode absolute rbEff percent",
+      "source_ids": [
+        "W1-05"
+      ],
+      "evidence": "ArbitrationStage.tsx:427-430 rbVis=clamp(smoothRb/0.45,0.07,0.93), freshH=(1-rbVis)*colH; labels :714-727 (1-rbEff)% / rbEff%. At rbEff=0.20 column shows 55.6/44.4 against 80/20 labels.",
+      "impact": "The headline valve visual contradicts its own percentages in both modes."
+    },
+    {
+      "id": "D-04",
+      "severity": "CRITICAL",
+      "dimension": "ui_visual_semantic_binding",
+      "title": "b_cap tank compares sum over all nodes to per-node cap (false 100%/OVERFLOW)",
+      "source_ids": [
+        "W1-06"
+      ],
+      "evidence": "ArbitrationStage.tsx:150-156 totalQueue sums all right nodes; :547-551 fillFrac=totalQ/bCap, overflow=totalQ>bCap. Python admission is per edge: v1_unified_njit.py:595 new_len[e]+back_len[e]>=buffer_cap.",
+      "impact": "CondB tank reports overflow whenever aggregate queue exceeds one node cap (essentially always for N>1), contradicting engine enforcement (max per-node ratio 1.0, E2E 2e)."
+    },
+    {
+      "id": "D-05",
+      "severity": "CRITICAL",
+      "dimension": "ui_visual_semantic_binding",
+      "title": "BrainInspector GRU delta arrow double-counts rbBase and can point opposite mu",
+      "source_ids": [
+        "W1-04"
+      ],
+      "evidence": "BrainInspector.tsx:47 arrowEnd=xOf(rbBase+deltaRbRaw), label :152 deltaRbRaw; shadowNetV2.ts:528 deltaRbModel=clip(rbBase+mu,rbMin,rbMax)-0.20 (same at :713-714). E.g. rbBase=0.35, mu=-0.10 -> deltaRaw=+0.05, arrow points right against mu. Sandbox source switches at useSimulationController.ts:900-904.",
+      "impact": "The inspector arrow (the trust-region storyteller) can invert the GRU contribution sign; label value does not match arrow geometry."
+    },
+    {
+      "id": "D-06",
+      "severity": "MAJOR",
+      "dimension": "interactive_sandbox_vs_v1_physics",
+      "title": "g12/g13 from true delivery delays (leakage); believed head ages freeze on miss (g17/x5/x6)",
+      "source_ids": [
+        "W1-03",
+        "A-04",
+        "A-05"
+      ],
+      "evidence": "sandboxEnv.ts:820-822 startAge=true ages, :971,987 delays, :1030-1039 delay/jitter EMAs from true deliveries; :833-834 bAge held on miss. Python: shadow_observer.py:111-125 heartbeat lag EMA, :91,169-170 age advances with now-silent. Natural: g12 mean diff 0.0488 max 0.0923 (py 0.0021 vs ts 0.0509), g17 mean 0.0142, x5 mean 0.0291. E2E 2f: identical fed obs at injection tick, g12 diverges next tick (1.6e-6) via true-state channel.",
+      "impact": "Sandbox policy sees true-delivery information Python observer cannot, and understates stale-node ages; causal contract broken (buildObs itself reads believed queues only, EMA state is the leak channel)."
+    },
+    {
+      "id": "D-07",
+      "severity": "MAJOR",
+      "dimension": "interactive_sandbox_vs_v1_physics",
+      "title": "Fluid same-tick service: no cross-class spillover, no northbound delay/busy, no TTL, fresh-first admission, routine-emptying drains, streaming P95",
+      "source_ids": [
+        "W1-07",
+        "C-01",
+        "C-05"
+      ],
+      "evidence": "sandboxEnv.ts:958-962 disjoint quotas rbEff*120/(1-rbEff)*120, no spillover call; :925-927 fresh-first admission; :999-1002 drain on any emptying tick; grep ttl in sandboxEnv = 0 hits. Python: v1_unified_njit.py:971 Phase3 spillover, :1083/:1196 rollover, :285-309 TTL (ttl_s=0 frozen, latent), unified_batch.py:24-32 NET/UPLINK/SENSOR/INGEST delays. Kernel: S2 py spill 31 (served_fresh 109) vs TS 78 fresh-quota-only; S3 py served_back 120 vs TS 30.",
+      "impact": "Sandbox SLA pillars and wins/losses are produced by different physics; drain/P95 pillar components are not V1 estimators. Quota shares themselves are faithful (check_c)."
+    },
+    {
+      "id": "D-08",
+      "severity": "MAJOR",
+      "dimension": "interactive_sandbox_vs_v1_physics",
+      "title": "TS service gating uses true-up only, ignores believed-up (Python imperfect gating)",
+      "source_ids": [
+        "C-04"
+      ],
+      "evidence": "sandboxEnv.ts:945,951 weights gated on upScratch (true); S6 kernel case: node1 believed-down/true-up TS allocB=6.712 served vs Python imperfect alloc_back_req=0 excluded.",
+      "impact": "In imperfect-telemetry regimes sandbox delivers through nodes the Python policy believes down; outage behaviour differs."
+    },
+    {
+      "id": "D-09",
+      "severity": "MAJOR",
+      "dimension": "ui_visual_semantic_binding",
+      "title": "Believed-observer view flips outage flags only; bars/ages/deltas remain true state",
+      "source_ids": [
+        "W1-08"
+      ],
+      "evidence": "ArbitrationStage.tsx:810 shownOutage switch is the only believed-dependent change; queue bars :885-886, deltas :905-906, ages :916-919 always draw node (true) values. Sandbox believed queues exist (bqF/bqB) but StageNodeView carries true snap queues (useSimulationController.ts:824-825 ages from snap).",
+      "impact": "The True/Believed toggle does not show what the policy believes except outage border/badge; stale-belief queue divergence is invisible."
+    },
+    {
+      "id": "D-10",
+      "severity": "MAJOR",
+      "dimension": "exact_paper_replay_mode",
+      "title": "Replay per-node ages fabricated as 0.0/0.0s at every interpolated sample",
+      "source_ids": [
+        "W1-09a",
+        "E2E-04"
+      ],
+      "evidence": "useSimulationController.ts:443-444 ageFresh:0, ageBack:0 in buildReplayPolicyView; displayed ArbitrationStage.tsx:915-919. E2E: 7686 samples, max_abs_interpolated_age=0, all zero.",
+      "impact": "Every replay node card claims age 0.0/0.0s while policy-level worstAge/meanAge are nonzero and interpolated; bundles record no per-node ages, so the UI invents them."
+    },
+    {
+      "id": "D-11",
+      "severity": "MAJOR",
+      "dimension": "ui_visual_semantic_binding",
+      "title": "Consulted-once-per-64 / HOLD 0us claim is false; Step3 key frame shows zero divergence",
+      "source_ids": [
+        "W1-10",
+        "E2E-07"
+      ],
+      "evidence": "walkthroughSteps.ts:99 actor consulted once every 64 ticks (0.665us/tick amortized); BrainInspector.tsx:386 HOLD 0us amortized. Forward runs every macro/call: val_selector_v22.py:328, shadowNetV2.ts:504 (h updated :701). E2E Step3 at frame tick64: m1 rbEff=cm64 rbEff=0.0975, cumSla both 0 (finals 109.106 vs 109.310 are correct).",
+      "impact": "Cadence story misstates both engines; the advertised key moment cannot show the claimed chatter difference."
+    },
+    {
+      "id": "D-12",
+      "severity": "MAJOR",
+      "dimension": "exact_paper_replay_mode",
+      "title": "Replay Brain mRb hardcoded 64 even when right arm is v22c_m1",
+      "source_ids": [
+        "W1-11",
+        "E2E-05"
+      ],
+      "evidence": "useSimulationController.ts:516-519 const mRb=64, tickInCycle/heartProgress over 64, mNode correctly 1 for _m1. E2E observed brain.mRb=64, mNode=1 at first v22c_m1-right sample.",
+      "impact": "Heartbeat ring/text wrong for the M=1 arm in replay_03, the cadence showcase."
+    },
+    {
+      "id": "D-13",
+      "severity": "MAJOR",
+      "dimension": "interactive_sandbox_vs_v1_physics",
+      "title": "Duplicate post-tick probe engine supplies Brain diagnostics that can diverge from env engine",
+      "source_ids": [
+        "W1-09b"
+      ],
+      "evidence": "useSimulationController.ts:767-790 stepRaceWithProbe steps env first (:772) then probe on post-tick buildCausalObs (:775); :873-877 comment admits drift; :891-909 mu/h/clamp from probe, rbEff from env, deltaRbRaw source-switches (:900-904). Statically confirmed by this audit; E2E did not execute this path.",
+      "impact": "Brain mu/clamp/hL2/inference can disagree with the engine that actually drove the stage; also doubles forward cost per tick, undermining per-tick timing claims."
+    },
+    {
+      "id": "D-14",
+      "severity": "MINOR",
+      "dimension": "interactive_sandbox_vs_v1_physics",
+      "title": "Scaling cluster: g16/x7 seconds-vs-ticks (0.1x), g15 derated denominator, fresh-age cap 10s, x8/growth interval (root cause D-01)",
+      "source_ids": [
+        "W1-12-part",
+        "A-07",
+        "C-02"
+      ],
+      "evidence": "sandboxEnv.ts:691 g16=maxSilent/300 seconds, :707 x7 same (Python ticks/300 shadow_observer:157,171; exact-probe diff 0.1410, natural median ratio py/ts 7.14); :1038 sink denominator 120*derating (Python nominal tick*120 eval_val_v2:53; up to 1.82x); :952 fresh age capped 10s (Python uncapped; aged-node weights py 59.85/36.40 vs ts 50.08/18.42).",
+      "impact": "Material feature-scale offsets on top of D-01; individually bounded."
+    },
+    {
+      "id": "D-15",
+      "severity": "MINOR",
+      "dimension": "exact_paper_replay_mode",
+      "title": "Replay interpolation phantom states: fractional tick/envTick, nearest-mask jumps, frame-weighted meanRb, telemetry lag",
+      "source_ids": [
+        "W1-13",
+        "E2E-06"
+      ],
+      "evidence": "useSimulationController.ts:499-503 lerped tick/envTick (E2E examples tick 0.1/envTick 5.5), :441-442,494 nearest-frame masks vs lerped queues, :578-579 ring over interpolated tick, :1009-1012 cursorIndex=floor(cursor) vs TelemetryStrip.tsx:63-66 slice lag; sandbox check_b frame-weighted meanRb differs from summary by up to -0.0236 (replay_02 cm64). Code doc (:470-475) discloses interpolation.",
+      "impact": "Between sparse keyframes (62-64 macro gaps) the UI presents states that never occurred; disclosed but still phantom."
+    },
+    {
+      "id": "D-16",
+      "severity": "MINOR",
+      "dimension": "exact_paper_replay_mode",
+      "title": "cumSla/cumPillars naming: snapshot pillars labelled cumulative (downgraded E2E-03)",
+      "source_ids": [
+        "E2E-03-downgraded"
+      ],
+      "evidence": "replayTypes.ts:94,381-386 validates only pillar-sum conservation, not monotonicity. Python slaV3 is a snapshot of means/P95/ratios (unified_batch.py:447-449) and is legitimately non-monotonic: bundles themselves drop (replay_01 fixed_c2 50.214->21.686 at frames 3->4; 11/23 interval drops). Sandbox pillars use the same snapshot family (sandboxEnv.ts:772-794). Linear interpolation faithfully reproduces endpoint drops.",
+      "impact": "Not an interpolation bug and not a data corruption: a naming/semantics clarity issue. UI trajectories labelled cumulative can decrease; readers may misread them as integrals."
+    },
+    {
+      "id": "D-17",
+      "severity": "MINOR",
+      "dimension": "ui_visual_semantic_binding",
+      "title": "Cond-A unbounded valve caption wrong for replay_04 (finite bCap=300, trustHigh=0.1 at rbBase=0)",
+      "source_ids": [
+        "W1-12-part"
+      ],
+      "evidence": "BrainInspector.tsx:58-63 caption Full [0,0.45] (Cond A unbounded) whenever cond A or bCap<=0; ArbitrationStage.tsx:501-514 same branch. replay_04 meta cond A bCap 300 (sandbox receipt B-03), so finite trust branch applies.",
+      "impact": "Caption misdescribes the band actually drawn for one published bundle."
+    },
+    {
+      "id": "D-18",
+      "severity": "MINOR",
+      "dimension": "ui_visual_semantic_binding",
+      "title": "UI polish cluster: always-emerald right card, random particle speed, smoothed-column lag, large-N tile conflation",
+      "source_ids": [
+        "W1-12/13-part"
+      ],
+      "evidence": "PolicyRacePanel.tsx:94 right card emerald border unconditional (delta sign itself correct :27-51); ArbitrationStage.tsx:290,334-335 smoothed rb lags instantaneous labels; W1 particle speed random independent of kind/rbEff (:343-367) and large-N tile color conflates pressure with backlog share (not re-executed here). W1 stale-trust-label sub-claim is NOT counted: current label memo useSimulationController.ts:1425-1441 does update Trust-ON/OFF labels.",
+      "impact": "Visual bias/polish only; numeric readouts unaffected."
+    },
+    {
+      "id": "D-19",
+      "severity": "MINOR",
+      "dimension": "ui_visual_semantic_binding",
+      "title": "Step4/external claims not verifiable from published bundles (Ghent +2.9916, 440-slot -0.185, 0.117ms/tick)",
+      "source_ids": [
+        "E2E-08"
+      ],
+      "evidence": "walkthroughSteps.ts:101 (440 slots -0.185), :115 (0.117ms/tick measured on desktop rig), :117-121 (-0.166 p_Holm 8.08e-7; Ghent +2.9916 worse). E2E verified replay_04 arithmetic (55.716/58.131/58.267, cm64-rpq +0.1363, fixed lowest, honest note present) but Ghent/large-N aggregates require held-out data not accessed by design; probe duplication (D13) also undermines a single-forward per-tick timing reading.",
+      "impact": "External-result prose sits next to live sandbox numbers; honest-note disclosure exists but figures are unverifiable in-app by construction."
+    },
+    {
+      "id": "D-20",
+      "severity": "MAJOR",
+      "dimension": "exact_paper_replay_mode",
+      "title": "Replay Trust-Region brain overlay is stale prior-live data and can disagree with interpolated band/rbEff",
+      "source_ids": [
+        "QA-CODE-UI-8",
+        "W1-rb_eff_thumb_and_clamp_badges"
+      ],
+      "evidence": "useSimulationController.ts:536-579 uses priorLive output for brainRbEff/wasClamped/mu/deltaRbRaw on most non-keyframe cursors, while stage/scoreboard use lerped rbEff, band [trustLow,trustHigh]; BrainInspector.tsx:47-56,126-143,212-214 plots stale thumb/arrow/CLAMPED badge. Sandbox path is guarded by probe clamp gate (useSimulationController.ts:894-904).",
+      "impact": "During replay playback between live keyframes, the BrainInspector thumb/CLAMPED badge/GRU arrow can contradict the interpolated gate column, scoreboard rbEff and [low,high] band shown at the same cursor."
+    },
+    {
+      "id": "D-21",
+      "severity": "MINOR",
+      "dimension": "ui_visual_semantic_binding",
+      "title": "ticksUntilNextRbDecision off-by-one/inconsistent at exact decision ticks",
+      "source_ids": [
+        "QA-CODE-UI-5"
+      ],
+      "evidence": "shadowNetV2.ts:577 returns mRb-(tick%mRb) => 64 at tick%64==0 while DECISION badge is active; replay prior-live path useSimulationController.ts:578-579 computes (64-floorTickMod)%64 => 0. BrainInspector.tsx:405-407 renders same label with two conventions.",
+      "impact": "BrainInspector can read 'next AI decision in 64 ticks' at the decision instant in sandbox but 0 in replay."
+    },
+    {
+      "id": "D-22",
+      "severity": "MINOR",
+      "dimension": "ui_visual_semantic_binding",
+      "title": "Sandbox control reset semantics unlabeled + g14 slider/EMA semantic conflation + terse UX notes",
+      "source_ids": [
+        "QA-CODE-UI-14",
+        "QA-CODE-UI-15"
+      ],
+      "evidence": "useSimulationController.ts:1443-1514,1848-1875: toggling trustRegionOn/knockout/baseRho/g14/N/cond rebuilds runner/resets tick/history, while derating/outage/burst apply live; PolicyRacePanel.tsx:362-377 slider 'Shadow Fog g14' sets miss probability pLoss, not displayed EMA (converge only after warm-up); BrainInspector.tsx:471-483 same bar reflects Python stale>10 proxy in replay vs instantaneous-miss EMA in sandbox.",
+      "impact": "Users cannot predict which controls restart the run; g14 label/slider conflates injection probability and displayed EMA across modes (folds into D-02 root cause)."
+    }
+  ],
+  "critical_defects": [
+    "D-01",
+    "D-02",
+    "D-03",
+    "D-04",
+    "D-05"
+  ],
+  "major_defects": [
+    "D-06",
+    "D-07",
+    "D-08",
+    "D-09",
+    "D-10",
+    "D-11",
+    "D-12",
+    "D-13",
+    "D-20"
+  ],
+  "minor_findings": [
+    "D-14",
+    "D-15",
+    "D-16",
+    "D-17",
+    "D-18",
+    "D-19",
+    "D-21",
+    "D-22"
+  ],
+  "defects": [
+    "D-01 CRITICAL timescale unit conflation (W1-01=E2E-02=A-06)",
+    "D-02 CRITICAL g14 semantics (W1-02=A-03)",
+    "D-03 CRITICAL gate column scaling (W1-05)",
+    "D-04 CRITICAL b_cap tank sum-vs-per-node (W1-06)",
+    "D-05 CRITICAL Brain arrow double-count (W1-04)",
+    "D-06 MAJOR g12/g13 leakage + frozen ages (W1-03=A-04=A-05)",
+    "D-07 MAJOR service physics/spillover/drain/P95/TTL (W1-07=C-01=C-05)",
+    "D-08 MAJOR believed-up gating (C-04)",
+    "D-09 MAJOR believed view flags-only (W1-08)",
+    "D-10 MAJOR replay ages fabricated 0 (W1-09a=E2E-04)",
+    "D-11 MAJOR consulted-once/HOLD claim (W1-10=E2E-07)",
+    "D-12 MAJOR replay mRb hardcoded (W1-11=E2E-05)",
+    "D-13 MAJOR probe-engine divergence (W1-09b)",
+    "D-14 MINOR scaling cluster (W1-12=A-07=C-02)",
+    "D-15 MINOR interpolation phantoms (W1-13=E2E-06)",
+    "D-16 MINOR cum naming (E2E-03 downgraded)",
+    "D-17 MINOR CondA caption (W1-12)",
+    "D-18 MINOR UI polish (W1-12/13)",
+    "D-19 MINOR external claims (E2E-08)",
+    "D-20 MAJOR replay Trust-Region brain overlay stale prior-live mismatch (QA code confirmed)",
+    "D-21 MINOR ticksUntilNextRbDecision off-by-one/inconsistency at decision ticks",
+    "D-22 MINOR sandbox reset semantics unlabeled + g14 slider/EMA conflation (folds D-02)"
+  ],
+  "verified_true_claims": [
+    "TS inference parity: Phase1 650576 scalars max 3.33e-16; Python-clone vs TS 3.33e-16; replay live 71 frames/3249 scalars max 1.11e-16",
+    "rb_base formula identical Python vs TS (identical-obs diff 0.0, 20 cases; rb_base.py:39-56 vs rpq.ts:44-80); checkpoint base_policy matches (ratio 0.35, g14 0.001, 0.15+0.20*min(1,ratio), resid_scale 1.0, 6023 params, sha256_self valid)",
+    "Safe trust-region bounds + held-offset reprojection exact (rpq.ts:82-93, shadowNetV2.ts:509-526 vs val_selector_v22.py:336-368); GRU updates every policy call and node deltas held flat in Python eval and TS engine",
+    "Routing signs zero inversion: +deltaN routes more fresh, +deltaB more backlog, rb quota to backlog / 1-rb to fresh (sandboxEnv.ts:944-962 directs valve to 78/42 at rb 0/0.35; E2E 2a 120/0, 96/24, 78/42)",
+    "DeltaSLA = Right-Left everywhere (shadowRace.ts:173, PolicyRacePanel.tsx:27, TelemetryStrip.tsx:114); negative = Right wins; pillar order fresh,back,plrOff,plrOn,undel matches Python sum",
+    "All 4 bundles re-derive: manifest sha/bytes match, meta matches, every frame pillar sum drift <=1.000000026e-06, final-vs-summary <=4.76e-07, TS validators pass; Val-160 totals match phase2 receipt exactly (max diff 0.0)",
+    "14/28 features EXACT_MATCH by formula contract and verified at runtime (g0-g6,g9,g10,g11,x0,x1,x2,x9)",
+    "Sandbox internal invariants hold over presets+sweep: 0 NaN/neg-queue/range/trust/pillar violations, pillar err 0, exogenous streams identical between arms (max diff 0)",
+    "Fault physics in sandbox: backlog-burst isolation (freshArrival delta 0, qBack +1584.79), single-node outage (0 cap/mask/count/believed-mismatch violations), derating 0.55 ratio 0.550003, CondA plr 0 / CondB per-node cap ratio 1.0 with offline drops counted",
+    "Trust clamp causal in sandbox engine: 3x amplification trust-ON 0 safe-bound violations; trust-OFF 512 safe-bound violations but 0 outside [0,0.45]",
+    "Heads are live: sign-flip on outage_burst changes all channels (rbEff 0.377, qFresh 569.3, qBack 1130.0, SLA 19.50); zero-head == RPQ bit-exact by construction in all 4 configs",
+    "Walkthrough Steps 1,2,4 bundle numbers/frames correct incl. honest replay_04 trade-off (fixed lowest 55.716, cm64 58.267 = rpq 58.131+0.136); EN/VI never swap Fresh/Backlog (translations.ts:413-416,500); subpath dist serving under /shadow-causal-edge-scheduling/ verified (E2E suite5 pass) with 404 outside prefix",
+    "bf-qa-code independently REFUTED swapped Fresh/Backlog colors/labels across stage, legend, queue bars, pillars, EN/VI; REFUTED inverted progress bars/arrows in main paths; REFUTED stale closure during rapid mode switch (modeRef/refs/token guards); REFUTED replay_04 framing inaccuracy (fixed 55.7163 lowest, cm64-rpq +0.1363 honest).",
+    "bf-qa-code reproduced both adversarial suites from disk: E2E suite_pass unchanged {1:F,2:F,3:T,4:F,5:T}, findings unchanged; Python summary unchanged (25/28 exact-probe, growth ratio 1.039, silent ratio 7.143), both reruns exit 0, .parity_build and __pycache__ clean."
+  ],
+  "backlog_vs_new_data_verdict": {
+    "replay_mode": {
+      "verdict": "PASS (AI actions exact; presentation defective)",
+      "detail": "Replay shows recorded Python actions; live TS engine on recorded observations reproduces them to 1.11e-16 over 71 frames. Valve polarity, trust floor (73.72->40.15 in replay_02), deltaN/deltaB signs and DeltaSLA sign are all correct in the data path. Defects D03-D05,D10-D12,D15-D17 affect display, not recorded actions. replay_04 honestly shows V2.2c slightly worse than RPQ (+0.136) with Fixed-C2 lowest."
+    },
+    "interactive_sandbox_mode": {
+      "verdict": "FAIL as V1-equivalent evidence (internally consistent look-alike)",
+      "detail": "Heads live and signs correct, trust clamp enforced, zero-head==RPQ by construction, sign-flip moves all channels when backlog exists, 3x trust-ON never violates safe bounds. But observations are generated differently (D01,D02,D06,D14: CondA rb_base active agreement only 0.4 in natural probe) and service physics differs (D07,D08), so sandbox SLA wins/losses do not transfer to V1. In the default-fault sweep gains are almost entirely the rb valve: rb_only within 0.005 of full cm64 in all 8 cells, node_only approx RPQ (within ~0.09). Sandbox even reverses the trust story at 1024 ticks in condb_buffer_stress (trust-ON 161.57 vs trust-OFF 53.41), a regime with no Python counterpart evidence."
+    },
+    "counterfactual_suite": {
+      "zero_head": "PASS bit-exact 4/4 configs (final cumSla 0.6412/0.6137/31.8053/53.2628 == RPQ arm). By construction: zero mu + zero node deltas = RPQ definition in SandboxEnv; proves wiring, not head quality.",
+      "sign_flip": "E2E-01 REJECTED as test-design artifact: default-fault configs have structurally zero backlog (measurable.qBack=false, diff 0) while rbEff/qFresh/SLA move hugely (0.4151/1231.5/47.08 N6A). The all-channel outage_burst config passes. Heads are demonstrably live.",
+      "amplification_3x": "PASS trust-ON: 0 violations in 3 configs x 256 ticks. Trust-OFF: 512 safe-bound violations (256+256 CondB) but 0 outside [0,0.45]: wider clamp [0,0.45] still enforced.",
+      "valve_polarity": "PASS controlled injection: rb 0->fresh120/back0, 0.20->96/24, 0.35->78/42 (sum 120). No inversion.",
+      "routing_signs": "PASS +deltaN exp-multiplies fresh weights, +deltaB backlog weights, in Python and TS (sandboxEnv.ts:947,953). Magnitude caveat: fresh age cap 10s (D14).",
+      "condb_bcap_overflow": "Engine PASS: max per-node queue/cap ratio exactly 1.0 over 512 ticks, 0 cap violations, dropsOffline 2095, plrOn 0; CondA plrOff+plrOn === 0 every tick. UI tank FAIL (D04). Admission priority fresh-first within tick (sandboxEnv.ts:925-927) vs Python per-packet emit-order (v1_unified_njit.py:595-612) noted under D07.",
+      "shadow_observer_causal": "FAIL (confirmed leakage channel, D06): buildObs reads believed queues/ages only, but g12/g13 EMAs are fed by true delivery delays; identical-history injection diverges via g12 next tick. Python observer uses heartbeat lag only (shadow_observer.py:111-125).",
+      "exact_match_count": "14/28 EXACT_MATCH by contract (g0-g6,g9,g10,g11,x0,x1,x2,x9); 8 APPROXIMATE_SCALING (g7,g8,g15,g16,x3,x4,x7,x8); 6 SEMANTIC_MISMATCH (g12,g13,g14,g17,x5,x6); 0 INVERTED_SIGN. Identical-input numeric probe passes 25/28 @1e-9 only because stateful EMA/prev/tick state was cloned (failures: g16,x7 diff 0.1410, g17 max 0.1010); natural probe is authoritative for stateful features."
+    }
+  },
+  "feature_fidelity_summary": {
+    "counts": {
+      "EXACT_MATCH": 14,
+      "APPROXIMATE_SCALING": 8,
+      "SEMANTIC_MISMATCH": 6,
+      "INVERTED_SIGN": 0,
+      "total": 28
+    },
+    "identical_input_probe": "25/28 within 1e-9 (all except g16,g17,x7); see caveat on cloned EMA state",
+    "rows": [
+      {
+        "feature": "g0_mean_occ",
+        "classification": "EXACT_MATCH"
+      },
+      {
+        "feature": "g1_max_occ",
+        "classification": "EXACT_MATCH"
+      },
+      {
+        "feature": "g2_std_occ",
+        "classification": "EXACT_MATCH"
+      },
+      {
+        "feature": "g3_mean_log_qn",
+        "classification": "EXACT_MATCH"
+      },
+      {
+        "feature": "g4_mean_log_qb",
+        "classification": "EXACT_MATCH"
+      },
+      {
+        "feature": "g5_std_log_qn",
+        "classification": "EXACT_MATCH"
+      },
+      {
+        "feature": "g6_std_log_qb",
+        "classification": "EXACT_MATCH"
+      },
+      {
+        "feature": "g7_growth_n",
+        "classification": "APPROXIMATE_SCALING"
+      },
+      {
+        "feature": "g8_growth_b",
+        "classification": "APPROXIMATE_SCALING"
+      },
+      {
+        "feature": "g9_frac_silent",
+        "classification": "EXACT_MATCH"
+      },
+      {
+        "feature": "g10_finite_buffer",
+        "classification": "EXACT_MATCH"
+      },
+      {
+        "feature": "g11_log_active_n",
+        "classification": "EXACT_MATCH"
+      },
+      {
+        "feature": "g12_delay_ema",
+        "classification": "SEMANTIC_MISMATCH"
+      },
+      {
+        "feature": "g13_jitter_ema",
+        "classification": "SEMANTIC_MISMATCH"
+      },
+      {
+        "feature": "g14_telemetry",
+        "classification": "SEMANTIC_MISMATCH"
+      },
+      {
+        "feature": "g15_sink_ratio",
+        "classification": "APPROXIMATE_SCALING"
+      },
+      {
+        "feature": "g16_max_silent",
+        "classification": "APPROXIMATE_SCALING"
+      },
+      {
+        "feature": "g17_mean_age_b",
+        "classification": "SEMANTIC_MISMATCH"
+      },
+      {
+        "feature": "x0_log_qn",
+        "classification": "EXACT_MATCH"
+      },
+      {
+        "feature": "x1_log_qb",
+        "classification": "EXACT_MATCH"
+      },
+      {
+        "feature": "x2_occ_qb_evalcorr",
+        "classification": "EXACT_MATCH"
+      },
+      {
+        "feature": "x3_delta_qn",
+        "classification": "APPROXIMATE_SCALING"
+      },
+      {
+        "feature": "x4_delta_qb",
+        "classification": "APPROXIMATE_SCALING"
+      },
+      {
+        "feature": "x5_head_n_age",
+        "classification": "SEMANTIC_MISMATCH"
+      },
+      {
+        "feature": "x6_head_b_age",
+        "classification": "SEMANTIC_MISMATCH"
+      },
+      {
+        "feature": "x7_silent_norm",
+        "classification": "APPROXIMATE_SCALING"
+      },
+      {
+        "feature": "x8_qn_per_tick",
+        "classification": "APPROXIMATE_SCALING"
+      },
+      {
+        "feature": "x9_occ_zscore",
+        "classification": "EXACT_MATCH"
+      }
+    ]
+  },
+  "scenario_truth_summary": {
+    "replays": {
+      "bundles": 4,
+      "total_arms": 14,
+      "frames": {
+        "replay_01": 24,
+        "replay_02": 24,
+        "replay_03": 24,
+        "replay_04": 12
+      },
+      "live_frames_checked": 71,
+      "live_parity_max_abs_diff": 1.11e-16,
+      "final_sla": {
+        "replay_01_condA_outage_rescue": {
+          "fixed_c2": 34.3124,
+          "rpq": 16.7863,
+          "v22c_cm64": 16.6969
+        },
+        "replay_02_condB_safe_trust_region": {
+          "fixed_c2": 41.3351,
+          "rpq": 41.3523,
+          "v22c_cm64": 40.1476,
+          "v22c_trust_off": 73.7197
+        },
+        "replay_03_condB_cadence_m64_vs_m1": {
+          "fixed_c2": 110.0647,
+          "rpq": 110.8504,
+          "v22c_cm64": 109.1061,
+          "v22c_m1": 109.3103
+        },
+        "replay_04_moduleD_4phase_shift": {
+          "fixed_c2": 55.7163,
+          "rpq": 58.131,
+          "v22c_cm64": 58.2673
+        }
+      },
+      "interpolation": "7686 samples over 18 combos: 0 NaN/neg-queue/rb-range/trust/pillar violations (max pillar err ~1e-6); monotonicity violations at every combo are endpoint snapshot drops (D16), ages all zero (D10), fractional tick/envTick (D15)"
+    },
+    "walkthrough": [
+      "Step1 outage_rescue PASS: frame1 tick2 outage=1, fixed rbEff 0.2 vs cm64/rpq 0, cumSla 0 at frame; finals 34.312/16.697/16.786 match -51.3% claim",
+      "Step2 safe_trust_region PASS: frame2 tick64 outage=8, trust_off rbEff 0 vs cm64 0.0975 in [0.0975,0.25]; finals 73.720/40.148/41.352/41.335 match",
+      "Step3 cadence_m64 PARTIAL: frame/tick/arms/finals (109.106 vs 109.310) correct but at tick64 m1==cm64 (rbEff 0.0975, cum 0) and consulted-once text false (D11)",
+      "Step4 zero_shot_large_n PARTIAL: preset large_n_extrapolation N64 CondB rpq-vs-cm64 correct; replay_04 arithmetic/honest note correct; Ghent +2.9916 and 0.117ms claims unverifiable from bundles (D19)"
+    ],
+    "presets_192_1024": [
+      {
+        "preset": "outage_rescue",
+        "ticks": 192,
+        "left": 80.2303,
+        "right": 50.1871,
+        "delta_right_minus_left": -30.0432
+      },
+      {
+        "preset": "outage_rescue",
+        "ticks": 1024,
+        "left": 187.9654,
+        "right": 50.1731,
+        "delta_right_minus_left": -137.7923
+      },
+      {
+        "preset": "condb_buffer_stress",
+        "ticks": 192,
+        "left_trust_off": 57.3982,
+        "right_trust_on": 51.0452,
+        "delta_right_minus_left": -6.3531
+      },
+      {
+        "preset": "condb_buffer_stress",
+        "ticks": 1024,
+        "left_trust_off": 53.4066,
+        "right_trust_on": 161.5749,
+        "delta_right_minus_left": 108.1683,
+        "note": "trust-ON loses badly at long horizon in sandbox physics; worst_age_final 98.05s"
+      },
+      {
+        "preset": "cadence_m64_vs_m1",
+        "ticks": 192,
+        "left_m1": 0.2103,
+        "right_cm64": 0.2106,
+        "delta_right_minus_left": 0.0003
+      },
+      {
+        "preset": "cadence_m64_vs_m1",
+        "ticks": 1024,
+        "left_m1": 0.23,
+        "right_cm64": 0.2343,
+        "delta_right_minus_left": 0.0043
+      },
+      {
+        "preset": "large_n_extrapolation",
+        "ticks": 192,
+        "left_rpq": 0.5894,
+        "right_cm64": 0.2591,
+        "delta_right_minus_left": -0.3303
+      },
+      {
+        "preset": "large_n_extrapolation",
+        "ticks": 1024,
+        "left_rpq": 0.7448,
+        "right_cm64": 0.2617,
+        "delta_right_minus_left": -0.4831
+      }
+    ],
+    "preset_note": "All 8 preset runs pass internal invariants (0 violations, exogenous diff 0). Pass here means sandbox-internal consistency, not V1 parity (D01/D02/D06/D07 apply).",
+    "n_sweep_512": {
+      "rows": 56,
+      "cells": "N=6,16,32,64 x Cond A/B x 7 arms, 512 ticks, seed 42, baseRho 0.84, default faults",
+      "all_pass_internal": true,
+      "violations_total": 0,
+      "cm64_minus_fixed_by_cell": {
+        "N6A": -40.3457,
+        "N6B": -38.6034,
+        "N16A": -38.3584,
+        "N16B": -38.2727,
+        "N32A": -35.0798,
+        "N32B": -35.0143,
+        "N64A": -35.9931,
+        "N64B": -35.8819
+      },
+      "cm64_minus_rpq_by_cell": {
+        "N6A": -1.5915,
+        "N6B": -1.4908,
+        "N16A": -0.9819,
+        "N16B": -0.8961,
+        "N32A": -0.4945,
+        "N32B": -0.429,
+        "N64A": -0.6375,
+        "N64B": -0.5264
+      },
+      "wins_and_losses": "cm64 beats fixed_c2 and rpq in all 8 cells. Losses/nuances: v22c_m1 edges cm64 in all CondA cells (by 0.001-0.025); v22c_trust_off is best in all CondB cells (0.127-0.160 vs cm64 0.226-0.264) in sandbox physics; rb_only ~= cm64 (<=0.005), node_only ~= rpq (within ~0.09): gains are rb-valve dominated at default faults.",
+      "fault_injection": "valve polarity PASS (120/0, 96/24, 78/42); backlog burst isolation PASS (fresh delta 0, qBack final +1584.79); single-node outage PASS both cases (believed down at tick 0, 0 mismatches); derating 0.55 delivered ratio 0.550003 PASS; finite buffer CondA plr 0 PASS, CondB cap ratio 1.0 dropsOffline 2095 PASS; shadow causal FAIL = leakage confirmed (D06)",
+      "counterfactual_suite": "see backlog_vs_new_data_verdict.counterfactual_suite"
+    }
+  },
+  "audit_tooling_caveats": [
+    "E2E pass semantics are narrow: script exits 0 iff audit completed (audit_end_to_end_truth.mjs:1920,1952); suite_pass {1:false,2:false,3:true,4:false,5:true} is the real signal. Sandbox receipt check_a_pass=true means only EXACT_MATCH features + identical-obs rb_base/parity gates; check_b=true means bundle self-consistency; check_c=true means quota-share fidelity only with exact_single_step_parity_all_cases=false explicitly recorded. None of these is an overall PASS.",
+    "E2E-01 sign-flip MAJOR rejected: measurable-effect assertion required qBack movement in configs where backlog is structurally zero. Outage_burst all-channel config passes; rbEff/qFresh/SLA channels move hugely in defaults.",
+    "E2E-03 cumSla monotonicity MAJOR downgraded to D-16 MINOR: premise contradicts frozen snapshot semantics (unified_batch.py:447-449) and bundle data itself drops; interpolation is faithful. Validator replayTypes.ts:384-386 never required monotonicity.",
+    "E2E static-evidence nulls are tooling artifacts, not product evidence: script joins web_demo-relative src paths (audit_end_to_end_truth.mjs:58-60) to repoRoot (:1756-1759 fileInfo, :88-89 readSrc), so TS source hashes report missing:true and static regex scans return null/false (engine_forward_line, admission evidence, buildObs field scans, 2f g14 confirmed flag). Runtime suites import via ../src (script :1789) so numeric results stand; this audit re-verified all cited lines directly from source.",
+    "E2E 2f g14 probe pass flag is internally inverted (pass=true with note pass=false means confirmed, confirmed_instantaneous_semantics=false) while its runtime tail (g14Rate mean 0.2086 @ noise 0.2) supports instantaneous semantics; Python natural probe A-03 confirms D-02 independently. Flag rejected, data accepted.",
+    "Sandbox exact-probe 25/28 @1e-9 clones EMA/prev/tick state into TS, so stateful features (g12-g15,x5,x6,x8) match by construction; natural probe governs in-situ claims. Growth median ratio 1.039 in natural probe does not erase the 1-vs-5 tick interval construction difference (D01) because probe alignment differs.",
+    "W1 stale-trust-label sub-claim not counted: current memo (useSimulationController.ts:1425-1441) updates Trust-ON/OFF labels on toggle; any transient divergence between label memo and race rightLabel (:1538) was not executed here. W1 particle-speed/tile sub-claims carried as D-18 polish without re-execution. No browser/DOM rendering was run by any of the three audits for canvas-only claims; D03/D04/D05/D09 rest on direct source reads quoted above.",
+    "bf-qa-code audit-script critique: E2E inputs.engine_sources hashes report missing:true and static regex evidence returns null/false because script joins repoRoot with web_demo-relative 'src/...' paths (audit lines 41-42,87-89,399-433,1756-1759) instead of 'web_demo/src/...'; runtime imports via ../src are unaffected, so numeric runtime results stand. This is why E2E receipt lacked explicit g14/g12 findings; Python audit and direct source reads confirm them.",
+    "bf-qa-code audit-script critique: E2E 2f pass flag is inverted/confusing (g14Probe.pass true with note pass=false=confirmed due broken static predicate), frozen-age example is vacuous (both ages zero), and injection pass requires firstG12Diff===null for 40 ticks although valid causal evidence is fed-obs identical at injection tick. Underlying runtime data accepted; flags rejected.",
+    "Python audit emits NumPy DeprecationWarning at audit_sandbox_vs_v1_physics.py:1237 (float(array ndim>0)); harness fragility MINOR, numbers reproduced under current venv."
+  ],
+  "limitations": [
+    "Python frozen code treated as ground truth per dispatch; paper-level correctness of V2 core itself (incl. locked val/test claims, Ghent +2.9916, large-N -0.166 p_Holm, 440-slot cadence -0.185) not independently re-derived and locked data not accessed.",
+    "No live browser run: canvas pixel behaviour, animation timing and 0.117ms/tick claim not measured by this agent.",
+    "Kernel single-tick comparison ages are kernel-native (~0.2-0.5s) vs TS probe ages (1-40s), so weight drift mixes age-state mismatch with packet-vs-fluid semantics (sandbox receipt caveat).",
+    "bf-qa-code verdict integrated post-hoc by primary; its PASS verdict attests review/evidence integrity only — product verdict remains FAIL with defects D-01..D-22."
+  ],
+  "verified": [
+    "git diff --name-only empty (tracked tree untouched); HEAD abbd1dccf448017545333930dcaa36fcb800d90e on v2-adapter-ai",
+    "V1 freeze guard recomputed by this agent: 11/11 models/*.json match v2/v1_freeze_guard.json, mismatches=[]",
+    "Model/manifest/bundle hashes match manifest and receipts (55c14de8.., c58764bb.., 4 bundle shas above); checkpoint 6023 params, sha256_self valid, public==checkpoint",
+    "All receipt numbers cited above re-extracted from refreshed on-disk files; every D-01..D-19 line reference spot-read in source by this agent (D-20..D-22 added from bf-qa-code and source-verified)",
+    "Temp cleanup: web_demo/.parity_build absent (Test-Path False); both Wave-3 receipts record cleanup/removed=true",
+    "No locked-test paths opened by this agent; sources read only from web_demo/src, web_demo/public, v2/env, v2/eval, v2/models, v2/v1_freeze_guard.json, models/ hashes"
+  ],
+  "unverified": [
+    "Ghent unseen +2.9916, large-scale -0.166 (p_Holm 8.08e-7), 440-slot cadence -0.185 aggregate claims (locked/external by design)",
+    "0.117ms/tick and 0.665us/tick timing figures (no timing run by this agent; duplicate probe forwards complicate single-engine reading)",
+    "Canvas runtime behaviour (particles, smoothing perception, tile colours at N=64) beyond static source reads",
+    "Whether sandbox CondB trust-ON long-horizon loss (+108.17 @1024) has any Python counterpart (would require V1 kernel run beyond receipt probes)"
+  ],
+  "not_done": [
+    "No fixes applied (read-only audit)",
+    "No locked-test evaluation (prohibited, Phase 4 not authorized in this task)",
+    "No browser visual QA screenshots",
+    "No integration of bf-qa-code JSON (unavailable at synthesis time)"
+  ],
+  "temp_cleanup_ok": true,
+  "git_diff_name_only_empty": true,
+  "v1_freeze_11_of_11": true,
+  "rejected_false_positives": [
+    {
+      "id": "E2E-01",
+      "reason": "Test-design artifact: qBack structurally zero in default configs; all-channel outage_burst passes. Not counted."
+    },
+    {
+      "id": "E2E-03",
+      "reason": "Downgraded to D-16 MINOR: snapshot pillars legitimately non-monotonic; bundles drop at endpoints; interpolation faithful."
+    },
+    {
+      "id": "E2E-2f-g14-flag",
+      "reason": "Internally inverted pass flag from path-bug static scans; underlying runtime data accepted, flag rejected."
+    },
+    {
+      "id": "E2E-static-nulls",
+      "reason": "repoRoot mis-join in audit script (missing:true hashes, null regex evidence). Tooling caveat, not product defect."
+    },
+    {
+      "id": "W1-stale-trust-label",
+      "reason": "Sub-claim contradicted for label memo by current controller code; not counted."
+    }
+  ],
+  "qa_code_integration": {
+    "integrated_utc": "2026-12-29T15:04:11.966186Z",
+    "agent": "bf-qa-code",
+    "model": "opencode-go/muse-ember-1.1#max",
+    "wall_s": 5.841,
+    "verdict": "PASS (red-team QA complete: both adversarial suites rerun exit 0 with all numbers reproduced, UI manually inspected beyond automated tests, audit-script false positives/caveats identified above, immutability 11/11 verified. PASS attests to the QA review and evidence integrity only - the genuine product/UI/engine defects listed in defects[] remain open and must not be read as cleared.)",
+    "new_defects_added": [
+      "D-20",
+      "D-21",
+      "D-22"
+    ],
+    "confirmed_defect_groups": [
+      "D-01",
+      "D-02",
+      "D-03",
+      "D-04",
+      "D-05",
+      "D-06",
+      "D-07",
+      "D-08",
+      "D-09",
+      "D-10",
+      "D-11",
+      "D-12",
+      "D-15",
+      "D-19"
+    ],
+    "refuted_claims": [
+      "swapped Fresh/Backlog colors/labels",
+      "inverted progress bars/arrows (main paths)",
+      "stale closure during rapid mode switch",
+      "replay_04 framing inaccuracy"
+    ],
+    "harness_caveats": [
+      "E2E static path mis-join, inverted g14 probe pass flag, vacuous frozen-age example, injection pass gate too strict",
+      "E2E-01 sign-flip test artifact",
+      "E2E-03 monotonicity downgraded",
+      "Python audit DeprecationWarning"
+    ],
+    "full_code_qa_verdict": {
+      "schema": "v2_web_demo_adversarial_qa_code_verdict",
+      "task": "WebDemo-Adversarial-EndToEnd-Audit",
+      "agent": "bf-qa-code",
+      "model": "opencode-go/muse-ember-1.1#max",
+      "wall_s": 5.841,
+      "date_utc": "2026-12-29T15:01:35Z",
+      "commands": [
+        {
+          "command": "cd C:\\MMT_261; node web_demo\\tests\\audit_end_to_end_truth.mjs",
+          "exit_code": 0,
+          "wall_s": 3.6851098,
+          "stdout_summary": "{\"audit_completed\":true,\"setup_failed\":false,\"wall_s\":3.5357250999999996,\"suite_pass\":{\"suite1\":false,\"suite2\":false,\"suite3\":true,\"suite4\":false,\"suite5\":true},\"findings_by_severity\":{\"CRITICAL\":1,\"MAJOR\":5,\"MINOR\":2,\"VERIFIED_TRUE\":0},\"defects_count\":6,\"receipt_sha256\":\"93423af882689b26c987b11e39795ffb64e8419331da8a33d83a7ca12b642e0c\",\"parity_build_removed\":true}",
+          "receipt_sha256_after_rerun": "93423AF882689B26C987B11E39795FFB64E8419331DA8A33D83A7CA12B642E0C",
+          "receipt_sha256_before_rerun": "B26A443985B9BE7952CA8D2576C4C845556F2AE6F0D5F9689595EB0FC31B9B3C"
+        },
+        {
+          "command": "cd C:\\MMT_261; .venv_rl\\Scripts\\python.exe -B web_demo\\tests\\audit_sandbox_vs_v1_physics.py",
+          "exit_code": 0,
+          "wall_s": 2.1559625,
+          "stdout_summary": "DeprecationWarning at audit_sandbox_vs_v1_physics.py:1237 (NumPy ndim>0 scalar conversion); {\"ok\":true,\"wall_s\":1.628,\"check_a_pass\":true,\"check_b_pass\":true,\"check_c_pass\":true,\"findings\":17,\"defects\":[\"A-03\",\"A-04\",\"A-05\",\"A-06\",\"C-01\",\"C-04\",\"C-05\"],\"temp_cleanup_ok\":true}",
+          "receipt_sha256_after_rerun": "4741EFC4537B73F03CC8DC1476DB1B058A57DA28C3D8322B82B608960D8CAEBB",
+          "receipt_sha256_before_rerun": "542C0A388766549D45575AE3E4EA6CF00273F896C471BD868268CC0EC31D6997"
+        }
+      ],
+      "audit_reproducibility": {
+        "e2e_suite_pass_before": {
+          "suite1": false,
+          "suite2": false,
+          "suite3": true,
+          "suite4": false,
+          "suite5": true
+        },
+        "e2e_suite_pass_after": {
+          "suite1": false,
+          "suite2": false,
+          "suite3": true,
+          "suite4": false,
+          "suite5": true
+        },
+        "e2e_defects_count_before": 6,
+        "e2e_defects_count_after": 6,
+        "e2e_findings_before": [
+          "E2E-01 MAJOR",
+          "E2E-02 CRITICAL",
+          "E2E-03 MAJOR",
+          "E2E-04 MAJOR",
+          "E2E-05 MAJOR",
+          "E2E-06 MINOR",
+          "E2E-07 MAJOR",
+          "E2E-08 MINOR"
+        ],
+        "e2e_findings_after": [
+          "E2E-01 MAJOR",
+          "E2E-02 CRITICAL",
+          "E2E-03 MAJOR",
+          "E2E-04 MAJOR",
+          "E2E-05 MAJOR",
+          "E2E-06 MINOR",
+          "E2E-07 MAJOR",
+          "E2E-08 MINOR"
+        ],
+        "python_summary_before": {
+          "exact_tol_1e_9_pass_features_all_cases": 25,
+          "approx_tol_1e_6_pass_features_all_cases": 25,
+          "total_features": 28,
+          "growth_ratio_py_over_ts_median_natural": 1.038929198286535,
+          "silent_g16_ratio_py_over_ts_median_natural": 7.142857142857142
+        },
+        "python_summary_after": {
+          "exact_tol_1e_9_pass_features_all_cases": 25,
+          "approx_tol_1e_6_pass_features_all_cases": 25,
+          "total_features": 28,
+          "growth_ratio_py_over_ts_median_natural": 1.038929198286535,
+          "silent_g16_ratio_py_over_ts_median_natural": 7.142857142857142
+        },
+        "python_defects_count_before": 7,
+        "python_defects_count_after": 7,
+        "python_check_abc_before": {
+          "check_a": true,
+          "check_b": true,
+          "check_c": true
+        },
+        "python_check_abc_after": {
+          "check_a": true,
+          "check_b": true,
+          "check_c": true
+        },
+        "hash_change_cause": "Receipt wall_s/date_utc refreshed by allowed script rerun only; all measured numbers and verdicts reproduced exactly. E2E stdout receipt_sha256 equals on-disk file hash after rerun.",
+        "cleanup_after_reruns": {
+          ".parity_build_exists": false,
+          "web_demo_tests___pycache__": false,
+          "web_demo___pycache__dirs_found": 0
+        }
+      },
+      "ui_manual_findings": [
+        {
+          "severity": "none",
+          "file_line": "web_demo/src/components/ArbitrationStage.tsx:79-103,517-544,676-688,714-727,746,885-886,1149-1150; web_demo/src/components/TelemetryStrip.tsx:12-18,38-51,233-240",
+          "verdict": "REFUTED swapped Fresh/Backlog colors/labels",
+          "finding": "Fresh is consistently sky/blue (#38BDF8/#0284C7 stage palette, #0EA5E9 legend/pillars) and Backlog consistently amber (#FBBF24/#D97706, #F59E0B). Labels at freshY/backY, gate top/bottom, particles, queue bars, pillar bands and legend all agree. No swap found in EN or VI translations (translations.ts Fresh/Backlog entries)."
+        },
+        {
+          "severity": "MAJOR",
+          "file_line": "web_demo/src/components/ArbitrationStage.tsx:428-430,702,714-727",
+          "verdict": "CONFIRMED nozzle width vs label scaling mismatch",
+          "finding": "Column heights encode rb/0.45: rbVis=clamp(smoothRb/0.45,0.07,0.93), freshH=colH*(1-rbVis), backH=colH*rbVis, RPQ diamond at 1-rbBase/0.45. Labels encode absolute share: Fresh (1-rbEff)*100%, Backlog rbEff*100%. At rbEff=0.20 the label reads Fresh 80%/Backlog 20% but the column is 55.6%/44.4% (0.20/0.45); at rbEff=0 the column still shows 7% backlog and at 0.45 it shows 93% vs label 45%. A reader comparing column fraction to percentages is misled."
+        },
+        {
+          "severity": "MAJOR",
+          "file_line": "web_demo/src/components/ArbitrationStage.tsx:369,547-550,552-554,583-585; web_demo/src/engine/sandboxEnv.ts:633,920-921",
+          "verdict": "CONFIRMED b_cap tank aggregate-vs-per-node semantics bug",
+          "finding": "Engine bCap is per-node: occ_i=(bqF+bqB)/bCap and admission room=bCap-(qF[i]+qB[i]). Stage tank uses totalQ=sum over ALL right nodes of qFresh+qBack divided by single bCap, and overflow sparks use totalQueue>bCap. Measured on published bundles: replay_02 max total 5464 with 17/24 frames total>2000 while max per-node is 2050; replay_03 max total 14646 with 20/24 frames >2000 while max per-node 2016; replay_04 max total 421, per-node max exactly 300. Tank will show '% full'/OVERFLOW roughly N times too early."
+        },
+        {
+          "severity": "none",
+          "file_line": "web_demo/src/components/BrainInspector.tsx:37-49,126-143,168-214,336-347,398-402; web_demo/src/components/ArbitrationStage.tsx:874-906,972-982; web_demo/src/components/TelemetryStrip.tsx:81-99",
+          "verdict": "REFUTED inverted progress bars/arrows (main paths)",
+          "finding": "Queue bars fill left-to-right with value/maxQ; diverging delta bars extend right for positive and left for negative from centre; GRU arrow points from rbBase toward rbBase+deltaRbRaw with correct polygon orientation; heartbeat ring uses strokeDashoffset=ringC*(1-progress) rotated -90 (fills with elapsed progress); hL2 and g14 bars width=clamp01(value) left-to-right; TelemetryStrip yAt correctly inverts value to upward pixel. No sign inversion in these bindings."
+        },
+        {
+          "severity": "MINOR",
+          "file_line": "web_demo/src/engine/shadowNetV2.ts:577; web_demo/src/components/BrainInspector.tsx:405-407; web_demo/src/hooks/useSimulationController.ts:578-579",
+          "verdict": "CONFIRMED ticks-until-next-decision off-by-one/inconsistency",
+          "finding": "Engine returns ticksUntilNext=mRb-(tick%mRb), i.e. 64 at an exact decision tick while DECISION badge is active, so BrainInspector can read 'next AI decision in 64 ticks' at the decision instant. Replay prior-live path instead computes (64-floorTickMod)%64, i.e. 0 at tick multiples of 64. Same label, two conventions across modes."
+        },
+        {
+          "severity": "MAJOR",
+          "file_line": "web_demo/src/components/ArbitrationStage.tsx:525,539,1184-1187; web_demo/src/components/BrainInspector.tsx:382-390; web_demo/src/hooks/useSimulationController.ts:499-503,566-579,778-788",
+          "verdict": "CONFIRMED wrong/ambiguous units: arrivals-per-tick and inference-on-HOLD",
+          "finding": "Same 'arrivals / tick' label is used for replay macro ticks (bundle envTick jumps 15->325 between tick 2 and 64) and sandbox env ticks, which differ by envTicksPerMacro=5. BrainInspector shows 'HOLD - 0 us amortized' on non-decision ticks yet simultaneously displays inferenceMs from a probe that forwards every sandbox tick (sandbox) or from stale priorLive carried forward (replay, inferenceMs copied at controller:575), so HOLD claims zero cost while a non-zero ms value from a real/discarded forward is shown."
+        },
+        {
+          "severity": "none",
+          "file_line": "web_demo/src/hooks/useSimulationController.ts:1267,1280-1285,1558-1604,1606-1610,1633-1712; web_demo/src/components/ArbitrationStage.tsx:276-284,1078",
+          "verdict": "REFUTED stale closure during rapid mode switch (main loop)",
+          "finding": "Playback RAF loop depends on [playing,status,advanceSandboxTicks] but reads modeRef/speedRef/bundleRef/cursorRef; setMode updates modeRef synchronously (1608) in addition to the mode effect. advanceSandboxTicks is useCallback([]) over refs only. Bundle switching is token-guarded (1675,1699,1706). Canvas draw effect deps [locale] reads currentViewRef updated every render (ArbitrationStage:284). No stale-mode closure found. Residual fragility only: jumpToNextDecisionTick hardcodes runner.tick%64 (controller:1913-1914), correct for current cm64-right presets but wrong if a future right arm is M=1."
+        },
+        {
+          "severity": "MAJOR",
+          "file_line": "web_demo/src/components/BrainInspector.tsx:37-63,179-214,268-286; web_demo/src/hooks/useSimulationController.ts:451-456,536-579,592-617; web_demo/src/components/ArbitrationStage.tsx:290,334-335,428,629,646-662",
+          "verdict": "CONFIRMED Trust-Region visual clamp mismatch in replay (REFUTED in sandbox)",
+          "finding": "Sandbox is guarded: snapshotToStage derives brainRbEff from race.right.rbEff and only accepts probe clamp flags when |rbEff-trustLow/High|<1e-9 (894-899). Replay is not: stage/scoreboard use lerped recorded rbEff, trustLow/High and rbBase, while BrainInspector thumb/arrow/CLAMPED badge use priorLive output (brainRbEff, wasClampedLow/High, mu/deltaRaw copied at 566-573) whenever not within |cursor-nearest|<0.06 of a live keyframe (536-540) - i.e. most of playback. Thumb position, clamped badge and GRU arrow can therefore disagree with the gate column, the displayed [low,high] band and the scoreboard rbEff at the same cursor. Interpolated rbEff itself stayed inside interpolated bands in dense audit (trust_interp_violations=0), so the defect is the stale-live brain overlay, not the recorded interpolation."
+        },
+        {
+          "severity": "MAJOR",
+          "file_line": "web_demo/src/components/ArbitrationStage.tsx:789,810-811,829-844,947-954,1009-1018,1202-1204; web_demo/src/components/BrainInspector.tsx:445-517; web_demo/src/hooks/useSimulationController.ts:814-825,436-445; web_demo/src/engine/sandboxEnv.ts:830-834",
+          "verdict": "CONFIRMED observer believed-vs-true queue display defect",
+          "finding": "The 'AI BELIEF (g14)' / 'AI Believed State' toggle changes only the outage badge, dashed STALE BELIEF outline and mismatch dots. Queue numbers, queue bars and >8-node tile pressure always use TRUE qFresh/qBack (sandboxSideView 817-818, replay lerp 436-437, stage pressure 949). StageNodeView has no believed-queue fields even though the engine maintains bqF/bqB/bAgeF/bAgeB (sandboxEnv:830-834). Hover shows true queues plus separate true/believed outage status, but no believed queues anywhere. Chip/card wording implies a believed-state view that the queues do not implement. In replay, masks come from nearest frame (441-442) while queues are lerped, so outage state jumps midway while queues move continuously."
+        },
+        {
+          "severity": "MAJOR",
+          "file_line": "web_demo/src/hooks/useSimulationController.ts:427-465,443-444,499-500,518-519; web_demo/src/components/ArbitrationStage.tsx:916-925,1184-1187; web_demo/src/components/TelemetryStrip.tsx:63-66,77-82,282-288; web_demo/src/components/PolicyRacePanel.tsx:91,106,119-123",
+          "verdict": "CONFIRMED replay interpolation ages-zero and fractional-tick artifacts; REFUTED interpolation-created cumSla monotonicity violations",
+          "finding": "buildReplayPolicyView hardcodes ageFresh=0, ageBack=0 for every node (443-444), displayed as 'age 0.0/0.0s' in stage cards, while lerped worstAge/meanAge (>0) are shown in RacePanel/TelemetryStrip tiles at the same instant - internally inconsistent. tick and envTick are lerped (499-500) producing fractional/phantom times (tick 0.1/0.3, envTick 5.5 etc.); stage chip rounds tick but not envTick (1185-1186), BrainInspector tickInCycle=tick%64 fractional shown toFixed(1). Telemetry strip plots sparse frame points by index (xAt idx/(len-1)) not by tick/envTick, so temporal spacing is distorted (ticks 0,2,64,128... equally spaced). REFUTED part: cumSla decreases are inherited from bundle data, not created by lerp - replay_01 fixed_c2 cumSla falls 50.213665 (undel=50.0) at tick128 to 21.685828 (undel=9.54) at tick192; undel is a stock pillar, total SLA_v3 legitimately falls as undelivered drains. Dense audit itself found pillar_err<=1e-6, neg_queue=0, rb_range=0, trust_interp=0."
+        },
+        {
+          "severity": "none",
+          "file_line": "web_demo/src/hooks/useSimulationController.ts:323-329; web_demo/src/walkthrough/walkthroughSteps.ts:121; web_demo/src/i18n/translations.ts:336-338; web_demo/public/traces/replay_04_moduleD_4phase_shift.json (meta/final frames)",
+          "verdict": "REFUTED replay_04 framing inaccuracy - VERIFIED_TRUE",
+          "finding": "Bundle totals measured directly: fixed_c2=55.716344, rpq=58.130958, v22c_cm64=58.267283, cond=BCap(300) Cond A; cm64-rpq=+0.136325. UI copy '58.27 vs 58.13 (+0.14), Fixed-C2 55.72 lowest / honest trade-off, not a win' (controller:326, walkthrough:121, translations:338) is arithmetically correct. Ghent figure +2.9916 equals 25.1661-22.1745 (translations:336) arithmetically, but its provenance is held-out data not present in published bundles - unverifiable from bundles by design, correctly flagged E2E-08 MINOR, not a numeric falsification."
+        },
+        {
+          "severity": "MAJOR",
+          "file_line": "web_demo/src/hooks/useSimulationController.ts:515-519,578-579,604-608; web_demo/src/components/BrainInspector.tsx:298,318-320,356-370; web_demo/src/components/PolicyRacePanel.tsx:198-210",
+          "verdict": "CONFIRMED mRb hardcoded 64 for M=1 replay right arm",
+          "finding": "interpolateReplaySnapshot sets const mRb=64 unconditionally (516) while mNode correctly switches on arm suffix (517); tickInCycle/heartProgress/ticksUntilNext all modulo 64 (518-519,578-579). BrainInspector therefore titles the ring M=64 and shows 't % 64' / 'x / 64' even when the user sets right arm to v22c_m1 via the race selector. Sandbox path is correct (mRb=isM1?1:64 at 784,1533,1545). Default replay_03 right arm is cm64 so the bug is latent until the arm is swapped - precisely the comparison Step 3 invites."
+        },
+        {
+          "severity": "MAJOR",
+          "file_line": "web_demo/src/walkthrough/walkthroughSteps.ts:93-99,101-104; web_demo/src/engine/shadowNetV2.ts:504,518-537,555; web_demo/src/hooks/useSimulationController.ts:1571-1596; web_demo/public/traces/replay_03_condB_cadence_m64_vs_m1.json (meta envTicksPerMacro=5, decisionCadence=64, gruUpdatesEveryTick=true; frame2 tick64)",
+          "verdict": "CONFIRMED Step-3 'consulted once every 64 ticks' claim misleading and keyframe shows zero divergence",
+          "finding": "Engine step() always runs forwardInternal including the GRU (shadowNetV2:504); tick%mRb only gates whether the new muRb/node deltas replace held values (518-537). So the full actor is NOT consulted only every 64 steps - GRU forwards every step, only the rb offset (and node deltas when mNode=64) are held. Units also conflated: in replay bundles 64 bundle ticks = 320 env ticks (envTick 325 at tick 64), while in the live sandbox one tick is one env tick, so decisions occur every 64 env ticks = 12.8 macros and GRU every env tick (E2E-02 probe: 130 engine steps/130 ticks, 3 rb decisions, GRU h changed 129/129). At the Step-3 keyframe itself (tick64/frame2) m1 and cm64 both have rbEff=0.0975 and cumSla=0 - zero visible divergence (E2E-07 measured). Final gap 109.11 vs 109.31 (-0.20) in copy is correct, but the spotlighted frame does not show it."
+        },
+        {
+          "severity": "CRITICAL",
+          "file_line": "web_demo/src/engine/sandboxEnv.ts:825-844,689; web_demo/src/components/BrainInspector.tsx:428,467,471-483; web_demo/src/components/PolicyRacePanel.tsx:362-377; web_demo/src/components/ArbitrationStage.tsx:1202-1204; web_demo/src/i18n/translations.ts:134,486",
+          "verdict": "CONFIRMED g14 display semantics diverge by mode and slider conflates injection probability with EMA value",
+          "finding": "Sandbox g14Rate is an EMA(alpha=0.05) of the instantaneous missed-report fraction with pLoss=telemetryNoiseG14 (sandboxEnv:825-844, fed to obs at :689); Python V1 g14 is a stale>10-tick proxy (near-zero mean 0.0018 in natural probe vs TS 0.0756 at default noise, suite2 A-03). Replay displays recorded Python g14Rate lerped between frames. The identical BrainInspector bar labelled 'g14 telemetry-stale EMA' therefore shows different physical quantities in replay vs sandbox with no mode disclaimer. The PolicyRacePanel slider 'Shadow Fog g14' (0-0.25) sets the per-report miss probability pLoss, not the displayed EMA, although after warm-up they numerically converge - units/semantics conflated for the user."
+        },
+        {
+          "severity": "MINOR",
+          "file_line": "web_demo/src/hooks/useSimulationController.ts:1443-1514,1848-1875; web_demo/src/components/ArbitrationStage.tsx:290,334-335",
+          "verdict": "CONFIRMED minor UX inconsistencies (not in automated suites)",
+          "finding": "(a) Toggling trustRegionOn/knockout/baseRho/g14/N/cond rebuilds the sandbox runner and resets tick/history via the reset effect (deps 1504-1514), while derating/outage/burst apply live with no reset - the fault deck gives no hint which controls restart the run. (b) Gate nozzle is smoothed (smoothRb lag, ArbitrationStage:334-335) while Fresh/Backlog % labels use instantaneous rbEff, so width and label transiently disagree after abrupt rb changes/mode switches even apart from the 0.45 scaling."
+        }
+      ],
+      "audit_script_critique": {
+        "genuine_product_defects_confirmed_independently": [
+          "Cadence unit conflation E2E-02/A-06: runtime probe (130/130 engine steps, GRU changed 129/129) plus code inspection (stepRaceWithProbe forwards every sandbox tick; Python bundle envTicksPerMacro=5, decision interval 320 env ticks vs sandbox 64).",
+          "g14 semantics A-03 (CRITICAL): runtime natural probe py_mean=0.0018 vs ts_mean=0.0756, max diff 0.1715; TS source sandboxEnv:841-844 is instantaneous-miss EMA. E2E g14 tail mean 0.2086 at noise=0.20 independently supports convergence to pLoss.",
+          "g12/g13 true-signal dependence A-04: TS delayEma/jitterEma fed by true startAge deliveries (sandboxEnv:971-975,987-991,1033-1037) then fed as obs g12/g13 (687-688), vs Python heartbeat-lag signals.",
+          "Believed ages frozen A-05: TS updates bAge only on successful report (sandboxEnv:829-839) and x5/x6/g17 use frozen bAge (705-706,654); Python advances believed head age with now-headGen.",
+          "Service physics C-01/C-04/C-05: no cross-class spillover either direction in TS allocateQuota vs Python code-8 quota reuse; TS ignores believed-up in service allocation; packet/serial northbound delays absent (same-tick fluid delivery). Quota-share signs/shares themselves verified faithful (C-03).",
+          "Replay ages-zero E2E-04, mRb-hardcode E2E-05, fractional ticks E2E-06, Step-3 zero-divergence keyframe E2E-07: all reproduced by rerun and by direct source/bundle inspection above.",
+          "Verified-true (Python audit): rb_base identity max diff 0 (A-01), JSON-vs-TS forward max diff 3.3e-16 (A-02), 14/14 EXACT_MATCH features at 1e-9 (A-08), all 4 bundles re-derive (pillar drift <=1e-6, manifest hashes match, B-01), Val-160 totals match phase2 receipt diff 0 (B-02), replay_04 ordering (B-03). E2E suites 3 and 5 pass; zero-head ablation bit-exact vs RPQ (1a) and 3x amplification clamp behaviour (1c) pass in both runs."
+        ],
+        "test_harness_caveats_false_positives": [
+          "E2E-01 sign-flip MAJOR is a HARNESS FALSE POSITIVE as a product defect: audit_end_to_end_truth.mjs:491-495 requires qBack diff>0 on every primary config, but the two 'default' configs (440-441, faultsFor default at 142-152 = no outage, no burst) have zero backlog inventory, so qBack diff is exactly 0 in both arms regardless of AI effect. Evidence in receipt: rbEff diffs 0.415/0.1525, qFresh 1231.49/150.44, slaTotal 47.08/38.57 all >0 on those configs, and the outage_burst config passes all four (qBack diff 1129.99). AI causality is in fact demonstrated; the all-four-measurable gate is unsatisfiable by construction on backlog-free streams.",
+          "E2E-03 interpolation MAJOR is largely a HARNESS FALSE POSITIVE: audit:1309 counts any cumSla decrease over dense samples and :1323-1324 fails the combo unless monotonic_violations==0. Bundle cumSla is not monotonic by construction (undel pillar is a draining stock: replay_01 cumSla 50.213665->21.685828 between frames 3-4, 11-13 decreases per arm in recorded frames). Lerp between decreasing endpoints legitimately decreases; the audit's own other checks pass (nan/inf=0, neg queues=0, rb range=0, trust violations=0, pillar err<=1e-6). Genuine residual issues are only ages-zero, fractional ticks and index-based telemetry spacing (classified separately).",
+          "Suite2f (2f) static evidence is BROKEN in the E2E harness: buildStaticEvidence/readTextRel join repoRoot with 'src/engine/...' (audit:41-42,87-89,399-433) instead of 'web_demo/src/engine/...', so every static needle returns null and buildObs slice is empty. Receipt confirms: inputs.engine_sources all missing:true, cadence reference lines null, 2f static_true_delay_ema_evidence all null, buildObs believed/forbidden fields all false. Consequences: (i) staticTrueDelay gate at :944 is false for the wrong reason; (ii) no MAJOR g12-true-delay finding and no CRITICAL g14 finding were emitted in the E2E receipt despite product defects being real (confirmed by Python audit runtime probes and my source inspection); (iii) defect string 'Suite2f ... (see findings)' points to findings that do not exist in the E2E receipt.",
+          "Suite2f pass logic is inverted/confusing: g14Probe.pass at :984 is `staticInstant && |mean-0.20|<0.05 ? false : true` with note 'pass=false means divergence CONFIRMED', and subpart pass at :1003 uses !confirmed_instantaneous_semantics. Because staticInstant is false due to the broken path regex, confirmed=false and g14Probe.pass=true in the receipt even though runtime tail mean 0.2086 at noise 0.20 does confirm instantaneous-EMA semantics. A reader trusting .pass fields gets the opposite of the note. Injection pass (:946) additionally requires firstG12Diff===null over 40 ticks after a physical outage injection - unsatisfiable once the outage legitimately changes service/queues/believed reports (first divergence tick21, diff 1.6e-06); the valid causal evidence is fed-obs identical at the injection tick itself (diff20 max=0), which did pass.",
+          "Suite2f frozen-age example is vacuous: audit:927-941 accepts x5/x6 prev==now including both zero with silentNorm increasing 0->0.000333 (node2, queues empty, true_ageBack_A=0 in receipt). It does not prove believed ages freeze while true ages advance. The genuine freeze is proven by source (sandboxEnv:836-839) and Python A-05 natural/exact probes, not by this example.",
+          "Python audit check_a/check_b/check_c pass=true must not be read as 'no defects': their pass_definitions in the receipt are narrow (exact-probe features<=1e-9; bundle/manifest integrity; quota-share fidelity with exact single-step parity explicitly NOT expected and reported false). Defects A-03..C-05 coexist with check passes by design. casually quoting check_c.pass without its definition would be a false clean bill.",
+          "Python A-06 growth evidence is weak in isolation: growth py/ts median ratio is 1.0389, not ~5 as a naive 1-tick vs 5-tick delta argument would suggest (saturation/clipping in natural probe). The cadence defect itself is nonetheless genuine via E2E-02 runtime counts, code inspection and the g16/x7 silent-seconds-vs-ticks ratio 7.14. Magnitude claims for growth deltas should be treated as caveated.",
+          "Python audit emits a NumPy DeprecationWarning (ndim>0 scalar conversion, script line 1237 in stdout) - will become an error in future NumPy; harness fragility MINOR, does not affect reproduced numbers under current venv.",
+          "E2E-08 Ghent MINOR is correctly scoped as 'unverifiable from published bundles', not a falsified number: arithmetic 25.1661-22.1745=2.9916 is exact; provenance rests on held-out data that must stay locked, so neither audit can confirm it without violating the lock."
+        ],
+        "inverted_pass_logic_summary": "One genuine inversion found (E2E g14Probe.pass semantics at audit_end_to_end_truth.mjs:984-990, masked/broken by the static-path bug). No inverted pass logic found in the Python audit; its check passes are narrow-definition passes documented in-receipt. E2E exit code 0 means 'audit completed' per its own notes (audit:28-29), not 'product passes' - suite_pass false x3 is the product verdict."
+      },
+      "immutability": {
+        "git_diff_name_only": [],
+        "git_diff_tracked_file_count": 0,
+        "git_diff_cached_name_only": [],
+        "branch": "v2-adapter-ai",
+        "head_before_and_after": "abbd1dccf448017545333930dcaa36fcb800d90e (abbd1dc)",
+        "allowed_new_artifacts_web_demo": [
+          "web_demo/tests/audit_end_to_end_truth.mjs",
+          "web_demo/tests/audit_sandbox_vs_v1_physics.py",
+          "web_demo/reports/audit_e2e_truth_receipt.json",
+          "web_demo/reports/audit_sandbox_vs_v1_receipt.json",
+          "web_demo/reports/audit_w1_semantic_contract_matrix.json"
+        ],
+        "note_on_untracked": "git status --porcelain web_demo shows exactly the 5 audit_* files above (receipts refreshed only by the two allowed reruns). Pre-existing untracked files elsewhere in the repo (v2 checkpoints/reports etc.) predate this QA and were not touched; no tracked file was modified at any point (diff empty before and after reruns).",
+        "parity_build": {
+          "web_demo_.parity_build_exists_after_reruns": false,
+          "web_demo_tests_.parity_build_exists": false
+        },
+        "pycache_under_web_demo": 0,
+        "tags_intact": [
+          "v1.0-nop af2c0ff",
+          "v2-paper-lock-2026 fbb337d",
+          "v2-paper-release-2026 44674d6"
+        ],
+        "v1_sha256_recomputed_vs_v2_v1_freeze_guard_json_utf8_sig": {
+          "guard_models_count": 11,
+          "matched_count": 11,
+          "result": "11/11 MATCH",
+          "files": [
+            "models/param_edge_backfill_s101.json",
+            "models/param_edge_backfill_s202.json",
+            "models/param_edge_backfill_s303.json",
+            "models/param_edge_balanced_s101.json",
+            "models/param_edge_balanced_s202.json",
+            "models/param_edge_balanced_s303.json",
+            "models/param_edge_balanced_s404.json",
+            "models/param_edge_balanced_s505.json",
+            "models/param_edge_fresh_s101.json",
+            "models/param_edge_fresh_s202.json",
+            "models/param_edge_fresh_s303.json"
+          ]
+        },
+        "locked_test_access": {
+          "e2e_receipt_provenance_locked_split_data_accessed": false,
+          "python_receipt_locked_test_access": "none",
+          "qa_inspection_access": "Only published web_demo bundles (replay_01..04), web_demo sources, audit scripts/receipts, v2/v1_freeze_guard.json and models/param_edge_*.json hashes were read. No test/crossnode/ghent_unseen/iot_sensor_test/test_N32/N64/N100 split data paths and no v2/tests paths were opened."
+        }
+      },
+      "checks": {
+        "both_suites_rerun_exit_0": true,
+        "all_numbers_reproduced": true,
+        "receipt_hashes_after_rerun_match_stdout_or_recompute": true,
+        "parity_build_cleanup_both_suites": true,
+        "no_pycache_leftovers": true,
+        "git_diff_zero_tracked": true,
+        "git_cached_empty": true,
+        "v1_11_of_11_sha_match": true,
+        "tags_intact": true,
+        "manual_ui_inspection_all_requested_areas": true,
+        "audit_scripts_critically_reviewed_not_rubber_stamped": true
+      },
+      "defects": [
+        "CRITICAL cadence-unit conflation: sandbox steps ShadowNetV2Engine once per env tick with GRU forward every tick and rb decision every 64 env ticks, vs Python macro semantics (64 macros = 320 env ticks, envTicksPerMacro=5). web_demo/src/hooks/useSimulationController.ts:778-788,1526-1553; web_demo/src/engine/shadowNetV2.ts:504,518-526; web_demo/src/engine/sandboxEnv.ts stepTick per env tick. (E2E-02/A-06)",
+        "CRITICAL g14 semantics divergence: TS g14 is instantaneous missed-report EMA(alpha=0.05) converging to pLoss (sandboxEnv.ts:825-844,689) vs Python stale>10-tick proxy; same UI bar shows different quantities in replay vs sandbox and the 'Shadow Fog g14' slider sets pLoss not the displayed EMA. BrainInspector.tsx:471-483; PolicyRacePanel.tsx:362-377.",
+        "MAJOR g12/g13 observer dependence on TRUE delivery delays: delayEma/jitterEma fed by true startAgeF/B deliveries (sandboxEnv.ts:971-975,987-991,1033-1037) and fed as obs g12/g13 (687-688), vs Python heartbeat-lag telemetry.",
+        "MAJOR believed head ages frozen on telemetry miss: bAgeF/bAgeB only update on successful report, never advance by silentAge (sandboxEnv.ts:829-839,705-706,654), vs Python now-headGen advancing ages (g17/x5/x6 diverge).",
+        "MAJOR no cross-class spillover in TS service (either direction) vs Python code-8 reuse of unspent quota (C-01); TS service ignores believed-up candidate gating (true-up only) vs Python imperfect believed-up gating (C-04); packet-vs-fluid and northbound serial delay/busy absent in TS same-tick delivery (C-05).",
+        "MAJOR replay node ages fabricated as 0.0/0.0s at every interpolated sample while lerped worst/mean ages >0 are shown in tiles (useSimulationController.ts:443-444; ArbitrationStage.tsx:916-919 vs TelemetryStrip.tsx:282-288).",
+        "MAJOR replay brain mRb hardcoded 64 when right arm is v22c_m1: tickInCycle/heartProgress/ticksUntilNext all modulo 64 (useSimulationController.ts:516-519,578-579,605-608; BrainInspector.tsx:298,356-370).",
+        "MAJOR b_cap tank uses aggregate sum of all node queues over a per-node cap, showing overflow ~N times too early (ArbitrationStage.tsx:369,547-550 vs sandboxEnv.ts:633,920-921).",
+        "MAJOR arbitration nozzle column encodes rb/0.45 (with 0.07/0.93 clamp) while Fresh/Backlog % labels encode absolute rbEff shares - column fractions contradict labels (ArbitrationStage.tsx:428-430,702,714-727).",
+        "MAJOR observer believed-view toggle changes only outage badges/dots; all displayed queues and tile pressures remain TRUE queues, believed queues (bqF/bqB) are never surfaced (ArbitrationStage.tsx:789,810,949,1202-1204; useSimulationController.ts:817-825; sandboxEnv.ts:830-834).",
+        "MAJOR replay Trust-Region brain overlay (thumb, GRU arrow, CLAMPED badge, mu/inference/h) is stale prior-live data that can disagree with lerped recorded rbEff/band shown on stage and scoreboard away from live keyframes (useSimulationController.ts:536-579; BrainInspector.tsx:47-56,126-143,212-214).",
+        "MAJOR Step-3 copy claims the 6,023-param actor is 'consulted once every 64 ticks' although the GRU forwards every step (only rb/node held deltas update at cadence), conflates macro ticks (64) with env ticks (320) shown on the same screen, and spotlights tick64 where M=1 vs M=64 divergence is exactly zero (walkthroughSteps.ts:93-99; shadowNetV2.ts:504,518-537).",
+        "MINOR fractional phantom tick/envTick in replay interpolation and index-based (not tick-based) telemetry time axis (useSimulationController.ts:499-500; TelemetryStrip.tsx:77-82; ArbitrationStage.tsx:1184-1187).",
+        "MINOR ticksUntilNextRbDecision off-by-one at decision ticks in engine/sandbox (64 shown at the decision instant) vs 0 in replay prior-live path (shadowNetV2.ts:577; useSimulationController.ts:578-579).",
+        "MINOR g15 sink-ratio denominator differs by construction (TS derated tokens vs Python nominal) and TS fresh-weight age cap 10s vs Python uncapped age (A-07/C-02, sandboxEnv sink EMA and weight cap)."
+      ],
+      "verdict": "PASS (red-team QA complete: both adversarial suites rerun exit 0 with all numbers reproduced, UI manually inspected beyond automated tests, audit-script false positives/caveats identified above, immutability 11/11 verified. PASS attests to the QA review and evidence integrity only - the genuine product/UI/engine defects listed in defects[] remain open and must not be read as cleared.)"
+    }
+  },
+  "date_utc_final_integrated": "2026-12-29T15:04:11.966186Z",
+  "final_report_path": "web_demo/reports/audit_final_truth_report.md",
+  "final_report_bytes": 29243,
+  "final_report_sha256": "00f027b4793c5bc1872b3e26a18fccaea5a7b8cff2fb4f329c8c1036dc5ccddd",
+  "integrated_utc": "2026-12-29T15:04:44.810606Z",
+  "pair_verdict": {
+    "qa_code": "PASS (QA/evidence integrity only; product defects remain open)",
+    "qa_audit": "FAIL (product truth verdict)",
+    "product_verdict": "FAIL",
+    "counts": {
+      "critical": 5,
+      "major": 9,
+      "minor": 8,
+      "total_counted_defects": 22,
+      "rejected_or_downgraded": 2
+    }
+  }
+}

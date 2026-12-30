@@ -3,11 +3,11 @@
   "version": "1.0",
   "task": "WebDemo-P5-DeployPagesAndLink",
   "agent": "bf-work-impl-b",
-  "date": "2026-12-29T14:33:38.431Z",
-  "wall_s": 1.0241037,
+  "date": "2026-12-30T00:07:04.479Z",
+  "wall_s": 1.1239946,
   "provenance": {
     "branch": "v2-adapter-ai",
-    "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+    "head": "abbd1dccf448017545333930dcaa36fcb800d90e",
     "verifier": "web_demo/tests/verify_phase5_deploy_readiness.mjs",
     "phase5_w1_audit": "web_demo/reports/phase5_w1_deploy_audit.json",
     "workflow": ".github/workflows/deploy-web-demo.yml",
@@ -43,8 +43,8 @@
       },
       {
         "path": "web_demo/tests/verify_phase5_deploy_readiness.mjs",
-        "sha256": "2cb452ca7d9a9afeb01ab095c68d97a0b21047c58282c5aa4b0c520a299af1f6",
-        "bytes": 67733,
+        "sha256": "c0bdbc91238c25427a1e9c68aa6893f7d20f83a8b46b24bf1946fdb9928f232b",
+        "bytes": 83834,
         "missing": false
       },
       {
@@ -97,20 +97,20 @@
       },
       {
         "path": "web_demo/dist/index.html",
-        "sha256": "723840ce18b6ca4fa579c4f12b87de30054d9eb425575bd74b0cb4b98d98b4e9",
+        "sha256": "bd668c8ec43d86294a3e4e543bc3c4d5c2cb67419000e6edb24292480b938fd2",
         "bytes": 1423,
         "missing": false
       },
       {
-        "path": "web_demo/dist/assets/index-1PuRtVLk.js",
-        "sha256": "8f60e5e34923a92af30fc9d5b7416fe96115071901892a6d5d531ff42df4063b",
-        "bytes": 429775,
+        "path": "web_demo/dist/assets/index-CjXBnrSH.js",
+        "sha256": "ee0fa99369c19de9ddebf31b4ab627c4c63a89e0602e45ada52eafd7646bb23e",
+        "bytes": 447609,
         "missing": false
       },
       {
-        "path": "web_demo/dist/assets/index-_n5xO1PE.css",
-        "sha256": "595ee59f7cfd13310515acf30cc0b2b40b677be1fcbbf0eca2ca4eff8c6db15c",
-        "bytes": 41678,
+        "path": "web_demo/dist/assets/index-DGwsy3NE.css",
+        "sha256": "aa13793ea181bf75de00eaaf44ebf4c2e4cd813d681e323f4f6cd18862b3076f",
+        "bytes": 42769,
         "missing": false
       },
       {
@@ -191,20 +191,20 @@
     "dist_files": [
       {
         "path": "web_demo/dist/index.html",
-        "sha256": "723840ce18b6ca4fa579c4f12b87de30054d9eb425575bd74b0cb4b98d98b4e9",
+        "sha256": "bd668c8ec43d86294a3e4e543bc3c4d5c2cb67419000e6edb24292480b938fd2",
         "bytes": 1423,
         "missing": false
       },
       {
-        "path": "web_demo/dist/assets/index-1PuRtVLk.js",
-        "sha256": "8f60e5e34923a92af30fc9d5b7416fe96115071901892a6d5d531ff42df4063b",
-        "bytes": 429775,
+        "path": "web_demo/dist/assets/index-CjXBnrSH.js",
+        "sha256": "ee0fa99369c19de9ddebf31b4ab627c4c63a89e0602e45ada52eafd7646bb23e",
+        "bytes": 447609,
         "missing": false
       },
       {
-        "path": "web_demo/dist/assets/index-_n5xO1PE.css",
-        "sha256": "595ee59f7cfd13310515acf30cc0b2b40b677be1fcbbf0eca2ca4eff8c6db15c",
-        "bytes": 41678,
+        "path": "web_demo/dist/assets/index-DGwsy3NE.css",
+        "sha256": "aa13793ea181bf75de00eaaf44ebf4c2e4cd813d681e323f4f6cd18862b3076f",
+        "bytes": 42769,
         "missing": false
       },
       {
@@ -312,7 +312,7 @@
   "http_subpath_test": {
     "prefix": "/shadow-causal-edge-scheduling/",
     "host": "127.0.0.1",
-    "port": 52314,
+    "port": 54393,
     "server_started": true,
     "server_closed": true,
     "requests": [
@@ -324,7 +324,7 @@
         "content_type": "text/html; charset=utf-8",
         "mime": "text/html; charset=utf-8",
         "bytes": 1423,
-        "sha256": "723840ce18b6ca4fa579c4f12b87de30054d9eb425575bd74b0cb4b98d98b4e9",
+        "sha256": "bd668c8ec43d86294a3e4e543bc3c4d5c2cb67419000e6edb24292480b938fd2",
         "sha256_match": true,
         "sha256_checked": true,
         "expected_sha256": null,
@@ -332,14 +332,14 @@
         "pass": true
       },
       {
-        "path": "/shadow-causal-edge-scheduling/assets/index-1PuRtVLk.js",
+        "path": "/shadow-causal-edge-scheduling/assets/index-CjXBnrSH.js",
         "status": 200,
         "expected_status": 200,
         "ok": true,
         "content_type": "text/javascript; charset=utf-8",
         "mime": "text/javascript; charset=utf-8",
-        "bytes": 429775,
-        "sha256": "8f60e5e34923a92af30fc9d5b7416fe96115071901892a6d5d531ff42df4063b",
+        "bytes": 447609,
+        "sha256": "ee0fa99369c19de9ddebf31b4ab627c4c63a89e0602e45ada52eafd7646bb23e",
         "sha256_match": true,
         "sha256_checked": true,
         "expected_sha256": null,
@@ -347,14 +347,14 @@
         "pass": true
       },
       {
-        "path": "/shadow-causal-edge-scheduling/assets/index-_n5xO1PE.css",
+        "path": "/shadow-causal-edge-scheduling/assets/index-DGwsy3NE.css",
         "status": 200,
         "expected_status": 200,
         "ok": true,
         "content_type": "text/css; charset=utf-8",
         "mime": "text/css; charset=utf-8",
-        "bytes": 41678,
-        "sha256": "595ee59f7cfd13310515acf30cc0b2b40b677be1fcbbf0eca2ca4eff8c6db15c",
+        "bytes": 42769,
+        "sha256": "aa13793ea181bf75de00eaaf44ebf4c2e4cd813d681e323f4f6cd18862b3076f",
         "sha256_match": true,
         "sha256_checked": true,
         "expected_sha256": null,
@@ -587,7 +587,7 @@
         "pass": true
       },
       {
-        "path": "/assets/index-1PuRtVLk.js",
+        "path": "/assets/index-CjXBnrSH.js",
         "status": 404,
         "expected_status": 404,
         "ok": true,
@@ -607,42 +607,42 @@
     "external_refs": 0,
     "refs": [
       {
-        "ref": "./assets/index-1PuRtVLk.js",
+        "ref": "./assets/index-CjXBnrSH.js",
         "kind": "script",
         "classification": "relative_dot_slash",
-        "clean_ref": "assets/index-1PuRtVLk.js"
+        "clean_ref": "assets/index-CjXBnrSH.js"
       },
       {
-        "ref": "./assets/index-_n5xO1PE.css",
+        "ref": "./assets/index-DGwsy3NE.css",
         "kind": "link",
         "classification": "relative_dot_slash",
-        "clean_ref": "assets/index-_n5xO1PE.css"
+        "clean_ref": "assets/index-DGwsy3NE.css"
       }
     ],
     "asset_ref_tests": [
       {
-        "ref": "./assets/index-1PuRtVLk.js",
+        "ref": "./assets/index-CjXBnrSH.js",
         "kind": "script",
         "classification": "relative_dot_slash",
-        "request_path": "/shadow-causal-edge-scheduling/assets/index-1PuRtVLk.js",
+        "request_path": "/shadow-causal-edge-scheduling/assets/index-CjXBnrSH.js",
         "status": 200,
         "expected_status": 200,
         "content_type": "text/javascript; charset=utf-8",
-        "bytes": 429775,
-        "disk_bytes": 429775,
+        "bytes": 447609,
+        "disk_bytes": 447609,
         "sha256_match": true,
         "pass": true
       },
       {
-        "ref": "./assets/index-_n5xO1PE.css",
+        "ref": "./assets/index-DGwsy3NE.css",
         "kind": "link",
         "classification": "relative_dot_slash",
-        "request_path": "/shadow-causal-edge-scheduling/assets/index-_n5xO1PE.css",
+        "request_path": "/shadow-causal-edge-scheduling/assets/index-DGwsy3NE.css",
         "status": 200,
         "expected_status": 200,
         "content_type": "text/css; charset=utf-8",
-        "bytes": 41678,
-        "disk_bytes": 41678,
+        "bytes": 42769,
+        "disk_bytes": 42769,
         "sha256_match": true,
         "pass": true
       }
@@ -783,7 +783,7 @@
         "pass": true
       },
       {
-        "path": "/assets/index-1PuRtVLk.js",
+        "path": "/assets/index-CjXBnrSH.js",
         "status": 404,
         "expected_status": 404,
         "pass": true
@@ -795,37 +795,37 @@
     "index_exists": true,
     "index": {
       "path": "web_demo/dist/index.html",
-      "sha256": "723840ce18b6ca4fa579c4f12b87de30054d9eb425575bd74b0cb4b98d98b4e9",
+      "sha256": "bd668c8ec43d86294a3e4e543bc3c4d5c2cb67419000e6edb24292480b938fd2",
       "bytes": 1423
     },
     "assets": [
       {
-        "path": "web_demo/dist/assets/index-1PuRtVLk.js",
+        "path": "web_demo/dist/assets/index-CjXBnrSH.js",
         "kind": "js",
-        "bytes": 429775,
-        "sha256": "8f60e5e34923a92af30fc9d5b7416fe96115071901892a6d5d531ff42df4063b",
-        "gzip9_bytes": 123729
+        "bytes": 447609,
+        "sha256": "ee0fa99369c19de9ddebf31b4ab627c4c63a89e0602e45ada52eafd7646bb23e",
+        "gzip9_bytes": 128693
       },
       {
-        "path": "web_demo/dist/assets/index-_n5xO1PE.css",
+        "path": "web_demo/dist/assets/index-DGwsy3NE.css",
         "kind": "css",
-        "bytes": 41678,
-        "sha256": "595ee59f7cfd13310515acf30cc0b2b40b677be1fcbbf0eca2ca4eff8c6db15c",
-        "gzip9_bytes": 8033
+        "bytes": 42769,
+        "sha256": "aa13793ea181bf75de00eaaf44ebf4c2e4cd813d681e323f4f6cd18862b3076f",
+        "gzip9_bytes": 8158
       }
     ],
     "referenced_assets": [
       {
-        "ref": "./assets/index-1PuRtVLk.js",
+        "ref": "./assets/index-CjXBnrSH.js",
         "kind": "script",
         "classification": "relative_dot_slash",
-        "clean_ref": "assets/index-1PuRtVLk.js"
+        "clean_ref": "assets/index-CjXBnrSH.js"
       },
       {
-        "ref": "./assets/index-_n5xO1PE.css",
+        "ref": "./assets/index-DGwsy3NE.css",
         "kind": "link",
         "classification": "relative_dot_slash",
-        "clean_ref": "assets/index-_n5xO1PE.css"
+        "clean_ref": "assets/index-DGwsy3NE.css"
       }
     ],
     "relative_refs": 2,
@@ -835,10 +835,10 @@
     "root_absolute_js_css_refs": 0,
     "js_files": 1,
     "css_files": 1,
-    "js_raw_bytes": 429775,
-    "js_gzip_bytes": 123729,
-    "css_raw_bytes": 41678,
-    "css_gzip_bytes": 8033,
+    "js_raw_bytes": 447609,
+    "js_gzip_bytes": 128693,
+    "css_raw_bytes": 42769,
+    "css_gzip_bytes": 8158,
     "js_budget_pass": true,
     "css_budget_pass": true,
     "budgets": {
@@ -935,10 +935,10 @@
       "badge_line_numbers": [
         15
       ],
-      "diff_bytes": 1164,
-      "diff_added_line_count": 8,
+      "diff_bytes": 0,
+      "diff_added_line_count": 0,
       "diff_removed_line_count": 0,
-      "diff_empty_after_commit": false,
+      "diff_empty_after_commit": true,
       "readme_diff_additions_only": true,
       "pass": true
     },
@@ -968,16 +968,78 @@
   },
   "git_hygiene": {
     "branch": "v2-adapter-ai",
-    "head": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
+    "head": "abbd1dccf448017545333930dcaa36fcb800d90e",
     "diff_name_only": [
-      "README.md"
+      "web_demo/reports/phase1_ts_parity_receipt.json",
+      "web_demo/reports/phase2_verification_receipt.json",
+      "web_demo/reports/phase3_verification_receipt.json",
+      "web_demo/reports/phase4_verification_receipt.json",
+      "web_demo/reports/phase5_verification_receipt.json",
+      "web_demo/src/components/ArbitrationStage.tsx",
+      "web_demo/src/components/BrainInspector.tsx",
+      "web_demo/src/components/PaperInfoDrawer.tsx",
+      "web_demo/src/components/PolicyRacePanel.tsx",
+      "web_demo/src/components/TelemetryStrip.tsx",
+      "web_demo/src/components/TopBar.tsx",
+      "web_demo/src/engine/sandboxEnv.ts",
+      "web_demo/src/hooks/useSimulationController.ts",
+      "web_demo/src/i18n/translations.ts",
+      "web_demo/src/walkthrough/walkthroughSteps.ts",
+      "web_demo/tests/verify_phase2_replay_and_sandbox.mjs",
+      "web_demo/tests/verify_phase3_ui_controller.mjs",
+      "web_demo/tests/verify_phase4_walkthrough_i18n.mjs",
+      "web_demo/tests/verify_phase5_deploy_readiness.mjs"
     ],
     "diff_cached_name_only": [],
+    "staged_paths": [],
+    "staged_count": 0,
     "modified_tracked": [
-      "README.md"
+      "web_demo/reports/phase1_ts_parity_receipt.json",
+      "web_demo/reports/phase2_verification_receipt.json",
+      "web_demo/reports/phase3_verification_receipt.json",
+      "web_demo/reports/phase4_verification_receipt.json",
+      "web_demo/reports/phase5_verification_receipt.json",
+      "web_demo/src/components/ArbitrationStage.tsx",
+      "web_demo/src/components/BrainInspector.tsx",
+      "web_demo/src/components/PaperInfoDrawer.tsx",
+      "web_demo/src/components/PolicyRacePanel.tsx",
+      "web_demo/src/components/TelemetryStrip.tsx",
+      "web_demo/src/components/TopBar.tsx",
+      "web_demo/src/engine/sandboxEnv.ts",
+      "web_demo/src/hooks/useSimulationController.ts",
+      "web_demo/src/i18n/translations.ts",
+      "web_demo/src/walkthrough/walkthroughSteps.ts",
+      "web_demo/tests/verify_phase2_replay_and_sandbox.mjs",
+      "web_demo/tests/verify_phase3_ui_controller.mjs",
+      "web_demo/tests/verify_phase4_walkthrough_i18n.mjs",
+      "web_demo/tests/verify_phase5_deploy_readiness.mjs"
     ],
-    "outside_readme_diff_count": 0,
-    "outside_readme_diff_paths": [],
+    "outside_web_demo_diff_count": 0,
+    "outside_web_demo_diff_paths": [],
+    "outside_readme_diff_count": 19,
+    "outside_readme_diff_paths": [
+      "web_demo/reports/phase1_ts_parity_receipt.json",
+      "web_demo/reports/phase2_verification_receipt.json",
+      "web_demo/reports/phase3_verification_receipt.json",
+      "web_demo/reports/phase4_verification_receipt.json",
+      "web_demo/reports/phase5_verification_receipt.json",
+      "web_demo/src/components/ArbitrationStage.tsx",
+      "web_demo/src/components/BrainInspector.tsx",
+      "web_demo/src/components/PaperInfoDrawer.tsx",
+      "web_demo/src/components/PolicyRacePanel.tsx",
+      "web_demo/src/components/TelemetryStrip.tsx",
+      "web_demo/src/components/TopBar.tsx",
+      "web_demo/src/engine/sandboxEnv.ts",
+      "web_demo/src/hooks/useSimulationController.ts",
+      "web_demo/src/i18n/translations.ts",
+      "web_demo/src/walkthrough/walkthroughSteps.ts",
+      "web_demo/tests/verify_phase2_replay_and_sandbox.mjs",
+      "web_demo/tests/verify_phase3_ui_controller.mjs",
+      "web_demo/tests/verify_phase4_walkthrough_i18n.mjs",
+      "web_demo/tests/verify_phase5_deploy_readiness.mjs"
+    ],
+    "outside_allowed_diff_count": 0,
+    "outside_allowed_diff_paths": [],
     "check_ignore": {
       "web_demo/node_modules/x": {
         "path": "web_demo/node_modules/x",
@@ -1027,12 +1089,51 @@
     "web_demo_readme_not_ignored": true,
     "ignored_paths_ok": true,
     "tracked_node_modules_or_dist": [],
-    "web_demo_untracked_count": 58,
+    "web_demo_untracked_count": 17,
+    "web_demo_untracked_paths": [
+      "web_demo/.gitattributes",
+      "web_demo/reports/audit_e2e_truth_receipt.json",
+      "web_demo/reports/audit_final_truth_receipt.json",
+      "web_demo/reports/audit_final_truth_report.md",
+      "web_demo/reports/audit_sandbox_vs_v1_receipt.json",
+      "web_demo/reports/audit_w1_semantic_contract_matrix.json",
+      "web_demo/reports/cleanroom_e2e_ui_receipt.json",
+      "web_demo/reports/cleanroom_final_verdict_receipt.json",
+      "web_demo/reports/cleanroom_final_verdict_report.md",
+      "web_demo/reports/cleanroom_oracle_receipt.json",
+      "web_demo/reports/cleanroom_w1_forensic_diff_audit.json",
+      "web_demo/reports/hotfix_v201_w1_blueprint.json",
+      "web_demo/reports/v202_w1_ground_truth_plan.json",
+      "web_demo/tests/audit_end_to_end_truth.mjs",
+      "web_demo/tests/audit_sandbox_vs_v1_physics.py",
+      "web_demo/tests/cleanroom_v201_backlog_newdata_oracle.py",
+      "web_demo/tests/cleanroom_v201_e2e_and_ui_audit.mjs"
+    ],
+    "web_demo_untracked_allowed_paths": [
+      "web_demo/.gitattributes",
+      "web_demo/reports/audit_e2e_truth_receipt.json",
+      "web_demo/reports/audit_final_truth_receipt.json",
+      "web_demo/reports/audit_final_truth_report.md",
+      "web_demo/reports/audit_sandbox_vs_v1_receipt.json",
+      "web_demo/reports/audit_w1_semantic_contract_matrix.json",
+      "web_demo/reports/cleanroom_e2e_ui_receipt.json",
+      "web_demo/reports/cleanroom_final_verdict_receipt.json",
+      "web_demo/reports/cleanroom_final_verdict_report.md",
+      "web_demo/reports/cleanroom_oracle_receipt.json",
+      "web_demo/reports/cleanroom_w1_forensic_diff_audit.json",
+      "web_demo/reports/hotfix_v201_w1_blueprint.json",
+      "web_demo/reports/v202_w1_ground_truth_plan.json",
+      "web_demo/tests/audit_end_to_end_truth.mjs",
+      "web_demo/tests/audit_sandbox_vs_v1_physics.py",
+      "web_demo/tests/cleanroom_v201_backlog_newdata_oracle.py",
+      "web_demo/tests/cleanroom_v201_e2e_and_ui_audit.mjs"
+    ],
+    "web_demo_untracked_unexpected_paths": [],
     "web_demo_untracked_forbidden_paths": [],
-    "outside_web_demo_untracked_count": 155,
+    "inside_untracked_accounting_pass": true,
+    "outside_web_demo_untracked_count": 154,
     "outside_web_demo_untracked_excluding_workflow_count": 154,
     "outside_web_demo_untracked_paths": [
-      ".github/workflows/deploy-web-demo.yml",
       "shadownet-v2-canary.ipynb",
       "v2/checkpoints/v22_pilot_best.json",
       "v2/checkpoints/v22_pilot_best.pt",
@@ -1207,11 +1308,107 @@
       "mismatches": [],
       "pass": true
     },
-    "frozen13": {
-      "checked": 13,
-      "matched": 13,
+    "frozen12": {
+      "checked": 12,
+      "matched": 12,
       "mismatches": [],
       "expected_checked_from_phase5_audit": 13,
+      "authorized_sandbox_v202": {
+        "path": "web_demo/src/engine/sandboxEnv.ts",
+        "historical_snapshot_sha256": "f9eaa6ec7a6ba041f3805337d25fb5a4b321ea4c4ec631320c4726ab7d6d7969",
+        "historical_snapshot_bytes": 38243,
+        "disk_sha256": "5bc4a8dd316c558c417c26defb35ee0e83416ff83fcbb20dfe4f266b6f760958",
+        "disk_bytes": 61969,
+        "matches_historical_snapshot": false,
+        "classification": "authorized_sandbox_v202"
+      },
+      "pass": true
+    },
+    "git_blob_integrity": {
+      "gitattributes_path": "web_demo/.gitattributes",
+      "gitattributes_exists": true,
+      "gitattributes_lines": [
+        "public/models/*.json -text",
+        "public/traces/*.json -text"
+      ],
+      "gitattributes_rules_ok": true,
+      "check_attr_text_model": "web_demo/public/models/v22c_pilot_best.json: text: unset",
+      "check_attr_text_model_unset": true,
+      "model_disk": {
+        "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+        "bytes": 164059
+      },
+      "expected_model_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "expected_model_bytes": 164059,
+      "model_disk_ok": true,
+      "manifest_disk": {
+        "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+        "bytes": 4168
+      },
+      "expected_manifest_sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+      "manifest_disk_ok": true,
+      "manifest_index": {
+        "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+        "bytes": 4168,
+        "present": true
+      },
+      "manifest_index_ok": true,
+      "model_index": {
+        "sha256": "67a1b2fad5784682bf38652fb2e8ea2a44123adf24ef54598b0c6be8706630f9",
+        "bytes": 157464,
+        "present": true
+      },
+      "model_index_ok": false,
+      "model_head": {
+        "sha256": "67a1b2fad5784682bf38652fb2e8ea2a44123adf24ef54598b0c6be8706630f9",
+        "bytes": 157464,
+        "present": true
+      },
+      "model_head_ok": false,
+      "manifest_head": {
+        "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+        "bytes": 4168,
+        "present": true
+      },
+      "manifest_head_ok": true,
+      "trace_index_checks": [
+        {
+          "path": "web_demo/public/traces/replay_01_condA_outage_rescue.json",
+          "disk_sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+          "disk_bytes": 70834,
+          "index_sha256": "02f437e8c0e2cf5ff0ee66d0136c4717c33295436eb8b618a51159822341fb4b",
+          "index_bytes": 70834,
+          "index_matches_disk": true
+        },
+        {
+          "path": "web_demo/public/traces/replay_02_condB_safe_trust_region.json",
+          "disk_sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+          "disk_bytes": 200257,
+          "index_sha256": "b86800838025262d8914ae38758c0a25bcf8fdeacc76c7cf4bf7db73b5a1ee73",
+          "index_bytes": 200257,
+          "index_matches_disk": true
+        },
+        {
+          "path": "web_demo/public/traces/replay_03_condB_cadence_m64_vs_m1.json",
+          "disk_sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+          "disk_bytes": 202803,
+          "index_sha256": "ae8df9ddb3475e4d094be9f289ffb6655b3d02dce62cecf05180d7188696d0d8",
+          "index_bytes": 202803,
+          "index_matches_disk": true
+        },
+        {
+          "path": "web_demo/public/traces/replay_04_moduleD_4phase_shift.json",
+          "disk_sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+          "disk_bytes": 33329,
+          "index_sha256": "1fcdc2c73c108a309c2bdf8d296d75931a430e721da2ff22dbf4184ca8931cc7",
+          "index_bytes": 33329,
+          "index_matches_disk": true
+        }
+      ],
+      "trace_index_ok": true,
+      "head_has_gitattributes": false,
+      "mode": "pre_commit",
+      "legacy_index_blob_informational": true,
       "pass": true
     },
     "temp_artifacts": {

@@ -8,8 +8,8 @@
 //   max_abs_diff_overall < 1e-10).
 // Suite B: sandbox physics matrix (N x cond), jumpToNextDecisionTick,
 //   fault-injection measurability, and the shadow-observer noise checks.
-// Suite C: 60-FPS performance gate (mean dual-policy tick < 16.67 ms,
-//   target < 1 ms even at N=64).
+// Suite C: 60-FPS performance gate (mean dual-policy macro tick < 16.67 ms
+//   hard gate, soft target < 2.0 ms per macro even at N=64).
 //
 // Compiles web_demo/src/engine/index.ts with esbuild into
 // web_demo/.parity_build/engine_p2.mjs, imports it, always removes the
@@ -949,11 +949,15 @@ async function runSuiteB(engineMod, weights, defects) {
         const trustId = discoverPreset(engineMod, 'trust') ?? 'fixed_vs_v22c';
         const outageNodes = new Array(32).fill(false);
         outageNodes[0] = true;
+        // The trust_on_vs_off preset already encodes right.trustRegionOn=false.
+        // Apply faults through RaceConfig.faults (top-level outageNodes and
+        // rightPolicy/policies keys are not part of RaceConfig). Backlog burst
+        // is required so deliverable backlog exists on believed-up nodes; with
+        // the outage alone the only backlog sits on the believed-down node,
+        // which neither arm serves, so trust bounds never change SLA.
         const opts = {
           N: 32, cond: 'B', seed: 9091, weights,
-          outageNodes,
-          rightPolicy: { trustRegionOn: false },
-          policies: { right: { trustRegionOn: false } },
+          faults: { outageNodes, backlogBurstActive: true },
         };
         const race = createRace(engineMod, trustId, opts, 'fault trustRegionOn=false');
         let snap = null;
@@ -1038,13 +1042,18 @@ async function runSuiteB(engineMod, weights, defects) {
       defects.push(`Suite B observer noise0: ${err.message}`);
     }
     try {
-      // With a static outage the believed state can only diverge from the
-      // true state before the first successful telemetry report for that
-      // node (believedUp initialises to up; each report lands w.p. 1-0.07),
-      // so a single arbitrary seed shows a mismatch only ~7% of the time.
-      // The dispatch leaves the observer seed free; search a fixed
-      // deterministic seed list for a run that exercises the mismatch path
-      // and record the seed/attempts used (no silent cherry-picking).
+      // Hotfix V2.0.1 stale-proxy semantics: g14Rate is now the EMA of the
+      // fraction of nodes silent for >10 env ticks (Python shadow_observer),
+      // NOT the instantaneous missed-report rate. At loss p=0.07 the stale
+      // fraction is ~0 (P(11 consecutive report misses) ~ 0.07^11 ~ 2e-13
+      // per node-tick), so maxG14 must remain near 0 instead of converging
+      // to ~0.07 as the old instantaneous semantics did. Belief-vs-truth
+      // mismatches now arise from the 10-tick freshness expiry, which is
+      // equally rare at p=0.07; exercise that path at the maximum slider
+      // loss (0.25) via a fixed deterministic seed search and record the
+      // seed/attempts used (no silent cherry-picking).
+      const n7base = runObserver(0.07, 256, 2027);
+      const staleProxyOk = Number.isFinite(n7base.maxG14) && n7base.maxG14 < 0.02;
       const seedCandidates = [2027, 9091, 4242, 2026, 7, 13, 42, 101];
       for (let s = 1; s <= 400 && seedCandidates.length < 408; s += 1) seedCandidates.push(s);
       let n7 = null;
@@ -1052,21 +1061,25 @@ async function runSuiteB(engineMod, weights, defects) {
       let attempts = 0;
       for (const seed of seedCandidates) {
         attempts += 1;
-        const res = runObserver(0.07, 256, seed);
+        const res = runObserver(0.25, 256, seed);
         n7 = res;
         seedUsed = seed;
-        if (res.maxG14 > 0 && res.mismatchTicks > 0) break;
+        if (res.mismatchTicks > 0) break;
       }
       out.shadow_observer.noise07 = {
-        max_g14: safeNum(n7.maxG14),
-        mismatch_ticks: n7.mismatchTicks,
-        max_mismatch_nodes: n7.maxMismatchNodes,
+        max_g14: safeNum(n7base.maxG14),
+        max_g14_at_mismatch_probe_loss: safeNum(n7 ? n7.maxG14 : 0),
+        mismatch_ticks: n7 ? n7.mismatchTicks : 0,
+        max_mismatch_nodes: n7 ? n7.maxMismatchNodes : 0,
+        mismatch_probe_loss: 0.25,
+        mismatch_probe_seed: seedUsed,
         seed: seedUsed,
         attempts,
-        pass: Boolean(n7.maxG14 > 0 && n7.mismatchTicks > 0),
+        note: 'g14Rate is the stale>10-tick EMA: near 0 at p=0.07 (asserted <0.02); mismatch path exercised at p=0.25 freshness expiry.',
+        pass: Boolean(staleProxyOk && n7 && n7.mismatchTicks > 0),
       };
       if (!out.shadow_observer.noise07.pass) {
-        defects.push(`Suite B observer noise0.07: maxG14=${n7.maxG14} mismatchTicks=${n7.mismatchTicks} after ${attempts} seeds`);
+        defects.push(`Suite B observer noise0.07 stale proxy: maxG14@0.07=${n7base.maxG14} mismatchTicks@0.25=${n7 ? n7.mismatchTicks : 'n/a'} after ${attempts} seeds`);
       }
     } catch (err) {
       defects.push(`Suite B observer noise0.07: ${err.message}`);
@@ -1086,12 +1099,14 @@ function runSuiteC(engineMod, weights, defects) {
   const out = {
     method_note: 'performance.now() per-call timing around stepOneTick() on '
       + 'fixed_vs_v22c races (cond B, seed 4242); 200 warmup + 2000 timed ticks '
-      + 'per N; nearest-rank percentiles.',
+      + 'per N; nearest-rank percentiles. One stepOneTick() is now one macro '
+      + '(5 env substeps), so the soft per-macro target is 2.0 ms; the hard '
+      + '16.67 ms (60 FPS) gate is unchanged.',
     warmup_iters: 200,
     timed_iters: 2000,
     results: {},
     all_below_16_67ms: false,
-    target_under_1ms_all: false,
+    target_under_2ms_macro_all: false,
     pass: false,
   };
   for (const N of [6, 32, 64]) {
@@ -1103,7 +1118,7 @@ function runSuiteC(engineMod, weights, defects) {
       defects.push(`Suite C N=${N}: ${err.message}`);
       out.results[String(N)] = {
         N, mean_ms: safeNum(1e308), p50_ms: 0, p95_ms: 0, p99_ms: 0, max_ms: 0,
-        ticks_per_sec: 0, budget_16_67ms_pct: 1e308, target_under_1ms: false, pass: false,
+        ticks_per_sec: 0, budget_16_67ms_pct: 1e308, perf_target_ms: 2.0, target_under_2ms_macro: false, pass: false,
       };
       continue;
     }
@@ -1133,17 +1148,18 @@ function runSuiteC(engineMod, weights, defects) {
       max_ms: safeNum(sorted[sorted.length - 1]),
       ticks_per_sec: safeNum(mean > 0 ? 1000 / mean : 1e308),
       budget_16_67ms_pct: safeNum(100 * mean / 16.67),
-      target_under_1ms: Boolean(mean < 1.0),
+      perf_target_ms: 2.0,
+      target_under_2ms_macro: Boolean(mean < 2.0),
       pass: Boolean(mean < 16.67),
     };
     out.results[String(N)] = rec;
     if (!(mean < 16.67)) defects.push(`Suite C N=${N}: mean_ms ${mean} >= 16.67`);
-    if (!(mean < 1.0)) defects.push(`Suite C N=${N}: mean_ms ${mean} >= 1.0 target`);
+    if (!(mean < 2.0)) defects.push(`Suite C N=${N}: mean_ms ${mean} >= 2.0 macro target`);
   }
   const recs = Object.values(out.results);
   out.all_below_16_67ms = Boolean(recs.length === 3 && recs.every((r) => r.mean_ms < 16.67));
-  out.target_under_1ms_all = Boolean(recs.length === 3 && recs.every((r) => r.target_under_1ms));
-  out.pass = Boolean(out.all_below_16_67ms && out.target_under_1ms_all);
+  out.target_under_2ms_macro_all = Boolean(recs.length === 3 && recs.every((r) => r.target_under_2ms_macro));
+  out.pass = Boolean(out.all_below_16_67ms && out.target_under_2ms_macro_all);
   return out;
 }
 
@@ -1176,7 +1192,7 @@ async function main() {
   };
   let suiteC = {
     method_note: '', warmup_iters: 200, timed_iters: 2000, results: {},
-    all_below_16_67ms: false, target_under_1ms_all: false, pass: false,
+    all_below_16_67ms: false, target_under_2ms_macro_all: false, pass: false,
   };
   const engineSourceFiles = listEngineSourceFiles();
   let exportReceiptSha = null;
@@ -1269,7 +1285,7 @@ async function main() {
     fault_injection_pass: Boolean(suiteB.fault_injection.pass),
     shadow_observer_pass: Boolean(suiteB.shadow_observer.pass),
     perf_below_16_67ms: Boolean(suiteC.all_below_16_67ms),
-    perf_target_under_1ms: Boolean(suiteC.target_under_1ms_all),
+    perf_target_under_2ms_macro: Boolean(suiteC.target_under_2ms_macro_all),
     nan_inf_zero: Boolean((suiteB.nan_inf_count_total ?? 0) === 0),
     temp_cleanup_ok: Boolean(tempCleanupOk),
     wall_s_present: Boolean(Number.isFinite(wallS) && wallS > 0),

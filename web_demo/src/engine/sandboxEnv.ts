@@ -1,7 +1,7 @@
 import { clip, computeRbBase } from './rpq';
 import type { ReplayCumPillars } from './replayTypes';
 import { ShadowNetV2Engine } from './shadowNetV2';
-import type { KnockoutMode, ShadowNetWeightsJSON } from './types';
+import type { KnockoutMode, ShadowNetWeightsJSON, StepOutput } from './types';
 
 export type SandboxPolicy = 'fixed_c2' | 'rpq' | 'v22c_cm64' | 'v22c_m1';
 
@@ -12,8 +12,16 @@ export interface SandboxConfig {
   bCap?: number;
   // default 0.84 (clamp 0.55..1.15)
   baseRho?: number;
-  // default 0.07 (clamp 0.0..0.25)
+  // Bernoulli telemetry report-loss probability per env tick (p_loss input).
+  // Kept for backward compatibility; default 0.07 (clamp 0.0..0.25).
+  // Cond A (ideal) forces the effective loss to 0; Cond B uses the clipped value.
   telemetryNoiseG14?: number;
+  // Alias for telemetryNoiseG14 (takes precedence when both are supplied).
+  telemetryLossProb?: number;
+  // Telemetry report delivery delay in env ticks (default 0, clamp int 0..10).
+  telemetryDelayTicks?: number;
+  // Frozen spec ttl_s = 0. A positive value throws (no fluid TTL mechanics).
+  ttlS?: number;
   policy: SandboxPolicy;
   // default true
   trustRegionOn?: boolean;
@@ -31,6 +39,9 @@ export interface ResolvedSandboxConfig {
   bCap: number;
   baseRho: number;
   telemetryNoiseG14: number;
+  telemetryLossProb: number;
+  telemetryDelayTicks: number;
+  ttlS: number;
   policy: SandboxPolicy;
   trustRegionOn: boolean;
   knockoutMode: KnockoutMode;
@@ -41,9 +52,9 @@ export interface ResolvedSandboxConfig {
 export interface FaultInjectionState {
   // length N; true = forced down
   outageNodes: boolean[];
-  // deterministic moving storm outage subset (~25% nodes; ((i + floor(tick/16)) % 4 === 0))
+  // deterministic moving storm outage subset (~25% nodes; ((i + floor(envTick/16)) % 4 === 0))
   outageStormActive: boolean;
-  // clamp 0.55..1.0; 1.0 nominal; total capacity = 120 * deratingFactor tokens/tick
+  // clamp 0.55..1.0; 1.0 nominal; total capacity = 120 * deratingFactor tokens per env tick
   deratingFactor: number;
   // injects extra backfill arrivals into back queues
   backlogBurstActive: boolean;
@@ -91,6 +102,23 @@ export interface SandboxTickSnapshot {
   totalQueue: number;
   // count nodes where trueOutageMask[i] !== believedOutageMask[i]
   trueBeliefMismatch: number;
+  // --- V2.0.1 additions (always populated by SandboxEnv) ---
+  // completed env ticks after this macro: 5 * (tick + 1)
+  envTick?: number;
+  // believed (shadow) queues at macro end
+  believedQFresh?: number[];
+  believedQBack?: number[];
+  // effective believed head ages at macro end
+  believedAgeFresh?: number[];
+  believedAgeBack?: number[];
+  // effective telemetry loss probability actually used (0 for Cond A ideal)
+  telemetryLossProb?: number;
+  telemetryDelayTicks?: number;
+  // exact engine.step output of this macro for AI policies; null for fixed/rpq
+  lastStepOutput?: StepOutput | null;
+  // Cond B northbound pending (inflight) fluid sums
+  inflightFresh?: number;
+  inflightBack?: number;
 }
 
 export interface SandboxCausalObs {
@@ -98,13 +126,35 @@ export interface SandboxCausalObs {
   nodeObs: number[][];
 }
 
-/** Duration of one sandbox tick in seconds (one kernel env tick, DT = 0.1s). */
+/** Duration of one env tick in seconds (DT = 0.1s). */
 export const SANDBOX_DT_SECONDS = 0.1;
+/** Env ticks per macro (one stepTick call = one macro). */
+export const SANDBOX_K_MACRO = 5;
+/** Frozen spec ttl_s = 0 (no TTL mechanics in the fluid sandbox). */
+export const SANDBOX_TTL_SECONDS = 0;
 
 const DT = SANDBOX_DT_SECONDS;
+const K_MACRO = SANDBOX_K_MACRO;
 const EPS = 1e-12;
 const BURST_LAMBDA_FRACTION = 0.25;
+// Cond-B backlog-burst acceptance window (env ticks): ON for the first
+// COND_B_BURST_ON_TICKS ticks of each COND_B_BURST_PERIOD_TICKS period.
+// At the condb_buffer_stress baseRho 0.87 fresh arrivals are 104.4
+// tok/tick; burst adds 30/tick while ON (avg 14.06/tick at 120/256
+// duty), so the average total 118.46 stays below the 120 tok/tick
+// capacity with periodic calm windows to drain. The preset also enables
+// the rotating outage storm (legacy subset in the substep loop):
+// fresh arrivals at storm-down nodes are reclassified as backfill and
+// become deliverable backlog at recovery, pressuring the back quota.
+// Cond A is unaffected (burst flag alone gates acceptance there).
+const COND_B_BURST_PERIOD_TICKS = 256;
+const COND_B_BURST_ON_TICKS = 120;
 const AGE_CAP_SECONDS = 600;
+const TOKENS_PER_ENV_TICK = 120;
+const NORTH_LAG_COND_A = 0.0102;
+const NORTH_LAG_COND_B = 0.1102;
+const RING_DEPTH = 16;
+const RESERVOIR_CAPACITY = 12000;
 
 export function makeDefaultFaults(n: number): FaultInjectionState {
   if (!Number.isInteger(n) || n < 1) {
@@ -137,138 +187,147 @@ function clipObs(value: number): number {
   return clip(value, -10, 10);
 }
 
-/**
- * Jain-Chlamtac P² streaming quantile estimator (p = 0.95). O(1) per sample,
- * deterministic, and consumes NO random numbers (in particular it never touches
- * the exogenous arrival/telemetry stream), which keeps left/right race policies
- * on bit-identical exogenous streams. One sample is fed per (node, queue, tick)
- * with a positive fluid delivery, using that delivery's head delay.
- */
-class P2Quantile95 {
-  private count = 0;
-  private buffer: number[] = [];
-  private q: Float64Array | null = null;
-  private nPos: Float64Array | null = null;
-  private npPos: Float64Array | null = null;
+/** Iterative 3-way quickselect: returns the k-th smallest (0-based) of a[0:n]. */
+function selectKth(a: Float64Array, n: number, k: number): number {
+  let lo = 0;
+  let hi = n - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    const x = a[lo];
+    const y = a[mid];
+    const z = a[hi];
+    let pivot: number;
+    if (x < y) {
+      pivot = y < z ? y : x < z ? z : x;
+    } else {
+      pivot = x < z ? x : y < z ? z : y;
+    }
+    let lt = lo;
+    let i = lo;
+    let gt = hi;
+    while (i <= gt) {
+      const v = a[i];
+      if (v < pivot) {
+        a[i] = a[lt];
+        a[lt] = v;
+        lt += 1;
+        i += 1;
+      } else if (v > pivot) {
+        a[i] = a[gt];
+        a[gt] = v;
+        gt -= 1;
+      } else {
+        i += 1;
+      }
+    }
+    if (k < lt) {
+      hi = lt - 1;
+    } else if (k > gt) {
+      lo = gt + 1;
+    } else {
+      return pivot;
+    }
+  }
+  return a[lo];
+}
 
-  reset(): void {
-    this.count = 0;
-    this.buffer = [];
-    this.q = null;
-    this.nPos = null;
-    this.npPos = null;
+/**
+ * Exact reservoir-sample minimizer for the p = 0.95 quantile, mirroring the
+ * frozen kernel pools (capacity 12000 per class, quantile index
+ * floor(0.95*(n-1)+0.5)). Sampling uses a dedicated mulberry32 stream seeded
+ * (seed ^ 0x51AB27) that NEVER touches the exogenous arrival/telemetry stream,
+ * so left/right race arms keep bit-identical exogenous streams. One sample is
+ * added per (node, class, env substep) with credited served fluid > EPS.
+ */
+class ReservoirQuantile95 {
+  private readonly pool = new Float64Array(RESERVOIR_CAPACITY);
+  private readonly scratch = new Float64Array(RESERVOIR_CAPACITY);
+  private seen = 0;
+  private rngState: number;
+
+  constructor(seed: number) {
+    this.rngState = seed >>> 0;
+  }
+
+  reset(seed?: number): void {
+    this.seen = 0;
+    if (seed !== undefined) {
+      this.rngState = seed >>> 0;
+    }
+  }
+
+  private nextP95U32(): number {
+    this.rngState = (this.rngState + 0x6d2b79f5) >>> 0;
+    let t = this.rngState;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return (t ^ (t >>> 14)) >>> 0;
   }
 
   add(x: number): void {
     if (!Number.isFinite(x)) {
       return;
     }
-    this.count += 1;
-    if (this.q === null || this.nPos === null || this.npPos === null) {
-      this.buffer.push(x);
-      if (this.buffer.length === 5) {
-        const sorted = [...this.buffer].sort((a, b) => a - b);
-        this.buffer = [];
-        this.q = Float64Array.from(sorted);
-        this.nPos = Float64Array.from([1, 2, 3, 4, 5]);
-        // desired positions at N=5 for p=0.95: [1, 1+2p, 1+4p, 3+2p, 5]
-        this.npPos = Float64Array.from([1, 1 + 2 * 0.95, 1 + 4 * 0.95, 3 + 2 * 0.95, 5]);
-      }
+    this.seen += 1;
+    if (this.seen <= RESERVOIR_CAPACITY) {
+      this.pool[this.seen - 1] = x;
       return;
     }
-    const q = this.q;
-    const nPos = this.nPos;
-    const npPos = this.npPos;
-    const p = 0.95;
-    let k: number;
-    if (x < q[0]) {
-      q[0] = x;
-      k = 0;
-    } else if (x < q[1]) {
-      k = 0;
-    } else if (x < q[2]) {
-      k = 1;
-    } else if (x < q[3]) {
-      k = 2;
-    } else if (x < q[4]) {
-      k = 3;
-    } else {
-      q[4] = x;
-      k = 3;
+    const j = Math.floor((this.nextP95U32() / 4294967296) * this.seen);
+    if (j < RESERVOIR_CAPACITY) {
+      this.pool[j] = x;
     }
-    for (let i = k + 1; i < 5; i++) {
-      nPos[i] += 1;
-    }
-    for (let i = 1; i <= 3; i++) {
-      const desired = npPos[i];
-      let d = 0;
-      if (desired - nPos[i] >= 1 && nPos[i + 1] - nPos[i] > 1) {
-        d = 1;
-      } else if (desired - nPos[i] <= -1 && nPos[i - 1] - nPos[i] < -1) {
-        d = -1;
-      }
-      if (d !== 0) {
-        const parabolic =
-          q[i] +
-          (d / (nPos[i + 1] - nPos[i - 1])) *
-            ((nPos[i] - nPos[i - 1] + d) * ((q[i + 1] - q[i]) / (nPos[i + 1] - nPos[i])) +
-              (nPos[i + 1] - nPos[i] - d) * ((q[i] - q[i - 1]) / (nPos[i] - nPos[i - 1])));
-        if (parabolic < q[i - 1] || parabolic > q[i + 1]) {
-          q[i] = q[i] + (d * (q[i + d] - q[i])) / (nPos[i + d] - nPos[i]);
-        } else {
-          q[i] = parabolic;
-        }
-        nPos[i] += d;
-      }
-    }
-    npPos[1] += p / 2;
-    npPos[2] += p;
-    npPos[3] += (1 + p) / 2;
-    npPos[4] += 1;
   }
 
   quantile(): number {
-    if (this.count <= 0) {
+    const n = Math.min(this.seen, RESERVOIR_CAPACITY);
+    if (n <= 0) {
       return 0;
     }
-    if (this.q === null) {
-      const sorted = [...this.buffer].sort((a, b) => a - b);
-      const idx = Math.min(sorted.length - 1, Math.max(0, Math.ceil(0.95 * sorted.length) - 1));
-      return sorted[idx];
-    }
-    return this.q[2];
+    this.scratch.set(this.pool.subarray(0, n));
+    const k = Math.floor(0.95 * (n - 1) + 0.5);
+    return selectKth(this.scratch, n, k);
   }
 }
 
 /**
- * Interactive 60-FPS dual-queue sandbox with a causal Shadow Observer.
+ * Interactive 60-FPS dual-queue fluid sandbox aligned with the frozen V1
+ * Python ground truth. One stepTick() call = one macro = K_MACRO (5) internal
+ * env ticks (DT = 0.1s each, 120 nominal tokens per env tick). Per macro, in
+ * order:
+ *  1. credit Cond B northbound pending due at the macro boundary (1-tick lag);
+ *  2. update the causal observer EMAs once (g12/g13 heartbeat lag, g14 stale
+ *     fraction, g15 sink ratio) at envNow = 5*macro, then build the causal
+ *     observation from BELIEVED state only; believed queues at this
+ *     observation become prevBq for the next macro's deltas;
+ *  3. policy forwarded once per macro (fixed_c2 / rpq / ShadowNetV2Engine.step
+ *     with tick = macro, so M=64 decisions land at macros 0, 64, 128 = env
+ *     ticks 0, 320, 640); exp(delta) factors precomputed once per macro;
+ *  4. five env substeps (eIdx = 5*m .. 5*m+4), each: credit previous-substep
+ *     pending, apply due delayed telemetry reports, true up/down (storm subset
+ *     is a pure function of eIdx), exogenous draws in fixed per-node order
+ *     (Poisson fresh, Poisson burst slot, telemetry uniform — always consumed,
+ *     so both race arms see bit-identical exogenous streams), telemetry
+ *     delivery from the tick-start true snapshot (Bernoulli p_loss in Cond B;
+ *     ideal every-tick delivery in Cond A), believed-up freshness recompute
+ *     (delivered within 10 env ticks and last reported link up), pro-rata
+ *     fluid buffer admission, three-phase quota service (Back quota, Fresh
+ *     budget with oldest-head rollover, Back spillover) over believed-up
+ *     candidates with believed (Cond B) or true (Cond A) reference quantities,
+ *     served fluid clipped to true-up queues, northbound crediting (same
+ *     substep in Cond A, scratch pending credited at the next substep in
+ *     Cond B), head-age update, drain-episode accounting;
+ *  5. cumulative SLA_v3 pillars recomputed once from cumulative counters.
  *
- * One tick runs, in order:
- *  1. true up/down from faults (storm subset is a pure function of tick index);
- *  2. exogenous draws from the single stream in a fixed per-node order
- *     (Poisson fresh arrivals, Poisson backlog-burst slot, telemetry uniform) —
- *     the burst slot is ALWAYS consumed even when the burst is inactive, so
- *     toggling faults never shifts the stream, and both sides of a
- *     ShadowRaceRunner see bit-identical arrival/telemetry streams;
- *  3. telemetry reports applied to believed state (snapshot of true queues/ages
- *     at tick start on arrival, hold + silentAge += DT on a missed report);
- *  4. causal observation built from BELIEVED state only (see buildObsIntoScratch);
- *  5. policy action (fixed_c2 / rpq / real ShadowNetV2Engine.step);
- *  6. finite-buffer admission of this tick's arrivals (fresh-first within the
- *     per-node cap; drops classified by true link state at arrival);
- *  7. fluid quota service on truly-up nodes only (backlog quota first);
- *  8. head-age update, delivery-delay/P95/drain accounting, EMA updates;
- *  9. cumulative SLA_v3 pillars recomputed from cumulative counters.
- *
- * `reset()` resets BOTH the simulated state AND the faults to nominal defaults
+ * `reset()` resets simulated state AND faults to nominal defaults
  * (makeDefaultFaults(N)); call `setFaults` afterwards to re-apply injections.
- * Policy-dependent sampling (the P95 estimator) uses a separate deterministic
- * P² estimator and never consumes the exogenous stream.
  */
 export class SandboxEnv {
   private readonly configData: ResolvedSandboxConfig;
   private readonly engine: ShadowNetV2Engine | null;
   private readonly n: number;
+  private readonly pLossEff: number;
+  private readonly northLagSec: number;
 
   private _tick = -1;
   private rngState = 0;
@@ -279,7 +338,10 @@ export class SandboxEnv {
   private readonly qB: Float64Array;
   private readonly ageF: Float64Array;
   private readonly ageB: Float64Array;
-  // believed (shadow) state
+  // believed (shadow) state. bAgeF/bAgeB hold the FROZEN head ages captured
+  // in the last delivered telemetry snapshot; effective shadow ages at env
+  // tick t are bAge + (t - lastRecvEnvTick) * DT (0 when the believed queue
+  // is empty).
   private readonly bqF: Float64Array;
   private readonly bqB: Float64Array;
   private readonly bAgeF: Float64Array;
@@ -287,9 +349,38 @@ export class SandboxEnv {
   private readonly prevBqF: Float64Array;
   private readonly prevBqB: Float64Array;
   private readonly believedUp: boolean[];
-  private readonly silentAge: Float64Array;
+  private readonly lastRecvEnvTick: Int32Array;
+  private readonly lastReportSentEnvTick: Int32Array;
+  // Per-node transit lag of the last RECEIVED heartbeat report
+  // (recvEnvTick - sentEnvTick at delivery; frozen while no report arrives).
+  private readonly lastTransitLag: Float64Array;
+  private readonly hasDelivered: boolean[];
+  private readonly lastLinkUp: boolean[];
 
-  // scratch (preallocated; hot path stays allocation-light)
+  // delayed-telemetry rings (flattened per node, depth RING_DEPTH)
+  private readonly ringQF: Float64Array;
+  private readonly ringQB: Float64Array;
+  private readonly ringAgeF: Float64Array;
+  private readonly ringAgeB: Float64Array;
+  private readonly ringUp: boolean[];
+  private readonly ringSent: Int32Array;
+  private readonly ringRecv: Int32Array;
+  private readonly ringHead: Int32Array;
+  private readonly ringTail: Int32Array;
+  private readonly ringCount: Int32Array;
+
+  // Cond B northbound pending (credited at the start of the next substep)
+  private readonly pendingF: Float64Array;
+  private readonly pendingB: Float64Array;
+  private readonly pendingDelayF: Float64Array;
+  private readonly pendingDelayB: Float64Array;
+
+  // drain episodes (link-restore -> empty accounting)
+  private readonly drainActive: boolean[];
+  private readonly drainStartEnvTick: Int32Array;
+  private readonly prevUpScratch: boolean[];
+
+  // scratch (preallocated; hot path stays allocation-free apart from snapshot)
   private readonly upScratch: boolean[];
   private readonly freshRaw: Float64Array;
   private readonly burstRaw: Float64Array;
@@ -302,6 +393,11 @@ export class SandboxEnv {
   private readonly weightsB: Float64Array;
   private readonly allocF: Float64Array;
   private readonly allocB: Float64Array;
+  private readonly effAgeFScratch: Float64Array;
+  private readonly effAgeBScratch: Float64Array;
+  private readonly expDn: Float64Array;
+  private readonly expDb: Float64Array;
+  private readonly orderScratch: Int32Array;
   private readonly logFScratch: Float64Array;
   private readonly logBScratch: Float64Array;
   private readonly occScratch: Float64Array;
@@ -309,6 +405,11 @@ export class SandboxEnv {
   private readonly wasEmptyB: boolean[];
   private readonly gScratch: Float64Array;
   private readonly xScratch: Float64Array[];
+  // Exact observation snapshot last built by the hot loop (post-EMA), so the
+  // diagnostic buildCausalObs() returns precisely what was stepped.
+  private readonly lastObsG: Float64Array;
+  private readonly lastObsX: Float64Array[];
+  private hasLastObs = false;
   private readonly maskScratch: Float64Array;
   private readonly zeroDelta: Float64Array;
 
@@ -325,17 +426,21 @@ export class SandboxEnv {
   private drainsTotal = 0;
   private sumDrainTime = 0;
 
-  private readonly p2New = new P2Quantile95();
-  private readonly p2Back = new P2Quantile95();
+  private readonly p2New = new ReservoirQuantile95(0);
+  private readonly p2Back = new ReservoirQuantile95(0);
 
-  // observer EMAs (alpha 0.05), all init 0
+  // observer EMAs (alpha 0.05), all init 0.
+  // delayEma = g12 heartbeat-lag EMA, jitterEma = g13 lag-jitter EMA,
+  // g14Ema = g14 stale EMA, sinkEma = g15 sink-ratio EMA.
   private g14Ema = 0;
   private delayEma = 0;
   private jitterEma = 0;
   private sinkEma = 0;
   private prevTickMeanDelay = 0;
+  private tokensPrevObs = 0;
+  private delivPrevObs = 0;
 
-  // previous cumulative pillars, for exact per-tick inst deltas
+  // previous cumulative pillars, for exact per-macro inst deltas
   private prevCumFresh = 0;
   private prevCumBack = 0;
   private prevCumPlrOff = 0;
@@ -374,6 +479,23 @@ export class SandboxEnv {
         throw new Error(`SandboxEnv: knockoutMode must be 'full' | 'rb_only' | 'node_only' but was ${String(km)}`);
       }
     }
+    if (config.ttlS !== undefined && !Number.isFinite(config.ttlS)) {
+      throw new Error(`SandboxEnv: ttlS must be finite but was ${String(config.ttlS)}`);
+    }
+    if (config.ttlS !== undefined && config.ttlS > 0) {
+      throw new Error('SandboxEnv: ttlS>0 fluid TTL not implemented; frozen spec ttl_s=0');
+    }
+    if (config.telemetryNoiseG14 !== undefined && !Number.isFinite(config.telemetryNoiseG14)) {
+      throw new Error(`SandboxEnv: telemetryNoiseG14 must be finite but was ${String(config.telemetryNoiseG14)}`);
+    }
+    if (config.telemetryLossProb !== undefined && !Number.isFinite(config.telemetryLossProb)) {
+      throw new Error(`SandboxEnv: telemetryLossProb must be finite but was ${String(config.telemetryLossProb)}`);
+    }
+    if (config.telemetryDelayTicks !== undefined && !Number.isFinite(config.telemetryDelayTicks)) {
+      throw new Error(
+        `SandboxEnv: telemetryDelayTicks must be finite but was ${String(config.telemetryDelayTicks)}`,
+      );
+    }
 
     const n = config.N;
     const bCap =
@@ -389,17 +511,25 @@ export class SandboxEnv {
     if (!Number.isFinite(baseRhoRaw)) {
       throw new Error(`SandboxEnv: baseRho must be finite but was ${String(baseRhoRaw)}`);
     }
-    const noiseRaw = config.telemetryNoiseG14 === undefined ? 0.07 : config.telemetryNoiseG14;
-    if (!Number.isFinite(noiseRaw)) {
-      throw new Error(`SandboxEnv: telemetryNoiseG14 must be finite but was ${String(noiseRaw)}`);
-    }
+    const noiseRaw =
+      config.telemetryLossProb !== undefined
+        ? config.telemetryLossProb
+        : config.telemetryNoiseG14 !== undefined
+          ? config.telemetryNoiseG14
+          : 0.07;
+    const pLossRaw = clip(noiseRaw, 0.0, 0.25);
+    const delayRaw = config.telemetryDelayTicks === undefined ? 0 : config.telemetryDelayTicks;
+    const telemetryDelayTicks = Math.min(10, Math.max(0, Math.trunc(delayRaw)));
 
     const resolved: ResolvedSandboxConfig = {
       N: n,
       cond: config.cond,
       bCap,
       baseRho: clip(baseRhoRaw, 0.55, 1.15),
-      telemetryNoiseG14: clip(noiseRaw, 0.0, 0.25),
+      telemetryNoiseG14: pLossRaw,
+      telemetryLossProb: pLossRaw,
+      telemetryDelayTicks,
+      ttlS: SANDBOX_TTL_SECONDS,
       policy: config.policy,
       trustRegionOn: config.trustRegionOn === undefined ? true : config.trustRegionOn,
       knockoutMode: config.knockoutMode === undefined ? 'full' : config.knockoutMode,
@@ -411,6 +541,9 @@ export class SandboxEnv {
     this.configData = resolved;
     this.n = n;
     this.engine = isV22c ? new ShadowNetV2Engine(config.weights as ShadowNetWeightsJSON) : null;
+    // Cond A is ideal telemetry: effective loss 0 and no delivery delay.
+    this.pLossEff = config.cond === 'A' ? 0 : pLossRaw;
+    this.northLagSec = config.cond === 'A' ? NORTH_LAG_COND_A : NORTH_LAG_COND_B;
 
     this.qF = new Float64Array(n);
     this.qB = new Float64Array(n);
@@ -423,7 +556,32 @@ export class SandboxEnv {
     this.prevBqF = new Float64Array(n);
     this.prevBqB = new Float64Array(n);
     this.believedUp = new Array<boolean>(n).fill(true);
-    this.silentAge = new Float64Array(n);
+    this.lastRecvEnvTick = new Int32Array(n);
+    this.lastReportSentEnvTick = new Int32Array(n);
+    this.lastTransitLag = new Float64Array(n);
+    this.hasDelivered = new Array<boolean>(n).fill(true);
+    this.lastLinkUp = new Array<boolean>(n).fill(true);
+
+    const ringSize = n * RING_DEPTH;
+    this.ringQF = new Float64Array(ringSize);
+    this.ringQB = new Float64Array(ringSize);
+    this.ringAgeF = new Float64Array(ringSize);
+    this.ringAgeB = new Float64Array(ringSize);
+    this.ringUp = new Array<boolean>(ringSize).fill(false);
+    this.ringSent = new Int32Array(ringSize);
+    this.ringRecv = new Int32Array(ringSize);
+    this.ringHead = new Int32Array(n);
+    this.ringTail = new Int32Array(n);
+    this.ringCount = new Int32Array(n);
+
+    this.pendingF = new Float64Array(n);
+    this.pendingB = new Float64Array(n);
+    this.pendingDelayF = new Float64Array(n);
+    this.pendingDelayB = new Float64Array(n);
+
+    this.drainActive = new Array<boolean>(n).fill(false);
+    this.drainStartEnvTick = new Int32Array(n);
+    this.prevUpScratch = new Array<boolean>(n).fill(true);
 
     this.upScratch = new Array<boolean>(n).fill(true);
     this.freshRaw = new Float64Array(n);
@@ -437,6 +595,11 @@ export class SandboxEnv {
     this.weightsB = new Float64Array(n);
     this.allocF = new Float64Array(n);
     this.allocB = new Float64Array(n);
+    this.effAgeFScratch = new Float64Array(n);
+    this.effAgeBScratch = new Float64Array(n);
+    this.expDn = new Float64Array(n);
+    this.expDb = new Float64Array(n);
+    this.orderScratch = new Int32Array(n);
     this.logFScratch = new Float64Array(n);
     this.logBScratch = new Float64Array(n);
     this.occScratch = new Float64Array(n);
@@ -444,14 +607,20 @@ export class SandboxEnv {
     this.wasEmptyB = new Array<boolean>(n).fill(false);
     this.gScratch = new Float64Array(18);
     this.xScratch = [];
+    this.lastObsX = [];
     for (let i = 0; i < n; i++) {
       this.xScratch.push(new Float64Array(10));
+      this.lastObsX.push(new Float64Array(10));
     }
+    this.lastObsG = new Float64Array(18);
     this.maskScratch = new Float64Array(n).fill(1);
     this.zeroDelta = new Float64Array(n);
 
     this.faults = makeDefaultFaults(n);
     this.rngState = this.configData.seed;
+    const p95Seed = (this.configData.seed ^ 0x51ab27) >>> 0;
+    this.p2New.reset(p95Seed);
+    this.p2Back.reset(p95Seed);
   }
 
   /** Normalized configuration (treat as read-only). */
@@ -462,6 +631,16 @@ export class SandboxEnv {
   /** Last simulated macro tick index; -1 before the first step. */
   get tick(): number {
     return this._tick;
+  }
+
+  /** Last simulated macro tick index (same value as `tick`). */
+  get macroTick(): number {
+    return this._tick;
+  }
+
+  /** Completed env ticks: 0 before the first step, 5*(macroTick+1) after. */
+  get envTick(): number {
+    return this._tick < 0 ? 0 : (this._tick + 1) * K_MACRO;
   }
 
   getFaults(): FaultInjectionState {
@@ -514,9 +693,12 @@ export class SandboxEnv {
   }
 
   /**
-   * Zero queues/counters/RNG/ages, tick = -1, engine GRU/held state, AND reset
-   * faults to nominal defaults (see class doc). With no argument the current
-   * config seed is reused, so reset() reproduces the identical sequence.
+   * Zero queues/counters/RNG/ages, macro tick = -1, believed state to the
+   * virtual t0 report (lastRecv = lastSent = 0, hasDelivered, lastLinkUp,
+   * believedUp all true), pending/drain/ring/reservoir state, EMAs, engine
+   * GRU/held state, AND faults back to nominal defaults
+   * (makeDefaultFaults(N)). With no argument the current config seed is
+   * reused, so reset() reproduces the identical sequence.
    */
   reset(seed?: number): void {
     if (seed !== undefined) {
@@ -540,7 +722,22 @@ export class SandboxEnv {
     this.prevBqF.fill(0);
     this.prevBqB.fill(0);
     this.believedUp.fill(true);
-    this.silentAge.fill(0);
+    this.lastRecvEnvTick.fill(0);
+    this.lastReportSentEnvTick.fill(0);
+    this.lastTransitLag.fill(0);
+    this.hasLastObs = false;
+    this.hasDelivered.fill(true);
+    this.lastLinkUp.fill(true);
+    this.ringHead.fill(0);
+    this.ringTail.fill(0);
+    this.ringCount.fill(0);
+    this.pendingF.fill(0);
+    this.pendingB.fill(0);
+    this.pendingDelayF.fill(0);
+    this.pendingDelayB.fill(0);
+    this.drainActive.fill(false);
+    this.drainStartEnvTick.fill(0);
+    this.prevUpScratch.fill(true);
 
     this.genNewTotal = 0;
     this.genBackTotal = 0;
@@ -553,14 +750,17 @@ export class SandboxEnv {
     this.sumBackDelay = 0;
     this.drainsTotal = 0;
     this.sumDrainTime = 0;
-    this.p2New.reset();
-    this.p2Back.reset();
+    const p95Seed = (this.configData.seed ^ 0x51ab27) >>> 0;
+    this.p2New.reset(p95Seed);
+    this.p2Back.reset(p95Seed);
 
     this.g14Ema = 0;
     this.delayEma = 0;
     this.jitterEma = 0;
     this.sinkEma = 0;
     this.prevTickMeanDelay = 0;
+    this.tokensPrevObs = 0;
+    this.delivPrevObs = 0;
 
     this.prevCumFresh = 0;
     this.prevCumBack = 0;
@@ -590,7 +790,7 @@ export class SandboxEnv {
     if (!(lam > 0)) {
       return 0;
     }
-    // Knuth algorithm; lam here is <= ~21 so this stays cheap.
+    // Knuth algorithm; lam here is <= ~23 so this stays cheap.
     const limit = Math.exp(-lam);
     let k = 0;
     let p = 1.0;
@@ -602,22 +802,71 @@ export class SandboxEnv {
   }
 
   /**
-   * Causal observation from BELIEVED state only (never true queues/up/capacity):
+   * Once-per-macro observer EMA updates at envNow (kernel env ticks):
+   *  - g14: EMA(0.05) of the fraction of nodes with silentTicks > 10;
+   *  - g12/g13: EMA(0.05) of mean heartbeat transit lag / 30 and of
+   *    |meanLag - prevMeanLag| / 30, where each delivered node's lag is its
+   *    stored recv-sent transit time (shadow_observer core semantics);
+   *    held unchanged when no node has a delivered report;
+   *  - g15: EMA(0.05) of credited-delivery delta over the NOMINAL token delta
+   *    (envNow*120 - tokensPrevObs), held when the token delta is not positive.
+   */
+  private updateObsEmas(envNow: number): void {
+    const n = this.n;
+    let missingCount = 0;
+    let deliveredCount = 0;
+    let lagSum = 0;
+    for (let i = 0; i < n; i++) {
+      if (envNow - this.lastRecvEnvTick[i] > 10) {
+        missingCount += 1;
+      }
+      if (this.hasDelivered[i]) {
+        deliveredCount += 1;
+        lagSum += this.lastTransitLag[i];
+      }
+    }
+    const missingFrac = missingCount / n;
+    this.g14Ema = this.g14Ema + 0.05 * (missingFrac - this.g14Ema);
+    if (deliveredCount > 0) {
+      const meanLag = lagSum / deliveredCount;
+      this.delayEma = this.delayEma + 0.05 * (meanLag / 30 - this.delayEma);
+      this.jitterEma =
+        this.jitterEma + 0.05 * (Math.abs(meanLag - this.prevTickMeanDelay) / 30 - this.jitterEma);
+      this.prevTickMeanDelay = meanLag;
+    }
+    const tokensCumNominal = envNow * TOKENS_PER_ENV_TICK;
+    const delivCum = this.delivNewTotal + this.delivBackTotal;
+    const tokDelta = tokensCumNominal - this.tokensPrevObs;
+    const delDelta = delivCum - this.delivPrevObs;
+    const sinkRatio = tokDelta > 0 ? delDelta / tokDelta : this.sinkEma;
+    this.sinkEma = this.sinkEma + 0.05 * (sinkRatio - this.sinkEma);
+    this.tokensPrevObs = tokensCumNominal;
+    this.delivPrevObs = delivCum;
+  }
+
+  /**
+   * Causal observation from BELIEVED state only (never true queues/up/capacity),
+   * at kernel env tick envNow. silentTicks_i = envNow - lastRecvEnvTick[i].
+   * Effective shadow head ages are bAge + silentTicks*DT (0 for an empty
+   * believed queue); g17 adds silentTicks*DT once more, matching the literal
+   * frozen composition log1p(sh_head_b_age + silent*dt)/4 where sh_head_b_age
+   * already advanced once from the frozen snapshot.
    *   g0 mean occ, g1 max occ, g2 std occ            occ_i = bCap>0 ? (bqF+bqB)/bCap : 0
    *   g3 mean log1p(bqF/1200), g4 mean log1p(bqB/1200)
    *   g5 std log1p(bqF/1200),  g6 std log1p(bqB/1200)
-   *   g7 mean ΔbqF, g8 mean ΔbqB   (vs believed queues at the previous decision)
-   *   g9 fraction silent (silentAge > 5 ticks = 0.5s)
+   *   g7 mean ΔbqF, g8 mean ΔbqB   (vs believed queues at the previous macro obs)
+   *   g9 fraction silentTicks > 5
    *   g10 bCap>0 ? clip(log1p(bCap)/log1p(8000),0,1) : 0   (finite-buffer flag)
    *   g11 log(max(1,N))/log(100)
-   *   g12 delay EMA, g13 jitter EMA, g14 telemetry-stale EMA, g15 sink-ratio EMA
-   *   g16 max silentAge/300, g17 mean log1p(bAgeB)/4
+   *   g12 heartbeat-lag EMA, g13 heartbeat-jitter EMA, g14 stale (>10 tick) EMA,
+   *   g15 sink-ratio EMA
+   *   g16 max silentTicks/300, g17 mean log1p(shAgeB + silentTicks*DT)/4
    *   x0 log1p(bqF/1200), x1 log1p(bqB/1200), x2 bCap>0 ? clip(bqB/bCap,0,2) : 0
-   *   x3 ΔbqF, x4 ΔbqB, x5 log1p(bAgeF)/4, x6 log1p(bAgeB)/4, x7 silentAge/300
-   *   x8 clip(bqF/max(1,tick+1)), x9 bCap>0 ? clip((occ-meanOcc)/(stdOcc+1e-4),-10,10) : 0
+   *   x3 ΔbqF, x4 ΔbqB, x5 log1p(shAgeF)/4, x6 log1p(shAgeB)/4, x7 silentTicks/300
+   *   x8 clip(bqF/max(1,envNow)), x9 bCap>0 ? clip((occ-meanOcc)/(stdOcc+1e-4),-10,10) : 0
    * All entries clipped to [-10,10]; non-finite becomes 0.
    */
-  private buildObsIntoScratch(tickNow: number): void {
+  private buildObsIntoScratch(envNow: number): void {
     const n = this.n;
     const bCap = this.configData.bCap;
     let sumOcc = 0;
@@ -644,14 +893,16 @@ export class SandboxEnv {
       sumLogB += logB;
       sumDeltaF += this.bqF[i] - this.prevBqF[i];
       sumDeltaB += this.bqB[i] - this.prevBqB[i];
-      const silent = this.silentAge[i];
-      if (silent > 0.5) {
+      const silentTicks = envNow - this.lastRecvEnvTick[i];
+      if (silentTicks > 5) {
         silentCount += 1;
       }
-      if (silent > maxSilent) {
-        maxSilent = silent;
+      if (silentTicks > maxSilent) {
+        maxSilent = silentTicks;
       }
-      sumLogAgeB += Math.log1p(this.bAgeB[i]) / 4;
+      const shAgeB =
+        this.bqB[i] > EPS ? Math.max(0, this.bAgeB[i] + silentTicks * DT) : 0;
+      sumLogAgeB += Math.log1p(shAgeB + Math.max(0, silentTicks) * DT) / 4;
     }
     const meanOcc = sumOcc / n;
     const meanLogF = sumLogF / n;
@@ -694,17 +945,22 @@ export class SandboxEnv {
       g[i] = clipObs(g[i]);
     }
 
-    const denomTick = Math.max(1, tickNow + 1);
+    const denomTick = Math.max(1, envNow);
     for (let i = 0; i < n; i++) {
+      const silentTicks = envNow - this.lastRecvEnvTick[i];
+      const shAgeF =
+        this.bqF[i] > EPS ? Math.max(0, this.bAgeF[i] + silentTicks * DT) : 0;
+      const shAgeB =
+        this.bqB[i] > EPS ? Math.max(0, this.bAgeB[i] + silentTicks * DT) : 0;
       const x = this.xScratch[i];
       x[0] = this.logFScratch[i];
       x[1] = this.logBScratch[i];
       x[2] = bCap > 0 ? clip(this.bqB[i] / bCap, 0, 2) : 0;
       x[3] = this.bqF[i] - this.prevBqF[i];
       x[4] = this.bqB[i] - this.prevBqB[i];
-      x[5] = Math.log1p(this.bAgeF[i]) / 4;
-      x[6] = Math.log1p(this.bAgeB[i]) / 4;
-      x[7] = this.silentAge[i] / 300;
+      x[5] = Math.log1p(shAgeF) / 4;
+      x[6] = Math.log1p(shAgeB) / 4;
+      x[7] = silentTicks / 300;
       x[8] = this.bqF[i] / denomTick;
       x[9] = bCap > 0 ? clip((this.occScratch[i] - meanOcc) / (stdOcc + 1e-4), -10, 10) : 0;
       for (let j = 0; j < 10; j++) {
@@ -714,19 +970,39 @@ export class SandboxEnv {
   }
 
   /**
-   * Build the causal observation from the CURRENT believed snapshot (copies are
-   * returned). The hot loop uses the scratch version at decision time; this is
-   * a diagnostic convenience, not part of stepTick.
+   * Diagnostic copy of the exact causal observation the hot loop built (and
+   * stepped) for the current/last macro: the post-EMA snapshot cached at
+   * decision time, never a rebuilt approximation. Before the first step no
+   * snapshot exists, so the current believed state is built read-only at
+   * envNow = (_tick+1)*K_MACRO (0 when _tick < 0; buildObsIntoScratch never
+   * mutates EMA state — this also serves state-injection diagnostics that
+   * poke believed state/_tick before any step). EMA state is
+   * never advanced here.
    */
   buildCausalObs(): SandboxCausalObs {
-    this.buildObsIntoScratch(Math.max(0, this._tick));
+    if (!this.hasLastObs) {
+      const envNowDiag = this._tick < 0 ? 0 : (this._tick + 1) * K_MACRO;
+      this.buildObsIntoScratch(envNowDiag);
+      const nodeObs: number[][] = [];
+      for (let i = 0; i < this.n; i++) {
+        nodeObs.push(Array.from(this.xScratch[i]));
+      }
+      return { gObs: Array.from(this.gScratch), nodeObs };
+    }
     const nodeObs: number[][] = [];
     for (let i = 0; i < this.n; i++) {
-      nodeObs.push(Array.from(this.xScratch[i]));
+      nodeObs.push(Array.from(this.lastObsX[i]));
     }
-    return { gObs: Array.from(this.gScratch), nodeObs };
+    return { gObs: Array.from(this.lastObsG), nodeObs };
   }
 
+  /**
+   * Proportional capped allocation: splits `quota` over nodes with
+   * weights[i] > 0 in proportion to weight, never exceeding queue[i], and
+   * iteratively redistributes leftover quota to uncapped nodes until the
+   * quota is consumed or every candidate is capped (at most N+2 passes).
+   * Returns the consumed (accounted) total.
+   */
   private allocateQuota(
     quota: number,
     queue: Float64Array,
@@ -738,8 +1014,7 @@ export class SandboxEnv {
       return 0;
     }
     let consumed = 0;
-    // Two passes: pass 2 redistributes quota left over when a queue empties.
-    for (let pass = 0; pass < 2; pass++) {
+    for (let pass = 0; pass <= this.n + 1; pass++) {
       const remaining = quota - consumed;
       if (remaining <= EPS) {
         break;
@@ -753,6 +1028,7 @@ export class SandboxEnv {
       if (!(sumW > 0)) {
         break;
       }
+      let progressed = 0;
       for (let i = 0; i < this.n; i++) {
         if (weights[i] <= 0) {
           continue;
@@ -764,9 +1040,120 @@ export class SandboxEnv {
         const served = Math.min((remaining * weights[i]) / sumW, available);
         alloc[i] += served;
         consumed += served;
+        progressed += served;
+      }
+      if (progressed <= EPS) {
+        break;
       }
     }
     return consumed;
+  }
+
+  /** Insertion sort of orderScratch[0:count] by ages desc, tie node index asc. */
+  private sortOrderDesc(count: number, ages: Float64Array): void {
+    const order = this.orderScratch;
+    for (let a = 1; a < count; a++) {
+      const key = order[a];
+      const keyAge = ages[key];
+      let j = a - 1;
+      while (j >= 0) {
+        const other = order[j];
+        const otherAge = ages[other];
+        if (otherAge > keyAge || (otherAge === keyAge && other < key)) {
+          break;
+        }
+        order[j + 1] = other;
+        j -= 1;
+      }
+      order[j + 1] = key;
+    }
+  }
+
+  /** Credit Cond B pending fluid (one substep of northbound lag) into totals. */
+  private creditPending(): void {
+    if (this.configData.cond === 'A') {
+      return;
+    }
+    for (let i = 0; i < this.n; i++) {
+      const pf = this.pendingF[i];
+      if (pf > EPS) {
+        const d = this.pendingDelayF[i];
+        this.delivNewTotal += pf;
+        this.sumNewDelay += pf * d;
+        if (d > 1.0) {
+          this.freshMissTotal += pf;
+        }
+        this.p2New.add(d);
+        this.pendingF[i] = 0;
+        this.pendingDelayF[i] = 0;
+      }
+      const pb = this.pendingB[i];
+      if (pb > EPS) {
+        const d = this.pendingDelayB[i];
+        this.delivBackTotal += pb;
+        this.sumBackDelay += pb * d;
+        this.p2Back.add(d);
+        this.pendingB[i] = 0;
+        this.pendingDelayB[i] = 0;
+      }
+    }
+  }
+
+  /** Apply delayed telemetry reports whose recv tick has arrived. */
+  private deliverRingDue(envNowAfter: number): void {
+    if (this.configData.cond === 'A' || this.configData.telemetryDelayTicks <= 0) {
+      return;
+    }
+    for (let i = 0; i < this.n; i++) {
+      const base = i * RING_DEPTH;
+      while (this.ringCount[i] > 0) {
+        const slot = base + this.ringHead[i];
+        if (this.ringRecv[slot] > envNowAfter) {
+          break;
+        }
+        this.bqF[i] = this.ringQF[slot];
+        this.bqB[i] = this.ringQB[slot];
+        this.bAgeF[i] = this.ringAgeF[slot];
+        this.bAgeB[i] = this.ringAgeB[slot];
+        this.lastLinkUp[i] = this.ringUp[slot];
+        this.lastReportSentEnvTick[i] = this.ringSent[slot];
+        this.lastRecvEnvTick[i] = this.ringRecv[slot];
+        this.lastTransitLag[i] = this.ringRecv[slot] - this.ringSent[slot];
+        this.hasDelivered[i] = true;
+        this.ringHead[i] = (this.ringHead[i] + 1) % RING_DEPTH;
+        this.ringCount[i] -= 1;
+      }
+    }
+  }
+
+  /** Push a tick-start true snapshot into the node's delivery ring. */
+  private pushRing(i: number, sentTick: number): void {
+    const base = i * RING_DEPTH;
+    const slot = base + this.ringTail[i];
+    this.ringQF[slot] = this.qF[i];
+    this.ringQB[slot] = this.qB[i];
+    this.ringAgeF[slot] = this.ageF[i];
+    this.ringAgeB[slot] = this.ageB[i];
+    this.ringUp[slot] = this.upScratch[i];
+    this.ringSent[slot] = sentTick;
+    this.ringRecv[slot] = sentTick + this.configData.telemetryDelayTicks;
+    this.ringTail[i] = (this.ringTail[i] + 1) % RING_DEPTH;
+    if (this.ringCount[i] >= RING_DEPTH) {
+      this.ringHead[i] = (this.ringHead[i] + 1) % RING_DEPTH;
+    } else {
+      this.ringCount[i] += 1;
+    }
+  }
+
+  /** Recompute effective believed head ages at envNowAfter (Cond B weights). */
+  private refreshEffAges(envNowAfter: number): void {
+    for (let i = 0; i < this.n; i++) {
+      const silentTicks = envNowAfter - this.lastRecvEnvTick[i];
+      this.effAgeFScratch[i] =
+        this.bqF[i] > EPS ? Math.max(0, this.bAgeF[i] + silentTicks * DT) : 0;
+      this.effAgeBScratch[i] =
+        this.bqB[i] > EPS ? Math.max(0, this.bAgeB[i] + silentTicks * DT) : 0;
+    }
   }
 
   private computeCumPillars(): ReplayCumPillars {
@@ -794,57 +1181,31 @@ export class SandboxEnv {
     return { fresh, back, plrOff, plrOn, undel };
   }
 
+  /** Advance one macro (= K_MACRO env substeps). Alias for step(). */
   stepTick(): SandboxTickSnapshot {
     const n = this.n;
     const cfg = this.configData;
-    const tickNow = this._tick + 1;
+    const macro = this._tick + 1;
+    const envNow = K_MACRO * macro;
     const faults = this.faults;
     const derating = faults.deratingFactor;
+    const isCondA = cfg.cond === 'A';
 
-    // 1. True up/down (storm subset is a pure tick function -> identical both sides).
-    const stormPhase = Math.floor(tickNow / 16);
+    // 1. Northbound pending left over from the previous macro credits now,
+    //    before this macro's observation (Cond B 1-env-tick lag).
+    this.creditPending();
+
+    // 2. Once-per-macro EMA updates, then the causal observation at envNow.
+    this.updateObsEmas(envNow);
+    this.buildObsIntoScratch(envNow);
+    // Cache the exact stepped observation for buildCausalObs() diagnostics.
+    this.lastObsG.set(this.gScratch);
     for (let i = 0; i < n; i++) {
-      const stormDown = faults.outageStormActive && (i + stormPhase) % 4 === 0;
-      this.upScratch[i] = !faults.outageNodes[i] && !stormDown;
+      this.lastObsX[i].set(this.xScratch[i]);
     }
+    this.hasLastObs = true;
 
-    // 2. Exogenous draws, fixed per-node order: fresh Poisson, burst Poisson, telemetry.
-    const lamFresh = cfg.baseRho * (120 / n);
-    const lamBurst = BURST_LAMBDA_FRACTION * (120 / n);
-    for (let i = 0; i < n; i++) {
-      this.freshRaw[i] = this.poisson(lamFresh);
-      this.burstRaw[i] = this.poisson(lamBurst);
-      this.telemetryU[i] = this.nextUniform();
-    }
-
-    // Capture tick-start true ages (delivery delays use the head age at service).
-    this.startAgeF.set(this.ageF);
-    this.startAgeB.set(this.ageB);
-
-    // 3. Telemetry reports -> believed state. Report probability 1 - pLoss.
-    const pLoss = clip(cfg.telemetryNoiseG14, 0, 0.25);
-    let staleCount = 0;
-    for (let i = 0; i < n; i++) {
-      const missed = this.telemetryU[i] < pLoss;
-      if (!missed) {
-        this.believedUp[i] = this.upScratch[i];
-        this.bqF[i] = this.qF[i];
-        this.bqB[i] = this.qB[i];
-        this.bAgeF[i] = this.ageF[i];
-        this.bAgeB[i] = this.ageB[i];
-        this.silentAge[i] = 0;
-      } else {
-        this.silentAge[i] += DT;
-        staleCount += 1;
-      }
-    }
-    // g14: EMA (alpha 0.05, init 0) of this tick's missed-report fraction.
-    // With noise 0 the stale fraction is always 0, so g14 stays exactly 0.0.
-    const staleFrac = staleCount / n;
-    this.g14Ema = this.g14Ema + 0.05 * (staleFrac - this.g14Ema);
-
-    // 4. Causal observation (believed state only) + 5. policy.
-    this.buildObsIntoScratch(tickNow);
+    // 3. Policy forwarded once per macro. M=64 decisions at macros 0,64,128.
     let rbBase = 0;
     let rbEff = 0.2;
     let trustLow = 0;
@@ -852,6 +1213,7 @@ export class SandboxEnv {
     let deltaRb = 0;
     let deltaNArr: ArrayLike<number> = this.zeroDelta;
     let deltaBArr: ArrayLike<number> = this.zeroDelta;
+    let lastStepOutput: StepOutput | null = null;
     if (cfg.policy === 'fixed_c2') {
       rbBase = computeRbBase(this.gScratch, this.xScratch, this.maskScratch);
       rbEff = 0.2;
@@ -873,7 +1235,7 @@ export class SandboxEnv {
       }
       const isM1 = cfg.policy === 'v22c_m1';
       const out = this.engine.step({
-        tick: tickNow,
+        tick: macro,
         gObs: this.gScratch,
         nodeObs: this.xScratch,
         mask: this.maskScratch,
@@ -884,6 +1246,7 @@ export class SandboxEnv {
         trustRegionOn: cfg.trustRegionOn,
         knockoutMode: cfg.knockoutMode,
       });
+      lastStepOutput = out;
       rbBase = out.rbBase;
       rbEff = clip(out.rbEff, 0.0, 0.45);
       trustLow = out.trustLow;
@@ -892,153 +1255,333 @@ export class SandboxEnv {
       deltaNArr = out.deltaN;
       deltaBArr = out.deltaB;
     }
-    // Believed queues at this decision become the previous snapshot for Δq next tick.
+    // Believed queues at this observation become prevBq for the next macro.
     this.prevBqF.set(this.bqF);
     this.prevBqB.set(this.bqB);
-
-    // 6. Arrivals + finite-buffer admission. Arrivals generated while truly DOWN
-    // are classified backfill; burst arrivals are always backfill. Generated
-    // counters include dropped packets. Within a full buffer, the fresh-classified
-    // component is admitted first, then backfill (documented deterministic choice).
-    const bCap = cfg.bCap;
-    let freshGenTick = 0;
-    let backGenTick = 0;
+    // exp(delta) factors are constant across the 5 substeps of this macro.
     for (let i = 0; i < n; i++) {
-      this.wasEmptyF[i] = this.qF[i] <= EPS;
-      this.wasEmptyB[i] = this.qB[i] <= EPS;
-      const up = this.upScratch[i];
-      const freshComp = up ? this.freshRaw[i] : 0;
-      const burstAccepted = faults.backlogBurstActive ? this.burstRaw[i] : 0;
-      const backComp = (up ? 0 : this.freshRaw[i]) + burstAccepted;
-      freshGenTick += freshComp;
-      backGenTick += backComp;
-      this.genNewTotal += freshComp;
-      this.genBackTotal += backComp;
+      this.expDn[i] = Math.exp(clip(deltaNArr[i], -2, 2));
+      this.expDb[i] = Math.exp(clip(deltaBArr[i], -2, 2));
+    }
 
-      let admitFresh = freshComp;
-      let admitBack = backComp;
-      if (bCap > 0) {
-        let room = bCap - (this.qF[i] + this.qB[i]);
-        if (room < 0) {
-          room = 0;
-        }
-        admitFresh = Math.min(freshComp, room);
-        room -= admitFresh;
-        admitBack = Math.min(backComp, room);
-        const dropped = freshComp - admitFresh + (backComp - admitBack);
-        if (dropped > 0) {
-          if (up) {
-            this.dropsOnlineTotal += dropped;
+    const lamFresh = cfg.baseRho * (TOKENS_PER_ENV_TICK / n);
+    const lamBurst = BURST_LAMBDA_FRACTION * (TOKENS_PER_ENV_TICK / n);
+    const tokensSub = TOKENS_PER_ENV_TICK * derating;
+    const bCap = cfg.bCap;
+    let macroGenNew = 0;
+    let macroGenBack = 0;
+
+    // 4. Five env substeps.
+    for (let sub = 0; sub < K_MACRO; sub++) {
+      const eIdx = K_MACRO * macro + sub;
+      const envNowAfter = eIdx + 1;
+
+      // Credit pending from the previous substep (no-op at substep 0, where
+      // the macro-boundary credit above already applied it).
+      this.creditPending();
+      // Apply delayed telemetry reports due this substep, before capturing
+      // the new tick-start snapshot.
+      this.deliverRingDue(envNowAfter);
+
+      // True up/down (storm subset is a pure env-tick function -> identical
+      // on both race arms).
+      const stormPhase = Math.floor(eIdx / 16);
+      for (let i = 0; i < n; i++) {
+        const stormDown = faults.outageStormActive && (i + stormPhase) % 4 === 0;
+        this.upScratch[i] = !faults.outageNodes[i] && !stormDown;
+      }
+
+      // Tick-start true state capture (pre-arrival): head ages for grant
+      // delays, emptiness for the head-age update.
+      this.startAgeF.set(this.ageF);
+      this.startAgeB.set(this.ageB);
+      for (let i = 0; i < n; i++) {
+        this.wasEmptyF[i] = this.qF[i] <= EPS;
+        this.wasEmptyB[i] = this.qB[i] <= EPS;
+      }
+
+      // Exogenous draws, fixed per-node order: fresh Poisson, burst Poisson,
+      // telemetry uniform. Always consumed, independent of policy/faults.
+      for (let i = 0; i < n; i++) {
+        this.freshRaw[i] = this.poisson(lamFresh);
+        this.burstRaw[i] = this.poisson(lamBurst);
+        this.telemetryU[i] = this.nextUniform();
+      }
+
+      // Telemetry delivery from the tick-start snapshot. Cond A ideal
+      // delivers every substep; Cond B applies Bernoulli loss and the
+      // configured delivery delay (misses hold the believed state).
+      for (let i = 0; i < n; i++) {
+        if (isCondA) {
+          this.bqF[i] = this.qF[i];
+          this.bqB[i] = this.qB[i];
+          this.bAgeF[i] = this.ageF[i];
+          this.bAgeB[i] = this.ageB[i];
+          this.lastLinkUp[i] = this.upScratch[i];
+          this.lastReportSentEnvTick[i] = envNowAfter;
+          this.lastRecvEnvTick[i] = envNowAfter;
+          this.lastTransitLag[i] = 0;
+          this.hasDelivered[i] = true;
+        } else if (!(this.telemetryU[i] < this.pLossEff)) {
+          if (cfg.telemetryDelayTicks <= 0) {
+            this.bqF[i] = this.qF[i];
+            this.bqB[i] = this.qB[i];
+            this.bAgeF[i] = this.ageF[i];
+            this.bAgeB[i] = this.ageB[i];
+            this.lastLinkUp[i] = this.upScratch[i];
+            this.lastReportSentEnvTick[i] = envNowAfter;
+            this.lastRecvEnvTick[i] = envNowAfter;
+            this.hasDelivered[i] = true;
           } else {
-            this.dropsOfflineTotal += dropped;
+            this.pushRing(i, envNowAfter);
           }
         }
       }
-      this.qF[i] += admitFresh;
-      this.qB[i] += admitBack;
-    }
-    this.preSvcF.set(this.qF);
-    this.preSvcB.set(this.qB);
-
-    // 7. Service weights (truly-up nodes only).
-    for (let i = 0; i < n; i++) {
-      if (this.upScratch[i] && this.qB[i] > EPS) {
-        const ageTerm = (0.75 * Math.log1p(this.ageB[i])) / 4;
-        this.weightsB[i] = (1 + ageTerm) * Math.exp(clip(deltaBArr[i], -2, 2));
-      } else {
-        this.weightsB[i] = 0;
+      // Believed-up freshness rule (1.0s = 10 env ticks window). Cond A
+      // reduces to true-up because delivery happens every substep.
+      for (let i = 0; i < n; i++) {
+        this.believedUp[i] =
+          this.hasDelivered[i] &&
+          this.lastLinkUp[i] &&
+          envNowAfter - this.lastRecvEnvTick[i] <= 10;
       }
-      if (this.upScratch[i] && this.qF[i] > EPS) {
-        const cappedAge = Math.min(this.ageF[i], 10);
-        this.weightsF[i] = (1 + 4 * cappedAge) * Math.exp(clip(deltaNArr[i], -2, 2));
-      } else {
-        this.weightsF[i] = 0;
-      }
-    }
-    const tokens = 120 * derating;
-    const quotaBack = rbEff * tokens;
-    const quotaFresh = (1 - rbEff) * tokens;
-    this.allocateQuota(quotaBack, this.qB, this.weightsB, this.allocB);
-    this.allocateQuota(quotaFresh, this.qF, this.weightsF, this.allocF);
+      this.refreshEffAges(envNowAfter);
 
-    // Record deliveries/delays, then subtract served fluid amounts.
-    let delivNewTick = 0;
-    let delivBackTick = 0;
-    let delaySumTick = 0;
-    for (let i = 0; i < n; i++) {
-      const sF = this.allocF[i];
-      if (sF > EPS) {
-        const delayD = this.startAgeF[i] + 0.5 * DT;
-        this.delivNewTotal += sF;
-        delivNewTick += sF;
-        this.sumNewDelay += sF * delayD;
-        delaySumTick += sF * delayD;
-        if (delayD > 1.0) {
-          this.freshMissTotal += sF;
+      // Arrivals + pro-rata fluid buffer admission. Arrivals generated while
+      // truly DOWN are classified backfill; burst arrivals are always
+      // backfill. Generated counters include dropped fluid. Fresh/backfill
+      // share the per-node room proportionally to their generated amounts
+      // (residual goes fresh first); drops are classified by true link state.
+      for (let i = 0; i < n; i++) {
+        const up = this.upScratch[i];
+        const freshComp = up ? this.freshRaw[i] : 0;
+        // Cond B accepts burst arrivals only inside the bounded periodic
+        // burst window (draws above are still always consumed); Cond A
+        // keeps the permanent flag behaviour.
+        const burstOn =
+          faults.backlogBurstActive &&
+          (isCondA || eIdx % COND_B_BURST_PERIOD_TICKS < COND_B_BURST_ON_TICKS);
+        const burstAccepted = burstOn ? this.burstRaw[i] : 0;
+        const backComp = (up ? 0 : this.freshRaw[i]) + burstAccepted;
+        macroGenNew += freshComp;
+        macroGenBack += backComp;
+        this.genNewTotal += freshComp;
+        this.genBackTotal += backComp;
+
+        let admitFresh = freshComp;
+        let admitBack = backComp;
+        if (bCap > 0) {
+          let room = bCap - (this.qF[i] + this.qB[i]);
+          if (room < 0) {
+            room = 0;
+          }
+          const genTot = freshComp + backComp;
+          if (room < genTot) {
+            const fracFresh = genTot > 0 ? freshComp / genTot : 0;
+            admitFresh = Math.min(freshComp, room * fracFresh);
+            admitBack = Math.min(backComp, room - admitFresh);
+            let residual = room - admitFresh - admitBack;
+            if (residual > 0) {
+              const addFresh = Math.min(freshComp - admitFresh, residual);
+              admitFresh += addFresh;
+              residual -= addFresh;
+              if (residual > 0) {
+                admitBack += Math.min(backComp - admitBack, residual);
+              }
+            }
+            const dropped = freshComp - admitFresh + (backComp - admitBack);
+            if (dropped > 0) {
+              if (up) {
+                this.dropsOnlineTotal += dropped;
+              } else {
+                this.dropsOfflineTotal += dropped;
+              }
+            }
+          }
         }
-        this.p2New.add(delayD);
-        this.qF[i] -= sF;
-        if (this.qF[i] < EPS && this.qF[i] > -EPS) {
+        this.qF[i] += admitFresh;
+        this.qB[i] += admitBack;
+
+        // Drain episode opens on a false->true link restore with work left.
+        if (
+          !this.drainActive[i] &&
+          !this.prevUpScratch[i] &&
+          up &&
+          this.qF[i] + this.qB[i] + this.pendingF[i] + this.pendingB[i] > EPS
+        ) {
+          this.drainActive[i] = true;
+          this.drainStartEnvTick[i] = envNowAfter;
+        }
+      }
+      this.preSvcF.set(this.qF);
+      this.preSvcB.set(this.qB);
+
+      // Reference quantities for the allocator: Cond B believed queues with
+      // effective ages; Cond A true post-admission queues with tick-start
+      // ages. Candidates are believed-up nodes only.
+      const refQF = isCondA ? this.preSvcF : this.bqF;
+      const refQB = isCondA ? this.preSvcB : this.bqB;
+      const refAgeF = isCondA ? this.startAgeF : this.effAgeFScratch;
+      const refAgeB = isCondA ? this.startAgeB : this.effAgeBScratch;
+
+      // Phase 1: Back quota.
+      for (let i = 0; i < n; i++) {
+        if (this.believedUp[i] && refQB[i] > EPS) {
+          this.weightsB[i] = (1 + (0.75 * Math.log1p(refAgeB[i])) / 4) * this.expDb[i];
+        } else {
+          this.weightsB[i] = 0;
+        }
+      }
+      const quotaBack = rbEff * tokensSub;
+      let accountedB = this.allocateQuota(quotaBack, refQB, this.weightsB, this.allocB);
+
+      // Phase 2: Fresh budget (remaining after accounted Back) with
+      // uncapped head-age weights, proportional-capped, then oldest-head
+      // rollover of any leftover.
+      let budgetF = tokensSub - accountedB;
+      if (budgetF < 0) {
+        budgetF = 0;
+      }
+      for (let i = 0; i < n; i++) {
+        if (this.believedUp[i] && refQF[i] > EPS) {
+          this.weightsF[i] = (1 + 4 * refAgeF[i]) * this.expDn[i];
+        } else {
+          this.weightsF[i] = 0;
+        }
+      }
+      let accountedF = this.allocateQuota(budgetF, refQF, this.weightsF, this.allocF);
+      let leftoverF = budgetF - accountedF;
+      if (leftoverF > EPS) {
+        let count = 0;
+        for (let i = 0; i < n; i++) {
+          if (this.believedUp[i] && refQF[i] - this.allocF[i] > EPS) {
+            this.orderScratch[count] = i;
+            count += 1;
+          }
+        }
+        this.sortOrderDesc(count, refAgeF);
+        for (let c = 0; c < count && leftoverF > EPS; c++) {
+          const i = this.orderScratch[c];
+          const avail = refQF[i] - this.allocF[i];
+          if (avail <= EPS) {
+            continue;
+          }
+          const add = Math.min(avail, leftoverF);
+          this.allocF[i] += add;
+          accountedF += add;
+          leftoverF -= add;
+        }
+      }
+
+      // Phase 3: Back spillover of the remaining tokens, oldest head first.
+      let rem2 = tokensSub - accountedB - accountedF;
+      if (rem2 > EPS) {
+        let count = 0;
+        for (let i = 0; i < n; i++) {
+          if (this.believedUp[i] && refQB[i] - this.allocB[i] > EPS) {
+            this.orderScratch[count] = i;
+            count += 1;
+          }
+        }
+        this.sortOrderDesc(count, refAgeB);
+        for (let c = 0; c < count && rem2 > EPS; c++) {
+          const i = this.orderScratch[c];
+          const avail = refQB[i] - this.allocB[i];
+          if (avail <= EPS) {
+            continue;
+          }
+          const add = Math.min(avail, rem2);
+          this.allocB[i] += add;
+          accountedB += add;
+          rem2 -= add;
+        }
+      }
+
+      // Actual served fluid is clipped to truly-up queues; grants against
+      // believed-up-but-truly-down nodes bounce and are not recycled within
+      // this substep (accounted semantics). Grant delay is the tick-start
+      // head age plus the northbound lag. Cond A credits immediately;
+      // Cond B parks the fluid in pending for the next substep.
+      for (let i = 0; i < n; i++) {
+        const up = this.upScratch[i];
+        let servedF = up ? Math.min(this.allocF[i], this.qF[i]) : 0;
+        if (servedF > EPS) {
+          const delayD = this.startAgeF[i] + 0.5 * DT + this.northLagSec;
+          this.qF[i] -= servedF;
+          if (this.qF[i] < EPS && this.qF[i] > -EPS) {
+            this.qF[i] = 0;
+          }
+          if (isCondA) {
+            this.delivNewTotal += servedF;
+            this.sumNewDelay += servedF * delayD;
+            if (delayD > 1.0) {
+              this.freshMissTotal += servedF;
+            }
+            this.p2New.add(delayD);
+          } else {
+            this.pendingF[i] += servedF;
+            this.pendingDelayF[i] = delayD;
+          }
+        } else {
+          servedF = 0;
+        }
+        let servedB = up ? Math.min(this.allocB[i], this.qB[i]) : 0;
+        if (servedB > EPS) {
+          const delayD = this.startAgeB[i] + 0.5 * DT + this.northLagSec;
+          this.qB[i] -= servedB;
+          if (this.qB[i] < EPS && this.qB[i] > -EPS) {
+            this.qB[i] = 0;
+          }
+          if (isCondA) {
+            this.delivBackTotal += servedB;
+            this.sumBackDelay += servedB * delayD;
+            this.p2Back.add(delayD);
+          } else {
+            this.pendingB[i] += servedB;
+            this.pendingDelayB[i] = delayD;
+          }
+        } else {
+          servedB = 0;
+        }
+        void servedF;
+        void servedB;
+      }
+
+      // Head-age update. Empty queues reset to 0. A queue that was empty at
+      // substep start (head arrived this substep) ages by DT/2; otherwise
+      // the existing head ages by DT. Ages are capped at 600s.
+      for (let i = 0; i < n; i++) {
+        if (this.qF[i] <= EPS) {
           this.qF[i] = 0;
+          this.ageF[i] = 0;
+        } else if (this.wasEmptyF[i]) {
+          this.ageF[i] = Math.min(AGE_CAP_SECONDS, 0.5 * DT);
+        } else {
+          this.ageF[i] = Math.min(AGE_CAP_SECONDS, this.ageF[i] + DT);
         }
-      }
-      const sB = this.allocB[i];
-      if (sB > EPS) {
-        const delayD = this.startAgeB[i] + 0.5 * DT;
-        this.delivBackTotal += sB;
-        delivBackTick += sB;
-        this.sumBackDelay += sB * delayD;
-        delaySumTick += sB * delayD;
-        this.p2Back.add(delayD);
-        this.qB[i] -= sB;
-        if (this.qB[i] < EPS && this.qB[i] > -EPS) {
+        if (this.qB[i] <= EPS) {
           this.qB[i] = 0;
+          this.ageB[i] = 0;
+        } else if (this.wasEmptyB[i]) {
+          this.ageB[i] = Math.min(AGE_CAP_SECONDS, 0.5 * DT);
+        } else {
+          this.ageB[i] = Math.min(AGE_CAP_SECONDS, this.ageB[i] + DT);
         }
-        // Drain: back queue was non-empty pre-service and is empty now.
-        // Drain-time proxy is the served head delay this tick (age + 0.5*DT).
-        if (this.preSvcB[i] > EPS && this.qB[i] <= EPS) {
+        // Drain episode completion: restored node fully emptied, pending too.
+        if (
+          this.drainActive[i] &&
+          this.qF[i] + this.qB[i] <= EPS &&
+          this.pendingF[i] + this.pendingB[i] <= EPS
+        ) {
           this.drainsTotal += 1;
-          this.sumDrainTime += delayD;
+          this.sumDrainTime += (envNowAfter - this.drainStartEnvTick[i]) * DT;
+          this.drainActive[i] = false;
         }
+        this.prevUpScratch[i] = this.upScratch[i];
       }
     }
 
-    // 8. Head-age update. Empty queues reset to 0. A queue that was empty at tick
-    // start (head arrived this tick) ages by DT/2; otherwise the existing head
-    // ages by DT. Ages are capped at 600s.
-    for (let i = 0; i < n; i++) {
-      if (this.qF[i] <= EPS) {
-        this.qF[i] = 0;
-        this.ageF[i] = 0;
-      } else if (this.wasEmptyF[i]) {
-        this.ageF[i] = Math.min(AGE_CAP_SECONDS, 0.5 * DT);
-      } else {
-        this.ageF[i] = Math.min(AGE_CAP_SECONDS, this.ageF[i] + DT);
-      }
-      if (this.qB[i] <= EPS) {
-        this.qB[i] = 0;
-        this.ageB[i] = 0;
-      } else if (this.wasEmptyB[i]) {
-        this.ageB[i] = Math.min(AGE_CAP_SECONDS, 0.5 * DT);
-      } else {
-        this.ageB[i] = Math.min(AGE_CAP_SECONDS, this.ageB[i] + DT);
-      }
-    }
-
-    // Observer EMAs for the NEXT decision (delay/jitter/sink proxies).
-    const delivTickTotal = delivNewTick + delivBackTick;
-    let tickMeanDelay = this.prevTickMeanDelay;
-    if (delivTickTotal > EPS) {
-      tickMeanDelay = delaySumTick / delivTickTotal;
-      const jitterSample = Math.abs(tickMeanDelay - this.prevTickMeanDelay) / 30;
-      this.jitterEma = this.jitterEma + 0.05 * (jitterSample - this.jitterEma);
-      this.prevTickMeanDelay = tickMeanDelay;
-    }
-    this.delayEma = this.delayEma + 0.05 * (tickMeanDelay / 30 - this.delayEma);
-    const sinkSample = tokens > 0 ? delivTickTotal / tokens : 0;
-    this.sinkEma = this.sinkEma + 0.05 * (sinkSample - this.sinkEma);
-
-    // 9. Cumulative pillars + exact instantaneous deltas.
+    // 5. Cumulative pillars + exact instantaneous deltas (once per macro).
     const cumPillars = this.computeCumPillars();
     const cumSla = cumPillars.fresh + cumPillars.back + cumPillars.plrOff + cumPillars.plrOn + cumPillars.undel;
     const instPillars: ReplayCumPillars = {
@@ -1056,15 +1599,27 @@ export class SandboxEnv {
     const instSla =
       instPillars.fresh + instPillars.back + instPillars.plrOff + instPillars.plrOn + instPillars.undel;
 
+    const envTickDone = K_MACRO * (macro + 1);
     let worstAge = 0;
     let sumAgeF = 0;
     let totalQueue = 0;
+    let inflightFresh = 0;
+    let inflightBack = 0;
+    const believedAgeFresh: number[] = new Array<number>(n);
+    const believedAgeBack: number[] = new Array<number>(n);
     for (let i = 0; i < n; i++) {
       if (this.ageF[i] > worstAge) {
         worstAge = this.ageF[i];
       }
       sumAgeF += this.ageF[i];
       totalQueue += this.qF[i] + this.qB[i];
+      inflightFresh += this.pendingF[i];
+      inflightBack += this.pendingB[i];
+      const silentTicks = envTickDone - this.lastRecvEnvTick[i];
+      believedAgeFresh[i] =
+        this.bqF[i] > EPS ? Math.max(0, this.bAgeF[i] + silentTicks * DT) : 0;
+      believedAgeBack[i] =
+        this.bqB[i] > EPS ? Math.max(0, this.bAgeB[i] + silentTicks * DT) : 0;
     }
 
     const trueOutageMask: number[] = new Array<number>(n);
@@ -1080,13 +1635,14 @@ export class SandboxEnv {
       }
     }
 
-    this._tick = tickNow;
+    this._tick = macro;
 
     return {
-      tick: tickNow,
+      tick: macro,
+      envTick: envTickDone,
       policy: cfg.policy,
-      freshArrival: freshGenTick / n,
-      backfillArrival: backGenTick / n,
+      freshArrival: macroGenNew / (K_MACRO * n),
+      backfillArrival: macroGenBack / (K_MACRO * n),
       trueOutageMask,
       believedOutageMask,
       trueCapRatio,
@@ -1095,6 +1651,15 @@ export class SandboxEnv {
       qBack: Array.from(this.qB),
       ageFresh: Array.from(this.ageF),
       ageBack: Array.from(this.ageB),
+      believedQFresh: Array.from(this.bqF),
+      believedQBack: Array.from(this.bqB),
+      believedAgeFresh,
+      believedAgeBack,
+      telemetryLossProb: this.pLossEff,
+      telemetryDelayTicks: cfg.telemetryDelayTicks,
+      lastStepOutput,
+      inflightFresh,
+      inflightBack,
       rbBase,
       rbEff,
       trustLow,
@@ -1117,5 +1682,15 @@ export class SandboxEnv {
       totalQueue,
       trueBeliefMismatch,
     };
+  }
+
+  /** Advance one macro (= K_MACRO env substeps). Alias for stepTick(). */
+  step(): SandboxTickSnapshot {
+    return this.stepTick();
+  }
+
+  /** Advance one macro (= K_MACRO env substeps). Alias for stepTick(). */
+  stepMacro(): SandboxTickSnapshot {
+    return this.stepTick();
   }
 }

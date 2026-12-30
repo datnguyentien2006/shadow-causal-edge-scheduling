@@ -1,0 +1,752 @@
+{
+  "schema": "v2_web_demo_adversarial_w1_semantic_contract_matrix",
+  "version": "1.0",
+  "task": "WebDemo-Adversarial-EndToEnd-Audit Wave1 semantic & feature contract audit",
+  "agent": "bf-work-research",
+  "model": "opencode-go/muse-ember-1.1#max",
+  "wall_s": 176.566,
+  "scope_note": "Read-only audit at branch v2-adapter-ai HEAD abbd1dc. ZERO locked-test split data files opened; only frozen code files plus published web_demo replay_01..04 bundles/model JSON keys were read. No edits, builds or git writes.",
+  "observation_contract": {
+    "global_features": [
+      {
+        "index": 0,
+        "name": "g0_mean_occ",
+        "python_formula": "mean_i occ_i; occ=(sh_qn+sh_qb)/cap_b if cap_b>0 else 0; clip10",
+        "ts_formula": "mean occ; occ=bCap>0?(bqF+bqB)/bCap:0; clip[-10,10]",
+        "python_file_lines": "v2/env/shadow_observer.py:59-65,80,141",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:633,656,675,693-695",
+        "classification": "EXACT_MATCH",
+        "notes": "0 on identical believed queues; in-situ believed state generation differs"
+      },
+      {
+        "index": 1,
+        "name": "g1_max_occ",
+        "python_formula": "max_i occ_i as g0; clip10",
+        "ts_formula": "max occ; same occ definition",
+        "python_file_lines": "v2/env/shadow_observer.py:53,60-63,142",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:624,633-638,676",
+        "classification": "EXACT_MATCH",
+        "notes": "0 on identical believed queues"
+      },
+      {
+        "index": 2,
+        "name": "g2_std_occ",
+        "python_formula": "sqrt(mean_i (occ_i-mean_occ)^2) population std; clip10",
+        "ts_formula": "sqrt(sum((occ-meanOcc)^2)/n)",
+        "python_file_lines": "v2/env/shadow_observer.py:66,81,92-93,110,143",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:659-670,677",
+        "classification": "EXACT_MATCH",
+        "notes": "0 on identical believed queues"
+      },
+      {
+        "index": 3,
+        "name": "g3_mean_log_qn",
+        "python_formula": "mean_i log1p(sh_qn_i/1200); clip10",
+        "ts_formula": "mean log1p(bqF_i/1200)",
+        "python_file_lines": "v2/env/shadow_observer.py:82,94,144",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:639,643,657,678",
+        "classification": "EXACT_MATCH",
+        "notes": "qFresh slot exact"
+      },
+      {
+        "index": 4,
+        "name": "g4_mean_log_qb",
+        "python_formula": "mean_i log1p(sh_qb_i/1200); clip10",
+        "ts_formula": "mean log1p(bqB_i/1200)",
+        "python_file_lines": "v2/env/shadow_observer.py:83,95,145",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:640,644,658,679",
+        "classification": "EXACT_MATCH",
+        "notes": "qBack slot exact"
+      },
+      {
+        "index": 5,
+        "name": "g5_std_log_qn_named_var_qn",
+        "python_formula": "sqrt(mean (log1p(sh_qn/1200)-mean_qn)^2) std despite var name; clip10",
+        "ts_formula": "sqrt(varLogF/n) population std",
+        "python_file_lines": "v2/env/shadow_observer.py:101-107,146",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:660-672,680",
+        "classification": "EXACT_MATCH",
+        "notes": ""
+      },
+      {
+        "index": 6,
+        "name": "g6_std_log_qb_named_var_qb",
+        "python_formula": "sqrt(mean (log1p(sh_qb/1200)-mean_qb)^2); clip10",
+        "ts_formula": "sqrt(varLogB/n)",
+        "python_file_lines": "v2/env/shadow_observer.py:102-107,147",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:661-672,681",
+        "classification": "EXACT_MATCH",
+        "notes": ""
+      },
+      {
+        "index": 7,
+        "name": "g7_growth_n",
+        "python_formula": "mean_i(sh_qn-prev_sh_qn) per Python macro (5 kernel ticks); clip10",
+        "ts_formula": "mean_i(bqF-prevBqF) per sandbox tick; clipObs",
+        "python_file_lines": "v2/env/shadow_observer.py:84,108,148; v2/eval/eval_val_v2.py:85-86",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:645,682,895-897",
+        "classification": "APPROXIMATE_SCALING",
+        "notes": "Formula identical; accumulation interval 5 kernel ticks vs 1 sandbox tick (~5x magnitude difference at comparable rates)"
+      },
+      {
+        "index": 8,
+        "name": "g8_growth_b",
+        "python_formula": "mean_i(sh_qb-prev_sh_qb) per macro; clip10",
+        "ts_formula": "mean_i(bqB-prevBqB) per sandbox tick",
+        "python_file_lines": "v2/env/shadow_observer.py:85,109,149; v2/eval/eval_val_v2.py:85-86",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:646,683,895-897",
+        "classification": "APPROXIMATE_SCALING",
+        "notes": "Same 1-tick vs 5-tick interval scaling as g7"
+      },
+      {
+        "index": 9,
+        "name": "g9_frac_silent",
+        "python_formula": "fraction silent_i where silent=tick-last_recv_tick>5 kernel ticks",
+        "ts_formula": "fraction silentAge_i>0.5s silently incremented by DT=0.1s on missed report",
+        "python_file_lines": "v2/env/shadow_observer.py:86-90,96,150",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:647-652,684,835-839",
+        "classification": "EXACT_MATCH",
+        "notes": "Threshold equivalent in ticks; in-situ last_recv delayed/lossy shadow report differs from Bernoulli immediate miss"
+      },
+      {
+        "index": 10,
+        "name": "g10_finite_buffer_indicator",
+        "python_formula": "eval-corrected: b_cap>0 -> clip(log1p(b_cap)/log1p(8000),0,1) else 0; raw observer same without upper clip",
+        "ts_formula": "bCap>0?clip(log1p(bCap)/log1p(8000),0,1):0 then clipObs",
+        "python_file_lines": "v2/env/shadow_observer.py:151; v2/eval/eval_val_v2.py:74-80",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:685,693-695",
+        "classification": "EXACT_MATCH",
+        "notes": "Exact vs eval-corrected path for sandbox caps <=4000"
+      },
+      {
+        "index": 11,
+        "name": "g11_log_active_n",
+        "python_formula": "clip10(log(max(1,active_n))/log(100))",
+        "ts_formula": "log(max(1,N))/log(100)",
+        "python_file_lines": "v2/env/shadow_observer.py:152",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:450,686",
+        "classification": "EXACT_MATCH",
+        "notes": "Exact when N=active_n; TS has no node mask concept"
+      },
+      {
+        "index": 12,
+        "name": "g12_delay_ema",
+        "python_formula": "EMA0.05(mean_lag/30), mean_lag=mean(heart_recv-heart_sent) over seq>0; eval heart_recv=tick, heart_sent=last_recv (silent ticks)",
+        "ts_formula": "delayEma EMA0.05(tickMeanDelay/30) where tickMeanDelay=fluid-weighted true delivery head delay",
+        "python_file_lines": "v2/env/shadow_observer.py:111-125,153; v2/eval/eval_val_v2.py:55-57",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:687,1028-1037",
+        "classification": "SEMANTIC_MISMATCH",
+        "notes": "Different physical signal: heartbeat silent lag vs true fluid delivery delay; TS derives from true ages/queues (leakage relative to shadow-only observer)"
+      },
+      {
+        "index": 13,
+        "name": "g13_jitter_ema",
+        "python_formula": "EMA0.05(abs(mean_lag-prev_mean_lag)/30) when lag_n>0",
+        "ts_formula": "jitterEma toward abs(tickMeanDelay-prevTickMeanDelay)/30 when deliveries>EPS",
+        "python_file_lines": "v2/env/shadow_observer.py:121-125,154",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:688,1030-1035",
+        "classification": "SEMANTIC_MISMATCH",
+        "notes": "Input signal and gating differ (heartbeat lag jitter vs delivery-delay jitter)"
+      },
+      {
+        "index": 14,
+        "name": "g14_telemetry_imperfection",
+        "python_formula": "EMA0.05(missing/expected), missing where tick-last_recv_tick>10 shadow-side",
+        "ts_formula": "g14Ema EMA0.05(staleFrac), staleFrac=this-tick telemetryU<loss probability pLoss",
+        "python_file_lines": "v2/env/shadow_observer.py:126-140,155",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:824-844,402,825",
+        "classification": "SEMANTIC_MISMATCH",
+        "notes": "CRITICAL parity gap: TS converges to instantaneous miss probability (0.07), Python is probability no shadow report for >10 ticks; triggers rb_base active g14>0.001 and Brain g14 display differently"
+      },
+      {
+        "index": 15,
+        "name": "g15_sink_ratio_ema",
+        "python_formula": "EMA0.05(delivered_delta/tokens_delta) with tokens_cum=tick*120 nominal (not derated)",
+        "ts_formula": "sinkEma EMA0.05(delivTickTotal/(120*deratingFactor))",
+        "python_file_lines": "v2/env/shadow_observer.py:137-140,156; v2/eval/eval_val_v2.py:53-54,72",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:690,958,1038-1039",
+        "classification": "APPROXIMATE_SCALING",
+        "notes": "Denominator scaled by derating 0.55..1.0 in TS vs nominal 120 in Python (up to 1.82x at 0.55) plus 1-tick vs 5-tick interval"
+      },
+      {
+        "index": 16,
+        "name": "g16_max_silent_norm",
+        "python_formula": "clip10(max_silent_ticks/300)",
+        "ts_formula": "maxSilent_seconds/300, silentAge accumulates 0.1s per missed tick",
+        "python_file_lines": "v2/env/shadow_observer.py:74,86-90,157",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:630,647-652,691",
+        "classification": "APPROXIMATE_SCALING",
+        "notes": "TS value 0.1x Python on identical silent tick counts (seconds/300 vs ticks/300)"
+      },
+      {
+        "index": 17,
+        "name": "g17_mean_age_b_log",
+        "python_formula": "mean_i log1p(max(0,sh_head_b_age)+max(0,silent)*dt)/4; sh_head_b_age=now-headGen advances with now",
+        "ts_formula": "mean_i log1p(bAgeB_i)/4; bAgeB snapshot frozen on telemetry miss",
+        "python_file_lines": "v2/env/shadow_observer.py:75,91,97,158; v2/env/vec_edge_env.py:272-277",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:631,654,692,833-834",
+        "classification": "SEMANTIC_MISMATCH",
+        "notes": "Stale nodes understated in TS; Python head age + silent time advances while TS frozen snapshot does not"
+      }
+    ],
+    "node_features": [
+      {
+        "index": 0,
+        "name": "x0_log_qn",
+        "python_formula": "clip10(log1p(sh_qn/1200))",
+        "ts_formula": "log1p(bqF/1200) clipObs",
+        "python_file_lines": "v2/env/shadow_observer.py:164",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:639,700,710-712",
+        "classification": "EXACT_MATCH",
+        "notes": "qFresh first slot"
+      },
+      {
+        "index": 1,
+        "name": "x1_log_qb",
+        "python_formula": "clip10(log1p(sh_qb/1200))",
+        "ts_formula": "log1p(bqB/1200) clipObs",
+        "python_file_lines": "v2/env/shadow_observer.py:165",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:640,701",
+        "classification": "EXACT_MATCH",
+        "notes": "qBack second slot; inverted by rpq_base in both"
+      },
+      {
+        "index": 2,
+        "name": "x2_occupancy_qb_only_eval_corrected",
+        "python_formula": "raw observer total occ (sh_qn+sh_qb)/cap; eval-corrected finite qb/b_cap clip[0,2], unbounded 0",
+        "ts_formula": "bCap>0?clip(bqB/bCap,0,2):0",
+        "python_file_lines": "v2/env/shadow_observer.py:163,166; v2/eval/eval_val_v2.py:76-84",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:702",
+        "classification": "EXACT_MATCH",
+        "notes": "Exact vs eval-corrected ground truth; differs from raw observer (total occ vs qb-only)"
+      },
+      {
+        "index": 3,
+        "name": "x3_delta_qn",
+        "python_formula": "clip10(sh_qn-prev_sh_qn) per macro",
+        "ts_formula": "bqF-prevBqF per tick clipObs",
+        "python_file_lines": "v2/env/shadow_observer.py:167",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:703",
+        "classification": "APPROXIMATE_SCALING",
+        "notes": "Fresh slot/order correct; 1-tick vs 5-tick interval scaling"
+      },
+      {
+        "index": 4,
+        "name": "x4_delta_qb",
+        "python_formula": "clip10(sh_qb-prev_sh_qb) per macro",
+        "ts_formula": "bqB-prevBqB per tick clipObs",
+        "python_file_lines": "v2/env/shadow_observer.py:168",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:704",
+        "classification": "APPROXIMATE_SCALING",
+        "notes": "Backlog slot correct; interval scaling"
+      },
+      {
+        "index": 5,
+        "name": "x5_head_n_age_log",
+        "python_formula": "clip10(log1p(max(0,sh_head_n_age))/4); now-headGen advances when frozen",
+        "ts_formula": "log1p(bAgeF)/4; frozen believed age on miss",
+        "python_file_lines": "v2/env/shadow_observer.py:169; v2/env/vec_edge_env.py:272-276",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:705,833-834",
+        "classification": "SEMANTIC_MISMATCH",
+        "notes": "Stale-node age understated in TS"
+      },
+      {
+        "index": 6,
+        "name": "x6_head_b_age_log",
+        "python_formula": "clip10(log1p(max(0,sh_head_b_age))/4); advances with now",
+        "ts_formula": "log1p(bAgeB)/4; frozen on miss",
+        "python_file_lines": "v2/env/shadow_observer.py:170; v2/env/vec_edge_env.py:273-277",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:706,833-834",
+        "classification": "SEMANTIC_MISMATCH",
+        "notes": "As x5; feeds g17 omission"
+      },
+      {
+        "index": 7,
+        "name": "x7_silent_norm",
+        "python_formula": "clip10((tick-last_recv_tick)/300) in kernel ticks",
+        "ts_formula": "silentAge_seconds/300",
+        "python_file_lines": "v2/env/shadow_observer.py:171",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:707",
+        "classification": "APPROXIMATE_SCALING",
+        "notes": "0.1x Python on identical silent tick counts"
+      },
+      {
+        "index": 8,
+        "name": "x8_qn_per_tick_runtime",
+        "python_formula": "clip10(sh_qn/max(1,float(tick))); eval tick=kernel tick=5*macro",
+        "ts_formula": "bqF/max(1,tickNow+1); tickNow=sandbox tick (1/tick)",
+        "python_file_lines": "v2/env/shadow_observer.py:172; v2/eval/eval_val_v2.py:52,67; v2/env/unified_batch.py:56",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:697,708,800,847",
+        "classification": "APPROXIMATE_SCALING",
+        "notes": "TS ~5x Python for large macro index (exact first tick)"
+      },
+      {
+        "index": 9,
+        "name": "x9_occ_zscore",
+        "python_formula": "clip10((occ-mean_occ)/(std_occ+1e-4)); eval unbounded->0",
+        "ts_formula": "bCap>0?clip((occ-meanOcc)/(stdOcc+1e-4),-10,10):0",
+        "python_file_lines": "v2/env/shadow_observer.py:166,173; v2/eval/eval_val_v2.py:77-78",
+        "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:709-712",
+        "classification": "EXACT_MATCH",
+        "notes": "Exact including unbounded zeroing"
+      }
+    ],
+    "rpq_base": {
+      "classification": "EXACT_MATCH",
+      "python_formula": "qb=sum_i 1200*expm1(clip(x_i1,-10,10))*mask_i; bcap=expm1(clip(g10,0,1)*log1p(8000)); finite=g10>1e-6; ratio=finite?qb/max(bcap,1):0; active=(ratio>0.35)|(g14>0.001); rb_base=active?0.15+0.20*min(1,ratio):0.",
+      "python_file_lines": "v2/models/rb_base.py:39-56",
+      "ts_file_lines": "web_demo/src/engine/rpq.ts:44-80",
+      "notes": "Exact in attainable domain; benign clipped finite/active g10/g14 domain; defaults match checkpoint base_policy."
+    },
+    "observation_builder_locations": {
+      "python": [
+        "v2/env/v1_unified_njit.py:266-409",
+        "v2/env/vec_edge_env.py:263-281",
+        "v2/eval/eval_val_v2.py:47-89",
+        "v2/env/shadow_observer.py:31-174"
+      ],
+      "ts": [
+        "web_demo/src/engine/sandboxEnv.ts:824-844",
+        "web_demo/src/engine/sandboxEnv.ts:620-714",
+        "web_demo/src/engine/sandboxEnv.ts:721-728",
+        "web_demo/src/engine/sandboxEnv.ts:1028-1039"
+      ]
+    },
+    "mismatch_leak_findings": [
+      "CRITICAL g14 generation semantics differ (delayed snapshot delivery/loss vs immediate Bernoulli miss/hold, no delay queue)",
+      "MAJOR g12/g13 use true fluid delivery delays/ages (leakage vs shadow-only heartbeat lag); g15 uses derated denominator",
+      "MAJOR believed ages frozen on miss vs Python now-minus-frozen-head advancing",
+      "MINOR TS builder has no node_mask/active masking (benign all-N sandbox)",
+      "MINOR duplicate post-tick probe with post-tick EMAs can diverge from env-internal engine diagnostics"
+    ]
+  },
+  "arbitration_routing_physics": {
+    "bandwidth_split": "VERIFIED_TRUE: backfill_share=rb_eff, fresh_share=1-rb_eff in both Python v1_unified_njit.py:950-979,1076 and TS sandboxEnv.ts:958-962 (zero inversion).",
+    "deltaN_fresh": {
+      "sign": "PLUS deltaN routes MORE fresh traffic in both",
+      "classification": "VERIFIED_TRUE",
+      "python_file_lines": "v2/env/v1_unified_njit.py:1078-1123,1145-1174",
+      "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:951-956,962",
+      "notes": "Magnitude caveat MINOR: TS caps fresh age at 10s; Python uncapped."
+    },
+    "deltaB_backlog": {
+      "sign": "PLUS deltaB routes MORE backlog traffic in both",
+      "classification": "VERIFIED_TRUE",
+      "python_file_lines": "v2/env/v1_unified_njit.py:1006-1018,1024-1056",
+      "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:944-950,962",
+      "notes": "No softmax; exp-multiplier weights in both; candidate gating differs in imperfect mode (Python believed-up/shadow count vs TS true-up/true queue)."
+    },
+    "b_cap_overflow_plr_off_on": {
+      "classification": "SEMANTIC_MISMATCH",
+      "severity": "MAJOR",
+      "python_file_lines": "v2/env/v1_unified_njit.py:586-612,285-309",
+      "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:899-939",
+      "notes": "TS fresh-first within tick vs Python per-packet emit-order admission; no TTL in TS; per-node cap semantics same; burst backfill dropped while up counts online."
+    },
+    "undel_definition": {
+      "classification": "VERIFIED_TRUE",
+      "python_file_lines": "v2/env/unified_batch.py:442,468",
+      "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:789-794",
+      "notes": "Formula 50*(1-backDelivered) identical; TS clips ratio [0,1] benign."
+    },
+    "fresh_penalty": {
+      "classification": "SEMANTIC_MISMATCH",
+      "python_file_lines": "v2/env/unified_batch.py:418-424,438-447; v2/env/v1_unified_njit.py:630-640,1879-1887",
+      "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:147-241,772-779,968-980",
+      "notes": "Weights match; delay definition and P95 estimator differ (streaming unweighted vs exact reservoir)."
+    },
+    "back_penalty_and_drain": {
+      "classification": "SEMANTIC_MISMATCH",
+      "severity": "MAJOR",
+      "python_file_lines": "v2/env/unified_batch.py:439-448; v2/env/v1_unified_njit.py:1349-1357,1388-1391",
+      "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:780-785,985-1002",
+      "notes": "TS counts routine queue-emptying ticks as drains and uses head-delay proxy; Python counts restore-to-empty drain episodes."
+    },
+    "plr_penalties": {
+      "classification": "VERIFIED_TRUE",
+      "python_file_lines": "v2/env/unified_batch.py:431,445-446,467",
+      "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:787-788,913-916",
+      "notes": "Weights/formula identical; drop inputs differ by admission/TTL semantics."
+    },
+    "service_queue_update": {
+      "classification": "SEMANTIC_MISMATCH",
+      "severity": "MAJOR",
+      "python_file_lines": "v2/env/v1_unified_njit.py:119-147,1241-1257,1321-1342,1400-1434",
+      "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:730-770,958-1004",
+      "notes": "Python discrete packets, northbound delay/busy, cross-class quota spillover; TS fluid same-tick service disjoint quotas no spillover."
+    },
+    "drop_accounting": {
+      "classification": "SEMANTIC_MISMATCH",
+      "python_file_lines": "v2/env/unified_batch.py:433-437,453-454",
+      "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:320-322,1111-1116",
+      "notes": "No left/inflight conservation accounting in TS; no conservation_err field."
+    },
+    "node_age_update": {
+      "classification": "SEMANTIC_MISMATCH",
+      "python_file_lines": "v2/env/vec_edge_env.py:272-277; v2/eval/val_selector_v22.py:408-411",
+      "ts_file_lines": "web_demo/src/engine/sandboxEnv.ts:1006-1026,1059-1068,1109-1110",
+      "notes": "Python shadow fresh head age advances with now; TS true fluid time-since-nonempty with no reset to next packet age."
+    }
+  },
+  "two_timescale_cadence": {
+    "python_hold_semantics": "Frozen eval: policy called every macro; held_rb_offset updated only on t%cadence_rb==0 to clip(rb_base+mu,low,high)-rb_base; every macro rb_det=clip(rb_base+used_off,low,high) re-projected onto current rb_base/bounds; held dn/db flat; GRU h updated every macro (val_selector_v22.py:304-368).",
+    "ts_hold_semantics": "ShadowNetV2Engine.step: forwardInternal updates h every call; rbDecision=tick%mRb==0, heldRbOffset only on decision, rbEff=clip(rbBase+held,low,high) every call; node deltas held flat (shadowNetV2.ts:504,518-543,656-701).",
+    "classification": "VERIFIED_TRUE / CRITICAL_UNIT_MISMATCH",
+    "notes": "Hold semantics match frozen eval exactly; sandbox passes sandbox tick (1 env tick per step) whereas Python eval tick is macro (5 env ticks), so sandbox M=64 means 64 env ticks=6.4s vs Python 64 macros=320 env ticks=32s. UI claims actor consulted once per 64 / HOLD 0us are false in both (forward runs every call).",
+    "safe_trust_region": "VERIFIED_TRUE: low=0.65*rb_base if b_cap>0 else 0; high=min(0.45,rb_base+0.10) if b_cap>0 else 0.45; identical rpq.ts:82-93 / shadowNetV2.ts:509-516 vs val_selector_v22.py:336-341. replay_04 is Cond A with bCap=300 so finite branch applies [0,0.1] at rbBase=0.",
+    "deltaN_deltaB_hold": "VERIFIED_TRUE (flat hold in eval and TS); training node head uses current mean + held stochastic offset on hold ticks (deterministic eval is correct comparator).",
+    "gru_hidden_cadence": "VERIFIED_TRUE: Python eval/training and TS update GRU every macro/call; cadence holds only executed offsets/deltas."
+  },
+  "ui_dataflow_polarity": {
+    "arbitration_stage": {
+      "nozzle_width": {
+        "severity": "CRITICAL",
+        "files": "ArbitrationStage.tsx:427-430,685-688,714-727",
+        "finding": "Column uses rbVis=clamp(smoothRb/0.45,0.07,0.93) fresh=(1-rbVis) while labels use absolute rbEff percent; Fixed 0.2 shows 55.6/44.4 column vs 80/20 labels."
+      },
+      "particle_density_speed": {
+        "severity": "MINOR",
+        "files": "ArbitrationStage.tsx:343-367,731-755",
+        "finding": "Density maps arrival rates with 0.15 floor; speed random independent of kind/rbEff."
+      },
+      "queue_bars": {
+        "severity": "MINOR",
+        "files": "ArbitrationStage.tsx:785-788,861-886,927-982",
+        "finding": "Small-N qFresh/qBack order correct; large-N tile color conflates total pressure with backlog share and deltaB not drawn."
+      },
+      "bcap_tank": {
+        "severity": "CRITICAL",
+        "files": "ArbitrationStage.tsx:150-156,369,546-611",
+        "finding": "Tank compares sum over all right nodes to per-node bCap -> false 100%/OVERFLOW; Python b_cap per edge."
+      },
+      "outage_overlay": {
+        "severity": "MAJOR",
+        "files": "ArbitrationStage.tsx:789-844,947-1000,1202-1204; useSimulationController.ts:433-445,814-826",
+        "finding": "Observer toggle flips outage flags/border only; queue bars/ages remain true state."
+      },
+      "click_hit_test": {
+        "severity": "VERIFIED_TRUE",
+        "files": "ArbitrationStage.tsx:38-44,808,945,1080-1128; useSimulationController.ts:816,1877-1896",
+        "finding": "Node index mapping correct; no stale-closure bug; minor transient rect risk only."
+      },
+      "smooth_label_mismatch": {
+        "severity": "MINOR",
+        "files": "ArbitrationStage.tsx:290,334-335,629-634,714-727",
+        "finding": "Smoothed column lags instantaneous labels during transitions."
+      }
+    },
+    "brain_inspector": {
+      "svg_0_045_mapping": "VERIFIED_TRUE: axis mapping and band/thumb positions correct absolute [0,0.45] (BrainInspector.tsx:32-56,178-214).",
+      "delta_arrow": {
+        "severity": "CRITICAL",
+        "files": "BrainInspector.tsx:47-48,125-153; shadowNetV2.ts:528,563,713-714; useSimulationController.ts:881-904",
+        "finding": "Arrow endpoint rbBase+deltaRbRaw double-counts because deltaRbRaw is rb_mean-0.20 not mu; can point opposite mu; sandbox source switches exec delta vs probe raw."
+      },
+      "rb_eff_thumb_and_clamp_badges": {
+        "severity": "MAJOR",
+        "files": "BrainInspector.tsx:49-54,269-285; useSimulationController.ts:542-580,873-916",
+        "finding": "Replay thumb/badges stale nearest live frame vs interpolated band; sandbox mu/h from probe."
+      },
+      "progress_ring": {
+        "severity": "MAJOR",
+        "files": "BrainInspector.tsx:65-78,295-371; useSimulationController.ts:515-519",
+        "finding": "Replay ring sweeps phantom interpolated time; hardcoded mRb=64 even when right arm is M=1."
+      },
+      "g14_mismatch": {
+        "severity": "MINOR",
+        "files": "BrainInspector.tsx:471-511; useSimulationController.ts:582-587,616,862-871,960",
+        "finding": "Count nearest-frame vs interpolated g14 can disagree; title conflates EMA and mismatch count."
+      },
+      "valve_caption_condA": {
+        "severity": "MINOR",
+        "files": "BrainInspector.tsx:58-63; ArbitrationStage.tsx:501-514",
+        "finding": "Caption/badge Cond A=>unbounded wrong for replay_04 cond A bCap=300 where actual trustHigh=0.1 at rbBase=0."
+      }
+    },
+    "policy_race_and_telemetry": {
+      "deltaSLA_sign": "VERIFIED_TRUE: right-left, negative emerald means Right wins in ShadowRaceSnapshot, PolicyRacePanel, TelemetryStrip.",
+      "pillar_stacking": "VERIFIED_TRUE: order fresh,back,plrOff,plrOn,undel matches Python sum; left dashed total.",
+      "minor_issues": [
+        "Right card always emerald even when right loses (visual bias only)",
+        "Replay meanRbEff frame-weighted not time-weighted",
+        "Telemetry strip slices floor(cursor) lags interpolated snapshot",
+        "Trust toggle rebuild does not update preset right label (can display Trust-ON while running OFF)"
+      ]
+    },
+    "walkthrough_and_translations": {
+      "terminology": "VERIFIED_TRUE: no EN/VI Fresh/Backlog swap; VI preserves numbers/directions.",
+      "steps": [
+        {
+          "step": 1,
+          "verdict": "VERIFIED_TRUE with note: frame1 tick2 outage active rb fixed0.2 vs cm64/rpq0.0; cum/queues still 0 at key moment, -51.3% is final outcome."
+        },
+        {
+          "step": 2,
+          "verdict": "VERIFIED_TRUE: frame2 tick64 trust_off rbEff0 vs cm64 0.0975=0.65*0.15 trust[0.0975,0.25]; cum still 0 at key moment."
+        },
+        {
+          "step": 3,
+          "verdict": "MAJOR misleading: frame2 tick64 cm64 and m1 identical rbEff0.0975 cum0; 'consulted once every 64 ticks' false in Python/TS (policy forwarded every macro); final numbers verified (109.106 vs 109.310)."
+        },
+        {
+          "step": 4,
+          "verdict": "VERIFIED_TRUE preset/training/trade-off numbers; MINOR misleading juxtaposition live sandbox vs external -0.166 aggregate; 0.117ms/tick external timing not derivable from code; sandbox runs duplicate engine forwards."
+        }
+      ]
+    },
+    "replay_interpolation": {
+      "severity": "MAJOR",
+      "files": "useSimulationController.ts:413-468,477-517,582-617; ArbitrationStage.tsx:916-925; TelemetryStrip.tsx:63-66",
+      "finding": "Sparse-frame interpolation creates phantom states over 62-64 macro gaps; node ages hardcoded 0.0/0.0s; fractional envTick/ring ticks; nearest masks jump; pillar sum preserved algebraically."
+    }
+  },
+  "findings": [
+    {
+      "id": "W1-01",
+      "severity": "CRITICAL",
+      "category": "timescale_cadence",
+      "title": "Sandbox tick conflates Python macro with env tick: M=64, GRU rate, x8/growth scaled wrong vs frozen eval",
+      "evidence": "Python macro k_macro=5 env ticks (unified_batch.py:56); cadence 64 macros=320 env ticks; sandbox tickNow increments 1 per stepTick and engine cadence tick%64 (sandboxEnv.ts:800,875-886), GRU every tick; x8/growth denominators differ 5x.",
+      "files": [
+        "v2/env/unified_batch.py:56",
+        "v2/eval/val_selector_v22.py:350-368",
+        "web_demo/src/engine/sandboxEnv.ts:697-708,800,847,875-886"
+      ]
+    },
+    {
+      "id": "W1-02",
+      "severity": "CRITICAL",
+      "category": "observation_semantics",
+      "title": "Sandbox g14 is instantaneous miss-rate EMA, not Python stale>10-tick loss proxy",
+      "evidence": "Python missing=tick-last_recv>10 (shadow_observer.py:133-136); TS staleFrac=this-tick telemetryU<pLoss (sandboxEnv.ts:828,841-844).",
+      "files": [
+        "v2/env/shadow_observer.py:126-140",
+        "web_demo/src/engine/sandboxEnv.ts:824-844"
+      ]
+    },
+    {
+      "id": "W1-03",
+      "severity": "MAJOR",
+      "category": "observation_semantics_leakage",
+      "title": "Sandbox g12/g13 derive from true delivery delays, not heartbeat lag; believed ages freeze on miss (g17/x5/x6)",
+      "evidence": "Python g12/g13 from mean_lag=tick-last_recv; TS delayEma/jitter from true fluid delivery delays using true start ages, and bAge held on miss vs Python now-head.",
+      "files": [
+        "v2/env/shadow_observer.py:91,111-125,169-170",
+        "web_demo/src/engine/sandboxEnv.ts:705-706,833-834,1030-1039"
+      ]
+    },
+    {
+      "id": "W1-04",
+      "severity": "MAJOR",
+      "category": "ui_engine_disconnect",
+      "title": "BrainInspector GRU delta arrow double-counts rbBase and can point opposite mu",
+      "evidence": "arrowEnd=rbBase+deltaRbRaw where deltaRbRaw=rb_mean-0.20 not mu (BrainInspector.tsx:47,152; shadowNetV2.ts:528,713-714); sandbox source switches between exec delta and probe raw (useSimulationController.ts:881-904).",
+      "files": [
+        "web_demo/src/components/BrainInspector.tsx:47-48,125-153",
+        "web_demo/src/engine/shadowNetV2.ts:518-528,557-579,711-714"
+      ]
+    },
+    {
+      "id": "W1-05",
+      "severity": "CRITICAL",
+      "category": "ui_polarity_scaling",
+      "title": "Arbitration gate column encodes rbEff/0.45 while labels encode absolute rbEff percent",
+      "evidence": "rbVis=clamp(smoothRb/0.45,0.07,0.93); freshH=(1-rbVis)*colH (ArbitrationStage.tsx:428-430) vs labels (1-rbEff)%/rbEff% (714-727); at rbEff=0.2 column 55.6/44.4 vs labels 80/20.",
+      "files": [
+        "web_demo/src/components/ArbitrationStage.tsx:427-430,685-688,702,714-727"
+      ]
+    },
+    {
+      "id": "W1-06",
+      "severity": "CRITICAL",
+      "category": "ui_buffer_semantics",
+      "title": "b_cap tank compares total queue over all nodes to per-node cap, false overflow",
+      "evidence": "Stage totalQueue sums all right nodes (ArbitrationStage.tsx:150-156), fill=totalQ/bCap, overflow totalQ>bCap (550-568); Python admission per edge (v1_unified_njit.py:595).",
+      "files": [
+        "web_demo/src/components/ArbitrationStage.tsx:150-156,369,546-611",
+        "v2/env/v1_unified_njit.py:595-604"
+      ]
+    },
+    {
+      "id": "W1-07",
+      "severity": "MAJOR",
+      "category": "physics_sandbox_fidelity",
+      "title": "Sandbox fluid service has no cross-class spillover/northbound delay/busy; drain pillar counts routine emptying",
+      "evidence": "Python phase3 backlog spillover and northbound busy/delay (v1_unified_njit.py:119-147,1241-1257); TS fixed disjoint quotas (sandboxEnv.ts:958-962), drain on any emptying tick with head-delay proxy (997-1002).",
+      "files": [
+        "v2/env/v1_unified_njit.py:119-147,1241-1257,1349-1357",
+        "web_demo/src/engine/sandboxEnv.ts:730-770,958-1004"
+      ]
+    },
+    {
+      "id": "W1-08",
+      "severity": "MAJOR",
+      "category": "ui_observer_view",
+      "title": "Believed-observer view flips only outage flags; queue bars/ages remain true state",
+      "evidence": "StageNodeView only carries true queues/ages/deltas; Stage switches outage border/badge by observerView but draws same q bars/ages (ArbitrationStage.tsx:810,885-925; useSimulationController.ts:433-445,814-826).",
+      "files": [
+        "web_demo/src/hooks/useSimulationController.ts:30-41,433-445,807-849",
+        "web_demo/src/components/ArbitrationStage.tsx:789-925,1202-1204"
+      ]
+    },
+    {
+      "id": "W1-09",
+      "severity": "MAJOR",
+      "category": "ui_replay_honesty",
+      "title": "Replay node ages fabricated as 0.0/0.0s; duplicate probe engine diagnostics diverge from env engine",
+      "evidence": "Replay nodes ageFresh=0,ageBack=0 (useSimulationController.ts:443-444) displayed ArbitrationStage.tsx:916-919; sandbox probe stepped post-tick on future EMAs (useSimulationController.ts:767-791) supplies mu/h/inference while env supplies rbEff (880-909).",
+      "files": [
+        "web_demo/src/hooks/useSimulationController.ts:433-445,767-791,873-916",
+        "web_demo/src/components/ArbitrationStage.tsx:915-925"
+      ]
+    },
+    {
+      "id": "W1-10",
+      "severity": "MAJOR",
+      "category": "misleading_claims",
+      "title": "Walkthrough Step3 and Brain HOLD claim actor consulted once per 64 / 0us on hold - false in Python, TS engine, sandbox",
+      "evidence": "Policy forward every macro/call in eval/training/TS (val_selector_v22.py:328; train_recurrent_ppo.py:531; shadowNetV2.ts:504,701); claims walkthroughSteps.ts:99 and BrainInspector.tsx:386.",
+      "files": [
+        "v2/eval/val_selector_v22.py:327-342",
+        "web_demo/src/engine/shadowNetV2.ts:503-504,701",
+        "web_demo/src/walkthrough/walkthroughSteps.ts:97-104",
+        "web_demo/src/components/BrainInspector.tsx:382-387"
+      ]
+    },
+    {
+      "id": "W1-11",
+      "severity": "MAJOR",
+      "category": "ui_cadence_selection",
+      "title": "Replay Brain mRb hardcoded 64 even when right arm is v22c_m1",
+      "evidence": "mRb=64 constant, mNode=endswith m1?1:64 (useSimulationController.ts:515-519); Brain ring/text and stage pulse use brain.mRb.",
+      "files": [
+        "web_demo/src/hooks/useSimulationController.ts:515-519",
+        "web_demo/src/components/BrainInspector.tsx:295-371"
+      ]
+    },
+    {
+      "id": "W1-12",
+      "severity": "MINOR",
+      "category": "ui_labels_scaling",
+      "title": "Scaling/label cluster: g16/x7 factor-10, g15 derating denom, fresh-age cap10, CondA-infinity captions for replay_04, tile color conflation, stale trust labels",
+      "evidence": "sandboxEnv.ts:691,707,952,1038; BrainInspector.tsx:58-63; ArbitrationStage.tsx:501-514,949-982; useSimulationController.ts:1443-1503.",
+      "files": [
+        "web_demo/src/engine/sandboxEnv.ts:691,707,952,1038",
+        "web_demo/src/components/BrainInspector.tsx:58-63",
+        "web_demo/src/components/ArbitrationStage.tsx:501-514,949-982",
+        "web_demo/src/hooks/useSimulationController.ts:1443-1503"
+      ]
+    },
+    {
+      "id": "W1-13",
+      "severity": "MINOR",
+      "category": "interpolation_artifacts",
+      "title": "Replay interpolation artifacts: fractional envTick/ring ticks, nearest-mask jumps vs lerped queues, frame-weighted mean rb, telemetry strip lag",
+      "evidence": "useSimulationController.ts:477-517,1004-1012; BrainInspector.tsx:365-371; ArbitrationStage.tsx:1184-1187; TelemetryStrip.tsx:63-66,120-125.",
+      "files": [
+        "web_demo/src/hooks/useSimulationController.ts:477-517,1004-1012",
+        "web_demo/src/components/TelemetryStrip.tsx:63-66,120-125",
+        "web_demo/src/components/BrainInspector.tsx:365-371"
+      ]
+    }
+  ],
+  "verified_true": [
+    {
+      "id": "VT-01",
+      "title": "Bandwidth split and routing signs have zero inversion",
+      "evidence": "Back=rb quota, fresh=1-rb in Python v1_unified_njit.py:975,1076 and TS sandboxEnv.ts:959-960; +deltaN exp multiplies fresh weights v1_unified_njit.py:1114/sandboxEnv.ts:953; +deltaB exp multiplies backlog weights v1_unified_njit.py:1010/sandboxEnv.ts:947."
+    },
+    {
+      "id": "VT-02",
+      "title": "rpq_base formula exact in attainable domain",
+      "evidence": "v2/models/rb_base.py:48-55 vs web_demo/src/engine/rpq.ts:72-79; checkpoint base_policy matches defaults."
+    },
+    {
+      "id": "VT-03",
+      "title": "Safe Trust-Region bounds and held-offset reprojection exact vs frozen eval",
+      "evidence": "v2/eval/val_selector_v22.py:336-368 vs rpq.ts:82-104 and shadowNetV2.ts:509-526."
+    },
+    {
+      "id": "VT-04",
+      "title": "GRU updates every policy call and node deltas held flat in eval and TS engine (unit aside)",
+      "evidence": "val_selector_v22.py:328-342,358-365; train_recurrent_ppo.py:531,601; shadowNetV2.ts:504,530-543,701."
+    },
+    {
+      "id": "VT-05",
+      "title": "g0-g11 (except interval-input caveats) and x0,x1,x2(eval-corrected),x9 formulas, clip [-10,10], queue order exact",
+      "evidence": "shadow_observer.py:52-158,164-173 with eval_val_v2.py:74-84 overrides vs sandboxEnv.ts:620-714."
+    },
+    {
+      "id": "VT-06",
+      "title": "DeltaSLA sign Right-Left, negative=Right wins, pillar order/colors match Python sum",
+      "evidence": "shadowRace.ts:173; PolicyRacePanel.tsx:27,114; TelemetryStrip.tsx:9-18,114,271-278; unified_batch.py:447-469."
+    },
+    {
+      "id": "VT-07",
+      "title": "Walkthrough Steps 1,2,4 numeric claims/frame indices match bundles; Step3 final numbers match",
+      "evidence": "replay_01..04 summaries/frames: r01 34.312/16.786/16.697 frame1 tick2 outage; r02 73.72/40.148/41.352/41.335 frame2 tick64; r03 109.106 vs109.310; r04 55.716/58.131/58.267."
+    },
+    {
+      "id": "VT-08",
+      "title": "EN/VI never swap Fresh/Backlog; VI preserves numbers and directions",
+      "evidence": "translations.ts EN/VI inspected line-by-line Fresh/Tuoi and Backlog/Ton dong."
+    },
+    {
+      "id": "VT-09",
+      "title": "Sandbox race exogenous fairness and canvas hit-test/no stale closure",
+      "evidence": "Both envs same seed/config/faults shadowRace.ts:98-124; fixed per-node draw order sandboxEnv.ts:811-818; RNG-free P2 sampler; hit rect nodeId=node.id."
+    },
+    {
+      "id": "VT-10",
+      "title": "Undel/plr/fresh/back pillar weights match Python",
+      "evidence": "unified_batch.py:442-449,466-469 vs sandboxEnv.ts:772-794 (150/150/50, 25, /0.5,/2,/30,/60); only estimators/drain/drop-inputs differ."
+    }
+  ],
+  "preliminary_verdict": "FAIL - CRITICAL and MAJOR defects present (W1-01,W1-02,W1-05,W1-06 critical; W1-03,W1-04,W1-07,W1-08,W1-09,W1-10,W1-11 major). Frozen replay path and TS ShadowNet core (rbBase, trust reprojection, held deltas, GRU-per-call, routing signs, DeltaSLA sign) verify true; live sandbox observer/physics/timescale and several UI gauges/captions are not end-to-end equivalent to V1 Python ground truth.",
+  "critical_or_major_present": true,
+  "defects": [
+    "W1-01 Sandbox tick conflates Python macro with env tick: M=64, GRU rate, x8/growth scaled wrong vs frozen eval",
+    "W1-02 Sandbox g14 is instantaneous miss-rate EMA, not Python stale>10-tick loss proxy",
+    "W1-03 Sandbox g12/g13 derive from true delivery delays, not heartbeat lag; believed ages freeze on miss (g17/x5/x6)",
+    "W1-04 BrainInspector GRU delta arrow double-counts rbBase and can point opposite mu",
+    "W1-05 Arbitration gate column encodes rbEff/0.45 while labels encode absolute rbEff percent",
+    "W1-06 b_cap tank compares total queue over all nodes to per-node cap, false overflow",
+    "W1-07 Sandbox fluid service has no cross-class spillover/northbound delay/busy; drain pillar counts routine emptying",
+    "W1-08 Believed-observer view flips only outage flags; queue bars/ages remain true state",
+    "W1-09 Replay node ages fabricated as 0.0/0.0s; duplicate probe engine diagnostics diverge from env engine",
+    "W1-10 Walkthrough Step3 and Brain HOLD claim actor consulted once per 64 / 0us on hold - false in Python, TS engine, sandbox",
+    "W1-11 Replay Brain mRb hardcoded 64 even when right arm is v22c_m1",
+    "W1-12 Scaling/label cluster: g16/x7 factor-10, g15 derating denom, fresh-age cap10, CondA-infinity captions for replay_04, tile color conflation, stale trust labels",
+    "W1-13 Replay interpolation artifacts: fractional envTick/ring ticks, nearest-mask jumps vs lerped queues, frame-weighted mean rb, telemetry strip lag"
+  ],
+  "files_read": [
+    "v2/env/v1_unified_njit.py",
+    "v2/env/shadow_observer.py",
+    "v2/eval/eval_v2_final_locked_test.py",
+    "v2/models/rb_base.py",
+    "v2/eval/val_selector_v22.py",
+    "v2/eval/eval_val_v2.py",
+    "v2/env/unified_batch.py",
+    "v2/env/vec_edge_env.py",
+    "v2/models/shadownet_v2.py",
+    "v2/train/train_recurrent_ppo.py (cadence sections)",
+    "v2/train/train_pool_v22c.py (strata/cadence sections)",
+    "web_demo/src/engine/sandboxEnv.ts",
+    "web_demo/src/engine/shadowNetV2.ts",
+    "web_demo/src/engine/rpq.ts",
+    "web_demo/src/engine/types.ts",
+    "web_demo/src/engine/shadowRace.ts",
+    "web_demo/src/engine/replayTypes.ts",
+    "web_demo/src/hooks/useSimulationController.ts",
+    "web_demo/src/components/ArbitrationStage.tsx",
+    "web_demo/src/components/BrainInspector.tsx",
+    "web_demo/src/components/PolicyRacePanel.tsx",
+    "web_demo/src/components/TelemetryStrip.tsx",
+    "web_demo/src/components/WalkthroughBanner.tsx",
+    "web_demo/src/walkthrough/walkthroughSteps.ts",
+    "web_demo/src/i18n/translations.ts",
+    "web_demo/src/App.tsx",
+    "web_demo/public/traces/*.json",
+    "web_demo/public/models/v22c_pilot_best.json (base_policy/dims/keys only)"
+  ]
+}

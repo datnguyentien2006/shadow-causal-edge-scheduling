@@ -147,12 +147,47 @@ function traceRoundRect(
   ctx.closePath();
 }
 
-function totalQueue(snap: StageSnapshot): number {
-  let total = 0;
-  for (const node of snap.right.nodes) {
-    total += node.qFresh + node.qBack;
+/**
+ * Per-node peak queue (D-04): the b_cap tank fill is driven by the fullest
+ * single node, not the sum over all nodes. Tie-break: lowest index.
+ */
+function peakQueue(snap: StageSnapshot): { peakQ: number; peakIdx: number; freshShare: number } {
+  let peakQ = 0;
+  let peakIdx = 0;
+  let peakFresh = 0;
+  snap.right.nodes.forEach((node, idx) => {
+    const tot = node.qFresh + node.qBack;
+    if (tot > peakQ) {
+      peakQ = tot;
+      peakIdx = idx;
+      peakFresh = node.qFresh;
+    }
+  });
+  return { peakQ, peakIdx, freshShare: peakQ > 0 ? peakFresh / peakQ : 1 };
+}
+
+/**
+ * Queues/ages to display for a node under the active observer view (D-09):
+ * believed view prefers the recorded believed fields and falls back to the
+ * true values when they are absent (replay).
+ */
+function displayQueues(
+  node: StageNodeView,
+  believed: boolean,
+): { fresh: number; back: number; ageFresh: number | null; ageBack: number | null } {
+  if (believed) {
+    return {
+      fresh: node.believedQFresh ?? node.qFresh,
+      back: node.believedQBack ?? node.qBack,
+      ageFresh: node.believedAgeFresh ?? node.ageFresh,
+      ageBack: node.believedAgeBack ?? node.ageBack,
+    };
   }
-  return total;
+  return { fresh: node.qFresh, back: node.qBack, ageFresh: node.ageFresh, ageBack: node.ageBack };
+}
+
+function fmtAge(value: number | null | undefined): string {
+  return value === null || value === undefined ? '—' : value.toFixed(1);
 }
 
 interface StageLayout {
@@ -332,7 +367,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
         sparkAccRef.current = 0;
       } else {
         smoothRbRef.current +=
-          (clamp(snap.right.rbEff, 0, 0.45) - smoothRbRef.current) * Math.min(1, dt * 7 + 0.001);
+          (clamp(snap.right.rbEff, 0, 0.45) - smoothRbRef.current) * Math.min(1, dt * 14 + 0.001);
       }
       if (snap.decisionPulse !== pulseRef.current.id) {
         pulseRef.current = { id: snap.decisionPulse, start: now };
@@ -366,7 +401,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
         spawnOne('back');
       }
 
-      if (!view.reducedMotion && snap.bCap > 0 && totalQueue(snap) > snap.bCap) {
+      if (!view.reducedMotion && snap.bCap > 0 && peakQueue(snap).peakQ > snap.bCap + 1e-9) {
         const tank = tankGeometry(layout);
         sparkAccRef.current += (view.playing ? 26 : 8) * dt;
         while (sparkAccRef.current >= 1) {
@@ -425,9 +460,10 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
       const layout = computeLayout(W, H);
       const colX = layout.gateCX - layout.colW / 2;
       const smoothRb = smoothRbRef.current;
-      const rbVis = clamp(smoothRb / 0.45, 0.07, 0.93);
-      const freshH = layout.colH * (1 - rbVis);
-      const backH = layout.colH * rbVis;
+      // True absolute shares of full column capacity (D-03): rb is a share
+      // of [0,1] capacity, so backH = colH * rb (labels use the same value).
+      const backH = layout.colH * clamp(smoothRb, 0, 1);
+      const freshH = layout.colH - backH;
       const hoverId = hoverRef.current !== null ? hoverRef.current.nodeId : -1;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -498,8 +534,8 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
         `600 10px ${FONT_SANS}`,
         pal.sub,
       );
-      if (snap.cond === 'A' || snap.bCap <= 0) {
-        const badgeText = view.t('Cond A · b_cap = ∞ (unbounded)');
+      if (snap.bCap <= 0) {
+        const badgeText = view.t('b_cap = ∞ (unbounded)');
         ctx.font = `600 9.5px ${FONT_MONO}`;
         const textW = ctx.measureText(badgeText).width;
         const chipW = textW + 14;
@@ -543,15 +579,13 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
         pal.sub,
       );
 
-      /* buffer tank (finite buffer only) */
-      const totalQ = totalQueue(snap);
+      /* buffer tank (finite buffer only) — fill driven by per-node peak */
+      const peak = peakQueue(snap);
       const plrTotal = snap.right.cumPillars.plrOff + snap.right.cumPillars.plrOn;
       if (snap.bCap > 0) {
-        const fillFrac = clamp(totalQ / snap.bCap, 0, 1);
-        const overflow = totalQ > snap.bCap;
-        const freshShare = totalQ > 0
-          ? snap.right.nodes.reduce((acc, n) => acc + n.qFresh, 0) / totalQ
-          : 1;
+        const fillFrac = clamp(peak.peakQ / snap.bCap, 0, 1);
+        const overflow = peak.peakQ > snap.bCap + 1e-9;
+        const freshShare = peak.freshShare;
         traceRoundRect(ctx, tank.x, tank.y, tank.w, tank.h, 7);
         ctx.fillStyle = dark ? 'rgba(15,23,42,0.9)' : 'rgba(248,250,252,0.95)';
         ctx.fill();
@@ -581,7 +615,10 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
           'center',
         );
         drawText(
-          view.t('{pct}% full', { pct: Math.round(fillFrac * 100) }),
+          view.t('{pct}% full · peak node n{node}', {
+            pct: Math.round(fillFrac * 100),
+            node: peak.peakIdx,
+          }),
           tank.x + tank.w / 2,
           tank.y + tank.h + 15,
           `10px ${FONT_MONO}`,
@@ -698,8 +735,26 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      /* RPQ anchor diamond on the column edge */
-      const rpqY = layout.colY + layout.colH * (1 - clamp(snap.right.rbBase / 0.45, 0, 1));
+      /* 45% max-backfill ceiling marker (D-03) */
+      const ceilY = layout.colY + layout.colH * (1 - 0.45);
+      ctx.beginPath();
+      ctx.moveTo(colX - 6, ceilY);
+      ctx.lineTo(colX + layout.colW + 6, ceilY);
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = withAlpha(pal.text, 0.65);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      drawText(
+        view.t('45% max'),
+        colX + layout.colW + 9,
+        ceilY + 3,
+        `600 8.5px ${FONT_MONO}`,
+        pal.sub,
+      );
+
+      /* RPQ anchor diamond on the column edge (absolute share scale, D-03) */
+      const rpqY = layout.colY + layout.colH * (1 - clamp(snap.right.rbBase, 0, 1));
       const rpqX = colX - 9;
       ctx.beginPath();
       ctx.moveTo(rpqX, rpqY - 5);
@@ -710,16 +765,16 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
       ctx.fillStyle = pal.rpq;
       ctx.fill();
 
-      /* split percentage labels */
+      /* split percentage labels — same smoothed value as the heights */
       drawText(
-        view.t('Fresh {pct}%', { pct: ((1 - snap.right.rbEff) * 100).toFixed(1) }),
+        view.t('Fresh {pct}%', { pct: ((1 - smoothRb) * 100).toFixed(1) }),
         layout.gateX + 10,
         layout.colY - 10,
         `600 10.5px ${FONT_MONO}`,
         pal.fresh,
       );
       drawText(
-        view.t('Backlog {pct}%', { pct: (snap.right.rbEff * 100).toFixed(1) }),
+        view.t('Backlog {pct}%', { pct: (smoothRb * 100).toFixed(1) }),
         layout.gateX + 10,
         layout.colY + layout.colH + 17,
         `600 10.5px ${FONT_MONO}`,
@@ -782,11 +837,12 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
 
       const nodes = snap.right.nodes;
       const count = nodes.length;
+      const believed = view.observerView === 'believed';
       let maxQ = 1;
       for (const node of nodes) {
-        maxQ = Math.max(maxQ, node.qFresh + node.qBack);
+        const dq = displayQueues(node, believed);
+        maxQ = Math.max(maxQ, dq.fresh + dq.back);
       }
-      const believed = view.observerView === 'believed';
       const newCenters: NodeCenter[] = [];
       const newHits: HitRect[] = [];
       const gridW = layout.gridX1 - layout.gridX0;
@@ -858,10 +914,11 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
             );
           }
 
+          const dq = displayQueues(node, believed);
           drawText(
             view.t('qF {fresh} · qB {back}', {
-              fresh: Math.round(node.qFresh),
-              back: Math.round(node.qBack),
+              fresh: Math.round(dq.fresh),
+              back: Math.round(dq.back),
             }),
             cardX + 10,
             cardY + 34,
@@ -882,8 +939,8 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
               ctx.fill();
             }
           };
-          drawQueueBar(cardY + 41, node.qFresh, pal.fresh);
-          drawQueueBar(cardY + 53, node.qBack, pal.back);
+          drawQueueBar(cardY + 41, dq.fresh, pal.fresh);
+          drawQueueBar(cardY + 53, dq.back, pal.back);
 
           const deltaMidX = cardX + cardW / 2;
           const deltaHalf = Math.max(8, cardW / 2 - 16);
@@ -914,8 +971,8 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
           );
           drawText(
             view.t('age {fresh}/{back}s', {
-              fresh: node.ageFresh.toFixed(1),
-              back: node.ageBack.toFixed(1),
+              fresh: fmtAge(dq.ageFresh),
+              back: fmtAge(dq.ageBack),
             }),
             cardX + cardW - 10,
             cardY + cardH - 8,
@@ -946,7 +1003,8 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
 
           const shownOutage = believed ? node.believedOutage : node.trueOutage;
           const mismatched = node.believedOutage !== node.trueOutage;
-          const pressure = clamp((node.qFresh + node.qBack) / maxQ, 0, 1);
+          const dqTile = displayQueues(node, believed);
+          const pressure = clamp((dqTile.fresh + dqTile.back) / maxQ, 0, 1);
 
           traceRoundRect(ctx, tx, ty, tile, tile, 3);
           ctx.fillStyle = shownOutage
@@ -1131,6 +1189,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
     hover !== null
       ? (snapshot.right.nodes.find((node) => node.id === hover.nodeId) ?? null)
       : null;
+  const hoverQueues = hoverNode !== null ? displayQueues(hoverNode, observerView === 'believed') : null;
 
   const tipWidth = 178;
   const tipLeft =
@@ -1183,7 +1242,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
         <span className={`${chipClass} mono-num text-slate-600 dark:text-slate-300`}>
           {t('t={tick} · env {envTick}', {
             tick: Math.round(snapshot.tick),
-            envTick: snapshot.envTick,
+            envTick: Math.round(snapshot.envTick),
           })}
         </span>
       </div>
@@ -1204,6 +1263,18 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
             : t('Observer: TRUE STATE')}
         </span>
       </div>
+
+      {mode === 'replay' && observerView === 'believed' && (
+        <div className="pointer-events-none absolute left-3 top-12 max-w-[min(92%,520px)]">
+          <span
+            className={`${chipClass} font-semibold text-amber-700 dark:text-amber-300`}
+          >
+            {t(
+              'Replay: believed queues/ages not recorded — true queues shown with believed outage flags',
+            )}
+          </span>
+        </div>
+      )}
 
       <div className="pointer-events-none absolute bottom-2 left-3 flex flex-wrap items-center gap-x-3 gap-y-1">
         {legendItems.map((item) => (
@@ -1274,11 +1345,20 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
           <dl className="mono-num mt-1 space-y-0.5 text-[10px] text-slate-600 dark:text-slate-300">
             <div className="flex justify-between">
               <dt>{t('qFresh')}</dt>
-              <dd>{hoverNode.qFresh.toFixed(1)}</dd>
+              <dd>{(hoverQueues?.fresh ?? hoverNode.qFresh).toFixed(1)}</dd>
             </div>
             <div className="flex justify-between">
               <dt>{t('qBack')}</dt>
-              <dd>{hoverNode.qBack.toFixed(1)}</dd>
+              <dd>{(hoverQueues?.back ?? hoverNode.qBack).toFixed(1)}</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt>
+                {t('age {fresh}/{back}s', {
+                  fresh: fmtAge(hoverQueues?.ageFresh),
+                  back: fmtAge(hoverQueues?.ageBack),
+                })}
+              </dt>
+              <dd />
             </div>
             <div className="flex justify-between">
               <dt>{t('capacity')}</dt>

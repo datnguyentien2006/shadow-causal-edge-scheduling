@@ -15,10 +15,16 @@
 //     relative refs, built-JS root-absolute URL scan, CDN host scan.
 //   readme: root README live URL + surgical additions-only diff, and
 //     web_demo/README.md (live URL, all 5 verifier scripts, npm ci/build).
-//   git_hygiene: README-only tracked diff, check-ignore rules, no tracked
+//   git_hygiene: tracked diff only under web_demo/ (no README exception),
+//     zero staged changes in pre-commit mode, check-ignore rules, no tracked
 //     dist/node_modules, outside-web_demo untracked baseline (154 excluding
-//     the new workflow), tag peels, V1 freeze guard 11/11, frozen-13 hashes,
-//     and temp-artifact absence (.parity_build, fixtures, __pycache__).
+//     the new workflow), inside-web_demo untracked restricted to allowed
+//     clean-room/audit artifacts, tag peels, V1 freeze guard 11/11, frozen-12
+//     hashes (sandboxEnv.ts tracked separately as authorized_sandbox_v202),
+//     temp-artifact absence (.parity_build, fixtures, __pycache__), and the
+//     cross-platform git-blob gate (web_demo/.gitattributes -text rules,
+//     check-attr unset, disk/index/HEAD model+manifest+trace blob integrity
+//     with mode-aware pre-stage handling).
 //
 // Writes web_demo/reports/phase5_verification_receipt.json and prints a
 // concise JSON summary to stdout. Exit 0 iff overall_pass (zero defects).
@@ -88,6 +94,41 @@ const EXPECTED_TAG_LOCK_COMMIT = '71f848495b888662249ee1f68dda9c9e132b46a2';
 const EXPECTED_TAG_RELEASE_COMMIT = '83c42534e7eb3c2ecabb29e167bed02bc1dca683';
 const OUTSIDE_BASELINE_COUNT = 154;
 const WORKFLOW_REPO_REL = '.github/workflows/deploy-web-demo.yml';
+// Truly-frozen 12 (abbd1dc snapshot, repo-relative). sandboxEnv.ts is the
+// 13th historical entry: the authorized V2.0.2 fluid engine, tracked
+// separately as authorized_sandbox_v202 and never gated on its old hash.
+const SANDBOX_ENGINE_REL = 'web_demo/src/engine/sandboxEnv.ts';
+const EXPECTED_FROZEN12 = [
+  'web_demo/src/engine/types.ts',
+  'web_demo/src/engine/rpq.ts',
+  'web_demo/src/engine/shadowNetV2.ts',
+  'web_demo/src/engine/replayTypes.ts',
+  'web_demo/src/engine/shadowRace.ts',
+  'web_demo/src/engine/index.ts',
+  'web_demo/public/models/v22c_pilot_best.json',
+  'web_demo/public/traces/manifest.json',
+  'web_demo/public/traces/replay_01_condA_outage_rescue.json',
+  'web_demo/public/traces/replay_02_condB_safe_trust_region.json',
+  'web_demo/public/traces/replay_03_condB_cadence_m64_vs_m1.json',
+  'web_demo/public/traces/replay_04_moduleD_4phase_shift.json',
+];
+const WEB_DEMO_GITATTRIBUTES_REL = 'web_demo/.gitattributes';
+const GITATTRIBUTES_MODEL_RULE = 'public/models/*.json -text';
+const GITATTRIBUTES_TRACES_RULE = 'public/traces/*.json -text';
+// Inside-web_demo untracked accounting: only these clean-room/audit artifact
+// families (plus the new .gitattributes) may be untracked under web_demo/.
+// Anything else is a leak; forbidden build/temp paths are defects regardless.
+function isAllowedInsideUntracked(p) {
+  return (
+    p === WEB_DEMO_GITATTRIBUTES_REL ||
+    p.startsWith('web_demo/reports/audit_') ||
+    p.startsWith('web_demo/reports/cleanroom_') ||
+    p.startsWith('web_demo/reports/hotfix_') ||
+    p.startsWith('web_demo/reports/v202_') ||
+    p.startsWith('web_demo/tests/audit_') ||
+    p.startsWith('web_demo/tests/cleanroom_')
+  );
+}
 
 // ---------------------------------------------------------------- helpers
 
@@ -165,6 +206,36 @@ function gitRun(args) {
     stdout: res.stdout ? String(res.stdout) : '',
     stderr: res.stderr ? String(res.stderr) : '',
     error: res.error ? String(res.error.message || res.error) : null,
+  };
+}
+
+// Binary-safe git invocation for blob bytes (CRLF/LF must not be mangled
+// by text decoding): returns the raw stdout Buffer for sha256/byte checks.
+function gitRunBuffer(args) {
+  const res = spawnSync('git', args, {
+    cwd: repoRoot,
+    shell: false,
+    maxBuffer: 16 * 1024 * 1024,
+  });
+  return {
+    status: typeof res.status === 'number' ? res.status : -1,
+    stdout: res.stdout ? Buffer.from(res.stdout) : Buffer.alloc(0),
+    stderr: res.stderr ? String(res.stderr) : '',
+    error: res.error ? String(res.error.message || res.error) : null,
+  };
+}
+
+function blobInfo(spec) {
+  const res = gitRunBuffer(['cat-file', '-p', spec]);
+  if (res.status !== 0) {
+    return { spec, present: false, status: res.status, sha256: null, bytes: null };
+  }
+  return {
+    spec,
+    present: true,
+    status: res.status,
+    sha256: sha256Hex(res.stdout),
+    bytes: res.stdout.length,
   };
 }
 
@@ -1421,9 +1492,18 @@ function auditGitHygiene(defects) {
     head: null,
     diff_name_only: [],
     diff_cached_name_only: [],
+    staged_paths: [],
+    staged_count: 0,
     modified_tracked: [],
+    // Strict gate (V2.0.2): zero modified tracked outside web_demo/, with
+    // NO root-README exception. outside_readme_* below is legacy
+    // informational accounting only and is NOT used by the pass gate.
+    outside_web_demo_diff_count: 0,
+    outside_web_demo_diff_paths: [],
     outside_readme_diff_count: 0,
     outside_readme_diff_paths: [],
+    outside_allowed_diff_count: 0,
+    outside_allowed_diff_paths: [],
     check_ignore: {},
     package_lock_not_ignored: false,
     workflow_not_ignored: false,
@@ -1431,7 +1511,11 @@ function auditGitHygiene(defects) {
     ignored_paths_ok: false,
     tracked_node_modules_or_dist: [],
     web_demo_untracked_count: 0,
+    web_demo_untracked_paths: [],
+    web_demo_untracked_allowed_paths: [],
+    web_demo_untracked_unexpected_paths: [],
     web_demo_untracked_forbidden_paths: [],
+    inside_untracked_accounting_pass: false,
     outside_web_demo_untracked_count: 0,
     outside_web_demo_untracked_excluding_workflow_count: null,
     outside_web_demo_untracked_paths: [],
@@ -1445,11 +1529,41 @@ function auditGitHygiene(defects) {
       },
     },
     v1_freeze_guard: { checked: 0, matched: 0, mismatches: [], pass: false },
-    frozen13: {
+    frozen12: {
       checked: 0,
       matched: 0,
       mismatches: [],
       expected_checked_from_phase5_audit: null,
+      authorized_sandbox_v202: null,
+      pass: false,
+    },
+    git_blob_integrity: {
+      gitattributes_path: WEB_DEMO_GITATTRIBUTES_REL,
+      gitattributes_exists: false,
+      gitattributes_lines: [],
+      gitattributes_rules_ok: false,
+      check_attr_text_model: null,
+      check_attr_text_model_unset: false,
+      model_disk: { sha256: null, bytes: null },
+      expected_model_sha256: EXPECTED_MODEL_SHA256,
+      expected_model_bytes: EXPECTED_MODEL_BYTES,
+      model_disk_ok: false,
+      manifest_disk: { sha256: null, bytes: null },
+      expected_manifest_sha256: EXPECTED_MANIFEST_SHA256,
+      manifest_disk_ok: false,
+      manifest_index: { sha256: null, bytes: null, present: false },
+      manifest_index_ok: false,
+      model_index: { sha256: null, bytes: null, present: false },
+      model_index_ok: false,
+      model_head: { sha256: null, bytes: null, present: false },
+      model_head_ok: false,
+      manifest_head: { sha256: null, bytes: null, present: false },
+      manifest_head_ok: false,
+      trace_index_checks: [],
+      trace_index_ok: false,
+      head_has_gitattributes: false,
+      mode: null,
+      legacy_index_blob_informational: false,
       pass: false,
     },
     temp_artifacts: {
@@ -1474,12 +1588,32 @@ function auditGitHygiene(defects) {
   }
   result.diff_name_only = splitLines(diffRes.stdout);
   result.diff_cached_name_only = splitLines(diffCachedRes.stdout);
+  result.staged_paths = [...result.diff_cached_name_only];
+  result.staged_count = result.staged_paths.length;
   result.modified_tracked = [...new Set([...result.diff_name_only, ...result.diff_cached_name_only])];
+  // Legacy informational accounting (pre-V2.0.2 README-exception semantics);
+  // the strict pass gate below uses outside_web_demo_diff_* only.
   result.outside_readme_diff_paths = result.modified_tracked.filter((p) => p !== 'README.md');
   result.outside_readme_diff_count = result.outside_readme_diff_paths.length;
-  if (result.outside_readme_diff_count !== 0) {
+  // Strict hygiene restored: tracked edits are allowed ONLY inside web_demo/
+  // (no README exception); anything elsewhere (README.md, v2/, sim/, data/,
+  // ...) is an unexpected dirty tracked file and fails the gate.
+  const allowedTrackedDiff = (p) => p.startsWith('web_demo/');
+  result.outside_web_demo_diff_paths = result.modified_tracked.filter((p) => !allowedTrackedDiff(p));
+  result.outside_web_demo_diff_count = result.outside_web_demo_diff_paths.length;
+  result.outside_allowed_diff_paths = [...result.outside_web_demo_diff_paths];
+  result.outside_allowed_diff_count = result.outside_web_demo_diff_count;
+  if (result.outside_web_demo_diff_count !== 0) {
     defects.push(
-      `git_hygiene: tracked diff outside README.md: ${result.outside_readme_diff_paths.join(', ')}`,
+      `git_hygiene: tracked diff outside web_demo/ (no README exception): ${result.outside_web_demo_diff_paths.join(', ')}`,
+    );
+  }
+  // Zero staged leaks: in pre-commit mode the index must be empty. (The
+  // blob gate below additionally switches to strict index checks whenever
+  // anything IS staged, but staged presence itself remains a defect here.)
+  if (result.staged_count !== 0) {
+    defects.push(
+      `git_hygiene: staged changes present (staged must be empty in pre-commit mode): ${result.staged_paths.join(', ')}`,
     );
   }
 
@@ -1541,6 +1675,7 @@ function auditGitHygiene(defects) {
   }
   const webUntracked = splitLines(webUntrackedRes.stdout);
   result.web_demo_untracked_count = webUntracked.length;
+  result.web_demo_untracked_paths = [...webUntracked];
   result.web_demo_untracked_forbidden_paths = webUntracked.filter(
     (p) =>
       p.includes('node_modules/') ||
@@ -1553,6 +1688,22 @@ function auditGitHygiene(defects) {
   if (result.web_demo_untracked_forbidden_paths.length !== 0) {
     defects.push(
       `git_hygiene: forbidden untracked paths under web_demo: ${result.web_demo_untracked_forbidden_paths.join(', ')}`,
+    );
+  }
+  // Inside-web_demo untracked accounting: every untracked path must be an
+  // allowed clean-room/audit artifact (or the new .gitattributes). New
+  // allowed reports/tests in those families do not fail; anything else is
+  // an untracked leak.
+  result.web_demo_untracked_allowed_paths = webUntracked.filter(isAllowedInsideUntracked);
+  result.web_demo_untracked_unexpected_paths = webUntracked.filter(
+    (p) => !isAllowedInsideUntracked(p),
+  );
+  result.inside_untracked_accounting_pass =
+    result.web_demo_untracked_unexpected_paths.length === 0 &&
+    result.web_demo_untracked_forbidden_paths.length === 0;
+  if (result.web_demo_untracked_unexpected_paths.length !== 0) {
+    defects.push(
+      `git_hygiene: unexpected untracked paths under web_demo (allowed: clean-room/audit artifacts and web_demo/.gitattributes): ${result.web_demo_untracked_unexpected_paths.join(', ')}`,
     );
   }
 
@@ -1631,69 +1782,243 @@ function auditGitHygiene(defects) {
     );
   }
 
-  // Frozen-13 hashes: list from the Phase-4 audit snapshot; expected count
-  // cross-read from the Phase-5 W1 audit baseline.
+  // Frozen-12 hashes: the restored Phase-4 audit snapshot lists 13
+  // historical entries; sandboxEnv.ts is filtered out as the authorized
+  // V2.0.2 fluid engine (tracked separately, never gated on its old hash)
+  // and the remaining 12 must match bit-identically. Expected historical
+  // count cross-read from the Phase-5 W1 audit baseline (informational).
   try {
     const phase5Audit = JSON.parse(readTextAbs(PHASE5_AUDIT_PATH));
-    const expectedChecked =
-      phase5Audit?.baseline_snapshot?.frozen13?.checked ?? null;
-    result.frozen13.expected_checked_from_phase5_audit =
-      typeof expectedChecked === 'number' ? expectedChecked : null;
+    const historical =
+      phase5Audit?.baseline_snapshot?.frozen13?.checked ??
+      phase5Audit?.baseline_snapshot?.frozen_13_files?.length ??
+      null;
+    result.frozen12.expected_checked_from_phase5_audit =
+      typeof historical === 'number' ? historical : null;
   } catch {
-    result.frozen13.expected_checked_from_phase5_audit = null;
+    result.frozen12.expected_checked_from_phase5_audit = null;
   }
   try {
     const phase4Audit = JSON.parse(readTextAbs(PHASE4_AUDIT_PATH));
-    const frozen =
+    const snapshot =
       phase4Audit?.freeze_snapshot?.frozen_13_files ?? [];
-    if (!Array.isArray(frozen) || frozen.length !== 13) {
-      result.frozen13.mismatches.push(
-        `phase4 audit lists ${Array.isArray(frozen) ? frozen.length : 0} frozen files, expected 13`,
+    const normalizeRepoRel = (p) => {
+      const s = String(p || '');
+      if (s.startsWith('web_demo/') || s.startsWith('v2/') || s.startsWith('models/')) return s;
+      return `web_demo/${s}`;
+    };
+    if (!Array.isArray(snapshot)) {
+      result.frozen12.mismatches.push('phase4 audit freeze_snapshot.frozen_13_files is not a list');
+    }
+    const entries = Array.isArray(snapshot) ? snapshot : [];
+    const sandboxEntry =
+      entries.find((e) => normalizeRepoRel(e.path) === SANDBOX_ENGINE_REL) || null;
+    const frozen = entries.filter((e) => normalizeRepoRel(e.path) !== SANDBOX_ENGINE_REL);
+    const frozenSetOk =
+      frozen.length === 12 &&
+      EXPECTED_FROZEN12.every((p) => frozen.some((e) => normalizeRepoRel(e.path) === p)) &&
+      frozen.every((e) => EXPECTED_FROZEN12.includes(normalizeRepoRel(e.path)));
+    if (!frozenSetOk) {
+      result.frozen12.mismatches.push(
+        `phase4 audit minus sandboxEnv.ts must list exactly the frozen 12 (listed ${frozen.length})`,
       );
     }
-    if (Array.isArray(frozen)) {
-      for (const entry of frozen) {
-        result.frozen13.checked += 1;
-        const entryPath = String(entry.path || '');
-        let repoRel;
-        if (
-          entryPath.startsWith('web_demo/') ||
-          entryPath.startsWith('v2/') ||
-          entryPath.startsWith('models/')
-        ) {
-          repoRel = entryPath;
-        } else {
-          repoRel = `web_demo/${entryPath}`;
-        }
-        const info = fileInfoRepo(repoRel);
-        if (
-          info.missing ||
-          info.sha256 !== entry.sha256 ||
-          info.bytes !== entry.bytes
-        ) {
-          result.frozen13.mismatches.push({
-            path: entry.path,
-            expected_sha256: entry.sha256 ?? null,
-            expected_bytes: entry.bytes ?? null,
-            actual_sha256: info.sha256,
-            actual_bytes: info.bytes,
-          });
-        } else {
-          result.frozen13.matched += 1;
-        }
+    if (!sandboxEntry) {
+      result.frozen12.mismatches.push(`phase4 audit has no separate ${SANDBOX_ENGINE_REL} entry`);
+    } else {
+      const info = fileInfoRepo(SANDBOX_ENGINE_REL);
+      result.frozen12.authorized_sandbox_v202 = {
+        path: SANDBOX_ENGINE_REL,
+        historical_snapshot_sha256: sandboxEntry.sha256 ?? null,
+        historical_snapshot_bytes: sandboxEntry.bytes ?? null,
+        disk_sha256: info.sha256,
+        disk_bytes: info.bytes,
+        matches_historical_snapshot:
+          !info.missing && info.sha256 === sandboxEntry.sha256 && info.bytes === sandboxEntry.bytes,
+        classification: 'authorized_sandbox_v202',
+      };
+      if (info.missing) {
+        result.frozen12.mismatches.push({ path: SANDBOX_ENGINE_REL, missing: true });
       }
     }
-    result.frozen13.pass =
-      result.frozen13.checked === 13 &&
-      result.frozen13.matched === 13 &&
-      result.frozen13.mismatches.length === 0;
-  } catch (err) {
-    defects.push(`git_hygiene: frozen-13 verification failed: ${err.message}`);
-  }
-  if (!result.frozen13.pass && result.frozen13.checked > 0) {
-    defects.push(
-      `git_hygiene: frozen-13 must be 13/13 (matched ${result.frozen13.matched}, mismatches ${result.frozen13.mismatches.length})`,
+    for (const entry of frozen) {
+      result.frozen12.checked += 1;
+      const repoRel = normalizeRepoRel(entry.path);
+      const info = fileInfoRepo(repoRel);
+      if (
+        info.missing ||
+        info.sha256 !== entry.sha256 ||
+        info.bytes !== entry.bytes
+      ) {
+        result.frozen12.mismatches.push({
+          path: entry.path,
+          expected_sha256: entry.sha256 ?? null,
+          expected_bytes: entry.bytes ?? null,
+          actual_sha256: info.sha256,
+          actual_bytes: info.bytes,
+        });
+      } else {
+        result.frozen12.matched += 1;
+      }
+    }
+    result.frozen12.pass = Boolean(
+      frozenSetOk &&
+      sandboxEntry &&
+      result.frozen12.authorized_sandbox_v202 &&
+      result.frozen12.authorized_sandbox_v202.disk_sha256 &&
+      result.frozen12.checked === 12 &&
+      result.frozen12.matched === 12 &&
+      result.frozen12.mismatches.length === 0,
     );
+  } catch (err) {
+    defects.push(`git_hygiene: frozen-12 verification failed: ${err.message}`);
+  }
+  if (!result.frozen12.pass && result.frozen12.checked > 0) {
+    defects.push(
+      `git_hygiene: frozen-12 must be 12/12 (matched ${result.frozen12.matched}, mismatches ${result.frozen12.mismatches.length})`,
+    );
+  }
+
+  // Cross-platform git-blob integrity gate. Windows disk holds the CRLF
+  // model (164059 B); without -text attributes the committed blob is the
+  // LF-normalized 157464 B form and a Linux checkout would fail the
+  // workflow sha256 gate. Mode-aware: pre-commit (nothing staged and HEAD
+  // has no web_demo/.gitattributes) the legacy LF index blob is recorded
+  // as informational pre-stage state; once anything is staged or HEAD
+  // contains the .gitattributes, index/HEAD blobs must equal disk exactly.
+  try {
+    const blob = result.git_blob_integrity;
+    const gaFull = path.join(repoRoot, ...WEB_DEMO_GITATTRIBUTES_REL.split('/'));
+    blob.gitattributes_exists = isFile(gaFull);
+    const gaText = blob.gitattributes_exists ? readTextAbs(gaFull) : '';
+    blob.gitattributes_lines = gaText.split(/\r?\n/).map((l) => l.trim()).filter((l) => l.length > 0);
+    const gaRules = blob.gitattributes_lines.filter((l) => !l.startsWith('#'));
+    blob.gitattributes_rules_ok = Boolean(
+      blob.gitattributes_exists &&
+      gaRules.includes(GITATTRIBUTES_MODEL_RULE) &&
+      gaRules.includes(GITATTRIBUTES_TRACES_RULE) &&
+      gaRules.every((l) => l === GITATTRIBUTES_MODEL_RULE || l === GITATTRIBUTES_TRACES_RULE),
+    );
+    if (!blob.gitattributes_rules_ok) {
+      defects.push(
+        `git_hygiene: ${WEB_DEMO_GITATTRIBUTES_REL} must exist with exactly the two -text rules `
+        + `('${GITATTRIBUTES_MODEL_RULE}', '${GITATTRIBUTES_TRACES_RULE}'); found lines [${blob.gitattributes_lines.join(' | ') || 'none'}]`,
+      );
+    }
+    const attrRes = gitRun(['check-attr', 'text', '--', 'web_demo/public/models/v22c_pilot_best.json']);
+    blob.check_attr_text_model = attrRes.stdout.trim() || null;
+    blob.check_attr_text_model_unset = /(?:^|:)\s*text:\s*unset\s*$/.test(attrRes.stdout.trim());
+    if (!blob.check_attr_text_model_unset) {
+      defects.push(
+        `git_hygiene: git check-attr text on web_demo/public/models/v22c_pilot_best.json must be unset (got '${blob.check_attr_text_model || attrRes.stderr.trim() || 'empty'}')`,
+      );
+    }
+    const modelRel = 'web_demo/public/models/v22c_pilot_best.json';
+    const manifestRel = 'web_demo/public/traces/manifest.json';
+    const modelDisk = fileInfoRepo(modelRel);
+    blob.model_disk = { sha256: modelDisk.sha256, bytes: modelDisk.bytes };
+    blob.model_disk_ok = modelDisk.sha256 === EXPECTED_MODEL_SHA256 && modelDisk.bytes === EXPECTED_MODEL_BYTES;
+    if (!blob.model_disk_ok) {
+      defects.push(
+        `git_hygiene: model disk sha/bytes must be ${EXPECTED_MODEL_SHA256}/${EXPECTED_MODEL_BYTES} (got ${modelDisk.sha256}/${modelDisk.bytes})`,
+      );
+    }
+    const manifestDisk = fileInfoRepo(manifestRel);
+    blob.manifest_disk = { sha256: manifestDisk.sha256, bytes: manifestDisk.bytes };
+    blob.manifest_disk_ok =
+      manifestDisk.sha256 === EXPECTED_MANIFEST_SHA256 && manifestDisk.bytes === 4168;
+    if (!blob.manifest_disk_ok) {
+      defects.push(
+        `git_hygiene: manifest disk sha/bytes must be ${EXPECTED_MANIFEST_SHA256}/4168 (got ${manifestDisk.sha256}/${manifestDisk.bytes})`,
+      );
+    }
+    const modelIndex = blobInfo(`:${modelRel}`);
+    blob.model_index = { sha256: modelIndex.sha256, bytes: modelIndex.bytes, present: modelIndex.present };
+    const modelHead = blobInfo(`HEAD:${modelRel}`);
+    blob.model_head = { sha256: modelHead.sha256, bytes: modelHead.bytes, present: modelHead.present };
+    const manifestIndex = blobInfo(`:${manifestRel}`);
+    blob.manifest_index = { sha256: manifestIndex.sha256, bytes: manifestIndex.bytes, present: manifestIndex.present };
+    blob.manifest_index_ok =
+      manifestIndex.present &&
+      manifestIndex.sha256 === EXPECTED_MANIFEST_SHA256 &&
+      manifestIndex.bytes === 4168;
+    if (!blob.manifest_index_ok) {
+      defects.push(
+        `git_hygiene: manifest index blob sha/bytes must be ${EXPECTED_MANIFEST_SHA256}/4168 (got ${manifestIndex.sha256}/${manifestIndex.bytes})`,
+      );
+    }
+    const manifestHead = blobInfo(`HEAD:${manifestRel}`);
+    blob.manifest_head = { sha256: manifestHead.sha256, bytes: manifestHead.bytes, present: manifestHead.present };
+    blob.manifest_head_ok =
+      manifestHead.present &&
+      manifestHead.sha256 === EXPECTED_MANIFEST_SHA256 &&
+      manifestHead.bytes === 4168;
+    const gaHeadRes = gitRun(['cat-file', '-e', `HEAD:${WEB_DEMO_GITATTRIBUTES_REL}`]);
+    blob.head_has_gitattributes = gaHeadRes.status === 0;
+    const stagedAny = result.staged_count > 0;
+    const strictIndex = stagedAny || blob.head_has_gitattributes;
+    blob.mode = blob.head_has_gitattributes
+      ? 'post_commit'
+      : stagedAny
+        ? 'staged_pre_commit'
+        : 'pre_commit';
+    blob.legacy_index_blob_informational = !strictIndex;
+    blob.model_index_ok =
+      modelIndex.present &&
+      modelIndex.sha256 === EXPECTED_MODEL_SHA256 &&
+      modelIndex.bytes === EXPECTED_MODEL_BYTES;
+    blob.model_head_ok =
+      modelHead.present &&
+      modelHead.sha256 === EXPECTED_MODEL_SHA256 &&
+      modelHead.bytes === EXPECTED_MODEL_BYTES;
+    if (strictIndex && !blob.model_index_ok) {
+      defects.push(
+        `git_hygiene: model index blob must equal disk ${EXPECTED_MODEL_SHA256}/${EXPECTED_MODEL_BYTES} once staged/post-commit (got ${modelIndex.sha256}/${modelIndex.bytes})`,
+      );
+    }
+    if (blob.head_has_gitattributes && !blob.model_head_ok) {
+      defects.push(
+        `git_hygiene: model HEAD blob must equal disk ${EXPECTED_MODEL_SHA256}/${EXPECTED_MODEL_BYTES} post-commit (got ${modelHead.sha256}/${modelHead.bytes})`,
+      );
+    }
+    if (blob.head_has_gitattributes && !blob.manifest_head_ok) {
+      defects.push(
+        `git_hygiene: manifest HEAD blob must equal ${EXPECTED_MANIFEST_SHA256}/4168 post-commit (got ${manifestHead.sha256}/${manifestHead.bytes})`,
+      );
+    }
+    blob.trace_index_checks = TRACE_BUNDLES.map((name) => {
+      const rel = `web_demo/public/traces/${name}`;
+      const disk = fileInfoRepo(rel);
+      const idx = blobInfo(`:${rel}`);
+      return {
+        path: rel,
+        disk_sha256: disk.sha256,
+        disk_bytes: disk.bytes,
+        index_sha256: idx.sha256,
+        index_bytes: idx.bytes,
+        index_matches_disk: idx.present && idx.sha256 === disk.sha256 && idx.bytes === disk.bytes,
+      };
+    });
+    blob.trace_index_ok = blob.trace_index_checks.every((c) => c.index_matches_disk);
+    if (strictIndex && !blob.trace_index_ok) {
+      const bad = blob.trace_index_checks.filter((c) => !c.index_matches_disk).map((c) => c.path);
+      defects.push(
+        `git_hygiene: trace index blobs must match disk once staged/post-commit: ${bad.join(', ')}`,
+      );
+    }
+    blob.pass = Boolean(
+      blob.gitattributes_rules_ok &&
+      blob.check_attr_text_model_unset &&
+      blob.model_disk_ok &&
+      blob.manifest_disk_ok &&
+      blob.manifest_index_ok &&
+      (!strictIndex || blob.model_index_ok) &&
+      (!blob.head_has_gitattributes || blob.model_head_ok) &&
+      (!blob.head_has_gitattributes || blob.manifest_head_ok) &&
+      (!strictIndex || blob.trace_index_ok),
+    );
+  } catch (err) {
+    defects.push(`git_hygiene: git blob integrity gate failed: ${err.message}`);
   }
 
   result.temp_artifacts.parity_build_exists = fs.existsSync(
@@ -1714,15 +2039,19 @@ function auditGitHygiene(defects) {
   }
 
   result.pass =
-    result.outside_readme_diff_count === 0 &&
+    result.outside_web_demo_diff_count === 0 &&
+    result.outside_allowed_diff_count === 0 &&
+    result.staged_count === 0 &&
     result.ignored_paths_ok &&
     result.tracked_node_modules_or_dist.length === 0 &&
     result.web_demo_untracked_forbidden_paths.length === 0 &&
+    result.inside_untracked_accounting_pass &&
     result.outside_untracked_baseline_pass &&
     result.tags['v2-paper-lock-2026'].pass &&
     result.tags['v2-paper-release-2026'].pass &&
     result.v1_freeze_guard.pass &&
-    result.frozen13.pass;
+    result.frozen12.pass &&
+    result.git_blob_integrity.pass;
   return result;
 }
 
