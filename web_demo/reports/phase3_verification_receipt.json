@@ -2,8 +2,8 @@
   "schema": "v2_web_demo_phase3_verification_receipt",
   "version": "1.0",
   "task": "WebDemo-P3-ArbitrationStageUI",
-  "date_utc": "2027-01-01T01:13:51.326Z",
-  "wall_s": 1.0774412,
+  "date_utc": "2027-01-01T02:17:40.205Z",
+  "wall_s": 0.6799824,
   "overall_pass": true,
   "defects": [],
   "inputs_sha256": {
@@ -337,21 +337,21 @@
     "index_html_exists": true,
     "model_sha_ok": true,
     "traces_ok": true,
-    "js_raw_bytes": 484618,
-    "js_gzip_bytes": 140095,
-    "css_raw_bytes": 40193,
+    "js_raw_bytes": 495067,
+    "js_gzip_bytes": 143170,
+    "css_raw_bytes": 38875,
     "js_raw_budget_bytes": 512000,
     "js_gzip_budget_bytes": 163840,
     "assets": [
       {
-        "file": "assets/index-BmPV7naY.js",
-        "bytes": 484618,
-        "gzip_bytes": 140095
+        "file": "assets/index-Bveum2pg.css",
+        "bytes": 38875,
+        "gzip_bytes": 7966
       },
       {
-        "file": "assets/index-Dfe8inYt.css",
-        "bytes": 40193,
-        "gzip_bytes": 7890
+        "file": "assets/index-DQ5-TIYG.js",
+        "bytes": 495067,
+        "gzip_bytes": 143170
       }
     ],
     "no_external_cdn": true,

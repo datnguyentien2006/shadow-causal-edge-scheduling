@@ -1,0 +1,27 @@
+{
+  "schema": "v22_baseline_invariance_v1",
+  "generated_utc": "2027-01-01T02:14:07Z",
+  "wall_s": 0.269245,
+  "baseline_head": "dacf413d16d78379b2d8889add67ad7e2fcd33da",
+  "inputs_sha256": {
+    "baseline_scenarios_json": "261d0d1083e9b04a2e65d248fc4fe6aaa6ede0fa4036d47f0129bc1fb39734b7",
+    "baseline_matrix_json": "fc141c1bb21528f8183689eddab595c6d23b3f6e6b79c217149f9de636fc2e66",
+    "current_scenarios_json": "261d0d1083e9b04a2e65d248fc4fe6aaa6ede0fa4036d47f0129bc1fb39734b7",
+    "current_receipt": "32c98ab8bb84eb044958b64bc034e99b592a7c7356eb6cd2be053807ddb422d6",
+    "current_stochasticLab_ts": "26196bb90b5d1d8ff28e4fb69c83fbf3c7596f14b80872d43e1dad593a680349"
+  },
+  "scenario_count": 150,
+  "scenario_mismatches": [],
+  "custom_seed_scenarios_checked": 3,
+  "custom_mismatches": [],
+  "matrix_cells_checked": 12,
+  "matrix_mismatches": [],
+  "spot_m1_mismatches": [],
+  "gates_mismatches": [],
+  "scramble_mismatches": [],
+  "all_150_seed_outputs_bit_identical": true,
+  "all_gates_identical": true,
+  "scramble_identical": true,
+  "receipt_sha256": "32c98ab8bb84eb044958b64bc034e99b592a7c7356eb6cd2be053807ddb422d6",
+  "wall_s_method": "measured Python time.perf_counter around baseline-esbuild + current-esbuild + 150-scenario recomputation and receipt comparison"
+}

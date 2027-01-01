@@ -1,0 +1,427 @@
+{
+  "schema": "v22_release_qa_receipt_v1",
+  "generated_utc": "2027-01-01T02:18:34Z",
+  "wall_s": 90.967022,
+  "final_reconciliation_wall_s": 0.267584,
+  "final_reconciled_utc": "2027-01-01T02:22:09Z",
+  "branch": "v2-adapter-ai",
+  "head": "dacf413d16d78379b2d8889add67ad7e2fcd33da",
+  "baseline": "dacf413d16d78379b2d8889add67ad7e2fcd33da",
+  "release_decision": "GO",
+  "critical_count": 0,
+  "major_count": 0,
+  "minor_count": 6,
+  "minor_count_definition": "Formal MINOR findings in on-disk receipts: cleanroom_oracle 5 MINOR (F-natural-condA_fixed, F-natural-condB_fixed, F-natural-condA_v22c, F-natural-condB_v22c, F-C4) + cleanroom_e2e 1 MINOR (CR-04) = 6. Favicon 404 (count 1, disclosed in white + e2e receipts) and sandboxEnv authorized_sandbox_v202 divergence from the historical snapshot are disclosed non-gate items, not formal MINOR findings.",
+  "white_default_verified": true,
+  "tab2_above_the_fold_rects": {
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "controls": {
+      "generate": {
+        "selector": "[data-testid=\"btn-generate-random\"]",
+        "exists": true,
+        "x": 100,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 100,
+        "right": 251.296875,
+        "bottom": 182.125,
+        "width": 151.296875,
+        "height": 36,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "tier_calm": {
+        "selector": "[data-testid=\"lab-tier-calm\"]",
+        "exists": true,
+        "x": 262.296875,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 262.296875,
+        "right": 346.1875,
+        "bottom": 182.125,
+        "width": 83.890625,
+        "height": 36,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "tier_dynamic": {
+        "selector": "[data-testid=\"lab-tier-dynamic\"]",
+        "exists": true,
+        "x": 348.1875,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 348.1875,
+        "right": 473.3125,
+        "bottom": 182.125,
+        "width": 125.125,
+        "height": 36,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "tier_storm": {
+        "selector": "[data-testid=\"lab-tier-storm\"]",
+        "exists": true,
+        "x": 475.3125,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 475.3125,
+        "right": 573.75,
+        "bottom": 182.125,
+        "width": 98.4375,
+        "height": 36,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "seed_input": {
+        "selector": "[data-testid=\"lab-seed-input\"]",
+        "exists": true,
+        "x": 584.75,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 584.75,
+        "right": 696.75,
+        "bottom": 182.125,
+        "width": 112,
+        "height": 36,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "apply_seed": {
+        "selector": "[data-testid=\"lab-apply-seed\"]",
+        "exists": true,
+        "x": 704.75,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 704.75,
+        "right": 758.515625,
+        "bottom": 182.125,
+        "width": 53.765625,
+        "height": 36,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "comparator": {
+        "selector": "[data-testid=\"lab-comparator\"]",
+        "exists": true,
+        "x": 766.515625,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 766.515625,
+        "right": 956.515625,
+        "bottom": 182.125,
+        "width": 190,
+        "height": 36,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "run_10": {
+        "selector": "[data-testid=\"btn-run-10-seeds\"]",
+        "exists": true,
+        "x": 964.515625,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 964.515625,
+        "right": 1105.65625,
+        "bottom": 182.125,
+        "width": 141.140625,
+        "height": 36,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "sparkline": {
+        "selector": "[data-testid=\"random-input-sparkline\"]",
+        "exists": true,
+        "x": 535.390625,
+        "y": 234.625,
+        "top": 234.625,
+        "left": 535.390625,
+        "right": 1157,
+        "bottom": 306.625,
+        "width": 621.609375,
+        "height": 72,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1"
+      }
+    },
+    "all_visible_above_fold": true,
+    "tab2_button_max_bottom": 182.125,
+    "sparkline_bottom": 306.625,
+    "no_document_horizontal_overflow": true,
+    "no_scroll_after_tab_click": true,
+    "topbar_no_overlap_at_1280": true
+  },
+  "three_click_random_mutation_verified": true,
+  "three_click_random_mutation": {
+    "seeds": [
+      "3274663197",
+      "1354626264",
+      "794422980",
+      "4153807014"
+    ],
+    "fingerprints": [
+      "Seed #3274663197 · Average (Dynamic) · N=15 · Cond A · b_cap=2256 · p_loss=0.09 · 4 outage waves · 3 burst waves · 3 derating waves · fp:a65d5f55",
+      "Seed #1354626264 · Average (Dynamic) · N=24 · Cond A · b_cap=2067 · p_loss=0.12 · 2 outage waves · 3 burst waves · 2 derating waves · fp:968f9108",
+      "Seed #794422980 · Average (Dynamic) · N=23 · Cond B · b_cap=2537 · p_loss=0.07 · 2 outage waves · 3 burst waves · 2 derating waves · fp:d440bb50",
+      "Seed #4153807014 · Average (Dynamic) · N=19 · Cond A · b_cap=1833 · p_loss=0.09 · 3 outage waves · 2 burst waves · 2 derating waves · fp:cf329778"
+    ],
+    "path_d_sha256": [
+      "60cedebba1e166478efdd8d1204cb5408984cb637d4abab55be71c340ddc349b",
+      "cea04d1ef264dcd9fb5001e152cf2c8af779a2eebbe1217b3741d5e6903670f3",
+      "3ef599f2748f0027a53e876d61ae551d7a49e5dde5ad03dba827c65619ca2930",
+      "94d4ae59c653f6abb33be4cc7098e8d40ea1cbcedb66753f3923d1ee4652b0de"
+    ],
+    "real_mouse_clicks": [
+      {
+        "click": 1,
+        "x": 175.6484375,
+        "y": 164.125,
+        "rect": {
+          "x": 175.6484375,
+          "y": 164.125,
+          "width": 151.296875,
+          "height": 36,
+          "top": 146.125,
+          "bottom": 182.125
+        }
+      },
+      {
+        "click": 2,
+        "x": 175.6484375,
+        "y": 164.125,
+        "rect": {
+          "x": 175.6484375,
+          "y": 164.125,
+          "width": 151.296875,
+          "height": 36,
+          "top": 146.125,
+          "bottom": 182.125
+        }
+      },
+      {
+        "click": 3,
+        "x": 175.6484375,
+        "y": 164.125,
+        "rect": {
+          "x": 175.6484375,
+          "y": 164.125,
+          "width": 151.296875,
+          "height": 36,
+          "top": 146.125,
+          "bottom": 182.125
+        }
+      }
+    ]
+  },
+  "edge_cdp_pass": true,
+  "evidence": {
+    "receipts": [
+      {
+        "path": "web_demo/reports/v22_w1_ux_audit.json",
+        "bytes": 61201,
+        "sha256": "a8d2bfa567e90bc44effcec684987be30f28e53ea0d3af531d32177ff3d4d4de",
+        "wall_s": 47.749024,
+        "pass": null
+      },
+      {
+        "path": "web_demo/reports/v22_white_ui_cdp_receipt.json",
+        "bytes": 22515,
+        "sha256": "ac9ced323760f80fa7683beec3f70426abc5cfbb4601fde0b918a73d9139eaa4",
+        "wall_s": 63.3314547,
+        "pass": true
+      },
+      {
+        "path": "web_demo/reports/v21_stochastic_150seed_receipt.json",
+        "bytes": 270953,
+        "sha256": "971fb93ed537841521357e8242f3f076b9c78a25c62e29f69f23b2e893064476",
+        "wall_s": 63.3314547,
+        "pass": true
+      },
+      {
+        "path": "web_demo/reports/v21_stochastic_and_cdp_receipt.json",
+        "bytes": 52751,
+        "sha256": "c13f883943157ad584d1df13d8fef9e6a8aedc9a2fac9dce2c4a57c3aae74b3f",
+        "wall_s": 63.3314547,
+        "pass": true
+      },
+      {
+        "path": "web_demo/reports/v22_baseline_invariance.json",
+        "bytes": 1313,
+        "sha256": "abd65cd31041f5f8194ee770b08c852d9e115970bcb669f9b674dec209865f80",
+        "wall_s": 0.269245,
+        "pass": true
+      },
+      {
+        "path": "web_demo/reports/phase1_ts_parity_receipt.json",
+        "bytes": 21473,
+        "sha256": "e03d52da7aaeb7b58ed3f88434fa6ff4ea8fe4b577971b3c09837bebe4d59cdb",
+        "wall_s": 7.895540699995763,
+        "pass": true
+      },
+      {
+        "path": "web_demo/reports/phase2_verification_receipt.json",
+        "bytes": 8739,
+        "sha256": "82cd661e5fa834a2a9ab27994107830de2552b1ea219d9b9895b445aa3239103",
+        "wall_s": 7.1100311000000005,
+        "pass": true
+      },
+      {
+        "path": "web_demo/reports/phase3_verification_receipt.json",
+        "bytes": 11962,
+        "sha256": "54bef3955b199499b564cbd63c6067b2a0875dc928e9185f844c3e6f0d6e6046",
+        "wall_s": 0.6799824,
+        "pass": true
+      },
+      {
+        "path": "web_demo/reports/phase4_verification_receipt.json",
+        "bytes": 38875,
+        "sha256": "de4ec5b01f54a28d5f316ffda138028f8a49cb771bc4c17ef1c0e294c98f5254",
+        "wall_s": 0.172881,
+        "pass": true
+      },
+      {
+        "path": "web_demo/reports/phase5_verification_receipt.json",
+        "bytes": 52074,
+        "sha256": "d05545bfde658945192537ccb8e0d178f03330b297edf4ce9685a23dd19d50ea",
+        "wall_s": 0.9622915000000001,
+        "pass": true
+      },
+      {
+        "path": "web_demo/reports/cleanroom_oracle_receipt.json",
+        "bytes": 118903,
+        "sha256": "605ecea50ff608fdb0443bcb2037eb87ddac7d498269dc823ff4f44dfd5dee13",
+        "wall_s": 75.44695472717285,
+        "pass": true
+      },
+      {
+        "path": "web_demo/reports/cleanroom_e2e_ui_receipt.json",
+        "bytes": 162427,
+        "sha256": "0a6a4c8258c5108106b360a2d4fe9c0cd34d55b23382417024e81e527bd7ea05",
+        "wall_s": 25.8209966,
+        "pass": true
+      },
+      {
+        "path": "web_demo/reports/v21_release_qa_receipt.json",
+        "bytes": 32995,
+        "sha256": "e27aaa67429dec55e39974dcfe8335da45a49b1f7ad33453377f66dbbc3b5eca",
+        "wall_s": 0.021,
+        "pass": true
+      }
+    ],
+    "source_files_sha256_match": true,
+    "mismatches": []
+  },
+  "non_regression": {
+    "p1": {
+      "wall_s": 7.895540699995763,
+      "overall_pass": true,
+      "defects": 0,
+      "max_abs_diff": 3.3306690738754696e-16,
+      "model_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "model_bytes": 164059
+    },
+    "p2": {
+      "wall_s": 7.1100311000000005,
+      "overall_pass": true,
+      "defects": 0,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    "p3": {
+      "wall_s": 0.6799824,
+      "overall_pass": true,
+      "defects": 0
+    },
+    "p4": {
+      "wall_s": 0.172881,
+      "overall_pass": true,
+      "defects": 0
+    },
+    "p5": {
+      "wall_s": 0.9622915000000001,
+      "overall_pass": true,
+      "defects": 0
+    },
+    "oracle": {
+      "wall_s": 75.44695472717285,
+      "verified_true": 21,
+      "minor": 5,
+      "critical": 0,
+      "major": 0,
+      "errors": 0,
+      "locked_splits_accessed": false
+    },
+    "cleanroom_e2e": {
+      "wall_s": 25.8209966,
+      "pillars_pass": "5/5",
+      "defects": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 1,
+      "verified_true": 7
+    },
+    "matrix_150_bit_identical": true,
+    "gates": {
+      "calm_zero_harm_no_invariant_or_runaway": true,
+      "dynamic_beats_fixed_c2": true,
+      "dynamic_beats_scrambled": true,
+      "storm_beats_fixed_c2": true,
+      "storm_beats_scrambled": true,
+      "storm_trust_on_beats_trust_off": true
+    },
+    "en_vi_keys": "394/394"
+  },
+  "immutability": {
+    "v1_guard": "11/11",
+    "frozen12": "12/12",
+    "sandboxEnv_unchanged": true,
+    "diffs_outside_web_demo": 0,
+    "untracked_outside_baseline": 154,
+    "tags_unchanged": true
+  },
+  "findings": [
+    {
+      "id": "F-natural-condA_fixed",
+      "severity": "MINOR",
+      "source": "web_demo/reports/cleanroom_oracle_receipt.json"
+    },
+    {
+      "id": "F-natural-condB_fixed",
+      "severity": "MINOR",
+      "source": "web_demo/reports/cleanroom_oracle_receipt.json"
+    },
+    {
+      "id": "F-natural-condA_v22c",
+      "severity": "MINOR",
+      "source": "web_demo/reports/cleanroom_oracle_receipt.json"
+    },
+    {
+      "id": "F-natural-condB_v22c",
+      "severity": "MINOR",
+      "source": "web_demo/reports/cleanroom_oracle_receipt.json"
+    },
+    {
+      "id": "F-C4",
+      "severity": "MINOR",
+      "source": "web_demo/reports/cleanroom_oracle_receipt.json"
+    },
+    {
+      "id": "CR-04",
+      "severity": "MINOR",
+      "source": "web_demo/reports/cleanroom_e2e_ui_receipt.json"
+    }
+  ],
+  "blocking_issues": [],
+  "go_rule": "GO ONLY IF critical_count===0 && major_count===0 AND white_default_verified true AND all Tab-2 generator controls above fold (bottom<=800, top>=0, width/height>0) AND 3-click seed/fingerprint/sparkline mutation verified AND 150-seed outputs bit-identical AND P1-P5 + Clean-Room all pass. Evaluated on final disk: 0===0 && 0===0 true; white_default_verified true; all 9 controls satisfy top>=0/bottom<=800/width>0/height>0 (button max bottom 182.125, sparkline bottom 306.625); 3-click verified (4 distinct seeds/fingerprints/path hashes); all_150_seed_outputs_bit_identical true with final matrix values identical to old baseline; P1-P5 overall_pass true, oracle gate pass, e2e pillars 5/5. Therefore GO.",
+  "snapshot_note": "Original audit snapshot 2027-01-01T02:18:34Z (wall_s 90.967022 = perf_counter first audit command to final verification command). Final reconciliation 2027-01-01T02:22:09Z (final_reconciliation_wall_s 0.267584, perf_counter around final re-read script) after parallel bf-qa-code reruns refreshed white/150-seed/CDP receipts (generated 2027-01-01T02:20:42.019Z), cleanroom_e2e (2027-01-01T02:19:34.942Z) and cleanroom_oracle. P1-P5, W1 audit, baseline invariance and old v21_release_qa verified unchanged from original snapshot hashes/bytes/walls. Baseline-invariance receipt current_receipt hash (32c98ab8...) predates the QA rerun file rewrite; final-disk scenario/matrix/gate values recomputed identical (old-vs-current matrix diff [], gates equal, stochasticLab disk hash 26196bb9... and additions-only 316/0 unchanged). Primary must reconcile final hashes at persistence if refreshed again; GO conclusions unchanged."
+}

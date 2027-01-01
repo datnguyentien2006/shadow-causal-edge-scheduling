@@ -3,12 +3,12 @@
   "version": "1.0",
   "task": "Clean-room Node/ESBuild E2E + real UI/dist audit (V2.0.1 hotfix, branch v2-adapter-ai uncommitted)",
   "agent": "bf-work-impl-b",
-  "date_utc": "2027-01-01T01:16:08.340Z",
-  "start_utc": "2027-01-01T01:15:41.080Z",
-  "wall_s": 27.2597477,
+  "date_utc": "2027-01-01T02:19:34.942Z",
+  "start_utc": "2027-01-01T02:19:09.121Z",
+  "wall_s": 25.8209966,
   "git": {
     "branch": "v2-adapter-ai",
-    "head": "de3edf11e89e0b10b88105e87a49fb36a32c920f"
+    "head": "dacf413d16d78379b2d8889add67ad7e2fcd33da"
   },
   "provenance": {
     "node_version": "v24.21.0",
@@ -91,21 +91,21 @@
     ],
     "dist_files": [
       {
-        "path": "web_demo/dist/assets/index-BmPV7naY.js",
+        "path": "web_demo/dist/assets/index-Bveum2pg.css",
         "missing": false,
-        "sha256": "bf46e754d6ac83f44f945bb87f1b1815f6e123061794a228088ce90fb63ea733",
-        "bytes": 484618
+        "sha256": "ae92c46b8d53f9c604f575c71f66967a7b234cd8813f09f12949e8311c107cc4",
+        "bytes": 38875
       },
       {
-        "path": "web_demo/dist/assets/index-Dfe8inYt.css",
+        "path": "web_demo/dist/assets/index-DQ5-TIYG.js",
         "missing": false,
-        "sha256": "f87d9e9a29c8796e6c7dde22659e69c5a403036cd010989d757a326595aaf6fb",
-        "bytes": 40193
+        "sha256": "5994a6f06c02734a34808fd2b9bb44dd3f57a82b653865a73ac7eaffaf72cea4",
+        "bytes": 495067
       },
       {
         "path": "web_demo/dist/index.html",
         "missing": false,
-        "sha256": "bc30893327bd73973c92d0f1447c89afe370248b8455e21bdc18aa6dad9cdf73",
+        "sha256": "f417caee23e8ad767c8e2e403ce7e9482a18bbc0ff65dec8c22e79966ff9a74c",
         "bytes": 1423
       },
       {
@@ -149,62 +149,62 @@
       {
         "path": "web_demo/src/App.tsx",
         "missing": false,
-        "sha256": "bb7010271e2c922ba51b065547b074e7fdecfff98d9f452bc73ad069cd797dfe",
-        "bytes": 14331
+        "sha256": "43c53ac951b91e045fa0ab806bb49be63aa7eb246489386a91405b1f70b60575",
+        "bytes": 14707
       },
       {
         "path": "web_demo/src/components/ArbitrationStage.tsx",
         "missing": false,
-        "sha256": "04425345bdf8dc45b3eea4c042cc13208e556e63ff4351d0d62d56a36ca3c7c2",
-        "bytes": 46612
+        "sha256": "2f7640e7afea611395b31b3772b1329acf1aa297ae21823a524e13e673a005a0",
+        "bytes": 46558
       },
       {
         "path": "web_demo/src/components/BrainInspector.tsx",
         "missing": false,
-        "sha256": "57d3f9dacf50be468c3ee7246539f4ea7344049573f5b800d66e2b37d4335607",
+        "sha256": "fd1d7c220852fb1af978c2cd10bc099618cdeb925054a48ad58caa722aee1186",
         "bytes": 19555
       },
       {
         "path": "web_demo/src/components/PaperInfoDrawer.tsx",
         "missing": false,
-        "sha256": "72272494d71c8e9b26f8f1dfad15b8f341018c96d793b1f6311280af65b1607f",
-        "bytes": 12446
+        "sha256": "916bf1835bb37a779d2b6614fc980047349e85e9ab7bb6900ca13865a4d941f5",
+        "bytes": 12443
       },
       {
         "path": "web_demo/src/components/PlaybackBar.tsx",
         "missing": false,
-        "sha256": "5a78bc77d5a4d0046abc0a035d855dc7bd78ca3fe6cc435447f69d0c7c1682ff",
-        "bytes": 8464
+        "sha256": "8bb2f97f6fb9944ac0c285a42c5a1b6b78c75641f64f4f5d5764ad9558fea3eb",
+        "bytes": 8478
       },
       {
         "path": "web_demo/src/components/PolicyRacePanel.tsx",
         "missing": false,
-        "sha256": "983c1c47c7f1c95d9b73075af54c0e442a179acae07fea302eb3372d275faa4b",
-        "bytes": 25464
+        "sha256": "278f6e8a15fcb3686e2c20e3bb25de6f97f1b14ee96106b48592d5aab8edc1da",
+        "bytes": 26887
       },
       {
         "path": "web_demo/src/components/StochasticLabPanel.tsx",
         "missing": false,
-        "sha256": "2e95268952ae47ce06921a58db7c93c9d72ece51373872ca80d3a22dc378f43d",
-        "bytes": 13359
+        "sha256": "6c55c09dd48372c9b2d9f3ac89a496985e5b7e7245030e17142e23bae934ccd4",
+        "bytes": 20143
       },
       {
         "path": "web_demo/src/components/TelemetryStrip.tsx",
         "missing": false,
-        "sha256": "8c0fa1aa2e988d8932c0d292beb896bb8698baf9c5da07e7eb3fe8c28cbbee44",
-        "bytes": 12023
+        "sha256": "03b4bada4e5b393e28c17d4239a08cd45c8b447336a1a61e51d9665d0aa70a8d",
+        "bytes": 12010
       },
       {
         "path": "web_demo/src/components/TopBar.tsx",
         "missing": false,
-        "sha256": "2a9cf41c5db512e1814295f6ebbfbe1440a5a0d03a6274873e78c419e4fc89b7",
-        "bytes": 12898
+        "sha256": "7843f78ec678d0bb26230a4ea592f08e93e497a225703c421accb1180399c170",
+        "bytes": 14295
       },
       {
         "path": "web_demo/src/components/WalkthroughBanner.tsx",
         "missing": false,
-        "sha256": "24bac5e23ad8e0e0ce3b205d418fc29e1150c35740b617b6ce10adff6cd87714",
-        "bytes": 6497
+        "sha256": "d50fad473a42959d00f32a9483c01718cba4718ec5548ee84ed7df8e88ff272d",
+        "bytes": 6484
       },
       {
         "path": "web_demo/src/engine/index.ts",
@@ -245,8 +245,8 @@
       {
         "path": "web_demo/src/engine/stochasticLab.ts",
         "missing": false,
-        "sha256": "cd547c481771f0eedab8ad2ee43e9ebaf9dd628738ba39ccf3b5fded0d65de51",
-        "bytes": 38083
+        "sha256": "26196bb90b5d1d8ff28e4fb69c83fbf3c7596f14b80872d43e1dad593a680349",
+        "bytes": 47721
       },
       {
         "path": "web_demo/src/engine/types.ts",
@@ -257,8 +257,8 @@
       {
         "path": "web_demo/src/hooks/useSimulationController.ts",
         "missing": false,
-        "sha256": "74cae023547d6d17c3864e1caabba439512e28ff74985effed9b725ea330fd9d",
-        "bytes": 77599
+        "sha256": "3cbcb7812a7a0908a52c503f9a5f69ed4137389fc8802ad26c0e629ac4b715af",
+        "bytes": 77928
       },
       {
         "path": "web_demo/src/i18n/LocaleContext.tsx",
@@ -269,13 +269,13 @@
       {
         "path": "web_demo/src/i18n/translations.ts",
         "missing": false,
-        "sha256": "d6da3af69187fee92b0edda91b9e3e94d6f6a1f3177a86ce3b74fd5990f685e6",
-        "bytes": 72419
+        "sha256": "4b209c0cbeb75a3c2b200fba169a3ffb1e4407e15c5511715011cc1a7f8e7de9",
+        "bytes": 73492
       },
       {
         "path": "web_demo/src/index.css",
         "missing": false,
-        "sha256": "f1d6b40aa877a3eecd26d1f3e24eb6f4bc991a317a1339a6be86e9097daac7c9",
+        "sha256": "55dad476a27475a169c31172acc5b15487f731f3a6c2a414fdee1e3e3f1fec97",
         "bytes": 2686
       },
       {
@@ -301,9 +301,9 @@
   },
   "compilation": {
     "method": "Fresh esbuild bundle of web_demo/src/** (engine + simulation controller + walkthrough + translations) into a unique .cleanroom_tmp_* dir under web_demo/; external [react]; define import.meta.env.BASE_URL=\"./\"; temp dir removed in finally (no .parity_build/fixtures/__pycache__ created).",
-    "temp_dir": ".cleanroom_tmp_BU2ly4",
-    "bundle_sha256": "2ca4d092153c0bc1036da96841a62d7f2b789e38112b2d497ebcd3da211f47e7",
-    "bundle_bytes": 278295,
+    "temp_dir": ".cleanroom_tmp_ayn8dj",
+    "bundle_sha256": "493991a22141e31044766eff51f731b86c28c9ee103c91cbcd90dfd3e03ebd12",
+    "bundle_bytes": 279807,
     "temp_dir_removed": true,
     "actor_param_count": 6023,
     "param_breakdown": {
@@ -4201,15 +4201,15 @@
           "pass": true,
           "evidence": [
             {
-              "line": 465,
+              "line": 468,
               "snippet": "const backH = layout.colH * clamp(smoothRb, 0, 1);"
             },
             {
-              "line": 739,
+              "line": 743,
               "snippet": "const ceilY = layout.colY + layout.colH * (1 - 0.45);"
             },
             {
-              "line": 757,
+              "line": 761,
               "snippet": "const rpqY = layout.colY + layout.colH * (1 - clamp(snap.right.rbBase, 0, 1));"
             }
           ]
@@ -4218,11 +4218,11 @@
           "pass": true,
           "evidence": [
             {
-              "line": 154,
+              "line": 157,
               "snippet": "function peakQueue(snap: StageSnapshot): { peakQ: number; peakIdx: number; freshShare: number } {"
             },
             {
-              "line": 586,
+              "line": 590,
               "snippet": "const fillFrac = clamp(peak.peakQ / snap.bCap, 0, 1);"
             }
           ]
@@ -4244,7 +4244,7 @@
           "pass": true,
           "evidence": [
             {
-              "line": 180,
+              "line": 183,
               "snippet": "fresh: node.believedQFresh ?? node.qFresh,"
             },
             {
@@ -4292,7 +4292,7 @@
           "pass": true,
           "evidence": [
             {
-              "line": 115,
+              "line": 137,
               "snippet": "{t('Snapshot SLA_v3')}"
             },
             {
@@ -4309,7 +4309,7 @@
               "snippet": "? t('Full [0, 0.45] (unbounded buffer)')"
             },
             {
-              "line": 538,
+              "line": 542,
               "snippet": "const badgeText = view.t('b_cap = ∞ (unbounded)');"
             }
           ]
@@ -4318,11 +4318,11 @@
           "pass": true,
           "evidence": [
             {
-              "line": 74,
+              "line": 96,
               "snippet": "deltaSla < -1e-12 ? t('Right wins') : deltaSla > 1e-12 ? t('Left wins') : t('Tie');"
             },
             {
-              "line": 53,
+              "line": 75,
               "snippet": "? 'border-rose-300 bg-white dark:border-rose-700/60 dark:bg-slate-900'"
             }
           ]
@@ -4331,7 +4331,7 @@
           "pass": true,
           "evidence": [
             {
-              "line": 46,
+              "line": 68,
               "snippet": ": `${t('Live TS float64 engine · in-browser sandbox')} · ${t('V1-Aligned 60-FPS Fluid Sandbox (Live 6,023-param ShadowNet-V2.2c)')}`;"
             },
             {
@@ -4339,7 +4339,7 @@
               "snippet": "\"Live sandbox, Cond B, N=64. The permutation-invariant NodeMLP was trained only at N=6 and N=32, yet it runs zero-shot here in your browser (0.117 ms (Phase-2 benchmark), measured mean 0.1173 ms at N=64 on the desktop rig).\","
             },
             {
-              "line": 223,
+              "line": 227,
               "snippet": "\"Cond-B Buffer Stress (N=32, ρ=0.87 + Backlog Burst)\": \"Cond-B Buffer Stress (N=32, ρ=0.87 + Backlog Burst)\","
             }
           ]
@@ -4377,8 +4377,8 @@
       },
       "i18n_parity": {
         "pass": true,
-        "en_key_count": 382,
-        "vi_key_count": 382,
+        "en_key_count": 394,
+        "vi_key_count": 394,
         "missing_in_vi": [],
         "extra_in_vi": [],
         "empty_en_values": 0,
@@ -4399,32 +4399,32 @@
     "pillar5_http_and_browser": {
       "http": {
         "server_started": true,
-        "port": 64690,
+        "port": 64449,
         "index": {
           "path": "/shadow-causal-edge-scheduling/",
           "status": 200,
           "bytes": 1423,
-          "sha256": "bc30893327bd73973c92d0f1447c89afe370248b8455e21bdc18aa6dad9cdf73",
-          "disk_sha256": "bc30893327bd73973c92d0f1447c89afe370248b8455e21bdc18aa6dad9cdf73",
+          "sha256": "f417caee23e8ad767c8e2e403ce7e9482a18bbc0ff65dec8c22e79966ff9a74c",
+          "disk_sha256": "f417caee23e8ad767c8e2e403ce7e9482a18bbc0ff65dec8c22e79966ff9a74c",
           "pass": true
         },
         "asset_refs": [
           {
-            "ref": "./assets/index-BmPV7naY.js",
-            "request_path": "/shadow-causal-edge-scheduling/assets/index-BmPV7naY.js",
+            "ref": "./assets/index-DQ5-TIYG.js",
+            "request_path": "/shadow-causal-edge-scheduling/assets/index-DQ5-TIYG.js",
             "status": 200,
-            "bytes": 484618,
-            "disk_sha256": "bf46e754d6ac83f44f945bb87f1b1815f6e123061794a228088ce90fb63ea733",
-            "http_sha256": "bf46e754d6ac83f44f945bb87f1b1815f6e123061794a228088ce90fb63ea733",
+            "bytes": 495067,
+            "disk_sha256": "5994a6f06c02734a34808fd2b9bb44dd3f57a82b653865a73ac7eaffaf72cea4",
+            "http_sha256": "5994a6f06c02734a34808fd2b9bb44dd3f57a82b653865a73ac7eaffaf72cea4",
             "pass": true
           },
           {
-            "ref": "./assets/index-Dfe8inYt.css",
-            "request_path": "/shadow-causal-edge-scheduling/assets/index-Dfe8inYt.css",
+            "ref": "./assets/index-Bveum2pg.css",
+            "request_path": "/shadow-causal-edge-scheduling/assets/index-Bveum2pg.css",
             "status": 200,
-            "bytes": 40193,
-            "disk_sha256": "f87d9e9a29c8796e6c7dde22659e69c5a403036cd010989d757a326595aaf6fb",
-            "http_sha256": "f87d9e9a29c8796e6c7dde22659e69c5a403036cd010989d757a326595aaf6fb",
+            "bytes": 38875,
+            "disk_sha256": "ae92c46b8d53f9c604f575c71f66967a7b234cd8813f09f12949e8311c107cc4",
+            "http_sha256": "ae92c46b8d53f9c604f575c71f66967a7b234cd8813f09f12949e8311c107cc4",
             "pass": true
           }
         ],
@@ -4592,163 +4592,163 @@
             "rbEffText": "rb_eff 0.000",
             "muText": "mu -0.273",
             "rbRect": {
-              "x": 47.353126525878906,
-              "y": 427.94921875,
-              "width": 74.0235595703125,
-              "height": 17,
-              "left": 47.353126525878906,
-              "top": 427.94921875,
-              "right": 121.3766860961914,
-              "bottom": 444.94921875
+              "x": 174.1999969482422,
+              "y": 959.75,
+              "width": 51.56976318359375,
+              "height": 12,
+              "left": 174.1999969482422,
+              "top": 959.75,
+              "right": 225.76976013183594,
+              "bottom": 971.75
             },
             "muRect": {
-              "x": 258.04534912109375,
-              "y": 432.94921875,
-              "width": 51.093719482421875,
-              "height": 11,
-              "left": 258.04534912109375,
-              "top": 432.94921875,
-              "right": 309.1390686035156,
-              "bottom": 443.94921875
+              "x": 319.72186279296875,
+              "y": 963.75,
+              "width": 35.171875,
+              "height": 8,
+              "left": 319.72186279296875,
+              "top": 963.75,
+              "right": 354.89373779296875,
+              "bottom": 971.75
             },
             "overlap_area": 0,
             "overlap_x": 0,
-            "overlap_y": 11
+            "overlap_y": 8
           },
           {
             "rbEffText": "rb_eff 0.000",
             "muText": "mu -0.280",
             "rbRect": {
-              "x": 47.353126525878906,
-              "y": 427.94921875,
-              "width": 74.0235595703125,
-              "height": 17,
-              "left": 47.353126525878906,
-              "top": 427.94921875,
-              "right": 121.3766860961914,
-              "bottom": 444.94921875
+              "x": 174.1999969482422,
+              "y": 959.75,
+              "width": 51.56976318359375,
+              "height": 12,
+              "left": 174.1999969482422,
+              "top": 959.75,
+              "right": 225.76976013183594,
+              "bottom": 971.75
             },
             "muRect": {
-              "x": 258.04534912109375,
-              "y": 432.94921875,
-              "width": 51.093719482421875,
-              "height": 11,
-              "left": 258.04534912109375,
-              "top": 432.94921875,
-              "right": 309.1390686035156,
-              "bottom": 443.94921875
+              "x": 319.72186279296875,
+              "y": 963.75,
+              "width": 35.171875,
+              "height": 8,
+              "left": 319.72186279296875,
+              "top": 963.75,
+              "right": 354.89373779296875,
+              "bottom": 971.75
             },
             "overlap_area": 0,
             "overlap_x": 0,
-            "overlap_y": 11
+            "overlap_y": 8
           },
           {
             "rbEffText": "rb_eff 0.000",
             "muText": "mu -0.280",
             "rbRect": {
-              "x": 47.353126525878906,
-              "y": 427.94921875,
-              "width": 74.0235595703125,
-              "height": 17,
-              "left": 47.353126525878906,
-              "top": 427.94921875,
-              "right": 121.3766860961914,
-              "bottom": 444.94921875
+              "x": 174.1999969482422,
+              "y": 959.75,
+              "width": 51.56976318359375,
+              "height": 12,
+              "left": 174.1999969482422,
+              "top": 959.75,
+              "right": 225.76976013183594,
+              "bottom": 971.75
             },
             "muRect": {
-              "x": 258.04534912109375,
-              "y": 432.94921875,
-              "width": 51.093719482421875,
-              "height": 11,
-              "left": 258.04534912109375,
-              "top": 432.94921875,
-              "right": 309.1390686035156,
-              "bottom": 443.94921875
+              "x": 319.72186279296875,
+              "y": 963.75,
+              "width": 35.171875,
+              "height": 8,
+              "left": 319.72186279296875,
+              "top": 963.75,
+              "right": 354.89373779296875,
+              "bottom": 971.75
             },
             "overlap_area": 0,
             "overlap_x": 0,
-            "overlap_y": 11
+            "overlap_y": 8
           },
           {
             "rbEffText": "rb_eff 0.000",
             "muText": "mu -0.286",
             "rbRect": {
-              "x": 47.353126525878906,
-              "y": 427.94921875,
-              "width": 74.0235595703125,
-              "height": 17,
-              "left": 47.353126525878906,
-              "top": 427.94921875,
-              "right": 121.3766860961914,
-              "bottom": 444.94921875
+              "x": 174.1999969482422,
+              "y": 959.75,
+              "width": 51.56976318359375,
+              "height": 12,
+              "left": 174.1999969482422,
+              "top": 959.75,
+              "right": 225.76976013183594,
+              "bottom": 971.75
             },
             "muRect": {
-              "x": 258.04534912109375,
-              "y": 432.94921875,
-              "width": 51.093719482421875,
-              "height": 11,
-              "left": 258.04534912109375,
-              "top": 432.94921875,
-              "right": 309.1390686035156,
-              "bottom": 443.94921875
+              "x": 319.72186279296875,
+              "y": 963.75,
+              "width": 35.171875,
+              "height": 8,
+              "left": 319.72186279296875,
+              "top": 963.75,
+              "right": 354.89373779296875,
+              "bottom": 971.75
             },
             "overlap_area": 0,
             "overlap_x": 0,
-            "overlap_y": 11
+            "overlap_y": 8
           },
           {
             "rbEffText": "rb_eff 0.000",
-            "muText": "mu -0.288",
+            "muText": "mu -0.299",
             "rbRect": {
-              "x": 47.353126525878906,
-              "y": 427.94921875,
-              "width": 74.0235595703125,
-              "height": 17,
-              "left": 47.353126525878906,
-              "top": 427.94921875,
-              "right": 121.3766860961914,
-              "bottom": 444.94921875
+              "x": 174.1999969482422,
+              "y": 959.75,
+              "width": 51.56976318359375,
+              "height": 12,
+              "left": 174.1999969482422,
+              "top": 959.75,
+              "right": 225.76976013183594,
+              "bottom": 971.75
             },
             "muRect": {
-              "x": 258.04534912109375,
-              "y": 432.94921875,
-              "width": 51.093719482421875,
-              "height": 11,
-              "left": 258.04534912109375,
-              "top": 432.94921875,
-              "right": 309.1390686035156,
-              "bottom": 443.94921875
+              "x": 319.72186279296875,
+              "y": 963.75,
+              "width": 35.171875,
+              "height": 8,
+              "left": 319.72186279296875,
+              "top": 963.75,
+              "right": 354.89373779296875,
+              "bottom": 971.75
             },
             "overlap_area": 0,
             "overlap_x": 0,
-            "overlap_y": 11
+            "overlap_y": 8
           },
           {
             "rbEffText": "rb_eff 0.000",
             "muText": "mu -0.291",
             "rbRect": {
-              "x": 47.353126525878906,
-              "y": 427.94921875,
-              "width": 74.0235595703125,
-              "height": 17,
-              "left": 47.353126525878906,
-              "top": 427.94921875,
-              "right": 121.3766860961914,
-              "bottom": 444.94921875
+              "x": 174.1999969482422,
+              "y": 959.75,
+              "width": 51.56976318359375,
+              "height": 12,
+              "left": 174.1999969482422,
+              "top": 959.75,
+              "right": 225.76976013183594,
+              "bottom": 971.75
             },
             "muRect": {
-              "x": 258.04534912109375,
-              "y": 432.94921875,
-              "width": 51.093719482421875,
-              "height": 11,
-              "left": 258.04534912109375,
-              "top": 432.94921875,
-              "right": 309.1390686035156,
-              "bottom": 443.94921875
+              "x": 319.72186279296875,
+              "y": 963.75,
+              "width": 35.171875,
+              "height": 8,
+              "left": 319.72186279296875,
+              "top": 963.75,
+              "right": 354.89373779296875,
+              "bottom": 971.75
             },
             "overlap_area": 0,
             "overlap_x": 0,
-            "overlap_y": 11
+            "overlap_y": 8
           }
         ],
         "svg_overlap_max_area": 0,
@@ -4781,34 +4781,34 @@
             }
           },
           "canvas_scroll_into_view": {
-            "x": 10,
-            "y": 191.75,
-            "width": 1002,
-            "height": 298,
+            "x": 145,
+            "y": 221.75,
+            "width": 720,
+            "height": 556,
             "innerWidth": 1400,
             "innerHeight": 1000,
-            "scrollY": 0,
+            "scrollY": 126,
             "scrollX": 0
           },
           "canvas_rect": {
-            "x": 10,
-            "y": 191.75,
-            "width": 1002,
-            "height": 298
+            "x": 145,
+            "y": 221.75,
+            "width": 720,
+            "height": 556
           },
           "canvas_attempts": 1,
           "canvas_tried_points_sample": [
             {
               "label": "tile_r3c3",
-              "x": 723,
-              "y": 339
+              "x": 646,
+              "y": 488
             }
           ],
           "canvas_attempt_diagnostics_sample": [
             {
               "label": "tile_r3c3",
-              "x": 723,
-              "y": 339,
+              "x": 646,
+              "y": 488,
               "elementAtPoint": {
                 "tag": "CANVAS",
                 "className": "block h-full w-full cursor-default",
@@ -4845,12 +4845,12 @@
         "profile_removed": true,
         "browser_killed": true,
         "static_fallback": null,
-        "topbar_badge_text": "Shadow-Causal Edge Scheduling V2\niFogSim2 · Safe Trust-Region AI\n1 · Paper Replay\n2 · Unseen Random Lab\nLive Weights: v22c_pilot_best.json · 6,023 params · SHA 55c14de8 · float64\nLive Browser Parity vs Python:\n5.55e-17\n✓ < 1e-15\n· inference 0.000 ms\nEN\nVI\nGuided Tour (60s)\nPaper & Parity",
+        "topbar_badge_text": "Shadow-Causal V2\niFogSim2 · Safe Trust-Region AI\n6,023 · 55c14de8\nParity\n5.55e-17\n✓ < 1e-15\n· inference 0.000 ms\n1 · Paper Replay\n2 · Unseen Random Lab\nEN\nVI\nGuided Tour (60s)\nPaper & Parity",
         "console_error_samples": [],
         "pageerror_samples": [],
         "failed_app_request_samples": [],
         "favicon_404_samples": [
-          "http://127.0.0.1:64690/favicon.ico"
+          "http://127.0.0.1:64449/favicon.ico"
         ],
         "pass": true
       },

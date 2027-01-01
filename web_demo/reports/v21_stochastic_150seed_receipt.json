@@ -1,14 +1,14 @@
 {
   "schema": "v21_stochastic_150seed_receipt_v1",
-  "generated_utc": "2027-01-01T01:17:16.293Z",
-  "wall_s": 64.5930908,
+  "generated_utc": "2027-01-01T02:20:42.019Z",
+  "wall_s": 63.3314547,
   "quick_mode": false,
   "count_per_tier": 50,
   "inputs": {
     "script": {
       "path": "C:\\MMT_261\\web_demo\\tests\\verify_v21_stochastic_lab.mjs",
-      "bytes": 85486,
-      "sha256": "9377beb1de11056c58d4c081a0c89f9533b49ac6b2cfef69408fceb65f241c2a"
+      "bytes": 110796,
+      "sha256": "749fbedd9a50fd35d1adbff21f2437dd9db0cfe483b232b06ec5629e9ca6c63e"
     },
     "weights": {
       "path": "C:\\MMT_261\\web_demo\\public\\models\\v22c_pilot_best.json",
@@ -23,8 +23,8 @@
     },
     "stochasticLab": {
       "path": "C:\\MMT_261\\web_demo\\src\\engine\\stochasticLab.ts",
-      "bytes": 38083,
-      "sha256": "cd547c481771f0eedab8ad2ee43e9ebaf9dd628738ba39ccf3b5fded0d65de51"
+      "bytes": 47721,
+      "sha256": "26196bb90b5d1d8ff28e4fb69c83fbf3c7596f14b80872d43e1dad593a680349"
     },
     "sandboxEnv": {
       "path": "C:\\MMT_261\\web_demo\\src\\engine\\sandboxEnv.ts",
@@ -33,8 +33,8 @@
     },
     "stochasticPanel": {
       "path": "C:\\MMT_261\\web_demo\\src\\components\\StochasticLabPanel.tsx",
-      "bytes": 13359,
-      "sha256": "2e95268952ae47ce06921a58db7c93c9d72ece51373872ca80d3a22dc378f43d"
+      "bytes": 20143,
+      "sha256": "6c55c09dd48372c9b2d9f3ac89a496985e5b7e7245030e17142e23bae934ccd4"
     }
   },
   "generator": {
@@ -150,6 +150,8 @@
         "seeds": "1001..1050",
         "unique_fingerprints": 50,
         "distinct_parameter_tuples": 50,
+        "preview_checked": true,
+        "preview_unique_profiles": 50,
         "determinism_ok": true,
         "seed_norm_ok": true
       },
@@ -157,6 +159,8 @@
         "seeds": "2001..2050",
         "unique_fingerprints": 50,
         "distinct_parameter_tuples": 50,
+        "preview_checked": true,
+        "preview_unique_profiles": 50,
         "determinism_ok": true,
         "seed_norm_ok": true
       },
@@ -164,6 +168,8 @@
         "seeds": "3001..3050",
         "unique_fingerprints": 50,
         "distinct_parameter_tuples": 50,
+        "preview_checked": true,
+        "preview_unique_profiles": 50,
         "determinism_ok": true,
         "seed_norm_ok": true
       }
@@ -173,6 +179,8 @@
         "seeds": "1001..1050",
         "unique_fingerprints": 50,
         "distinct_parameter_tuples": 50,
+        "preview_checked": true,
+        "preview_unique_profiles": 50,
         "determinism_ok": true,
         "seed_norm_ok": true
       },
@@ -180,6 +188,8 @@
         "seeds": "2001..2050",
         "unique_fingerprints": 50,
         "distinct_parameter_tuples": 50,
+        "preview_checked": true,
+        "preview_unique_profiles": 50,
         "determinism_ok": true,
         "seed_norm_ok": true
       },
@@ -187,6 +197,8 @@
         "seeds": "3001..3050",
         "unique_fingerprints": 50,
         "distinct_parameter_tuples": 50,
+        "preview_checked": true,
+        "preview_unique_profiles": 50,
         "determinism_ok": true,
         "seed_norm_ok": true
       }
@@ -234,7 +246,7 @@
           "tier": "calm",
           "comparator": "fixed_c2",
           "count": 50,
-          "walls_s": 1.4888109999999999,
+          "walls_s": 1.492682,
           "wins": 3,
           "ties": 46,
           "losses": 1,
@@ -257,7 +269,7 @@
             "medianDeltaSla": 0,
             "bestSeed": 1033,
             "worstSeed": 1015,
-            "elapsedMs": 1487.3738,
+            "elapsedMs": 1490.8462,
             "totalViolations": 0
           },
           "rows": [
@@ -919,7 +931,7 @@
           "tier": "calm",
           "comparator": "rpq",
           "count": 50,
-          "walls_s": 1.4705808000000002,
+          "walls_s": 1.374343,
           "wins": 0,
           "ties": 50,
           "losses": 0,
@@ -942,7 +954,7 @@
             "medianDeltaSla": 0,
             "bestSeed": 1001,
             "worstSeed": 1014,
-            "elapsedMs": 1470.1937,
+            "elapsedMs": 1373.8437000000001,
             "totalViolations": 0
           },
           "rows": [
@@ -1604,7 +1616,7 @@
           "tier": "calm",
           "comparator": "v22c_trust_off",
           "count": 50,
-          "walls_s": 1.8887648999999997,
+          "walls_s": 1.4407810999999997,
           "wins": 0,
           "ties": 50,
           "losses": 0,
@@ -1627,7 +1639,7 @@
             "medianDeltaSla": 0,
             "bestSeed": 1001,
             "worstSeed": 1001,
-            "elapsedMs": 1887.8341,
+            "elapsedMs": 1440.3369000000002,
             "totalViolations": 0
           },
           "rows": [
@@ -2289,7 +2301,7 @@
           "tier": "calm",
           "comparator": "scrambled_v22c",
           "count": 50,
-          "walls_s": 2.0688069,
+          "walls_s": 1.6332560000000003,
           "wins": 0,
           "ties": 48,
           "losses": 2,
@@ -2312,7 +2324,7 @@
             "medianDeltaSla": 0,
             "bestSeed": 1039,
             "worstSeed": 1015,
-            "elapsedMs": 2068.2189,
+            "elapsedMs": 1632.8024999999998,
             "totalViolations": 0
           },
           "rows": [
@@ -2976,7 +2988,7 @@
           "tier": "dynamic",
           "comparator": "fixed_c2",
           "count": 50,
-          "walls_s": 3.0927395000000004,
+          "walls_s": 2.9420574000000004,
           "wins": 39,
           "ties": 0,
           "losses": 11,
@@ -2999,7 +3011,7 @@
             "medianDeltaSla": -1.3942658884770776,
             "bestSeed": 2008,
             "worstSeed": 2021,
-            "elapsedMs": 3091.5379999999996,
+            "elapsedMs": 2939.5754000000006,
             "totalViolations": 0
           },
           "rows": [
@@ -3661,7 +3673,7 @@
           "tier": "dynamic",
           "comparator": "rpq",
           "count": 50,
-          "walls_s": 2.7161887000000005,
+          "walls_s": 2.5706261000000015,
           "wins": 31,
           "ties": 2,
           "losses": 17,
@@ -3684,7 +3696,7 @@
             "medianDeltaSla": -0.009421349254126632,
             "bestSeed": 2034,
             "worstSeed": 2021,
-            "elapsedMs": 2715.1917999999987,
+            "elapsedMs": 2569.6324000000004,
             "totalViolations": 0
           },
           "rows": [
@@ -4346,7 +4358,7 @@
           "tier": "dynamic",
           "comparator": "v22c_trust_off",
           "count": 50,
-          "walls_s": 3.132856100000001,
+          "walls_s": 2.680218199999999,
           "wins": 0,
           "ties": 28,
           "losses": 22,
@@ -4369,7 +4381,7 @@
             "medianDeltaSla": 0,
             "bestSeed": 2004,
             "worstSeed": 2007,
-            "elapsedMs": 3131.5464999999986,
+            "elapsedMs": 2679.2456999999995,
             "totalViolations": 0
           },
           "rows": [
@@ -5031,7 +5043,7 @@
           "tier": "dynamic",
           "comparator": "scrambled_v22c",
           "count": 50,
-          "walls_s": 3.361467699999999,
+          "walls_s": 2.8240421000000007,
           "wins": 31,
           "ties": 2,
           "losses": 17,
@@ -5054,7 +5066,7 @@
             "medianDeltaSla": -0.03380597129291285,
             "bestSeed": 2028,
             "worstSeed": 2021,
-            "elapsedMs": 3360.419900000001,
+            "elapsedMs": 2822.8266000000003,
             "totalViolations": 0
           },
           "rows": [
@@ -5718,7 +5730,7 @@
           "tier": "storm",
           "comparator": "fixed_c2",
           "count": 50,
-          "walls_s": 5.2102743999999985,
+          "walls_s": 4.6579223999999995,
           "wins": 40,
           "ties": 0,
           "losses": 10,
@@ -5741,7 +5753,7 @@
             "medianDeltaSla": -0.37976062243182795,
             "bestSeed": 3005,
             "worstSeed": 3009,
-            "elapsedMs": 5203.322899999999,
+            "elapsedMs": 4651.843000000001,
             "totalViolations": 0
           },
           "rows": [
@@ -6403,7 +6415,7 @@
           "tier": "storm",
           "comparator": "rpq",
           "count": 50,
-          "walls_s": 5.183130099999999,
+          "walls_s": 4.4745805,
           "wins": 35,
           "ties": 0,
           "losses": 15,
@@ -6426,7 +6438,7 @@
             "medianDeltaSla": -0.07548751336632176,
             "bestSeed": 3006,
             "worstSeed": 3024,
-            "elapsedMs": 5169.7369,
+            "elapsedMs": 4469.377199999999,
             "totalViolations": 0
           },
           "rows": [
@@ -7088,7 +7100,7 @@
           "tier": "storm",
           "comparator": "v22c_trust_off",
           "count": 50,
-          "walls_s": 5.654265800000001,
+          "walls_s": 5.451911100000001,
           "wins": 22,
           "ties": 18,
           "losses": 10,
@@ -7111,7 +7123,7 @@
             "medianDeltaSla": 0,
             "bestSeed": 3043,
             "worstSeed": 3048,
-            "elapsedMs": 5647.8922999999995,
+            "elapsedMs": 5442.4360000000015,
             "totalViolations": 0
           },
           "rows": [
@@ -7773,7 +7785,7 @@
           "tier": "storm",
           "comparator": "scrambled_v22c",
           "count": 50,
-          "walls_s": 5.899808900000004,
+          "walls_s": 5.871896400000002,
           "wins": 39,
           "ties": 0,
           "losses": 11,
@@ -7796,7 +7808,7 @@
             "medianDeltaSla": -0.1731173740748595,
             "bestSeed": 3008,
             "worstSeed": 3024,
-            "elapsedMs": 5893.834999999999,
+            "elapsedMs": 5861.838200000002,
             "totalViolations": 0
           },
           "rows": [
@@ -8484,7 +8496,7 @@
           "medianDeltaSla": 0,
           "bestSeed": 1001,
           "worstSeed": 1001,
-          "elapsedMs": 142.12340000000404,
+          "elapsedMs": 157.68699999999808,
           "totalViolations": 0
         },
         "rows": [
@@ -8584,7 +8596,7 @@
           "medianDeltaSla": 0.7401348068221765,
           "bestSeed": 2004,
           "worstSeed": 2005,
-          "elapsedMs": 390.820000000007,
+          "elapsedMs": 364.0561999999991,
           "totalViolations": 0
         },
         "rows": [
@@ -8684,7 +8696,7 @@
           "medianDeltaSla": 0.06619716903588291,
           "bestSeed": 3004,
           "worstSeed": 3002,
-          "elapsedMs": 578.719299999997,
+          "elapsedMs": 571.0981000000029,
           "totalViolations": 0
         },
         "rows": [

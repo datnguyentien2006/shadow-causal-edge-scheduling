@@ -40,6 +40,7 @@ const MANIFEST_PATH = path.join(webDemoRoot, 'public', 'traces', 'manifest.json'
 const BUILD_DIR = path.join(webDemoRoot, '.parity_build_v21');
 const RECEIPT_150 = path.join(webDemoRoot, 'reports', 'v21_stochastic_150seed_receipt.json');
 const RECEIPT_CDP = path.join(webDemoRoot, 'reports', 'v21_stochastic_and_cdp_receipt.json');
+const RECEIPT_V22 = path.join(webDemoRoot, 'reports', 'v22_white_ui_cdp_receipt.json');
 const EXPECTED_MODEL_SHA256 = '55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a';
 const PREFIX = '/shadow-causal-edge-scheduling/';
 const EDGE_PATH = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
@@ -64,6 +65,36 @@ function defect(msg) { GRADER_DEFECTS.push(String(msg)); }
 function warn(msg) { GRADER_WARNINGS.push(String(msg)); }
 
 function sha256Hex(buf) { return crypto.createHash('sha256').update(buf).digest('hex'); }
+function parseCssRgb(css) {
+  const m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?\s*\)/i.exec(String(css || ''));
+  if (!m) return null;
+  return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a: m[4] === undefined ? 1 : Number(m[4]) };
+}
+function rgbLuminance(rgb) {
+  if (!rgb) return null;
+  const lin = (v) => { const c = Number(v) / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+  return 0.2126 * lin(rgb.r) + 0.7152 * lin(rgb.g) + 0.0722 * lin(rgb.b);
+}
+function nearWhiteRgb(rgb) { const lum = rgbLuminance(rgb); return lum !== null && lum > 0.94; }
+function summarizeThemeRaw(raw) {
+  const bodyRgb = parseCssRgb(raw && raw.bodyBackground);
+  const canvasPixel = raw && Array.isArray(raw.canvasPixel) && raw.canvasPixel.length >= 3 ? raw.canvasPixel : null;
+  const canvasRgb = canvasPixel ? { r: canvasPixel[0], g: canvasPixel[1], b: canvasPixel[2], a: canvasPixel[3] } : null;
+  const bodyLum = rgbLuminance(bodyRgb);
+  const canvasLum = rgbLuminance(canvasRgb);
+  return {
+    ...(raw || {}),
+    body_bg_rgb: bodyRgb,
+    body_bg_luminance: bodyLum,
+    body_is_white: Boolean(bodyRgb && bodyRgb.r === 255 && bodyRgb.g === 255 && bodyRgb.b === 255),
+    body_luminance_gt_0_94: bodyLum !== null && bodyLum > 0.94,
+    body_is_dark: bodyLum !== null && bodyLum < 0.2,
+    canvas_pixel_rgb: canvasRgb,
+    canvas_luminance: canvasLum,
+    canvas_is_light: canvasLum !== null && canvasLum > 0.94,
+    canvas_is_dark: canvasLum !== null && canvasLum < 0.2,
+  };
+}
 function fileInfo(abs) {
   if (!fs.existsSync(abs)) return { path: abs, missing: true, bytes: 0, sha256: null };
   const b = fs.readFileSync(abs);
@@ -662,7 +693,7 @@ const pageFns = {
     const input = q('[data-testid="lab-seed-input"]') || [...document.querySelectorAll('input')].find((i) => ['Seed', 'Hạt ngẫu nhiên'].includes(i.getAttribute('aria-label')));
     const fpEl = q('[data-testid="lab-fingerprint"]') || [...document.querySelectorAll('*')].find((e) => e.children.length === 0 && /fp:[0-9a-f]{8}/.test(e.textContent || ''));
     const fp = fpEl ? (fpEl.textContent || '').trim() : null;
-    const tierPressed = [...document.querySelectorAll('button[aria-pressed="true"]')].map((b) => (b.textContent || '').trim()).filter((t) => /Calm|Dynamic|Storm|Yên bình|Linh hoạt|Bão/.test(t));
+    const tierPressed = [...document.querySelectorAll('button[aria-pressed="true"]')].map((b) => (b.textContent || '').trim()).filter((t) => /Calm|Dynamic|Storm|Êm|Động|Bão/.test(t));
     const select = q('[data-testid="lab-comparator"]') || [...document.querySelectorAll('select')].find((s) => ['Comparator', 'Đối thủ so sánh'].includes(s.getAttribute('aria-label')));
     const rows = [...document.querySelectorAll('button')].filter((b) => (b.getAttribute('aria-label') || '').startsWith('Load seed ') || (b.getAttribute('aria-label') || '').startsWith('Tải hạt '));
     const body = document.body ? document.body.innerText : '';
@@ -703,16 +734,155 @@ const pageFns = {
     applyBtn.click();
     return true;
   },
+  themeState: () => {
+    const root = document.documentElement;
+    const body = document.body;
+    const rs = getComputedStyle(root);
+    const bs = getComputedStyle(body);
+    let canvasPixel = null;
+    let canvasSize = null;
+    try {
+      const canvas = document.querySelector('canvas');
+      if (canvas && canvas.width > 0 && canvas.height > 0) {
+        canvasSize = { width: canvas.width, height: canvas.height };
+        const ctx = canvas.getContext('2d');
+        const x = Math.min(6, canvas.width - 1);
+        const y = Math.min(6, canvas.height - 1);
+        const d = ctx.getImageData(x, y, 1, 1).data;
+        canvasPixel = [d[0], d[1], d[2], d[3]];
+      }
+    } catch (err) {
+      canvasPixel = { error: String(err && err.message ? err.message : err) };
+    }
+    const box = document.querySelector('[data-testid="random-input-sparkline"]');
+    const svgBox = box ? box.getBoundingClientRect() : null;
+    return {
+      darkClass: root.classList.contains('dark'),
+      htmlClass: root.className,
+      htmlStyleAttr: root.getAttribute('style'),
+      bodyStyleAttr: body ? body.getAttribute('style') : null,
+      htmlBackground: rs.backgroundColor,
+      bodyBackground: bs.backgroundColor,
+      bodyColor: bs.color,
+      storedTheme: (() => { try { return window.localStorage.getItem('sce-theme'); } catch { return null; } })(),
+      prefersDark: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches,
+      innerWidth: window.innerWidth,
+      innerHeight: window.innerHeight,
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      documentScrollWidth: root.scrollWidth,
+      documentClientWidth: root.clientWidth,
+      canvasSize,
+      canvasPixel,
+      sparklineRect: svgBox ? { top: svgBox.top, bottom: svgBox.bottom, left: svgBox.left, right: svgBox.right, width: svgBox.width, height: svgBox.height } : null,
+    };
+  },
+  measureTab2: (selectors) => {
+    const controls = {};
+    const failures = [];
+    for (const [name, sel] of Object.entries(selectors)) {
+      const el = document.querySelector(sel);
+      if (!el) {
+        controls[name] = { selector: sel, exists: false };
+        failures.push(`${name}:missing`);
+        continue;
+      }
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      const rec = {
+        selector: sel, exists: true,
+        x: r.x, y: r.y, top: r.top, left: r.left, right: r.right, bottom: r.bottom,
+        width: r.width, height: r.height,
+        display: cs.display, visibility: cs.visibility, opacity: cs.opacity,
+      };
+      controls[name] = rec;
+      const visible = rec.width > 0 && rec.height > 0 && rec.top >= 0 && rec.bottom <= 800 && cs.display !== 'none' && cs.visibility !== 'hidden';
+      if (!visible) failures.push(`${name}:top=${rec.top.toFixed(1)},bottom=${rec.bottom.toFixed(1)},w=${rec.width.toFixed(1)},h=${rec.height.toFixed(1)}`);
+    }
+    return {
+      viewport: { width: window.innerWidth, height: window.innerHeight },
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      documentScrollWidth: document.documentElement.scrollWidth,
+      documentClientWidth: document.documentElement.clientWidth,
+      controls,
+      failures,
+      all_visible_above_fold: failures.length === 0,
+    };
+  },
+  sparkState: () => {
+    const input = document.querySelector('[data-testid="lab-seed-input"]');
+    const fpEl = document.querySelector('[data-testid="lab-fingerprint"]');
+    const svg = document.querySelector('[data-testid="random-input-sparkline"]');
+    const path = svg ? svg.querySelector('[data-testid="random-input-profile"]') : null;
+    const d = path ? path.getAttribute('d') : null;
+    const nums = d ? (d.match(/-?(?:\d+\.?\d*|\.\d+)/g) || []) : [];
+    return {
+      seed: input ? input.value : null,
+      fingerprint: fpEl ? (fpEl.textContent || '').trim() : null,
+      sparkline_exists: Boolean(svg),
+      profile_path_exists: Boolean(path),
+      path_d: d,
+      path_number_count: nums.length,
+      path_points_estimate: nums.length / 2,
+      data_point_count: svg ? svg.getAttribute('data-point-count') : null,
+      selector_count: {
+        generate: document.querySelectorAll('[data-testid="btn-generate-random"]').length,
+        run10: document.querySelectorAll('[data-testid="btn-run-10-seeds"]').length,
+        sparkline: document.querySelectorAll('[data-testid="random-input-sparkline"]').length,
+        seedInput: document.querySelectorAll('[data-testid="lab-seed-input"]').length,
+      },
+    };
+  },
+  clickSelectorNoScroll: (sel) => {
+    const el = document.querySelector(sel);
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, width: r.width, height: r.height, top: r.top, bottom: r.bottom };
+  },
+  topbarOverlapAudit: () => {
+    const header = document.querySelector('header');
+    if (!header) return { found: false, overlap_count: -1, overlaps: [] };
+    const modeButtons = [...header.querySelectorAll('button')].filter((b) => /Paper Replay|Unseen Random Lab/.test((b.textContent || '').trim()));
+    const group = modeButtons.length > 0 ? modeButtons[0].parentElement : null;
+    if (!group) return { found: false, overlap_count: -1, overlaps: [] };
+    const gr = group.getBoundingClientRect();
+    const candidates = [...header.querySelectorAll('button, span')].filter((el) => !group.contains(el) && !el.contains(group));
+    const overlaps = [];
+    for (const el of candidates) {
+      const text = (el.textContent || '').trim();
+      if (!text) continue;
+      const r = el.getBoundingClientRect();
+      if (!(r.width > 0 && r.height > 0)) continue;
+      const ox = Math.max(0, Math.min(r.right, gr.right) - Math.max(r.left, gr.left));
+      const oy = Math.max(0, Math.min(r.bottom, gr.bottom) - Math.max(r.top, gr.top));
+      if (ox > 0.5 && oy > 0.5) overlaps.push({ tag: el.tagName, text: text.slice(0, 80), left: r.left, right: r.right, top: r.top, bottom: r.bottom, overlap_area: ox * oy });
+    }
+    const row = header.firstElementChild;
+    return {
+      found: true,
+      group_rect: { left: gr.left, right: gr.right, top: gr.top, bottom: gr.bottom, width: gr.width, height: gr.height },
+      group_center_x: (gr.left + gr.right) / 2,
+      header_center_x: window.innerWidth / 2,
+      overlaps: overlaps.slice(0, 20),
+      overlap_count: overlaps.length,
+      header_scroll_width: row ? row.scrollWidth : null,
+      header_client_width: row ? row.clientWidth : null,
+      header_scroll_height: row ? row.scrollHeight : null,
+      header_client_height: row ? row.clientHeight : null,
+      no_overlap: overlaps.length === 0,
+    };
+  },
   clickNewSeed: () => {
-    const b = document.querySelector('[data-testid="lab-new-seed"]') || [...document.querySelectorAll('button')].find((x) => (x.textContent || '').includes('New Seed') || (x.textContent || '').includes('Hạt mới'));
+    const b = document.querySelector('[data-testid="btn-generate-random"]') || document.querySelector('#lab-new-seed') || [...document.querySelectorAll('button')].find((x) => (x.textContent || '').includes('Generate Random Data') || (x.textContent || '').includes('Tạo dữ liệu ngẫu nhiên') || (x.textContent || '').includes('New Seed') || (x.textContent || '').includes('Hạt mới'));
     if (!b) return false;
     b.click();
     return true;
   },
   clickTier: (tier) => {
-    const map = { calm: ['Best (Calm)', 'Tốt (Yên bình)'], dynamic: ['Average (Dynamic)', 'Trung bình (Linh hoạt)'], storm: ['Worst (Storm)', 'Xấu (Bão)'] };
+    const map = { calm: ['Best (Calm)', 'Tốt nhất (Êm)', 'Tốt (Yên bình)'], dynamic: ['Average (Dynamic)', 'Trung bình (Động)', 'Trung bình (Linh hoạt)'], storm: ['Worst (Storm)', 'Tệ nhất (Bão)', 'Xấu (Bão)'] };
     const labels = map[tier] || [];
-    const b = [...document.querySelectorAll('button')].find((x) => x.getAttribute('data-tier') === tier || labels.includes((x.textContent || '').trim()));
+    const b = document.querySelector(`[data-testid="lab-tier-${tier}"]`) || [...document.querySelectorAll('button')].find((x) => x.getAttribute('data-tier') === tier || labels.includes((x.textContent || '').trim()));
     if (!b) return false;
     b.click();
     return true;
@@ -726,7 +896,7 @@ const pageFns = {
     return sel.value === value;
   },
   clickRunTrial: () => {
-    const b = document.querySelector('[data-testid="lab-run-btn"]') || [...document.querySelectorAll('button')].find((x) => /Run \d+ Unseen Seeds|Chạy \d+ hạt chưa thấy/.test((x.textContent || '').trim()));
+    const b = document.querySelector('[data-testid="btn-run-10-seeds"]') || document.querySelector('#lab-run-btn') || [...document.querySelectorAll('button')].find((x) => /Run \d+ (?:Unseen Seeds|Random Tests)|Chạy \d+ (?:hạt chưa thấy|mẫu ngẫu nhiên)/.test((x.textContent || '').trim()));
     if (!b) return false;
     b.click();
     return true;
@@ -885,6 +1055,7 @@ async function pollUntil(fn, timeoutMs, intervalMs = 300) {
 }
 
 async function testBrowserCdp(mod, weights, manifest, defects) {
+  const cdpT0 = performance.now();
   const result = {
     skipped: false, browser_cdp_status: 'not_attempted', browser_exe: null,
     console_error_count: null, pageerror_count: null, failed_app_request_count: null, favicon_404_count: null,
@@ -907,7 +1078,7 @@ async function testBrowserCdp(mod, weights, manifest, defects) {
     const cdpPort = await findFreePort();
     profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'v21_profile_'));
     browserProc = spawn(chosen.exe, [
-      '--headless=new', '--window-size=1400,1000', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+      '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
       '--disable-extensions', '--mute-audio', `--remote-debugging-port=${cdpPort}`, '--remote-debugging-address=127.0.0.1',
       `--user-data-dir=${profileDir}`, 'about:blank',
     ], { stdio: 'ignore', windowsHide: true });
@@ -945,10 +1116,12 @@ async function testBrowserCdp(mod, weights, manifest, defects) {
     await cdp.send('Runtime.enable');
     await cdp.send('Page.enable');
     await cdp.send('Network.enable');
-    const viewportOverride = { width: 1400, height: 1000, deviceScaleFactor: 1, mobile: false };
+    const viewportOverride = { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false };
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
     await cdp.send('Emulation.setDeviceMetricsOverride', viewportOverride);
     await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}${PREFIX}` });
     await cdp.send('Emulation.setDeviceMetricsOverride', viewportOverride);
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
     const ready = await pollUntil(async () => {
       const txt = await cdp.evaluate(pageFns.bodyText);
       return txt && txt.includes('55c14de8') ? txt : null;
@@ -956,6 +1129,20 @@ async function testBrowserCdp(mod, weights, manifest, defects) {
     if (!ready) throw new Error('app never showed 55c14de8 badge within 45s');
     result.weights_badge_55c14de8_seen = true;
     result.weights_params_6023_seen = ready.includes('6,023');
+    // ---- V2.2 white-first defaults (fresh profile + OS dark emulation)
+    const themeReady = await pollUntil(async () => {
+      const st = await cdp.evaluate(pageFns.themeState);
+      const px = st && st.canvasPixel;
+      return st && Array.isArray(px) && px.length === 4 && px[0] > 240 && px[1] > 240 && px[2] > 240 ? st : null;
+    }, 15000, 300);
+    const initialThemeRaw = themeReady || await cdp.evaluate(pageFns.themeState);
+    const whiteDefaultState = summarizeThemeRaw(initialThemeRaw);
+    const whiteDefaultVerified = whiteDefaultState.darkClass === false
+      && whiteDefaultState.body_luminance_gt_0_94 === true
+      && whiteDefaultState.canvas_is_light === true
+      && whiteDefaultState.prefersDark === true
+      && (whiteDefaultState.storedTheme === null || whiteDefaultState.storedTheme === undefined);
+    const topbarPart1 = await cdp.evaluate(pageFns.topbarOverlapAudit);
     // ---- TopBar 2 tabs
     result.tabs = {
       part1_exists: await cdp.evaluate(pageFns.existsButtonExactText, '1 · Paper Replay'),
@@ -996,6 +1183,7 @@ async function testBrowserCdp(mod, weights, manifest, defects) {
     result.part1.tour_closed = closeTour === true && (await cdp.evaluate(pageFns.bannerState)) === null;
     // ---- Part 2
     const part2 = { initial: null, after_new_seed: null, custom_seed: null, tiers: {}, trial: null, row3: null, i18n: null, believed: null, canvas_click: null, advanced: null, palette: null };
+    await cdp.evaluate(() => window.scrollTo(0, 0));
     const clickedPart2 = await cdp.evaluate(pageFns.clickButtonByExactText, '2 · Unseen Random Lab');
     await delay(900);
     const initial = await cdp.evaluate(pageFns.labReadState);
@@ -1003,13 +1191,93 @@ async function testBrowserCdp(mod, weights, manifest, defects) {
     part2.tab2_clicked = clickedPart2 === true;
     part2.auto_initial_seed_present = Boolean(initial && initial.inputValue && /^\d+$/.test(initial.inputValue) && initial.fingerprint && initial.fingerprint.includes(initial.inputValue));
     part2.advanced_collapsed_by_default = Boolean(initial && initial.advancedToggle && initial.advancedToggle.exists && initial.advancedToggle.expanded === 'false' && !initial.derateSliderPresent);
-    // Click New Seed.
-    const newSeedClicked = await cdp.evaluate(pageFns.clickNewSeed);
-    const changed = await pollUntil(async () => {
-      const st = await cdp.evaluate(pageFns.labReadState);
-      return st && initial && (st.inputValue !== initial.inputValue || st.fingerprint !== initial.fingerprint) ? st : null;
-    }, 5000, 250);
-    part2.after_new_seed = { clicked: newSeedClicked === true, changed: Boolean(changed), input_value: changed ? changed.inputValue : null, fingerprint: changed ? changed.fingerprint : null };
+    // V2.2 above-the-fold bounding rects on 1280x800 (zero scrolling after Tab-2 click).
+    const TAB2_SELECTORS = {
+      generate: '[data-testid="btn-generate-random"]',
+      tier_calm: '[data-testid="lab-tier-calm"]',
+      tier_dynamic: '[data-testid="lab-tier-dynamic"]',
+      tier_storm: '[data-testid="lab-tier-storm"]',
+      seed_input: '[data-testid="lab-seed-input"]',
+      apply_seed: '[data-testid="lab-apply-seed"]',
+      comparator: '[data-testid="lab-comparator"]',
+      run_10: '[data-testid="btn-run-10-seeds"]',
+      sparkline: '[data-testid="random-input-sparkline"]',
+    };
+    const tab2RectsRaw = await cdp.evaluate(pageFns.measureTab2, TAB2_SELECTORS);
+    const tab2ButtonNames = ['generate', 'tier_calm', 'tier_dynamic', 'tier_storm', 'seed_input', 'apply_seed', 'comparator', 'run_10'];
+    const tab2ButtonBottoms = tab2ButtonNames.map((n) => tab2RectsRaw.controls[n] && Number.isFinite(tab2RectsRaw.controls[n].bottom) ? tab2RectsRaw.controls[n].bottom : Infinity);
+    const tab2Rects = {
+      ...tab2RectsRaw,
+      tab2_button_max_bottom: Math.max(...tab2ButtonBottoms),
+      all_generator_buttons_bottom_le_450: tab2ButtonBottoms.every((b) => b <= 450),
+      no_document_horizontal_overflow: tab2RectsRaw.documentScrollWidth <= tab2RectsRaw.documentClientWidth,
+      no_scroll_after_tab_click: tab2RectsRaw.scrollX === 0 && tab2RectsRaw.scrollY === 0,
+    };
+    const tab2AboveFoldVerified = tab2RectsRaw.all_visible_above_fold === true
+      && tab2Rects.no_document_horizontal_overflow === true
+      && tab2Rects.no_scroll_after_tab_click === true
+      && tab2Rects.all_generator_buttons_bottom_le_450 === true;
+    const topbarPart2 = await cdp.evaluate(pageFns.topbarOverlapAudit);
+    const topbarNoOverlap = Boolean(topbarPart1 && topbarPart1.no_overlap === true && topbarPart2 && topbarPart2.no_overlap === true);
+    // V2.2 live Proof-of-Randomness: 3 real mouse clicks on Generate Random Data.
+    const hashPath = (d) => (typeof d === 'string' && d.length > 0 ? sha256Hex(Buffer.from(d, 'utf8')) : null);
+    const sparkInitialRaw = await cdp.evaluate(pageFns.sparkState);
+    const sparkInitial = { ...sparkInitialRaw, path_d_sha256: hashPath(sparkInitialRaw.path_d) };
+    const sparkClicks = [sparkInitial];
+    const realClickDiag = [];
+    let threeClicksExecuted = true;
+    for (let k = 0; k < 3; k += 1) {
+      const prev = sparkClicks[sparkClicks.length - 1];
+      const pt = await cdp.evaluate(pageFns.clickSelectorNoScroll, '[data-testid="btn-generate-random"]');
+      if (!pt || !(pt.width > 0) || !(pt.height > 0)) { threeClicksExecuted = false; break; }
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: pt.x, y: pt.y, buttons: 0 });
+      await delay(40);
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: pt.x, y: pt.y, button: 'left', buttons: 1, clickCount: 1 });
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: pt.x, y: pt.y, button: 'left', buttons: 1, clickCount: 1 });
+      realClickDiag.push({ click: k + 1, x: pt.x, y: pt.y, rect: pt });
+      const next = await pollUntil(async () => {
+        const st = await cdp.evaluate(pageFns.sparkState);
+        return st && prev && st.seed !== prev.seed && st.fingerprint !== prev.fingerprint && st.path_d !== prev.path_d ? st : null;
+      }, 6000, 150);
+      if (!next) { threeClicksExecuted = false; break; }
+      sparkClicks.push({ ...next, click: k + 1, path_d_sha256: hashPath(next.path_d) });
+      await delay(250);
+    }
+    const distinctSeeds = new Set(sparkClicks.map((x) => x.seed)).size;
+    const distinctFingerprints = new Set(sparkClicks.map((x) => x.fingerprint)).size;
+    const distinctPathHashes = new Set(sparkClicks.map((x) => x.path_d_sha256)).size;
+    const eachClickChanged = sparkClicks.length === 4 && sparkClicks.slice(1).every((x, i) => {
+      const prev = sparkClicks[i];
+      return x.seed !== prev.seed && x.fingerprint !== prev.fingerprint && x.path_d !== prev.path_d;
+    });
+    const profile48 = sparkClicks.length === 4 && sparkClicks.every((x) => x.profile_path_exists === true && x.sparkline_exists === true && x.path_points_estimate === 48);
+    const distinctRenderIds = (() => {
+      const s = sparkClicks[0] && sparkClicks[0].selector_count;
+      return s && s.generate === 1 && s.run10 === 1 && s.sparkline === 1 && s.seedInput === 1;
+    })();
+    const threeClickMutationVerified = threeClicksExecuted && sparkClicks.length === 4
+      && distinctSeeds === 4 && distinctFingerprints === 4 && distinctPathHashes === 4
+      && eachClickChanged && profile48 && distinctRenderIds;
+    const sparkClickProof = {
+      initial: sparkClicks[0] ? { ...sparkClicks[0], click: 0 } : null,
+      clicks: sparkClicks.slice(1),
+      real_mouse_clicks: realClickDiag,
+      distinct_seeds: distinctSeeds,
+      distinct_fingerprints: distinctFingerprints,
+      distinct_path_d_sha256: distinctPathHashes,
+      each_click_changed_seed_fingerprint_path: eachClickChanged,
+      all_profiles_48_points: profile48,
+      single_mount_all_controls: distinctRenderIds,
+      verified: threeClickMutationVerified,
+    };
+    part2.after_new_seed = {
+      clicked: threeClicksExecuted,
+      changed: sparkClicks.length > 1,
+      input_value: sparkClicks[1] ? sparkClicks[1].seed : null,
+      fingerprint: sparkClicks[1] ? sparkClicks[1].fingerprint : null,
+    };
+    part2.sparkline_mutation = sparkClickProof;
+    part2.tab2_above_fold_rects = tab2Rects;
     // Custom seed 20270101 with the Dynamic tier explicitly selected (deterministic Node hash compare).
     await cdp.evaluate(pageFns.clickTier, 'dynamic');
     await delay(500);
@@ -1030,16 +1298,23 @@ async function testBrowserCdp(mod, weights, manifest, defects) {
       node_dynamic_hash_tail: expectCustomHash,
       hash_matches_node: Boolean(afterCustom && afterCustom.fingerprint && afterCustom.fingerprint.toLowerCase().includes(expectCustomHash)),
     };
-    // Switch all 3 tiers calm -> dynamic -> storm.
+    // Switch all 3 tiers calm -> dynamic -> storm (same custom seed; each must match Node).
     for (const tier of TIERS) {
       const clickedTier = await cdp.evaluate(pageFns.clickTier, tier);
       await delay(800);
       const st = await cdp.evaluate(pageFns.labReadState);
-      part2.tiers[tier] = { clicked: clickedTier === true, fingerprint: st ? st.fingerprint : null, input_value: st ? st.inputValue : null, tier_pressed: st ? st.tierPressed : null, contains_seed: Boolean(st && st.fingerprint && st.fingerprint.includes('20270101')) };
+      const expectTier = mod.lab.generateStochasticScenario(tier, 20270101);
+      const tierFp = st ? st.fingerprint : null;
+      part2.tiers[tier] = {
+        clicked: clickedTier === true,
+        fingerprint: tierFp,
+        input_value: st ? st.inputValue : null,
+        tier_pressed: st ? st.tierPressed : null,
+        contains_seed: Boolean(tierFp && tierFp.includes('20270101')),
+        hash_matches_node: Boolean(tierFp && tierFp.toLowerCase().includes(expectTier.fingerprint.slice(-8))),
+        node_hash_tail: expectTier.fingerprint.slice(-8),
+      };
     }
-    // Storm + 20270101 hash vs Node for row #3 later.
-    const storm20270101 = mod.lab.generateStochasticScenario('storm', 20270101);
-    part2.tiers.storm.hash_matches_node = Boolean(part2.tiers.storm.fingerprint && part2.tiers.storm.fingerprint.toLowerCase().includes(storm20270101.fingerprint.slice(-8)));
     // Comparator scrambled_v22c.
     const setComp = await cdp.evaluate(pageFns.setComparator, 'scrambled_v22c');
     await delay(400);
@@ -1080,12 +1355,66 @@ async function testBrowserCdp(mod, weights, manifest, defects) {
     const clickVI = await cdp.evaluate(pageFns.clickButtonByExactText, 'VI');
     await delay(700);
     const viText = await cdp.evaluate(pageFns.bodyText);
-    const viSeen = typeof viText === 'string' && viText.includes('Đấu trường Ngẫu nhiên') && (viText.includes('Trọng số xáo trộn') || viText.includes('Hạt ngẫu nhiên'));
+    const viGenerateButtonSeen = await cdp.evaluate(pageFns.existsButtonExactText, 'Tạo dữ liệu ngẫu nhiên');
+    const viRunButtonSeen = await cdp.evaluate(pageFns.existsButtonExactText, 'Chạy 10 mẫu ngẫu nhiên');
+    const viSeen = typeof viText === 'string'
+      && viText.includes('Đấu trường Ngẫu nhiên')
+      && viText.includes('Tạo dữ liệu ngẫu nhiên')
+      && viText.includes('Chạy 10 mẫu ngẫu nhiên');
     const clickEN = await cdp.evaluate(pageFns.clickButtonByExactText, 'EN');
     await delay(700);
     const enText = await cdp.evaluate(pageFns.bodyText);
-    const enSeen = typeof enText === 'string' && enText.includes('Unseen Random Lab') && enText.includes('Paper Replay');
-    part2.i18n = { clicked_vi: clickVI === true, vi_seen: viSeen, clicked_en: clickEN === true, en_seen: enSeen };
+    const enGenerateButtonSeen = await cdp.evaluate(pageFns.existsButtonExactText, 'Generate Random Data');
+    const enRunButtonSeen = await cdp.evaluate(pageFns.existsButtonExactText, 'Run 10 Random Tests');
+    const enSeen = typeof enText === 'string'
+      && enText.includes('Unseen Random Lab')
+      && enText.includes('Paper Replay')
+      && enText.includes('Generate Random Data')
+      && enText.includes('Run 10 Random Tests');
+    part2.i18n = {
+      clicked_vi: clickVI === true,
+      vi_seen: viSeen,
+      vi_generate_button_seen: viGenerateButtonSeen === true,
+      vi_run_button_seen: viRunButtonSeen === true,
+      clicked_en: clickEN === true,
+      en_seen: enSeen,
+      en_generate_button_seen: enGenerateButtonSeen === true,
+      en_run_button_seen: enRunButtonSeen === true,
+    };
+    // Light <-> Dark explicit toggle (light must stay default despite OS dark emulation).
+    const clickDark = await cdp.evaluate(pageFns.clickByAriaLabel, 'Toggle dark/light theme');
+    await delay(700);
+    const darkThemeRaw = await cdp.evaluate(pageFns.themeState);
+    const darkTheme = summarizeThemeRaw(darkThemeRaw);
+    const clickLight = await cdp.evaluate(pageFns.clickByAriaLabel, 'Toggle dark/light theme');
+    await delay(700);
+    const lightThemeRaw = await cdp.evaluate(pageFns.themeState);
+    const lightTheme = summarizeThemeRaw(lightThemeRaw);
+    const themeToggle = {
+      dark_clicked: clickDark === true,
+      dark_state: {
+        darkClass: darkTheme.darkClass,
+        bodyBackground: darkTheme.bodyBackground,
+        body_bg_luminance: darkTheme.body_bg_luminance,
+        storedTheme: darkTheme.storedTheme,
+        canvasPixel: darkTheme.canvasPixel,
+        canvas_luminance: darkTheme.canvas_luminance,
+      },
+      light_clicked: clickLight === true,
+      light_state: {
+        darkClass: lightTheme.darkClass,
+        bodyBackground: lightTheme.bodyBackground,
+        body_bg_luminance: lightTheme.body_bg_luminance,
+        storedTheme: lightTheme.storedTheme,
+        canvasPixel: lightTheme.canvasPixel,
+        canvas_luminance: lightTheme.canvas_luminance,
+      },
+      pass: clickDark === true && darkTheme.darkClass === true && darkTheme.body_is_dark === true
+        && darkTheme.storedTheme === 'dark' && darkTheme.canvas_is_dark === true
+        && clickLight === true && lightTheme.darkClass === false && lightTheme.body_luminance_gt_0_94 === true
+        && lightTheme.storedTheme === 'light' && lightTheme.canvas_is_light === true,
+    };
+    part2.theme_toggle = themeToggle;
     // True <-> Believed toggle.
     const believedClick = await cdp.evaluate(pageFns.clickButtonByExactText, 'AI Believed State (g14)');
     await delay(500);
@@ -1275,28 +1604,85 @@ async function testBrowserCdp(mod, weights, manifest, defects) {
       && result.part1.step3.clicked_step3 && result.part1.step3.frame4_tick192;
     result.part2_pass = part2.tab2_clicked && part2.auto_initial_seed_present && part2.advanced_collapsed_by_default
       && part2.after_new_seed.changed && part2.custom_seed.contains_seed && part2.custom_seed.hash_matches_node
-      && TIERS.every((t) => part2.tiers[t].clicked && part2.tiers[t].contains_seed)
-      && part2.tiers.storm.hash_matches_node
+      && TIERS.every((t) => part2.tiers[t].clicked && part2.tiers[t].contains_seed && part2.tiers[t].hash_matches_node)
       && part2.comparator.set && part2.comparator.value === 'scrambled_v22c'
       && part2.trial.clicked && part2.trial.completed && part2.trial.row_count === 10 && part2.trial.has_win_rate && part2.trial.has_aggregate_line && part2.trial.has_zero_violations
       && part2.row3.seed_loaded && part2.row3.hash_matches_node && part2.row3.rows_still_visible === 10
-      && part2.i18n.clicked_vi && part2.i18n.vi_seen && part2.i18n.clicked_en && part2.i18n.en_seen
+      && part2.i18n.clicked_vi && part2.i18n.vi_seen && part2.i18n.vi_generate_button_seen && part2.i18n.vi_run_button_seen
+      && part2.i18n.clicked_en && part2.i18n.en_seen && part2.i18n.en_generate_button_seen && part2.i18n.en_run_button_seen
+      && part2.theme_toggle.pass
       && part2.believed.believed_pressed_after === 'true' && part2.believed.true_pressed_after === 'true'
       && part2.advanced.collapsed_initially && part2.advanced.expand_clicked && part2.advanced.expanded_slider_present && part2.advanced.re_collapsed
       && part2.canvas_click.pass && part2.palette.pass;
     result.part2 = part2;
-    result.pass = result.console_error_count === 0 && result.pageerror_count === 0 && result.failed_app_request_count === 0
+    const zeroErrors = result.console_error_count === 0 && result.pageerror_count === 0 && result.failed_app_request_count === 0;
+    result.v22_pass = whiteDefaultVerified && tab2AboveFoldVerified && threeClickMutationVerified && themeToggle.pass && topbarNoOverlap && zeroErrors;
+    result.pass = zeroErrors
       && result.weights_badge_55c14de8_seen && result.weights_params_6023_seen
       && result.tabs.part1_exists && result.tabs.part2_exists
-      && result.part1_pass && result.part2_pass;
+      && result.part1_pass && result.part2_pass && result.v22_pass;
+    const v22WhiteUi = {
+      schema: 'v22_white_ui_cdp_receipt_v1',
+      generated_utc: new Date().toISOString(),
+      cdp_wall_s: Number(((performance.now() - cdpT0) / 1000).toFixed(3)),
+      browser: { exe: chosen.exe, name: chosen.name, headless: true, cdp_status: 'connected' },
+      viewport: { requested: viewportOverride, inner: { width: initialThemeRaw.innerWidth, height: initialThemeRaw.innerHeight } },
+      os_prefers_color_scheme_emulated: 'dark',
+      os_dark_media_matched: initialThemeRaw.prefersDark === true,
+      fresh_profile_empty_localStorage_at_white_check: initialThemeRaw.storedTheme === null || initialThemeRaw.storedTheme === undefined,
+      white_default_verified: whiteDefaultVerified === true,
+      white_default: whiteDefaultState,
+      theme_toggle: themeToggle,
+      tab2_above_the_fold_rects: tab2Rects,
+      tab2_above_fold_verified: tab2AboveFoldVerified === true,
+      topbar_no_overlap_at_1280: topbarNoOverlap === true,
+      topbar_audit: { part1_replay: topbarPart1, part2_unseen_lab: topbarPart2 },
+      three_click_random_mutation_verified: threeClickMutationVerified === true,
+      three_click_random_mutation: sparkClickProof,
+      custom_seed_20270101: part2.custom_seed,
+      tiers: part2.tiers,
+      trial_10_seeds: part2.trial,
+      row3: part2.row3,
+      i18n: part2.i18n,
+      believed: part2.believed,
+      advanced: part2.advanced,
+      canvas_click: {
+        method: part2.canvas_click.method,
+        pass: part2.canvas_click.pass,
+        node_id: part2.canvas_click.node_id,
+        attempts: part2.canvas_click.attempts,
+        before: part2.canvas_click.initial,
+        after: part2.canvas_click.settled_after_1_2s,
+      },
+      palette: part2.palette,
+      errors: {
+        console_error_count: result.console_error_count,
+        pageerror_count: result.pageerror_count,
+        failed_app_request_count: result.failed_app_request_count,
+        favicon_404_count: result.favicon_404_count,
+        console_error_samples: result.console_error_samples,
+        pageerror_samples: result.pageerror_samples,
+        failed_app_request_samples: result.failed_app_request_samples,
+      },
+      edge_cdp_pass: result.pass === true,
+      pass: result.pass === true,
+      defects: GRADER_DEFECTS.slice(),
+    };
+    result.v22_white_ui = v22WhiteUi;
     if (!result.pass) {
       const parts = [];
       if (!result.part1_pass) parts.push('part1 checks failed');
       if (!result.part2_pass) parts.push('part2 checks failed');
+      if (!whiteDefaultVerified) parts.push(`whiteDefault failed darkClass=${whiteDefaultState.darkClass} bodyLum=${whiteDefaultState.body_bg_luminance} canvasLum=${whiteDefaultState.canvas_luminance}`);
+      if (!tab2AboveFoldVerified) parts.push(`tab2AboveFold failed ${JSON.stringify({ failures: tab2RectsRaw.failures, buttonMaxBottom: tab2Rects.tab2_button_max_bottom, overflow: tab2Rects.no_document_horizontal_overflow, scroll: tab2Rects.no_scroll_after_tab_click })}`);
+      if (!topbarNoOverlap) parts.push(`topbarNoOverlap failed part1=${topbarPart1 && topbarPart1.overlap_count} part2=${topbarPart2 && topbarPart2.overlap_count}`);
+      if (!threeClickMutationVerified) parts.push(`threeClickMutation failed seeds=${distinctSeeds} fps=${distinctFingerprints} paths=${distinctPathHashes} profile48=${profile48} clicks=${sparkClicks.length}`);
+      if (!themeToggle.pass) parts.push(`themeToggle failed ${JSON.stringify({ dark: themeToggle.dark_state, light: themeToggle.light_state })}`);
       if (result.console_error_count !== 0) parts.push(`console.error=${result.console_error_count}`);
       if (result.pageerror_count !== 0) parts.push(`pageerror=${result.pageerror_count}`);
       if (result.failed_app_request_count !== 0) parts.push(`failedApp=${result.failed_app_request_count}`);
       defects.push(`CDP audit failed: ${parts.join('; ')}`);
+      result.v22_white_ui.defects = GRADER_DEFECTS.slice();
     }
   } catch (err) {
     result.browser_cdp_status = `failed: ${err && err.message ? err.message : String(err)}`;
@@ -1378,16 +1764,39 @@ async function main() {
       const start = TIER_START[tier];
       const fps = new Set();
       const paramSigs = new Set();
+      const previewSigs = new Set();
       let determinismOk = true;
+      let previewOk = true;
       for (let i = 0; i < COUNT; i += 1) {
         const seed = start + i;
         const sc = mod.lab.generateStochasticScenario(tier, seed);
         validateScenario(sc, tier, seed, rangesAgg, genDefects);
         const sc2 = mod.lab.generateStochasticScenario(tier, seed);
         if (JSON.stringify(sc) !== JSON.stringify(sc2)) determinismOk = false;
+        if (typeof mod.lab.buildScenarioInputPreview !== 'function') {
+          previewOk = false;
+        } else {
+          const beforePrevSpec = JSON.stringify(sc);
+          const pv = mod.lab.buildScenarioInputPreview(sc);
+          const pv2 = mod.lab.buildScenarioInputPreview(sc);
+          const valid48 = (arr) => Array.isArray(arr) && arr.length === 48 && arr.every((v) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1);
+          if (JSON.stringify(sc) !== beforePrevSpec || JSON.stringify(pv) !== JSON.stringify(pv2)
+            || !valid48(pv.points) || !valid48(pv.outageFractions)
+            || pv.outageCount !== sc.schedule.outageWaves.length
+            || pv.burstCount !== sc.schedule.backlogBurstWaves.length
+            || pv.deratingCount !== sc.schedule.deratingWaves.length
+            || pv.outageSpans.length !== pv.outageCount || pv.burstSpans.length !== pv.burstCount
+            || typeof pv.scheduleSummary !== 'string' || pv.scheduleSummary.length === 0) {
+            previewOk = false;
+            genDefects.push(`${tier} seed ${seed}: preview contract failed`);
+          }
+          previewSigs.add(pv.points.map((v) => v.toFixed(4)).join(','));
+        }
         fps.add(sc.fingerprint);
         paramSigs.add(JSON.stringify({ N: sc.N, cond: sc.cond, bCap: sc.bCap, baseRho: sc.baseRho, pLoss: sc.pLoss, schedule: sc.schedule }));
       }
+      if (!previewOk) genDefects.push(`${tier}: buildScenarioInputPreview contract failed`);
+      if (previewSigs.size < Math.max(1, COUNT - 2)) genDefects.push(`${tier}: distinct preview profiles ${previewSigs.size} too low`);
       const negNorm = mod.lab.generateStochasticScenario(tier, -1);
       const maxNorm = mod.lab.generateStochasticScenario(tier, 4294967295);
       const seedNormOk = JSON.stringify(negNorm) === JSON.stringify(maxNorm);
@@ -1396,7 +1805,7 @@ async function main() {
       if (fps.size !== COUNT) genDefects.push(`${tier}: unique fingerprints ${fps.size} != ${COUNT}`);
       const paramUnique = paramSigs.size;
       if (paramUnique < Math.max(1, COUNT - 2)) genDefects.push(`${tier}: distinct parameter tuples ${paramUnique} too low`);
-      genPerTier[tier] = { seeds: `${start}..${start + COUNT - 1}`, unique_fingerprints: fps.size, distinct_parameter_tuples: paramUnique, determinism_ok: determinismOk, seed_norm_ok: seedNormOk };
+      genPerTier[tier] = { seeds: `${start}..${start + COUNT - 1}`, unique_fingerprints: fps.size, distinct_parameter_tuples: paramUnique, preview_checked: previewOk, preview_unique_profiles: previewSigs.size, determinism_ok: determinismOk, seed_norm_ok: seedNormOk };
     }
     for (const m of genDefects) defect(m);
     report.generator = { ranges_observed: rangesAgg, uniqueness: genPerTier, determinism: genPerTier, seed_norm: { pass: genDefects.every((m) => !String(m).includes('seed normalization')) }, defects: genDefects };
@@ -1496,8 +1905,42 @@ async function main() {
   };
   fs.writeFileSync(RECEIPT_150, JSON.stringify(receipt150, null, 2) + '\n', 'utf8');
   fs.writeFileSync(RECEIPT_CDP, JSON.stringify(receiptCdp, null, 2) + '\n', 'utf8');
+  const v22Base = report.browser_cdp && report.browser_cdp.v22_white_ui
+    ? report.browser_cdp.v22_white_ui
+    : {
+      schema: 'v22_white_ui_cdp_receipt_v1',
+      white_default_verified: false,
+      tab2_above_the_fold_rects: null,
+      three_click_random_mutation_verified: false,
+      edge_cdp_pass: false,
+      pass: false,
+      note: 'CDP skipped or failed before V22 data was produced; see v21_stochastic_and_cdp_receipt.json.',
+    };
+  const v22SourceRels = [
+    'web_demo/src/App.tsx', 'web_demo/src/index.css', 'web_demo/src/hooks/useSimulationController.ts',
+    'web_demo/src/components/TopBar.tsx', 'web_demo/src/components/StochasticLabPanel.tsx',
+    'web_demo/src/components/WalkthroughBanner.tsx', 'web_demo/src/components/PlaybackBar.tsx',
+    'web_demo/src/components/PolicyRacePanel.tsx', 'web_demo/src/components/ArbitrationStage.tsx',
+    'web_demo/src/components/BrainInspector.tsx', 'web_demo/src/components/TelemetryStrip.tsx',
+    'web_demo/src/components/PaperInfoDrawer.tsx', 'web_demo/src/i18n/translations.ts',
+    'web_demo/src/engine/stochasticLab.ts',
+  ];
+  const v22SourceFiles = {};
+  for (const rel of v22SourceRels) v22SourceFiles[rel] = fileInfo(path.join(repoRoot, ...rel.split('/')));
+  const v22Receipt = {
+    ...v22Base,
+    schema: 'v22_white_ui_cdp_receipt_v1',
+    generated_utc: report.generated_utc,
+    wall_s: report.wall_s,
+    cdp_wall_s: v22Base.cdp_wall_s === undefined ? null : v22Base.cdp_wall_s,
+    method_note: 'wall_s is the full verify_v21 run (150-seed Node audit + Edge headless CDP); cdp_wall_s is the Edge CDP section only. All rects, colors, click counts and hashes were measured live.',
+    source_files: v22SourceFiles,
+    verify_script: inputs.script,
+  };
+  fs.writeFileSync(RECEIPT_V22, JSON.stringify(v22Receipt, null, 2) + '\n', 'utf8');
   const final150 = fileInfo(RECEIPT_150);
   const finalCdp = fileInfo(RECEIPT_CDP);
+  const finalV22 = fileInfo(RECEIPT_V22);
   console.log(JSON.stringify({
     ok: report.pass,
     wall_s: Number(report.wall_s.toFixed(3)),
@@ -1505,6 +1948,10 @@ async function main() {
     cdp_skipped: SKIP_CDP,
     receipt_150: { path: relPosix(RECEIPT_150), bytes: final150.bytes, sha256: final150.sha256 },
     receipt_cdp: { path: relPosix(RECEIPT_CDP), bytes: finalCdp.bytes, sha256: finalCdp.sha256 },
+    receipt_v22: { path: relPosix(RECEIPT_V22), bytes: finalV22.bytes, sha256: finalV22.sha256 },
+    white_default_verified: Boolean(report.browser_cdp && report.browser_cdp.v22_white_ui && report.browser_cdp.v22_white_ui.white_default_verified),
+    tab2_above_fold_verified: Boolean(report.browser_cdp && report.browser_cdp.v22_white_ui && report.browser_cdp.v22_white_ui.tab2_above_fold_verified),
+    three_click_random_mutation_verified: Boolean(report.browser_cdp && report.browser_cdp.v22_white_ui && report.browser_cdp.v22_white_ui.three_click_random_mutation_verified),
     empirical_gates: report.empirical_150seed.gates,
     table: Object.fromEntries(TIERS.map((tier) => [tier, Object.fromEntries(MAIN_COMPARATORS.map((c) => {
       const cell = report.empirical_150seed.matrix[tier] ? report.empirical_150seed.matrix[tier][c] : null;

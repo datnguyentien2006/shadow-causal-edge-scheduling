@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ShadowNetV2Engine,
   ShadowRaceRunner,
@@ -1060,15 +1060,12 @@ function toHexDigest(buffer: ArrayBuffer): string {
 function getInitialTheme(): ThemeMode {
   try {
     const stored = window.localStorage.getItem('sce-theme');
-    if (stored === 'dark' || stored === 'light') {
-      return stored;
-    }
-    if (document.documentElement.classList.contains('dark')) {
+    if (stored === 'dark') {
       return 'dark';
     }
-    return 'dark';
+    return 'light';
   } catch {
-    return 'dark';
+    return 'light';
   }
 }
 
@@ -1372,9 +1369,20 @@ export function useSimulationController(): SimulationController {
   useEffect(() => {
     speedRef.current = speed;
   }, [speed]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     try {
-      document.documentElement.classList.toggle('dark', theme === 'dark');
+      const dark = theme === 'dark';
+      const root = document.documentElement;
+      root.classList.toggle('dark', dark);
+      root.style.colorScheme = dark ? 'dark' : 'light';
+      const background = dark ? '#020617' : '#FFFFFF';
+      const color = dark ? '#E2E8F0' : '#0F172A';
+      root.style.background = background;
+      root.style.color = color;
+      if (document.body) {
+        document.body.style.background = background;
+        document.body.style.color = color;
+      }
     } catch {
       // Theme class sync is best-effort in restricted frames.
     }

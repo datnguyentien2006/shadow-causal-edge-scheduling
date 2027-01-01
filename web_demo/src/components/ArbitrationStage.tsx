@@ -74,6 +74,7 @@ interface Palette {
   panel: string;
   border: string;
   grid: string;
+  bg: string;
 }
 
 const DARK_PALETTE: Palette = {
@@ -87,6 +88,7 @@ const DARK_PALETTE: Palette = {
   panel: 'rgba(17,24,39,0.72)',
   border: '#1E293B',
   grid: 'rgba(148,163,184,0.09)',
+  bg: '#020617',
 };
 
 const LIGHT_PALETTE: Palette = {
@@ -96,10 +98,11 @@ const LIGHT_PALETTE: Palette = {
   rpq: '#94A3B8',
   danger: '#DC2626',
   text: '#0F172A',
-  sub: '#64748B',
-  panel: 'rgba(255,255,255,0.80)',
-  border: '#CBD5E1',
-  grid: 'rgba(100,116,139,0.10)',
+  sub: '#475569',
+  panel: '#F8FAFC',
+  border: '#E2E8F0',
+  grid: '#E2E8F0',
+  bg: '#FFFFFF',
 };
 
 function clamp(value: number, lo: number, hi: number): number {
@@ -467,7 +470,8 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
       const hoverId = hoverRef.current !== null ? hoverRef.current.nodeId : -1;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, W, H);
 
       const drawText = (
         text: string,
@@ -587,7 +591,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
         const overflow = peak.peakQ > snap.bCap + 1e-9;
         const freshShare = peak.freshShare;
         traceRoundRect(ctx, tank.x, tank.y, tank.w, tank.h, 7);
-        ctx.fillStyle = dark ? 'rgba(15,23,42,0.9)' : 'rgba(248,250,252,0.95)';
+        ctx.fillStyle = dark ? 'rgba(15,23,42,0.9)' : '#F8FAFC';
         ctx.fill();
         ctx.save();
         traceRoundRect(ctx, tank.x + 3, tank.y + 3, tank.w - 6, tank.h - 6, 5);
@@ -867,7 +871,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
           const mismatched = node.believedOutage !== node.trueOutage;
 
           traceRoundRect(ctx, cardX, cardY, cardW, cardH, 8);
-          ctx.fillStyle = dark ? 'rgba(15,23,42,0.92)' : 'rgba(255,255,255,0.95)';
+          ctx.fillStyle = dark ? 'rgba(15,23,42,0.92)' : '#FFFFFF';
           ctx.fill();
           ctx.lineWidth = shownOutage ? 1.8 : 1.2;
           ctx.strokeStyle = shownOutage
@@ -1202,7 +1206,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
     parityDiff !== null && Number.isFinite(parityDiff) && parityDiff <= 1e-15;
 
   const chipClass =
-    'rounded-md border border-slate-300/80 bg-white/85 px-2 py-1 text-[11px] shadow-sm backdrop-blur dark:border-slate-700/80 dark:bg-slate-900/85';
+    'rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-slate-700 dark:bg-slate-900';
 
   const legendItems: Array<{ label: string; color: string }> = [
     { label: t('Fresh'), color: '#2563EB' },
@@ -1215,7 +1219,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
   return (
     <div
       ref={wrapRef}
-      className="relative h-full min-h-[300px] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950"
+      className="relative h-full min-h-[300px] w-full overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950"
     >
       <canvas
         ref={canvasRef}
@@ -1312,7 +1316,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
       </div>
 
       {mode === 'sandbox' && onToggleNodeOutage !== undefined && (
-        <div className="sr-only focus-within:not-sr-only absolute bottom-10 left-3 z-20 max-h-40 w-auto max-w-[min(92%,430px)] overflow-y-auto rounded-md border border-slate-300 bg-white/95 p-1.5 shadow-md dark:border-slate-700 dark:bg-slate-900/95">
+        <div className="sr-only focus-within:not-sr-only absolute bottom-10 left-3 z-20 max-h-40 w-auto max-w-[min(92%,430px)] overflow-y-auto rounded-md border border-slate-200 bg-white p-1.5 dark:border-slate-700 dark:bg-slate-900">
           <p className="px-1 pb-1 text-[11px] font-medium text-slate-700 dark:text-slate-200">
             {t('Click any edge node to toggle outage')}
           </p>
@@ -1336,7 +1340,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
 
       {hover !== null && hoverNode !== null && (
         <div
-          className="pointer-events-none absolute z-10 rounded-md border border-slate-300 bg-white/95 px-2.5 py-2 shadow-md dark:border-slate-700 dark:bg-slate-900/95"
+          className="pointer-events-none absolute z-10 rounded-md border border-slate-200 bg-white px-2.5 py-2 dark:border-slate-700 dark:bg-slate-900"
           style={{ left: tipLeft, top: tipTop, width: tipWidth }}
         >
           <p className="text-[11px] font-bold text-slate-800 dark:text-slate-100">

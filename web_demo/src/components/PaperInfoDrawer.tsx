@@ -51,7 +51,7 @@ export function PaperInfoDrawer(props: PaperInfoDrawerProps): JSX.Element | null
         aria-modal="true"
         aria-labelledby="paper-info-drawer-title"
         tabIndex={-1}
-        className="sce-fade relative flex h-full w-full max-w-md flex-col border-l border-slate-200/80 bg-white shadow-none transition-transform duration-200 motion-reduce:transition-none dark:border-slate-800 dark:bg-slate-900"
+        className="sce-fade relative flex h-full w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-none transition-transform duration-200 motion-reduce:transition-none dark:border-slate-800 dark:bg-slate-900"
       >
         <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-700">
           <div className="min-w-0">

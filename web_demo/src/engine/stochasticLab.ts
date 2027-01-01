@@ -1228,3 +1228,319 @@ export async function runMultiSeedTrialAsync(args: MultiSeedTrialArgs): Promise<
     aggregate: buildAggregate(rows, elapsedMs),
   };
 }
+
+export type StochasticScenarioSpec = StochasticScenario;
+
+export interface ScenarioInputPreview {
+  horizonTicks: number;
+  bucketCount: number;
+  points: number[];
+  outageFractions: number[];
+  outageCount: number;
+  peakSimultaneousDownNodes: number;
+  burstCount: number;
+  deratingCount: number;
+  outageSpans: Array<[number, number, number]>;
+  burstSpans: Array<[number, number]>;
+  deratingSpans: Array<[number, number, number]>;
+  scheduleSummary: string;
+  counts: {
+    outageWaves: number;
+    burstWaves: number;
+    deratingWaves: number;
+    outageMacros: number;
+    burstMacros: number;
+    deratingMacros: number;
+    outageNodeMacros: number;
+    peakSimultaneousDownNodes: number;
+  };
+  summary: {
+    tier: StochasticTier;
+    seed: number;
+    N: number;
+    cond: 'A' | 'B';
+    bCap: number;
+    baseRho: number;
+    pLoss: number;
+    meanLoad: number;
+    peakLoad: number;
+    outageFrac: number;
+    burstFrac: number;
+    minDeratingFactor: number;
+  };
+  fingerprintTail: string;
+}
+
+export function buildScenarioInputPreview(
+  spec: StochasticScenario,
+  horizonTicks = 192,
+): ScenarioInputPreview {
+  if (!Number.isInteger(horizonTicks) || horizonTicks < 1) {
+    throw new Error(
+      `buildScenarioInputPreview: horizonTicks must be an integer >= 1 but was ${String(horizonTicks)}`,
+    );
+  }
+  if (!spec || typeof spec !== 'object') {
+    throw new Error('buildScenarioInputPreview: spec must be an object');
+  }
+  const horizon = horizonTicks;
+  const clamp01 = (value: number): number =>
+    Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0;
+  const n = spec.N;
+  const schedule = spec.schedule;
+  const outageSource =
+    schedule && Array.isArray(schedule.outageWaves) ? schedule.outageWaves : [];
+  const burstSource =
+    schedule && Array.isArray(schedule.backlogBurstWaves) ? schedule.backlogBurstWaves : [];
+  const deratingSource =
+    schedule && Array.isArray(schedule.deratingWaves) ? schedule.deratingWaves : [];
+
+  const outageClamped: Array<{ start: number; end: number; nodes: number[] }> = [];
+  for (let w = 0; w < outageSource.length; w++) {
+    const wave = outageSource[w];
+    if (!wave || typeof wave !== 'object') {
+      continue;
+    }
+    if (!Number.isFinite(wave.startMacro) || !Number.isFinite(wave.endMacro)) {
+      continue;
+    }
+    const start = Math.min(horizon, Math.max(0, wave.startMacro));
+    const end = Math.min(horizon, Math.max(0, wave.endMacro));
+    if (!(end > start)) {
+      continue;
+    }
+    const nodes: number[] = [];
+    if (Array.isArray(wave.nodes)) {
+      for (let k = 0; k < wave.nodes.length; k++) {
+        const node = wave.nodes[k];
+        if (
+          Number.isInteger(node) &&
+          node >= 0 &&
+          node < n &&
+          nodes.indexOf(node) < 0
+        ) {
+          nodes.push(node);
+        }
+      }
+    }
+    nodes.sort((a, b) => a - b);
+    outageClamped.push({ start, end, nodes });
+  }
+  outageClamped.sort((a, b) => a.start - b.start || a.end - b.end);
+
+  const burstClamped: Array<{ start: number; end: number }> = [];
+  for (let w = 0; w < burstSource.length; w++) {
+    const wave = burstSource[w];
+    if (!wave || typeof wave !== 'object') {
+      continue;
+    }
+    if (!Number.isFinite(wave.startMacro) || !Number.isFinite(wave.endMacro)) {
+      continue;
+    }
+    const start = Math.min(horizon, Math.max(0, wave.startMacro));
+    const end = Math.min(horizon, Math.max(0, wave.endMacro));
+    if (!(end > start)) {
+      continue;
+    }
+    burstClamped.push({ start, end });
+  }
+  burstClamped.sort((a, b) => a.start - b.start || a.end - b.end);
+
+  const deratingClamped: Array<{ start: number; end: number; factor: number }> = [];
+  for (let w = 0; w < deratingSource.length; w++) {
+    const wave = deratingSource[w];
+    if (!wave || typeof wave !== 'object') {
+      continue;
+    }
+    if (!Number.isFinite(wave.startMacro) || !Number.isFinite(wave.endMacro)) {
+      continue;
+    }
+    const start = Math.min(horizon, Math.max(0, wave.startMacro));
+    const end = Math.min(horizon, Math.max(0, wave.endMacro));
+    if (!(end > start)) {
+      continue;
+    }
+    deratingClamped.push({ start, end, factor: wave.factor });
+  }
+  deratingClamped.sort((a, b) => a.start - b.start || a.end - b.end);
+
+  const rawValues = new Array<number>(horizon);
+  const downFracs = new Array<number>(horizon);
+  let outageMacros = 0;
+  let burstMacros = 0;
+  let deratingMacros = 0;
+  let outageNodeMacros = 0;
+  let peakSimultaneousDownNodes = 0;
+  let sumRaw = 0;
+  let peakLoad = 0;
+  let hasPeakLoad = false;
+  let minDeratingFactor = 1;
+  for (let m = 0; m < horizon; m++) {
+    let burst = false;
+    for (let w = 0; w < burstClamped.length; w++) {
+      if (m >= burstClamped[w].start && m < burstClamped[w].end) {
+        burst = true;
+        break;
+      }
+    }
+    let derate = 1;
+    let deratingCovered = false;
+    for (let w = 0; w < deratingClamped.length; w++) {
+      const wave = deratingClamped[w];
+      if (m >= wave.start && m < wave.end) {
+        deratingCovered = true;
+        if (Number.isFinite(wave.factor) && wave.factor < derate) {
+          derate = wave.factor;
+        }
+      }
+    }
+    let outageCovered = false;
+    const downSet: number[] = [];
+    for (let w = 0; w < outageClamped.length; w++) {
+      const wave = outageClamped[w];
+      if (m >= wave.start && m < wave.end) {
+        outageCovered = true;
+        for (let k = 0; k < wave.nodes.length; k++) {
+          const node = wave.nodes[k];
+          if (downSet.indexOf(node) < 0) {
+            downSet.push(node);
+          }
+        }
+      }
+    }
+    const downCount = downSet.length;
+    const downFrac = Number.isFinite(n) && n > 0 ? downCount / n : 0;
+    if (outageCovered) {
+      outageMacros++;
+    }
+    if (burst) {
+      burstMacros++;
+    }
+    if (deratingCovered) {
+      deratingMacros++;
+    }
+    outageNodeMacros += downCount;
+    if (downCount > peakSimultaneousDownNodes) {
+      peakSimultaneousDownNodes = downCount;
+    }
+    let raw =
+      ((spec.baseRho * 120 + (burst ? 30 : 0)) / (120 * derate)) /
+      Math.max(0.15, 1 - downFrac);
+    if (!Number.isFinite(raw)) {
+      raw = 0;
+    }
+    rawValues[m] = raw;
+    downFracs[m] = downFrac;
+    sumRaw += raw;
+    if (!hasPeakLoad || raw > peakLoad) {
+      peakLoad = raw;
+      hasPeakLoad = true;
+    }
+    if (derate < minDeratingFactor) {
+      minDeratingFactor = derate;
+    }
+  }
+
+  // Fixed calibration divisor: raw pressure ceilings near 2.56 across seed sweeps, so /3.0 keeps points unsaturated.
+  const POINT_DIVISOR = 3.0;
+  const points = new Array<number>(48).fill(0);
+  const outageFractions = new Array<number>(48).fill(0);
+  for (let b = 0; b < 48; b++) {
+    const start = Math.floor((b * horizon) / 48);
+    const end = Math.min(
+      horizon,
+      Math.max(Math.floor(((b + 1) * horizon) / 48), start + 1),
+    );
+    if (!(end > start)) {
+      points[b] = b > 0 ? points[b - 1] : clamp01(spec.baseRho / POINT_DIVISOR);
+      outageFractions[b] = b > 0 ? outageFractions[b - 1] : 0;
+      continue;
+    }
+    let bucketRawSum = 0;
+    let bucketDownSum = 0;
+    for (let m = start; m < end; m++) {
+      bucketRawSum += rawValues[m];
+      bucketDownSum += downFracs[m];
+    }
+    const span = end - start;
+    points[b] = clamp01(bucketRawSum / span / POINT_DIVISOR);
+    outageFractions[b] = clamp01(bucketDownSum / span);
+  }
+
+  const fracFor = (count: number): number =>
+    Number.isFinite(n) && n > 0 ? clamp01(count / n) : 0;
+  const outageSpans: Array<[number, number, number]> = outageClamped.map(
+    (wave): [number, number, number] => [
+      wave.start / horizon,
+      wave.end / horizon,
+      fracFor(wave.nodes.length),
+    ],
+  );
+  const burstSpans: Array<[number, number]> = burstClamped.map(
+    (wave): [number, number] => [wave.start / horizon, wave.end / horizon],
+  );
+  const deratingSpans: Array<[number, number, number]> = deratingClamped.map(
+    (wave): [number, number, number] => [
+      wave.start / horizon,
+      wave.end / horizon,
+      wave.factor,
+    ],
+  );
+
+  const outageCount = outageClamped.length;
+  const burstCount = burstClamped.length;
+  const deratingCount = deratingClamped.length;
+  const scheduleSummary = `${outageCount} outage wave${outageCount === 1 ? '' : 's'} · ${burstCount} backlog burst${burstCount === 1 ? '' : 's'} · ${deratingCount} derating pulse${deratingCount === 1 ? '' : 's'}`;
+
+  const fpText = typeof spec.fingerprint === 'string' ? spec.fingerprint : '';
+  let fingerprintTail = '';
+  const fpMatch = /fp=([0-9a-fA-F]{8})/.exec(fpText);
+  if (fpMatch) {
+    fingerprintTail = fpMatch[1].toLowerCase();
+  } else {
+    const tailMatch = /([0-9a-fA-F]{8})$/.exec(fpText);
+    if (tailMatch) {
+      fingerprintTail = tailMatch[1].toLowerCase();
+    }
+  }
+
+  return {
+    horizonTicks: horizon,
+    bucketCount: 48,
+    points,
+    outageFractions,
+    outageCount,
+    peakSimultaneousDownNodes,
+    burstCount,
+    deratingCount,
+    outageSpans,
+    burstSpans,
+    deratingSpans,
+    scheduleSummary,
+    counts: {
+      outageWaves: outageCount,
+      burstWaves: burstCount,
+      deratingWaves: deratingCount,
+      outageMacros,
+      burstMacros,
+      deratingMacros,
+      outageNodeMacros,
+      peakSimultaneousDownNodes,
+    },
+    summary: {
+      tier: spec.tier,
+      seed: spec.seed,
+      N: spec.N,
+      cond: spec.cond,
+      bCap: spec.bCap,
+      baseRho: spec.baseRho,
+      pLoss: spec.pLoss,
+      meanLoad: sumRaw / horizon,
+      peakLoad,
+      outageFrac: outageMacros / horizon,
+      burstFrac: burstMacros / horizon,
+      minDeratingFactor,
+    },
+    fingerprintTail,
+  };
+}

@@ -116,8 +116,8 @@ const WEB_DEMO_GITATTRIBUTES_REL = 'web_demo/.gitattributes';
 const GITATTRIBUTES_MODEL_RULE = 'public/models/*.json -text';
 const GITATTRIBUTES_TRACES_RULE = 'public/traces/*.json -text';
 // Inside-web_demo untracked accounting: only these clean-room/audit artifact
-// families (plus the new .gitattributes and the two V2.1 new source files and
-// their dedicated verifier/receipt families) may be untracked under web_demo/.
+// families (plus the new .gitattributes, the two V2.1 new source files, and
+// their V2.1/V2.2 dedicated verifier/receipt families) may be untracked under web_demo/.
 // Anything else is a leak; forbidden build/temp paths are defects regardless.
 function isAllowedInsideUntracked(p) {
   return (
@@ -129,9 +129,11 @@ function isAllowedInsideUntracked(p) {
     p.startsWith('web_demo/reports/hotfix_') ||
     p.startsWith('web_demo/reports/v202_') ||
     p.startsWith('web_demo/reports/v21_') ||
+    p.startsWith('web_demo/reports/v22_') ||
     p.startsWith('web_demo/tests/audit_') ||
     p.startsWith('web_demo/tests/cleanroom_') ||
-    p.startsWith('web_demo/tests/verify_v21_')
+    p.startsWith('web_demo/tests/verify_v21_') ||
+    p.startsWith('web_demo/tests/verify_v22_')
   );
 }
 

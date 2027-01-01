@@ -1,0 +1,671 @@
+{
+  "schema": "v22_white_ui_cdp_receipt_v1",
+  "generated_utc": "2027-01-01T02:20:42.019Z",
+  "cdp_wall_s": 23.011,
+  "browser": {
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "name": "edge",
+    "headless": true,
+    "cdp_status": "connected"
+  },
+  "viewport": {
+    "requested": {
+      "width": 1280,
+      "height": 800,
+      "deviceScaleFactor": 1,
+      "mobile": false
+    },
+    "inner": {
+      "width": 1280,
+      "height": 800
+    }
+  },
+  "os_prefers_color_scheme_emulated": "dark",
+  "os_dark_media_matched": true,
+  "fresh_profile_empty_localStorage_at_white_check": true,
+  "white_default_verified": true,
+  "white_default": {
+    "darkClass": false,
+    "htmlClass": "",
+    "htmlStyleAttr": "color-scheme: light; background: rgb(255, 255, 255); color: rgb(15, 23, 42);",
+    "bodyStyleAttr": "background: rgb(255, 255, 255); color: rgb(15, 23, 42);",
+    "htmlBackground": "rgb(255, 255, 255)",
+    "bodyBackground": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(15, 23, 42)",
+    "storedTheme": null,
+    "prefersDark": true,
+    "innerWidth": 1280,
+    "innerHeight": 800,
+    "scrollX": 0,
+    "scrollY": 0,
+    "documentScrollWidth": 1270,
+    "documentClientWidth": 1270,
+    "canvasSize": {
+      "width": 722,
+      "height": 558
+    },
+    "canvasPixel": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "sparklineRect": null,
+    "body_bg_rgb": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 1
+    },
+    "body_bg_luminance": 1,
+    "body_is_white": true,
+    "body_luminance_gt_0_94": true,
+    "body_is_dark": false,
+    "canvas_pixel_rgb": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "canvas_luminance": 1,
+    "canvas_is_light": true,
+    "canvas_is_dark": false
+  },
+  "theme_toggle": {
+    "dark_clicked": true,
+    "dark_state": {
+      "darkClass": true,
+      "bodyBackground": "rgb(2, 6, 23)",
+      "body_bg_luminance": 0.002050173334834341,
+      "storedTheme": "dark",
+      "canvasPixel": [
+        2,
+        6,
+        23,
+        255
+      ],
+      "canvas_luminance": 0.002050173334834341
+    },
+    "light_clicked": true,
+    "light_state": {
+      "darkClass": false,
+      "bodyBackground": "rgb(255, 255, 255)",
+      "body_bg_luminance": 1,
+      "storedTheme": "light",
+      "canvasPixel": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "canvas_luminance": 1
+    },
+    "pass": true
+  },
+  "tab2_above_the_fold_rects": {
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scrollX": 0,
+    "scrollY": 0,
+    "documentScrollWidth": 1270,
+    "documentClientWidth": 1270,
+    "controls": {
+      "generate": {
+        "selector": "[data-testid=\"btn-generate-random\"]",
+        "exists": true,
+        "x": 100,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 100,
+        "right": 251.296875,
+        "bottom": 182.125,
+        "width": 151.296875,
+        "height": 36,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "tier_calm": {
+        "selector": "[data-testid=\"lab-tier-calm\"]",
+        "exists": true,
+        "x": 262.296875,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 262.296875,
+        "right": 346.1875,
+        "bottom": 182.125,
+        "width": 83.890625,
+        "height": 36,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "tier_dynamic": {
+        "selector": "[data-testid=\"lab-tier-dynamic\"]",
+        "exists": true,
+        "x": 348.1875,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 348.1875,
+        "right": 473.3125,
+        "bottom": 182.125,
+        "width": 125.125,
+        "height": 36,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "tier_storm": {
+        "selector": "[data-testid=\"lab-tier-storm\"]",
+        "exists": true,
+        "x": 475.3125,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 475.3125,
+        "right": 573.75,
+        "bottom": 182.125,
+        "width": 98.4375,
+        "height": 36,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "seed_input": {
+        "selector": "[data-testid=\"lab-seed-input\"]",
+        "exists": true,
+        "x": 584.75,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 584.75,
+        "right": 696.75,
+        "bottom": 182.125,
+        "width": 112,
+        "height": 36,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "apply_seed": {
+        "selector": "[data-testid=\"lab-apply-seed\"]",
+        "exists": true,
+        "x": 704.75,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 704.75,
+        "right": 758.515625,
+        "bottom": 182.125,
+        "width": 53.765625,
+        "height": 36,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "comparator": {
+        "selector": "[data-testid=\"lab-comparator\"]",
+        "exists": true,
+        "x": 766.515625,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 766.515625,
+        "right": 956.515625,
+        "bottom": 182.125,
+        "width": 190,
+        "height": 36,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "run_10": {
+        "selector": "[data-testid=\"btn-run-10-seeds\"]",
+        "exists": true,
+        "x": 964.515625,
+        "y": 146.125,
+        "top": 146.125,
+        "left": 964.515625,
+        "right": 1105.65625,
+        "bottom": 182.125,
+        "width": 141.140625,
+        "height": 36,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      "sparkline": {
+        "selector": "[data-testid=\"random-input-sparkline\"]",
+        "exists": true,
+        "x": 535.390625,
+        "y": 234.625,
+        "top": 234.625,
+        "left": 535.390625,
+        "right": 1157,
+        "bottom": 306.625,
+        "width": 621.609375,
+        "height": 72,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1"
+      }
+    },
+    "failures": [],
+    "all_visible_above_fold": true,
+    "tab2_button_max_bottom": 182.125,
+    "all_generator_buttons_bottom_le_450": true,
+    "no_document_horizontal_overflow": true,
+    "no_scroll_after_tab_click": true
+  },
+  "tab2_above_fold_verified": true,
+  "topbar_no_overlap_at_1280": true,
+  "topbar_audit": {
+    "part1_replay": {
+      "found": true,
+      "group_rect": {
+        "left": 507.515625,
+        "right": 762.46875,
+        "top": 9,
+        "bottom": 47,
+        "width": 254.953125,
+        "height": 38
+      },
+      "group_center_x": 634.9921875,
+      "header_center_x": 640,
+      "overlaps": [],
+      "overlap_count": 0,
+      "header_scroll_width": 1270,
+      "header_client_width": 1270,
+      "header_scroll_height": 56,
+      "header_client_height": 56,
+      "no_overlap": true
+    },
+    "part2_unseen_lab": {
+      "found": true,
+      "group_rect": {
+        "left": 507.515625,
+        "right": 762.46875,
+        "top": 9,
+        "bottom": 47,
+        "width": 254.953125,
+        "height": 38
+      },
+      "group_center_x": 634.9921875,
+      "header_center_x": 640,
+      "overlaps": [],
+      "overlap_count": 0,
+      "header_scroll_width": 1270,
+      "header_client_width": 1270,
+      "header_scroll_height": 56,
+      "header_client_height": 56,
+      "no_overlap": true
+    }
+  },
+  "three_click_random_mutation_verified": true,
+  "three_click_random_mutation": {
+    "initial": {
+      "seed": "3274663197",
+      "fingerprint": "Seed #3274663197 · Average (Dynamic) · N=15 · Cond A · b_cap=2256 · p_loss=0.09 · 4 outage waves · 3 burst waves · 3 derating waves · fp:a65d5f55",
+      "sparkline_exists": true,
+      "profile_path_exists": true,
+      "path_d": "M8.00,48.98 L17.87,48.98 L27.74,48.98 L37.62,48.98 L47.49,48.98 L57.36,48.98 L67.23,48.98 L77.11,48.98 L86.98,48.98 L96.85,41.90 L106.72,38.93 L116.60,38.93 L126.47,38.93 L136.34,38.93 L146.21,38.93 L156.09,41.90 L165.96,45.24 L175.83,45.37 L185.70,46.67 L195.57,46.67 L205.45,46.25 L215.32,47.90 L225.19,47.90 L235.06,48.98 L244.94,48.98 L254.81,48.98 L264.68,48.98 L274.55,48.98 L284.43,48.98 L294.30,47.81 L304.17,44.31 L314.04,41.28 L323.91,41.28 L333.79,41.28 L343.66,41.28 L353.53,43.96 L363.40,42.90 L373.28,43.61 L383.15,44.31 L393.02,46.64 L402.89,48.98 L412.77,48.98 L422.64,47.05 L432.51,45.13 L442.38,45.13 L452.26,45.13 L462.13,46.09 L472.00,48.98",
+      "path_number_count": 96,
+      "path_points_estimate": 48,
+      "data_point_count": null,
+      "selector_count": {
+        "generate": 1,
+        "run10": 1,
+        "sparkline": 1,
+        "seedInput": 1
+      },
+      "path_d_sha256": "60cedebba1e166478efdd8d1204cb5408984cb637d4abab55be71c340ddc349b",
+      "click": 0
+    },
+    "clicks": [
+      {
+        "seed": "1354626264",
+        "fingerprint": "Seed #1354626264 · Average (Dynamic) · N=24 · Cond A · b_cap=2067 · p_loss=0.12 · 2 outage waves · 3 burst waves · 2 derating waves · fp:968f9108",
+        "sparkline_exists": true,
+        "profile_path_exists": true,
+        "path_d": "M8.00,49.52 L17.87,49.52 L27.74,49.52 L37.62,49.52 L47.49,49.52 L57.36,49.52 L67.23,49.52 L77.11,47.96 L86.98,47.45 L96.85,47.45 L106.72,42.11 L116.60,42.80 L126.47,44.85 L136.34,44.85 L146.21,44.85 L156.09,44.85 L165.96,44.85 L175.83,47.07 L185.70,47.07 L195.57,47.07 L205.45,47.07 L215.32,49.52 L225.19,49.52 L235.06,49.52 L244.94,49.52 L254.81,48.35 L264.68,44.85 L274.55,41.29 L284.43,40.11 L294.30,40.11 L304.17,40.11 L314.04,40.11 L323.91,43.83 L333.79,43.35 L343.66,43.35 L353.53,43.35 L363.40,44.89 L373.28,49.52 L383.15,49.52 L393.02,49.52 L402.89,49.52 L412.77,46.02 L422.64,44.85 L432.51,44.85 L442.38,44.85 L452.26,44.85 L462.13,46.02 L472.00,49.52",
+        "path_number_count": 96,
+        "path_points_estimate": 48,
+        "data_point_count": null,
+        "selector_count": {
+          "generate": 1,
+          "run10": 1,
+          "sparkline": 1,
+          "seedInput": 1
+        },
+        "click": 1,
+        "path_d_sha256": "cea04d1ef264dcd9fb5001e152cf2c8af779a2eebbe1217b3741d5e6903670f3"
+      },
+      {
+        "seed": "794422980",
+        "fingerprint": "Seed #794422980 · Average (Dynamic) · N=23 · Cond B · b_cap=2537 · p_loss=0.07 · 2 outage waves · 3 burst waves · 2 derating waves · fp:d440bb50",
+        "sparkline_exists": true,
+        "profile_path_exists": true,
+        "path_d": "M8.00,50.65 L17.87,50.65 L27.74,50.65 L37.62,50.65 L47.49,50.65 L57.36,50.65 L67.23,50.65 L77.11,50.65 L86.98,50.65 L96.85,50.65 L106.72,50.65 L116.60,50.65 L126.47,50.65 L136.34,49.38 L146.21,48.83 L156.09,49.34 L165.96,50.65 L175.83,50.65 L185.70,50.65 L195.57,50.65 L205.45,45.98 L215.32,45.98 L225.19,45.98 L235.06,45.98 L244.94,47.15 L254.81,50.65 L264.68,50.65 L274.55,50.65 L284.43,50.65 L294.30,50.65 L304.17,50.65 L314.04,50.65 L323.91,47.15 L333.79,45.98 L343.66,45.31 L353.53,43.32 L363.40,43.32 L373.28,43.06 L383.15,42.98 L393.02,42.98 L402.89,42.98 L412.77,42.98 L422.64,45.98 L432.51,50.65 L442.38,50.65 L452.26,50.65 L462.13,50.65 L472.00,50.65",
+        "path_number_count": 96,
+        "path_points_estimate": 48,
+        "data_point_count": null,
+        "selector_count": {
+          "generate": 1,
+          "run10": 1,
+          "sparkline": 1,
+          "seedInput": 1
+        },
+        "click": 2,
+        "path_d_sha256": "3ef599f2748f0027a53e876d61ae551d7a49e5dde5ad03dba827c65619ca2930"
+      },
+      {
+        "seed": "4153807014",
+        "fingerprint": "Seed #4153807014 · Average (Dynamic) · N=19 · Cond A · b_cap=1833 · p_loss=0.09 · 3 outage waves · 2 burst waves · 2 derating waves · fp:cf329778",
+        "sparkline_exists": true,
+        "profile_path_exists": true,
+        "path_d": "M8.00,48.43 L17.87,48.43 L27.74,48.43 L37.62,48.43 L47.49,48.43 L57.36,48.43 L67.23,48.43 L77.11,48.43 L86.98,47.98 L96.85,45.30 L106.72,42.58 L116.60,43.77 L126.47,43.77 L136.34,43.77 L146.21,43.77 L156.09,43.77 L165.96,45.47 L175.83,46.76 L185.70,45.75 L195.57,44.73 L205.45,44.73 L215.32,45.52 L225.19,45.52 L235.06,46.76 L244.94,48.43 L254.81,48.43 L264.68,48.43 L274.55,47.67 L284.43,46.90 L294.30,46.90 L304.17,46.90 L314.04,46.90 L323.91,46.90 L333.79,46.90 L343.66,45.61 L353.53,41.77 L363.40,43.27 L373.28,43.77 L383.15,43.77 L393.02,43.77 L402.89,43.77 L412.77,43.77 L422.64,48.43 L432.51,48.43 L442.38,48.43 L452.26,48.43 L462.13,48.43 L472.00,48.43",
+        "path_number_count": 96,
+        "path_points_estimate": 48,
+        "data_point_count": null,
+        "selector_count": {
+          "generate": 1,
+          "run10": 1,
+          "sparkline": 1,
+          "seedInput": 1
+        },
+        "click": 3,
+        "path_d_sha256": "94d4ae59c653f6abb33be4cc7098e8d40ea1cbcedb66753f3923d1ee4652b0de"
+      }
+    ],
+    "real_mouse_clicks": [
+      {
+        "click": 1,
+        "x": 175.6484375,
+        "y": 164.125,
+        "rect": {
+          "x": 175.6484375,
+          "y": 164.125,
+          "width": 151.296875,
+          "height": 36,
+          "top": 146.125,
+          "bottom": 182.125
+        }
+      },
+      {
+        "click": 2,
+        "x": 175.6484375,
+        "y": 164.125,
+        "rect": {
+          "x": 175.6484375,
+          "y": 164.125,
+          "width": 151.296875,
+          "height": 36,
+          "top": 146.125,
+          "bottom": 182.125
+        }
+      },
+      {
+        "click": 3,
+        "x": 175.6484375,
+        "y": 164.125,
+        "rect": {
+          "x": 175.6484375,
+          "y": 164.125,
+          "width": 151.296875,
+          "height": 36,
+          "top": 146.125,
+          "bottom": 182.125
+        }
+      }
+    ],
+    "distinct_seeds": 4,
+    "distinct_fingerprints": 4,
+    "distinct_path_d_sha256": 4,
+    "each_click_changed_seed_fingerprint_path": true,
+    "all_profiles_48_points": true,
+    "single_mount_all_controls": true,
+    "verified": true
+  },
+  "custom_seed_20270101": {
+    "applied": {
+      "ok": true,
+      "setSeedOk": true,
+      "applyClicked": true
+    },
+    "input_value": "20270101",
+    "fingerprint": "Seed #20270101 · Average (Dynamic) · N=28 · Cond B · b_cap=1702 · p_loss=0.10 · 2 outage waves · 3 burst waves · 2 derating waves · fp:add9fd5d",
+    "contains_seed": true,
+    "tier_pressed": [
+      "Average (Dynamic)"
+    ],
+    "node_dynamic_hash_tail": "add9fd5d",
+    "hash_matches_node": true
+  },
+  "tiers": {
+    "calm": {
+      "clicked": true,
+      "fingerprint": "Seed #20270101 · Best (Calm) · N=16 · Cond B · b_cap=2154 · p_loss=0.02 · 0 outage waves · 1 burst waves · 0 derating waves · fp:92bda6eb",
+      "input_value": "20270101",
+      "tier_pressed": [
+        "Best (Calm)"
+      ],
+      "contains_seed": true,
+      "hash_matches_node": true,
+      "node_hash_tail": "92bda6eb"
+    },
+    "dynamic": {
+      "clicked": true,
+      "fingerprint": "Seed #20270101 · Average (Dynamic) · N=28 · Cond B · b_cap=1702 · p_loss=0.10 · 2 outage waves · 3 burst waves · 2 derating waves · fp:add9fd5d",
+      "input_value": "20270101",
+      "tier_pressed": [
+        "Average (Dynamic)"
+      ],
+      "contains_seed": true,
+      "hash_matches_node": true,
+      "node_hash_tail": "add9fd5d"
+    },
+    "storm": {
+      "clicked": true,
+      "fingerprint": "Seed #20270101 · Worst (Storm) · N=50 · Cond B · b_cap=2170 · p_loss=0.20 · 47 outage waves · 19 burst waves · 11 derating waves · fp:916a3f50",
+      "input_value": "20270101",
+      "tier_pressed": [
+        "Worst (Storm)"
+      ],
+      "contains_seed": true,
+      "hash_matches_node": true,
+      "node_hash_tail": "916a3f50"
+    }
+  },
+  "trial_10_seeds": {
+    "clicked": true,
+    "completed": true,
+    "row_count": 10,
+    "row_labels_sample": [
+      "Load seed 20270101",
+      "Load seed 20270102",
+      "Load seed 20270103"
+    ],
+    "has_win_rate": true,
+    "has_aggregate_line": true,
+    "has_zero_violations": true,
+    "visible_buttons_after_run": 85,
+    "visible_range_inputs_after_run": 0
+  },
+  "row3": {
+    "clicked_label": "Load seed 20270103",
+    "expected_seed": 20270103,
+    "input_value": "20270103",
+    "fingerprint": "Seed #20270103 · Worst (Storm) · N=39 · Cond B · b_cap=1708 · p_loss=0.20 · 38 outage waves · 21 burst waves · 13 derating waves · fp:0b481322",
+    "seed_loaded": true,
+    "hash_matches_node": true,
+    "rows_still_visible": 10
+  },
+  "i18n": {
+    "clicked_vi": true,
+    "vi_seen": true,
+    "vi_generate_button_seen": true,
+    "vi_run_button_seen": true,
+    "clicked_en": true,
+    "en_seen": true,
+    "en_generate_button_seen": true,
+    "en_run_button_seen": true
+  },
+  "believed": {
+    "believed_clicked": true,
+    "believed_pressed_after": "true",
+    "true_clicked": true,
+    "true_pressed_after": "true"
+  },
+  "advanced": {
+    "collapsed_initially": true,
+    "expand_clicked": true,
+    "expanded_slider_present": true,
+    "expanded_flag": "true",
+    "collapse_clicked": true,
+    "re_collapsed": true
+  },
+  "canvas_click": {
+    "method": "canvas_mouse_click",
+    "pass": true,
+    "node_id": 20,
+    "attempts": 1,
+    "before": {
+      "total_toggle_buttons": 39,
+      "pressed_true_count": 6,
+      "pressed_indices": [
+        "Toggle outage for node 23",
+        "Toggle outage for node 24",
+        "Toggle outage for node 25",
+        "Toggle outage for node 26",
+        "Toggle outage for node 27",
+        "Toggle outage for node 28"
+      ]
+    },
+    "after": {
+      "total_toggle_buttons": 39,
+      "pressed_true_count": 9,
+      "pressed_indices": [
+        "Toggle outage for node 15",
+        "Toggle outage for node 16",
+        "Toggle outage for node 17",
+        "Toggle outage for node 18",
+        "Toggle outage for node 19",
+        "Toggle outage for node 20",
+        "Toggle outage for node 21",
+        "Toggle outage for node 22",
+        "Toggle outage for node 23"
+      ]
+    }
+  },
+  "palette": {
+    "live": {
+      "brain_svg_found": true,
+      "banned_hits": [],
+      "banned_hit_count": 0,
+      "drop_shadow_inline_count": 0,
+      "banned_style_hit_count": 0,
+      "distinct_svg_hex_colors": [
+        "#059669",
+        "#2563EB",
+        "#64748B",
+        "#94A3B8",
+        "#D97706",
+        "#DC2626",
+        "#E2E8F0",
+        "#F1F5F9",
+        "#FFFFFF"
+      ]
+    },
+    "static_banned_hits": [],
+    "pass": true
+  },
+  "errors": {
+    "console_error_count": 0,
+    "pageerror_count": 0,
+    "failed_app_request_count": 0,
+    "favicon_404_count": 1,
+    "console_error_samples": [],
+    "pageerror_samples": [],
+    "failed_app_request_samples": []
+  },
+  "edge_cdp_pass": true,
+  "pass": true,
+  "defects": [],
+  "wall_s": 63.3314547,
+  "method_note": "wall_s is the full verify_v21 run (150-seed Node audit + Edge headless CDP); cdp_wall_s is the Edge CDP section only. All rects, colors, click counts and hashes were measured live.",
+  "source_files": {
+    "web_demo/src/App.tsx": {
+      "path": "C:\\MMT_261\\web_demo\\src\\App.tsx",
+      "bytes": 14707,
+      "sha256": "43c53ac951b91e045fa0ab806bb49be63aa7eb246489386a91405b1f70b60575"
+    },
+    "web_demo/src/index.css": {
+      "path": "C:\\MMT_261\\web_demo\\src\\index.css",
+      "bytes": 2686,
+      "sha256": "55dad476a27475a169c31172acc5b15487f731f3a6c2a414fdee1e3e3f1fec97"
+    },
+    "web_demo/src/hooks/useSimulationController.ts": {
+      "path": "C:\\MMT_261\\web_demo\\src\\hooks\\useSimulationController.ts",
+      "bytes": 77928,
+      "sha256": "3cbcb7812a7a0908a52c503f9a5f69ed4137389fc8802ad26c0e629ac4b715af"
+    },
+    "web_demo/src/components/TopBar.tsx": {
+      "path": "C:\\MMT_261\\web_demo\\src\\components\\TopBar.tsx",
+      "bytes": 14295,
+      "sha256": "7843f78ec678d0bb26230a4ea592f08e93e497a225703c421accb1180399c170"
+    },
+    "web_demo/src/components/StochasticLabPanel.tsx": {
+      "path": "C:\\MMT_261\\web_demo\\src\\components\\StochasticLabPanel.tsx",
+      "bytes": 20143,
+      "sha256": "6c55c09dd48372c9b2d9f3ac89a496985e5b7e7245030e17142e23bae934ccd4"
+    },
+    "web_demo/src/components/WalkthroughBanner.tsx": {
+      "path": "C:\\MMT_261\\web_demo\\src\\components\\WalkthroughBanner.tsx",
+      "bytes": 6484,
+      "sha256": "d50fad473a42959d00f32a9483c01718cba4718ec5548ee84ed7df8e88ff272d"
+    },
+    "web_demo/src/components/PlaybackBar.tsx": {
+      "path": "C:\\MMT_261\\web_demo\\src\\components\\PlaybackBar.tsx",
+      "bytes": 8478,
+      "sha256": "8bb2f97f6fb9944ac0c285a42c5a1b6b78c75641f64f4f5d5764ad9558fea3eb"
+    },
+    "web_demo/src/components/PolicyRacePanel.tsx": {
+      "path": "C:\\MMT_261\\web_demo\\src\\components\\PolicyRacePanel.tsx",
+      "bytes": 26887,
+      "sha256": "278f6e8a15fcb3686e2c20e3bb25de6f97f1b14ee96106b48592d5aab8edc1da"
+    },
+    "web_demo/src/components/ArbitrationStage.tsx": {
+      "path": "C:\\MMT_261\\web_demo\\src\\components\\ArbitrationStage.tsx",
+      "bytes": 46558,
+      "sha256": "2f7640e7afea611395b31b3772b1329acf1aa297ae21823a524e13e673a005a0"
+    },
+    "web_demo/src/components/BrainInspector.tsx": {
+      "path": "C:\\MMT_261\\web_demo\\src\\components\\BrainInspector.tsx",
+      "bytes": 19555,
+      "sha256": "fd1d7c220852fb1af978c2cd10bc099618cdeb925054a48ad58caa722aee1186"
+    },
+    "web_demo/src/components/TelemetryStrip.tsx": {
+      "path": "C:\\MMT_261\\web_demo\\src\\components\\TelemetryStrip.tsx",
+      "bytes": 12010,
+      "sha256": "03b4bada4e5b393e28c17d4239a08cd45c8b447336a1a61e51d9665d0aa70a8d"
+    },
+    "web_demo/src/components/PaperInfoDrawer.tsx": {
+      "path": "C:\\MMT_261\\web_demo\\src\\components\\PaperInfoDrawer.tsx",
+      "bytes": 12443,
+      "sha256": "916bf1835bb37a779d2b6614fc980047349e85e9ab7bb6900ca13865a4d941f5"
+    },
+    "web_demo/src/i18n/translations.ts": {
+      "path": "C:\\MMT_261\\web_demo\\src\\i18n\\translations.ts",
+      "bytes": 73492,
+      "sha256": "4b209c0cbeb75a3c2b200fba169a3ffb1e4407e15c5511715011cc1a7f8e7de9"
+    },
+    "web_demo/src/engine/stochasticLab.ts": {
+      "path": "C:\\MMT_261\\web_demo\\src\\engine\\stochasticLab.ts",
+      "bytes": 47721,
+      "sha256": "26196bb90b5d1d8ff28e4fb69c83fbf3c7596f14b80872d43e1dad593a680349"
+    }
+  },
+  "verify_script": {
+    "path": "C:\\MMT_261\\web_demo\\tests\\verify_v21_stochastic_lab.mjs",
+    "bytes": 110796,
+    "sha256": "749fbedd9a50fd35d1adbff21f2437dd9db0cfe483b232b06ec5629e9ca6c63e"
+  }
+}

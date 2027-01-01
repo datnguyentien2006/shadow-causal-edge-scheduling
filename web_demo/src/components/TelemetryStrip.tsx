@@ -155,7 +155,7 @@ export function TelemetryStrip({ controller }: TelemetryStripProps): JSX.Element
     visible.length > 0 ? visible[Math.floor(visible.length / 2)].tick : 0;
 
   const tileClass =
-    'rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 dark:border-slate-700 dark:bg-slate-800/60';
+    'rounded-lg border border-slate-200 bg-white px-2 py-1.5 dark:border-slate-700 dark:bg-slate-800/60';
   const tileLabel =
     'block text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400';
   const tileValue = 'block text-sm font-semibold tabular-nums';
@@ -163,7 +163,7 @@ export function TelemetryStrip({ controller }: TelemetryStripProps): JSX.Element
   return (
     <section
       aria-label={t('Telemetry strip')}
-      className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900"
+      className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-sm font-semibold">

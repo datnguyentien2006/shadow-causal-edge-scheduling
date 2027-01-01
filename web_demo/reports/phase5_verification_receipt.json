@@ -3,11 +3,11 @@
   "version": "1.0",
   "task": "WebDemo-P5-DeployPagesAndLink",
   "agent": "bf-work-impl-b",
-  "date": "2027-01-01T01:13:58.526Z",
-  "wall_s": 1.1877354,
+  "date": "2027-01-01T02:17:48.186Z",
+  "wall_s": 0.9622915000000001,
   "provenance": {
     "branch": "v2-adapter-ai",
-    "head": "de3edf11e89e0b10b88105e87a49fb36a32c920f",
+    "head": "dacf413d16d78379b2d8889add67ad7e2fcd33da",
     "verifier": "web_demo/tests/verify_phase5_deploy_readiness.mjs",
     "phase5_w1_audit": "web_demo/reports/phase5_w1_deploy_audit.json",
     "workflow": ".github/workflows/deploy-web-demo.yml",
@@ -43,8 +43,8 @@
       },
       {
         "path": "web_demo/tests/verify_phase5_deploy_readiness.mjs",
-        "sha256": "2f66f666a87b2c44ba437ca667a909b2f622a453f0ed61e102a337f189723659",
-        "bytes": 84126,
+        "sha256": "47bbadbe6da1e09b4e8af58a8c7765a0853607723a5ae04681f0d80ca6d2a910",
+        "bytes": 84229,
         "missing": false
       },
       {
@@ -97,20 +97,20 @@
       },
       {
         "path": "web_demo/dist/index.html",
-        "sha256": "bc30893327bd73973c92d0f1447c89afe370248b8455e21bdc18aa6dad9cdf73",
+        "sha256": "f417caee23e8ad767c8e2e403ce7e9482a18bbc0ff65dec8c22e79966ff9a74c",
         "bytes": 1423,
         "missing": false
       },
       {
-        "path": "web_demo/dist/assets/index-BmPV7naY.js",
-        "sha256": "bf46e754d6ac83f44f945bb87f1b1815f6e123061794a228088ce90fb63ea733",
-        "bytes": 484618,
+        "path": "web_demo/dist/assets/index-Bveum2pg.css",
+        "sha256": "ae92c46b8d53f9c604f575c71f66967a7b234cd8813f09f12949e8311c107cc4",
+        "bytes": 38875,
         "missing": false
       },
       {
-        "path": "web_demo/dist/assets/index-Dfe8inYt.css",
-        "sha256": "f87d9e9a29c8796e6c7dde22659e69c5a403036cd010989d757a326595aaf6fb",
-        "bytes": 40193,
+        "path": "web_demo/dist/assets/index-DQ5-TIYG.js",
+        "sha256": "5994a6f06c02734a34808fd2b9bb44dd3f57a82b653865a73ac7eaffaf72cea4",
+        "bytes": 495067,
         "missing": false
       },
       {
@@ -191,20 +191,20 @@
     "dist_files": [
       {
         "path": "web_demo/dist/index.html",
-        "sha256": "bc30893327bd73973c92d0f1447c89afe370248b8455e21bdc18aa6dad9cdf73",
+        "sha256": "f417caee23e8ad767c8e2e403ce7e9482a18bbc0ff65dec8c22e79966ff9a74c",
         "bytes": 1423,
         "missing": false
       },
       {
-        "path": "web_demo/dist/assets/index-BmPV7naY.js",
-        "sha256": "bf46e754d6ac83f44f945bb87f1b1815f6e123061794a228088ce90fb63ea733",
-        "bytes": 484618,
+        "path": "web_demo/dist/assets/index-Bveum2pg.css",
+        "sha256": "ae92c46b8d53f9c604f575c71f66967a7b234cd8813f09f12949e8311c107cc4",
+        "bytes": 38875,
         "missing": false
       },
       {
-        "path": "web_demo/dist/assets/index-Dfe8inYt.css",
-        "sha256": "f87d9e9a29c8796e6c7dde22659e69c5a403036cd010989d757a326595aaf6fb",
-        "bytes": 40193,
+        "path": "web_demo/dist/assets/index-DQ5-TIYG.js",
+        "sha256": "5994a6f06c02734a34808fd2b9bb44dd3f57a82b653865a73ac7eaffaf72cea4",
+        "bytes": 495067,
         "missing": false
       },
       {
@@ -312,7 +312,7 @@
   "http_subpath_test": {
     "prefix": "/shadow-causal-edge-scheduling/",
     "host": "127.0.0.1",
-    "port": 64439,
+    "port": 64238,
     "server_started": true,
     "server_closed": true,
     "requests": [
@@ -324,7 +324,7 @@
         "content_type": "text/html; charset=utf-8",
         "mime": "text/html; charset=utf-8",
         "bytes": 1423,
-        "sha256": "bc30893327bd73973c92d0f1447c89afe370248b8455e21bdc18aa6dad9cdf73",
+        "sha256": "f417caee23e8ad767c8e2e403ce7e9482a18bbc0ff65dec8c22e79966ff9a74c",
         "sha256_match": true,
         "sha256_checked": true,
         "expected_sha256": null,
@@ -332,14 +332,14 @@
         "pass": true
       },
       {
-        "path": "/shadow-causal-edge-scheduling/assets/index-BmPV7naY.js",
+        "path": "/shadow-causal-edge-scheduling/assets/index-DQ5-TIYG.js",
         "status": 200,
         "expected_status": 200,
         "ok": true,
         "content_type": "text/javascript; charset=utf-8",
         "mime": "text/javascript; charset=utf-8",
-        "bytes": 484618,
-        "sha256": "bf46e754d6ac83f44f945bb87f1b1815f6e123061794a228088ce90fb63ea733",
+        "bytes": 495067,
+        "sha256": "5994a6f06c02734a34808fd2b9bb44dd3f57a82b653865a73ac7eaffaf72cea4",
         "sha256_match": true,
         "sha256_checked": true,
         "expected_sha256": null,
@@ -347,14 +347,14 @@
         "pass": true
       },
       {
-        "path": "/shadow-causal-edge-scheduling/assets/index-Dfe8inYt.css",
+        "path": "/shadow-causal-edge-scheduling/assets/index-Bveum2pg.css",
         "status": 200,
         "expected_status": 200,
         "ok": true,
         "content_type": "text/css; charset=utf-8",
         "mime": "text/css; charset=utf-8",
-        "bytes": 40193,
-        "sha256": "f87d9e9a29c8796e6c7dde22659e69c5a403036cd010989d757a326595aaf6fb",
+        "bytes": 38875,
+        "sha256": "ae92c46b8d53f9c604f575c71f66967a7b234cd8813f09f12949e8311c107cc4",
         "sha256_match": true,
         "sha256_checked": true,
         "expected_sha256": null,
@@ -587,7 +587,7 @@
         "pass": true
       },
       {
-        "path": "/assets/index-BmPV7naY.js",
+        "path": "/assets/index-DQ5-TIYG.js",
         "status": 404,
         "expected_status": 404,
         "ok": true,
@@ -607,42 +607,42 @@
     "external_refs": 0,
     "refs": [
       {
-        "ref": "./assets/index-BmPV7naY.js",
+        "ref": "./assets/index-DQ5-TIYG.js",
         "kind": "script",
         "classification": "relative_dot_slash",
-        "clean_ref": "assets/index-BmPV7naY.js"
+        "clean_ref": "assets/index-DQ5-TIYG.js"
       },
       {
-        "ref": "./assets/index-Dfe8inYt.css",
+        "ref": "./assets/index-Bveum2pg.css",
         "kind": "link",
         "classification": "relative_dot_slash",
-        "clean_ref": "assets/index-Dfe8inYt.css"
+        "clean_ref": "assets/index-Bveum2pg.css"
       }
     ],
     "asset_ref_tests": [
       {
-        "ref": "./assets/index-BmPV7naY.js",
+        "ref": "./assets/index-DQ5-TIYG.js",
         "kind": "script",
         "classification": "relative_dot_slash",
-        "request_path": "/shadow-causal-edge-scheduling/assets/index-BmPV7naY.js",
+        "request_path": "/shadow-causal-edge-scheduling/assets/index-DQ5-TIYG.js",
         "status": 200,
         "expected_status": 200,
         "content_type": "text/javascript; charset=utf-8",
-        "bytes": 484618,
-        "disk_bytes": 484618,
+        "bytes": 495067,
+        "disk_bytes": 495067,
         "sha256_match": true,
         "pass": true
       },
       {
-        "ref": "./assets/index-Dfe8inYt.css",
+        "ref": "./assets/index-Bveum2pg.css",
         "kind": "link",
         "classification": "relative_dot_slash",
-        "request_path": "/shadow-causal-edge-scheduling/assets/index-Dfe8inYt.css",
+        "request_path": "/shadow-causal-edge-scheduling/assets/index-Bveum2pg.css",
         "status": 200,
         "expected_status": 200,
         "content_type": "text/css; charset=utf-8",
-        "bytes": 40193,
-        "disk_bytes": 40193,
+        "bytes": 38875,
+        "disk_bytes": 38875,
         "sha256_match": true,
         "pass": true
       }
@@ -783,7 +783,7 @@
         "pass": true
       },
       {
-        "path": "/assets/index-BmPV7naY.js",
+        "path": "/assets/index-DQ5-TIYG.js",
         "status": 404,
         "expected_status": 404,
         "pass": true
@@ -795,37 +795,37 @@
     "index_exists": true,
     "index": {
       "path": "web_demo/dist/index.html",
-      "sha256": "bc30893327bd73973c92d0f1447c89afe370248b8455e21bdc18aa6dad9cdf73",
+      "sha256": "f417caee23e8ad767c8e2e403ce7e9482a18bbc0ff65dec8c22e79966ff9a74c",
       "bytes": 1423
     },
     "assets": [
       {
-        "path": "web_demo/dist/assets/index-BmPV7naY.js",
-        "kind": "js",
-        "bytes": 484618,
-        "sha256": "bf46e754d6ac83f44f945bb87f1b1815f6e123061794a228088ce90fb63ea733",
-        "gzip9_bytes": 140095
+        "path": "web_demo/dist/assets/index-Bveum2pg.css",
+        "kind": "css",
+        "bytes": 38875,
+        "sha256": "ae92c46b8d53f9c604f575c71f66967a7b234cd8813f09f12949e8311c107cc4",
+        "gzip9_bytes": 7966
       },
       {
-        "path": "web_demo/dist/assets/index-Dfe8inYt.css",
-        "kind": "css",
-        "bytes": 40193,
-        "sha256": "f87d9e9a29c8796e6c7dde22659e69c5a403036cd010989d757a326595aaf6fb",
-        "gzip9_bytes": 7890
+        "path": "web_demo/dist/assets/index-DQ5-TIYG.js",
+        "kind": "js",
+        "bytes": 495067,
+        "sha256": "5994a6f06c02734a34808fd2b9bb44dd3f57a82b653865a73ac7eaffaf72cea4",
+        "gzip9_bytes": 143170
       }
     ],
     "referenced_assets": [
       {
-        "ref": "./assets/index-BmPV7naY.js",
+        "ref": "./assets/index-DQ5-TIYG.js",
         "kind": "script",
         "classification": "relative_dot_slash",
-        "clean_ref": "assets/index-BmPV7naY.js"
+        "clean_ref": "assets/index-DQ5-TIYG.js"
       },
       {
-        "ref": "./assets/index-Dfe8inYt.css",
+        "ref": "./assets/index-Bveum2pg.css",
         "kind": "link",
         "classification": "relative_dot_slash",
-        "clean_ref": "assets/index-Dfe8inYt.css"
+        "clean_ref": "assets/index-Bveum2pg.css"
       }
     ],
     "relative_refs": 2,
@@ -835,10 +835,10 @@
     "root_absolute_js_css_refs": 0,
     "js_files": 1,
     "css_files": 1,
-    "js_raw_bytes": 484618,
-    "js_gzip_bytes": 140095,
-    "css_raw_bytes": 40193,
-    "css_gzip_bytes": 7890,
+    "js_raw_bytes": 495067,
+    "js_gzip_bytes": 143170,
+    "css_raw_bytes": 38875,
+    "css_gzip_bytes": 7966,
     "js_budget_pass": true,
     "css_budget_pass": true,
     "budgets": {
@@ -968,7 +968,7 @@
   },
   "git_hygiene": {
     "branch": "v2-adapter-ai",
-    "head": "de3edf11e89e0b10b88105e87a49fb36a32c920f",
+    "head": "dacf413d16d78379b2d8889add67ad7e2fcd33da",
     "diff_name_only": [
       "web_demo/reports/cleanroom_e2e_ui_receipt.json",
       "web_demo/reports/cleanroom_oracle_receipt.json",
@@ -977,20 +977,24 @@
       "web_demo/reports/phase3_verification_receipt.json",
       "web_demo/reports/phase4_verification_receipt.json",
       "web_demo/reports/phase5_verification_receipt.json",
+      "web_demo/reports/v21_stochastic_150seed_receipt.json",
+      "web_demo/reports/v21_stochastic_and_cdp_receipt.json",
       "web_demo/src/App.tsx",
       "web_demo/src/components/ArbitrationStage.tsx",
       "web_demo/src/components/BrainInspector.tsx",
       "web_demo/src/components/PaperInfoDrawer.tsx",
       "web_demo/src/components/PlaybackBar.tsx",
       "web_demo/src/components/PolicyRacePanel.tsx",
+      "web_demo/src/components/StochasticLabPanel.tsx",
       "web_demo/src/components/TelemetryStrip.tsx",
       "web_demo/src/components/TopBar.tsx",
       "web_demo/src/components/WalkthroughBanner.tsx",
-      "web_demo/src/engine/sandboxEnv.ts",
+      "web_demo/src/engine/stochasticLab.ts",
       "web_demo/src/hooks/useSimulationController.ts",
       "web_demo/src/i18n/translations.ts",
       "web_demo/src/index.css",
-      "web_demo/tests/verify_phase5_deploy_readiness.mjs"
+      "web_demo/tests/verify_phase5_deploy_readiness.mjs",
+      "web_demo/tests/verify_v21_stochastic_lab.mjs"
     ],
     "diff_cached_name_only": [],
     "staged_paths": [],
@@ -1003,24 +1007,28 @@
       "web_demo/reports/phase3_verification_receipt.json",
       "web_demo/reports/phase4_verification_receipt.json",
       "web_demo/reports/phase5_verification_receipt.json",
+      "web_demo/reports/v21_stochastic_150seed_receipt.json",
+      "web_demo/reports/v21_stochastic_and_cdp_receipt.json",
       "web_demo/src/App.tsx",
       "web_demo/src/components/ArbitrationStage.tsx",
       "web_demo/src/components/BrainInspector.tsx",
       "web_demo/src/components/PaperInfoDrawer.tsx",
       "web_demo/src/components/PlaybackBar.tsx",
       "web_demo/src/components/PolicyRacePanel.tsx",
+      "web_demo/src/components/StochasticLabPanel.tsx",
       "web_demo/src/components/TelemetryStrip.tsx",
       "web_demo/src/components/TopBar.tsx",
       "web_demo/src/components/WalkthroughBanner.tsx",
-      "web_demo/src/engine/sandboxEnv.ts",
+      "web_demo/src/engine/stochasticLab.ts",
       "web_demo/src/hooks/useSimulationController.ts",
       "web_demo/src/i18n/translations.ts",
       "web_demo/src/index.css",
-      "web_demo/tests/verify_phase5_deploy_readiness.mjs"
+      "web_demo/tests/verify_phase5_deploy_readiness.mjs",
+      "web_demo/tests/verify_v21_stochastic_lab.mjs"
     ],
     "outside_web_demo_diff_count": 0,
     "outside_web_demo_diff_paths": [],
-    "outside_readme_diff_count": 21,
+    "outside_readme_diff_count": 25,
     "outside_readme_diff_paths": [
       "web_demo/reports/cleanroom_e2e_ui_receipt.json",
       "web_demo/reports/cleanroom_oracle_receipt.json",
@@ -1029,20 +1037,24 @@
       "web_demo/reports/phase3_verification_receipt.json",
       "web_demo/reports/phase4_verification_receipt.json",
       "web_demo/reports/phase5_verification_receipt.json",
+      "web_demo/reports/v21_stochastic_150seed_receipt.json",
+      "web_demo/reports/v21_stochastic_and_cdp_receipt.json",
       "web_demo/src/App.tsx",
       "web_demo/src/components/ArbitrationStage.tsx",
       "web_demo/src/components/BrainInspector.tsx",
       "web_demo/src/components/PaperInfoDrawer.tsx",
       "web_demo/src/components/PlaybackBar.tsx",
       "web_demo/src/components/PolicyRacePanel.tsx",
+      "web_demo/src/components/StochasticLabPanel.tsx",
       "web_demo/src/components/TelemetryStrip.tsx",
       "web_demo/src/components/TopBar.tsx",
       "web_demo/src/components/WalkthroughBanner.tsx",
-      "web_demo/src/engine/sandboxEnv.ts",
+      "web_demo/src/engine/stochasticLab.ts",
       "web_demo/src/hooks/useSimulationController.ts",
       "web_demo/src/i18n/translations.ts",
       "web_demo/src/index.css",
-      "web_demo/tests/verify_phase5_deploy_readiness.mjs"
+      "web_demo/tests/verify_phase5_deploy_readiness.mjs",
+      "web_demo/tests/verify_v21_stochastic_lab.mjs"
     ],
     "outside_allowed_diff_count": 0,
     "outside_allowed_diff_paths": [],
@@ -1095,22 +1107,16 @@
     "web_demo_readme_not_ignored": true,
     "ignored_paths_ok": true,
     "tracked_node_modules_or_dist": [],
-    "web_demo_untracked_count": 6,
+    "web_demo_untracked_count": 3,
     "web_demo_untracked_paths": [
-      "web_demo/reports/v21_stochastic_150seed_receipt.json",
-      "web_demo/reports/v21_stochastic_and_cdp_receipt.json",
-      "web_demo/reports/v21_w1_architecture_plan.json",
-      "web_demo/src/components/StochasticLabPanel.tsx",
-      "web_demo/src/engine/stochasticLab.ts",
-      "web_demo/tests/verify_v21_stochastic_lab.mjs"
+      "web_demo/reports/v22_baseline_invariance.json",
+      "web_demo/reports/v22_w1_ux_audit.json",
+      "web_demo/reports/v22_white_ui_cdp_receipt.json"
     ],
     "web_demo_untracked_allowed_paths": [
-      "web_demo/reports/v21_stochastic_150seed_receipt.json",
-      "web_demo/reports/v21_stochastic_and_cdp_receipt.json",
-      "web_demo/reports/v21_w1_architecture_plan.json",
-      "web_demo/src/components/StochasticLabPanel.tsx",
-      "web_demo/src/engine/stochasticLab.ts",
-      "web_demo/tests/verify_v21_stochastic_lab.mjs"
+      "web_demo/reports/v22_baseline_invariance.json",
+      "web_demo/reports/v22_w1_ux_audit.json",
+      "web_demo/reports/v22_white_ui_cdp_receipt.json"
     ],
     "web_demo_untracked_unexpected_paths": [],
     "web_demo_untracked_forbidden_paths": [],

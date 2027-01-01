@@ -29,7 +29,7 @@ export function WalkthroughBanner(props: WalkthroughBannerProps): JSX.Element {
   return (
     <aside
       aria-label={t("Guided walkthrough")}
-      className="sce-fade relative z-20 mx-2 mt-2 rounded-xl border border-slate-200/80 bg-white px-3 py-2.5 shadow-none transition-opacity duration-200 motion-reduce:transition-none dark:border-slate-800 dark:bg-slate-900"
+      className="sce-fade relative z-20 rounded-xl border border-slate-200 bg-white px-3 py-2.5 shadow-none transition-opacity duration-200 motion-reduce:transition-none dark:border-slate-800 dark:bg-slate-900"
     >
       <div className="flex flex-wrap items-start gap-2">
         <div className="min-w-0 flex-1">

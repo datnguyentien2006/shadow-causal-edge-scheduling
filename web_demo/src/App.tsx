@@ -9,6 +9,7 @@ import { TelemetryStrip } from './components/TelemetryStrip';
 import { PlaybackBar } from './components/PlaybackBar';
 import { WalkthroughBanner } from './components/WalkthroughBanner';
 import { PaperInfoDrawer } from './components/PaperInfoDrawer';
+import { StochasticLabPanel } from './components/StochasticLabPanel';
 import {
   getWalkthroughStepByNumber,
   nextWalkthroughStep,
@@ -255,12 +256,12 @@ export default function App(): JSX.Element {
       : [],
   );
   const spotlightRing =
-    'sce-spotlight ring-2 ring-blue-600/50 ring-offset-2 ring-offset-slate-50 dark:ring-offset-slate-950';
+    'sce-spotlight ring-2 ring-blue-600/50 ring-offset-2 ring-offset-white dark:ring-offset-slate-950';
   const withSpotlight = (zone: SpotlightZone, baseClass: string): string =>
     spotlightZones.has(zone) ? `${baseClass} ${spotlightRing}` : baseClass;
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100 lg:h-screen lg:overflow-hidden">
+    <div className="flex min-h-screen flex-col bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
       <TopBar
         mode={controller.mode}
         onModeChange={controller.setMode}
@@ -279,22 +280,10 @@ export default function App(): JSX.Element {
         onLeaveLab={() => controller.lab.setActive(false)}
       />
 
-      {walkthroughStep !== null && activeStep !== null && (
-        <div key={walkthroughStep} className="sce-walkthrough-enter px-2 pt-2">
-          <WalkthroughBanner
-            stepNumber={walkthroughStep}
-            onSelectStep={enterWalkthroughStep}
-            onPrev={handlePrevStep}
-            onNext={handleNextStep}
-            onClose={() => setWalkthroughStep(null)}
-          />
-        </div>
-      )}
-
       {controller.status === 'loading' || snapshot === null ? (
         controller.status === 'error' ? (
           <main className="flex flex-1 items-center justify-center p-4">
-            <div className="w-full max-w-md rounded-xl border border-rose-300 bg-white p-6 text-center shadow-sm dark:border-rose-700 dark:bg-slate-900">
+            <div className="w-full max-w-md rounded-xl border border-rose-300 bg-white p-6 text-center dark:border-rose-700 dark:bg-slate-900">
               <h1 className="text-base font-semibold text-rose-700 dark:text-rose-300">
                 {t('Failed to load simulation')}
               </h1>
@@ -314,7 +303,7 @@ export default function App(): JSX.Element {
           </main>
         ) : (
           <main className="flex flex-1 items-center justify-center p-4">
-            <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900">
+            <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 text-center dark:border-slate-700 dark:bg-slate-900">
               <div
                 className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600 dark:border-slate-700 dark:border-t-blue-500"
                 aria-hidden="true"
@@ -339,52 +328,72 @@ export default function App(): JSX.Element {
           </main>
         )
       ) : (
-        <main className="flex min-h-0 flex-1 flex-col gap-2 p-2 lg:flex-row lg:overflow-hidden">
-          <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
-            <section
-              aria-label={t('Arbitration stage')}
+        <main className="mx-auto w-full max-w-6xl flex-1 space-y-5 px-4 py-5 sm:px-6">
+          {controller.mode === 'sandbox' && controller.lab.active && (
+            <StochasticLabPanel controller={controller} />
+          )}
+
+          {walkthroughStep !== null && activeStep !== null && (
+            <div key={walkthroughStep} className="sce-walkthrough-enter">
+              <WalkthroughBanner
+                stepNumber={walkthroughStep}
+                onSelectStep={enterWalkthroughStep}
+                onPrev={handlePrevStep}
+                onNext={handleNextStep}
+                onClose={() => setWalkthroughStep(null)}
+              />
+            </div>
+          )}
+
+          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+            <div className="flex min-w-0 flex-col gap-5">
+              <section
+                aria-label={t('Arbitration stage')}
+                className={withSpotlight(
+                  'stage',
+                  'relative h-[500px] min-h-[500px] overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900 lg:h-[560px] lg:min-h-[560px]',
+                )}
+              >
+                <ArbitrationStage
+                  snapshot={snapshot}
+                  observerView={controller.observerView}
+                  mode={controller.mode}
+                  onToggleNodeOutage={
+                    controller.mode === 'sandbox'
+                      ? controller.sandbox.toggleNodeOutage
+                      : undefined
+                  }
+                  playing={controller.playing}
+                  parityDiff={controller.liveParityMaxDiff}
+                />
+              </section>
+              <div className={withSpotlight('brain', 'shrink-0 rounded-xl')}>
+                <BrainInspector
+                  snapshot={snapshot}
+                  observerView={controller.observerView}
+                  onObserverViewChange={controller.setObserverView}
+                  mode={controller.mode}
+                />
+              </div>
+              {controller.mode !== 'replay' && (
+                <div className="shrink-0">
+                  <PlaybackBar controller={controller} />
+                </div>
+              )}
+              <div className={withSpotlight('telemetry', 'shrink-0 rounded-xl')}>
+                <TelemetryStrip controller={controller} />
+              </div>
+            </div>
+            <aside
+              aria-label={t('Policy race controls')}
               className={withSpotlight(
-                'stage',
-                'relative min-h-[360px] flex-1 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900 lg:min-h-0',
+                'race',
+                'w-full min-w-0 rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900',
               )}
             >
-              <ArbitrationStage
-                snapshot={snapshot}
-                observerView={controller.observerView}
-                mode={controller.mode}
-                onToggleNodeOutage={
-                  controller.mode === 'sandbox'
-                    ? controller.sandbox.toggleNodeOutage
-                    : undefined
-                }
-                playing={controller.playing}
-                parityDiff={controller.liveParityMaxDiff}
-              />
-            </section>
-            <div className={withSpotlight('brain', 'shrink-0 rounded-xl')}>
-              <BrainInspector
-                snapshot={snapshot}
-                observerView={controller.observerView}
-                onObserverViewChange={controller.setObserverView}
-                mode={controller.mode}
-              />
-            </div>
-            <div className="shrink-0">
-              <PlaybackBar controller={controller} />
-            </div>
-            <div className={withSpotlight('telemetry', 'shrink-0 rounded-xl')}>
-              <TelemetryStrip controller={controller} />
-            </div>
+              <PolicyRacePanel controller={controller} />
+            </aside>
           </div>
-          <aside
-            aria-label={t('Policy race controls')}
-            className={withSpotlight(
-              'race',
-              'min-h-0 w-full shrink-0 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 shadow-sm dark:border-slate-700 dark:bg-slate-900/60 lg:w-[340px] xl:w-[370px]',
-            )}
-          >
-            <PolicyRacePanel controller={controller} />
-          </aside>
         </main>
       )}
 

@@ -1,0 +1,388 @@
+{
+  "schema": "v22_w1_ux_audit_v1",
+  "generated_utc": "2027-01-01T01:58:02Z",
+  "wall_s": 47.749024,
+  "baseline_head": "dacf413d16d78379b2d8889add67ad7e2fcd33da",
+  "read_only": true,
+  "root_cause_diagnosis": {
+    "tab2_visibility": {
+      "symptoms_observed_in_code": [
+        "ESTIMATE (not browser-measured): at exactly 1280x800 the lg side-by-side layout applies, but Tab 2 controls are buried in the right rail below the scoreboard, inside a scrollable aside; with walkthrough open, trial results expanded, browser zoom, or a <1024px effective width they fall below the fold and require inner-page or aside scrolling to discover.",
+        "App.tsx:263 root is flex min-h-screen flex-col with lg:h-screen lg:overflow-hidden; App.tsx:264-280 renders TopBar first with labActive/onEnterLab/onLeaveLab wired to controller.lab.",
+        "App.tsx:282-292 WalkthroughBanner is rendered between TopBar and main whenever walkthroughStep !== null; default walkthroughStep is null at App.tsx:23 so it adds 0px by default, but when open it pushes all main/aside content down by an estimated 128-150px (WalkthroughBanner.tsx:30-33 aside mx-2 mt-2 px-3 py-2.5, content lines 34-135).",
+        "App.tsx:342 main is flex flex-col gap-2 p-2 lg:flex-row lg:overflow-hidden: below lg the aside stacks under the entire left column, above lg it is a side rail.",
+        "App.tsx:378-387 aside aria-label Policy race controls, class overflow-y-auto lg:w-[340px] xl:w-[370px] (line 383): the rail has its own scrollport, so content below the scoreboard is not obvious without scrolling inside the aside.",
+        "App.tsx:343-377 left column order is ArbitrationStage section (344-363, flex-1, min-h-[360px] lg:min-h-0 at line 348), BrainInspector (364-371, shrink-0), PlaybackBar (372-374, shrink-0), TelemetryStrip (375-377, shrink-0): on short/stacked viewports brain+playback+telemetry consume most of the 800px before the aside is reached in column layout.",
+        "PolicyRacePanel.tsx:98 root is flex flex-col gap-3 p-3; lines 99-160 render the Shadow Race Scoreboard section FIRST in both modes.",
+        "PolicyRacePanel.tsx:162-281 replay branch renders scenario buttons/arm selectors/key moments; sandbox branch at 282-284 renders StochasticLabPanel only via {controller.lab.active && <StochasticLabPanel controller={controller} />} AFTER the scoreboard, i.e. DOM order is scoreboard -> lab panel -> Advanced Controls toggle (286-297) -> advanced controls (299-532).",
+        "StochasticLabPanel is therefore not a top-level App.tsx section: App.tsx never imports or renders it directly (imports at App.tsx:4-11 list TopBar, ArbitrationStage, BrainInspector, PolicyRacePanel, TelemetryStrip, PlaybackBar, WalkthroughBanner, PaperInfoDrawer only); PolicyRacePanel.tsx:6 imports it.",
+        "Lab panel is gated: it mounts only when controller.lab.active is true. Default mode is replay (useSimulationController.ts:1280 useState<DemoMode>('replay')), labActive state defaults false (line 1315), and it becomes true only via TopBar tab 2 onClick onModeChange('sandbox') + onEnterLab() (TopBar.tsx:167-183, label line 181) which App.tsx:277-279 maps to controller.lab.setActive(true/false).",
+        "StochasticLabPanel.tsx:60-63 section p-3 rounded-xl; header lines 64-71; toolbar lines 73-151 flex flex-wrap: at 340-370px rail width the tier group + seed input + Apply + New Seed + comparator select + Run button wrap to an estimated 3 rows inside the panel, pushing the fingerprint line (153-169) and any trial table (192-285) further down.",
+        "Generate/New Seed is not a primary CTA: StochasticLabPanel.tsx:114-121 button data-testid=lab-new-seed uses segmentedOff style (lines 24-29, white bg slate-300 border) identical to tier-off buttons; the only solid CTA is Run at lines 137-150 bg-slate-900. There is no input preview/sparkline anywhere in StochasticLabPanel.tsx (no svg/canvas preview; only the text fingerprint paragraph at 153-169), so users cannot see the scheduled world before running.",
+        "TopBar.tsx:131-132 header sticky top-0 z-30 with inner div h-14 flex overflow-x-auto overflow-y-hidden whitespace-nowrap: single row by height but horizontally scrollable; estimated content width (brand ~190 + mode group ~270 + provenance chip lines 199-207 ~330 + parity/latency chip lines 209-237 ~280 + language group ml-auto lines 239-272 ~90 + Guided Tour 274-287 ~120 + Paper & Parity 289-297 ~105 + theme 299-307 32 + gaps) is roughly 1450-1550px >1280px, so the right-hand cluster is clipped behind an invisible horizontal scrollbar at 1280px (ESTIMATE, not browser-measured)."
+      ],
+      "render_order_and_y_estimates_1280x800": [
+        "ESTIMATE labels below are derived from class heights (h-14=56px TopBar.tsx:132, p-2=8px App.tsx:342, p-3=12px PolicyRacePanel.tsx:98) and Tailwind spacing, NOT from a live browser at 1280x800 in this read-only audit.",
+        "y=0-56 TopBar (TopBar.tsx:131-132 sticky header, h-14 inner row).",
+        "y=56-64 main top padding p-2 (App.tsx:342); walkthrough closed by default adds 0 (App.tsx:23,282); walkthrough open would shift everything below by an estimated ~140px (WalkthroughBanner.tsx:32 py-2.5 plus content).",
+        "Right rail (aside) top y~64: App.tsx:379-387, xl width 370px applies at >=1280px (line 383 lg:w-[340px] xl:w-[370px]), lg:w-[340px] below 1280.",
+        "Scoreboard inside rail: top y~76 (64 + p-3 12, PolicyRacePanel.tsx:98), estimated height 195-215px (title row 103-108, two SLA cards grid 109-138, delta row 139-151, worst-node line 152-158, provenance 159) -> bottom y~271-291.",
+        "gap-3 12px (PolicyRacePanel.tsx:98) -> StochasticLabPanel top y~283-303.",
+        "Lab header (StochasticLabPanel.tsx:64-71) estimated ~38px -> y~321-341.",
+        "Lab toolbar (73-151) at rail width wraps to an estimated 3 rows (~96-110px with gap-1.5) -> toolbar bottom y~417-451.",
+        "Fingerprint paragraph (153-169, break-words text-[11px]) estimated 3-4 lines ~48-64px -> bottom y~465-515, still inside the 800px viewport at exact 1280x800 lg, but below the first scoreboard screenful of the rail and easily pushed out by walkthrough (+140), trial table expansion (192-285 adds an estimated 200-260px), Advanced Controls expansion (PolicyRacePanel.tsx:299-532), or zoom.",
+        "Aside scrollport height at 800px viewport is ~728px (800 - 56 TopBar - 16 main p-2); scoreboard+lab pre-trial content (~450px estimated) fits the scrollport, so the blocker at exact 1280x800 is discoverability/DOM order (lab is the second rail section, controls wrap, no preview, Generate is a tertiary button), while at <1024px effective width (stacked flex-col App.tsx:342) the aside starts below stage min-h-[360px] (App.tsx:348) + BrainInspector (BrainInspector.tsx:97 grid, ~170px estimated) + PlaybackBar (PlaybackBar.tsx:107-110 section, ~90px) + TelemetryStrip (TelemetryStrip.tsx:164-167 section with h-[110px] chart at line 183, ~260px total), i.e. lab top y>900 ESTIMATE and fully below the fold.",
+        "Left column at 800px lg: stage is flex-1 (App.tsx:344-349) and is squeezed by shrink-0 BrainInspector/PlaybackBar/TelemetryStrip (364-377); root lg:overflow-hidden (263) clips rather than page-scrolls, compounding the impression that Tab 2 content is missing on short screens."
+      ],
+      "primary_visibility_blockers": [
+        "1. DOM order in PolicyRacePanel.tsx: scoreboard (99-160) always precedes the lab sandbox branch (284); StochasticLabPanel is second in the rail, not first, and is inside an overflow-y-auto aside (App.tsx:383).",
+        "2. Gating: lab panel mounts only when lab.active (PolicyRacePanel.tsx:284), which requires the TopBar tab-2 click path (TopBar.tsx:171-174 -> App.tsx:278 -> useSimulationController.ts:2260-2282 setLabActive); in default replay mode (controller line 1280) Tab 2 content does not exist in the DOM.",
+        "3. No above-fold generator row in App.tsx: App renders TopBar -> optional walkthrough -> main(stage/brain/playback/telemetry | aside(scoreboard...)) and never places a Generate/Run/preview row at the top (App.tsx:262-392).",
+        "4. Toolbar wrap + weak CTA hierarchy in StochasticLabPanel.tsx:73-151: New Seed is a low-emphasis segmentedOff button (114-121) wedged between seed input and comparator select; Run (137-150) is the only primary button; there is no sparkline/preview of schedule.outageWaves/backlogBurstWaves (consumed only as counts in the fingerprint text at 163-165).",
+        "5. TopBar horizontal overflow at 1280px (TopBar.tsx:132 overflow-x-auto whitespace-nowrap, ml-auto language group at 242): right cluster (Guided Tour/Paper/theme) can be off-screen to the right, undermining tab discoverability on narrow windows.",
+        "6. Stacked/zoomed layout: below lg, App.tsx:342 flex-col puts the entire aside after ~880px+ of left column ESTIMATE, so Tab 2 is below the fold with no page-level anchor."
+      ]
+    },
+    "theme_default": {
+      "current_theme_init_logic_and_lines": [
+        "web_demo/index.html:2 <html lang=en class=dark> hard-codes dark as the pre-hydration class.",
+        "web_demo/index.html:6 <meta name=color-scheme content=dark light>.",
+        "web_demo/index.html:8-31 inline pre-paint script: line 11 reads localStorage sce-theme; lines 12-18 only stored===light removes dark and sets colorScheme light / background #F8FAFC; lines 19-26 else-branch (stored dark, missing, or invalid) adds dark, sets colorScheme dark, background #0B1120 on html and body if present; lines 27-29 catch comment: storage unavailable: keep the default dark class.",
+        "web_demo/src/hooks/useSimulationController.ts:1060-1073 getInitialTheme(): line 1062 reads window.localStorage.getItem('sce-theme'); lines 1063-1065 return stored only if exactly dark or light; lines 1066-1068 if documentElement.classList.contains('dark') return 'dark'; line 1069 fallthrough return 'dark'; lines 1070-1072 catch return 'dark'. Both non-stored paths return dark.",
+        "useSimulationController.ts:1282 const [theme,setTheme]=useState<ThemeMode>(()=>getInitialTheme()).",
+        "useSimulationController.ts:1375-1381 effect toggles document.documentElement.classList.toggle('dark', theme==='dark').",
+        "useSimulationController.ts:1388-1397 toggleTheme flips themeRef dark<->light, persists localStorage.setItem('sce-theme', next) at line 1392 (best-effort try/catch), then setTheme(next).",
+        "web_demo/src/index.css:3 @custom-variant dark (&:where(.dark,.dark *)) so Tailwind dark: variants key off the .dark class, not the OS media query.",
+        "web_demo/src/index.css:5-12 :root light vars (--sce-bg #f8fafc line 6, panel #ffffff, text #0f172a, color-scheme light line 11) are overridden by lines 14-21 html.dark (--sce-bg #020617 etc., color-scheme dark); body background #f8fafc at line 31 is overridden by html.dark body background #020617 at lines 40-43.",
+        "ArbitrationStage.tsx:458-459 drawFrame reads dark=document.documentElement.classList.contains('dark') and picks DARK_PALETTE vs LIGHT_PALETTE per frame, so canvas follows the class, not the OS."
+      ],
+      "prefers_color_scheme_handling": "None for theme selection: grep of web_demo/src for prefers-color-scheme returns no matches; the only media query used is (prefers-reduced-motion: reduce) in ArbitrationStage.tsx:288-307 (initial state lines 290-291, listener 298-306) and index.css:144. OS light/dark preference is never consulted in index.html inline script, getInitialTheme(), or CSS.",
+      "why_dark_unexpectedly": "First visit (no sce-theme in localStorage) deterministically lands on dark through THREE stacked defaults: (1) index.html:2 class=dark on <html>, (2) index.html inline else-branch lines 19-26 adds dark + #0B1120 background for any non-light stored value, (3) getInitialTheme() lines 1069/1071 returns 'dark' on both the no-class fallthrough and the exception path. A user with OS light mode, or expecting the white/minimal look, gets dark on first load and only gets light if a previous session explicitly toggled (toggleTheme persists at controller line 1392). There is no prefers-color-scheme branch to rescue the first visit.",
+      "canvas_background_in_light_mode": {
+        "file_lines": "ArbitrationStage.tsx:79-103 palettes; 458-470 drawFrame palette pick + clear; 487-512 drawPanel + panel fills; 496-508 grid; 590 tank fill; 870 node-card fill; 1218 wrapper div classes; 1204-1205 chipClass",
+        "current_colors_hex": [
+          "DARK_PALETTE (79-90): fresh #3B82F6, back #D97706, trust #059669, rpq #94A3B8, danger #EF4444, text #E2E8F0, sub #94A3B8, panel rgba(17,24,39,0.72), border #1E293B, grid rgba(148,163,184,0.09)",
+          "LIGHT_PALETTE (92-103): fresh #2563EB, back #D97706, trust #059669, rpq #94A3B8, danger #DC2626, text #0F172A, sub #64748B, panel rgba(255,255,255,0.80), border #CBD5E1, grid rgba(100,116,139,0.10)",
+          "Wrapper div line 1218: bg-slate-50 (#F8FAFC) light / dark:bg-slate-950 (#020617)",
+          "Tank fill line 590 light: rgba(248,250,252,0.95); node card line 870 light: rgba(255,255,255,0.95); chips line 1205: bg-white/85"
+        ],
+        "problem": "drawFrame never paints an opaque canvas background: line 470 ctx.clearRect(0,0,W,H) makes the canvas transparent, so light mode shows the wrapper bg-slate-50 #F8FAFC through translucent panels rgba(255,255,255,0.80) (line 100) drawn at 510-512, with grid rgba(100,116,139,0.10) (line 102, drawn 496-508) and border #CBD5E1 (line 101). White-80% panels on #F8FAFC with a 10%-opacity grid wash out to near-uniform off-white; panel edges are low-contrast and the stage reads grey/flat rather than white-first. Fix is an opaque fill matching the new light_canvas_spec before grid/panels, not a palette tweak alone."
+      }
+    }
+  },
+  "white_first_theme_spec": {
+    "tokens": {
+      "page": "#FFFFFF",
+      "card": "#FFFFFF",
+      "recessed": "#F8FAFC",
+      "border": "#E2E8F0",
+      "ink": "#0F172A",
+      "secondary": "#64748B",
+      "fresh": "#2563EB",
+      "backlog": "#D97706",
+      "safe": "#059669",
+      "danger": "#DC2626"
+    },
+    "initial_theme_rule": "Stored value wins; absent/invalid stored value defaults to LIGHT unconditionally (white-first), regardless of OS prefers-color-scheme. Concretely: index.html inline script and getInitialTheme() both resolve stored==='dark' -> dark, stored==='light' -> light, otherwise -> light (remove dark class, colorScheme light, background #FFFFFF). prefers-color-scheme must NOT be consulted for the initial value so first paint is deterministic white on every host/CI profile; a returning user keeps their explicit toggle via sce-theme (controller toggleTheme line 1392 persists). Dark remains fully supported as an explicit opt-in via the TopBar toggle (TopBar.tsx:299-307) and html.dark CSS (index.css:14-21).",
+    "light_canvas_spec": {
+      "bg": "#FFFFFF",
+      "panel": "#F8FAFC",
+      "grid": "#E2E8F0",
+      "text": "#0F172A",
+      "muted": "#475569",
+      "implementation_targets_in_ArbitrationStage": [
+        "LIGHT_PALETTE constant lines 92-103: panel rgba(255,255,255,0.80) -> '#F8FAFC', border '#CBD5E1' -> '#E2E8F0', grid 'rgba(100,116,139,0.10)' -> '#E2E8F0' (solid; drawPanel/grid code unchanged), text stays '#0F172A' (line 98), sub '#64748B' -> '#475569' to match muted token (line 99), fresh/back/trust/danger already equal tokens (lines 93-97)",
+        "drawFrame lines 458-470: after ctx.setTransform (469) and replacing/augmenting clearRect (470), add opaque background fill ctx.fillStyle = dark ? '#020617' : '#FFFFFF'; ctx.fillRect(0,0,W,H) BEFORE the background grid block (496-508) and drawPanel calls (510-512); keep clearRect optional or remove it in light path to avoid transparency flash",
+        "drawPanel helper lines 487-494: no logic change needed once LIGHT_PALETTE.panel/border carry the new tokens (fillStyle=pal.panel line 489, strokeStyle=pal.border line 491)",
+        "Tank fill line 590: light branch 'rgba(248,250,252,0.95)' -> '#F8FAFC' (recessed token)",
+        "Node card fill line 870: light branch 'rgba(255,255,255,0.95)' -> '#FFFFFF' (card token); dark branch unchanged",
+        "Wrapper div line 1218: 'bg-slate-50 dark:bg-slate-950' -> 'bg-white dark:bg-slate-950' so DOM behind the now-opaque canvas is also pure white in light mode",
+        "computeLayout lines 220-262 (pad/topPad/bottomPad/zone geometry): DO NOT CHANGE - verifier canvas tile geometry hard-codes these constants (verify_v21_stochastic_lab.mjs:1139-1154 tileCenterFor pad=14 zoneY0=38)"
+      ]
+    },
+    "layout_sections_3": [
+      "Section 1 - Header (always visible, single row): TopBar sticky h-14 (TopBar.tsx:131-132) containing brand, mode tabs (1 Paper Replay / 2 Unseen Random Lab, lines 147-183, labels must stay byte-identical for CDP exact-text selectors), compressed provenance/parity chips, and the right cluster (EN/VI, Guided Tour, Paper & Parity, theme toggle).",
+      "Section 2 - Generator + Stage (Tab 2 above-fold): when mode==='sandbox' && lab.active, StochasticLabPanel renders FIRST in the aside (see tab2_generator_spec) with toolbar (tiers/seed/generate/run) and the random-input sparkline preview visible without aside scrolling at 1280x800; the ArbitrationStage canvas (App.tsx:344-363) remains the flex-1 primary visual in the left column and its light canvas becomes opaque white/#F8FAFC panels per light_canvas_spec.",
+      "Section 3 - Evidence stack (below/right, scrollable): BrainInspector (App.tsx:364-371), PlaybackBar (372-374), TelemetryStrip (375-377) in the left column and Shadow Race Scoreboard + Advanced Controls (PolicyRacePanel.tsx:99-160, 286-532) in the aside below the generator; these are shrink-0/secondary and may require aside scroll, but they must never precede the Tab 2 generator in DOM order."
+    ],
+    "topbar_single_row_spec": [
+      "Keep header sticky top-0 z-30 border-b (TopBar.tsx:131) and inner row exactly h-14 (56px, line 132) flex-nowrap items-center; change overflow-x-auto to overflow-hidden at >=1280px via min-w-0 + shrinkable chips so no horizontal scrollbar is needed, while keeping overflow-x-auto as the <1024px fallback.",
+      "Width budget at 1280px (sum of max-widths <1240px ESTIMATE): brand block (BrandMark 26px lines 22-42 + two-line title 135-142) cap ~200px with subtitle allowed to truncate visually (text remains in DOM for bodyText checks); mode group (147-183) shrink-0 ~250px with button padding px-2 (modeButtonBase line 128); provenance chip (199-207) min-w-0 flex-1 truncate, full SHA already in title attr (line 201) and short text 'SHA {sha}' (line 105) preserved in DOM; parity/latency chip (209-237) shrink-0, inference suffix (121-124) hidden below 1280px via CSS only if needed - DOM text for badge checks (55c14de8, 6,023 params) must remain present.",
+      "Right cluster stays ml-auto shrink-0 (language group lines 239-272, Guided Tour 274-287 with aria-label Open/Close Guided Tour preserved verbatim, Paper & Parity 289-297, theme toggle 299-307 w-8): reduce gaps to gap-1.5 and chip px to px-2 at <1400px; total header content must fit 1280px with px-3 (line 132).",
+      "Do NOT rename tab labels '1 · Paper Replay' / '2 · Unseen Random Lab' (TopBar.tsx:165,181; translations.ts:371-372 EN, 777-778 VI) and do NOT move the mode group: verify_v21 clicks them by exact text (verify_v21_stochastic_lab.mjs:961-962,999).",
+      "Apply white-first tokens in header: bg-white/95 (line 131) already page-card white; active mode pill bg-slate-900 (lines 161,177) may stay ink-dark for contrast or switch to fresh #2563EB - if changed, keep aria-pressed semantics (lines 154,170) untouched."
+    ],
+    "files_and_exact_existing_patterns_to_replace": [
+      {
+        "file": "web_demo/index.html",
+        "lines": "2, 6, 12-26",
+        "current": "line2 <html lang=\"en\" class=\"dark\">; line6 color-scheme dark light; lines12-18 stored light -> remove dark/#F8FAFC; lines19-26 ELSE adds dark/#0B1120",
+        "change": "line2 remove class=dark (or class=\"\"); line6 content=\"light dark\"; invert script: only stored==='dark' adds dark/#020617, else (light/missing/invalid) removes dark, colorScheme='light', backgrounds '#FFFFFF' on documentElement and body-if-present (body null-check pattern lines16-25 kept); update catch comment line28 to keep default LIGHT class"
+      },
+      {
+        "file": "web_demo/src/hooks/useSimulationController.ts",
+        "lines": "1060-1073 (getInitialTheme), 1282, 1375-1381, 1388-1397",
+        "current": "returns 'dark' at lines 1069 and 1071; dark-class check at 1066-1068 returns dark; catch at 1070-1072 returns dark",
+        "change": "stored dark/light at 1063-1065 unchanged; replace 1066-1069 with return 'light'; catch return 'light'. Lines 1282 (useState initializer), 1375-1381 (class toggle effect), 1388-1397 (toggle+persist sce-theme) need NO change - they already honor whatever getInitialTheme returns"
+      },
+      {
+        "file": "web_demo/src/index.css",
+        "lines": "3, 5-12, 14-21, 29-43",
+        "current": "--sce-bg #f8fafc (line6), body background #f8fafc (line31); html.dark overrides lines14-21 and 40-43 bg #020617",
+        "change": ":root --sce-bg (line6) -> #ffffff; body background (line31) -> #ffffff; keep html.dark block (14-21) and html.dark body (40-43) verbatim for explicit dark opt-in; @custom-variant dark line3 unchanged (class-based, not media-based)"
+      },
+      {
+        "file": "web_demo/src/App.tsx",
+        "lines": "257-258, 263, 348, 383",
+        "current": "line263 root bg-slate-50 dark:bg-slate-950; line348 stage section bg-white dark:bg-slate-900; line383 aside bg-slate-50 dark:bg-slate-900/60; spotlight ring-offset-slate-50 line258",
+        "change": "line263 bg-slate-50 -> bg-white (dark keeps slate-950); line383 aside bg-slate-50 -> bg-[#F8FAFC] recessed token (dark unchanged); line348 stage section already bg-white - keep; line258 ring-offset-slate-50 -> ring-offset-white optional cosmetic"
+      },
+      {
+        "file": "web_demo/src/components/ArbitrationStage.tsx",
+        "lines": "92-103, 458-470, 496-512, 590, 870, 1218",
+        "current": "LIGHT_PALETTE panel rgba(255,255,255,0.80) border #CBD5E1 grid rgba(100,116,139,0.10); drawFrame clearRect only line470; tank rgba(248,250,252,0.95) line590; node rgba(255,255,255,0.95) line870; wrapper bg-slate-50 line1218",
+        "change": "apply light_canvas_spec exactly: panel #F8FAFC, border #E2E8F0, grid #E2E8F0, sub #475569; insert opaque fillRect bg (#FFFFFF light / existing dark wrapper color for dark) after line469 before grid; tank light -> #F8FAFC; node light -> #FFFFFF; wrapper bg-slate-50 -> bg-white. DARK_PALETTE (79-90) untouched"
+      },
+      {
+        "file": "web_demo/src/components/TopBar.tsx",
+        "lines": "131-132, 147-183, 199-237, 239-307",
+        "current": "h-14 flex overflow-x-auto whitespace-nowrap (132); provenance chip (200-206) and parity chip (210-236) fixed-size shrink-0; ml-auto right cluster (242)",
+        "change": "single-row compression per topbar_single_row_spec: overflow-x-auto -> overflow-x-auto xl:overflow-visible with min-w-0/truncate on provenance span (205), gap-2.5 -> gap-1.5 at line132; do not change any button text/aria-label (165,181,247-248,261-262,277-278,291-292,302-303) or data-lab-active (169)"
+      },
+      {
+        "file": "web_demo/src/components/PolicyRacePanel.tsx",
+        "lines": "98-160, 282-297",
+        "current": "scoreboard section first (99-160); sandbox lab panel at line284 after scoreboard; Advanced toggle 287-296",
+        "change": "remove line284 lab render from this file when App.tsx renders StochasticLabPanel first in the aside (avoids duplicate testids); scoreboard (99-160) and Advanced toggle/controls (286-532) unchanged and become the second/third rail sections in sandbox mode"
+      },
+      {
+        "file": "web_demo/src/components/StochasticLabPanel.tsx",
+        "lines": "24-29, 73-151, 153-169",
+        "current": "segmentedOff white/slate tertiary style (28-29); toolbar flex-wrap tiers+seed+Apply+NewSeed+comparator+Run (73-151); fingerprint <p> only output (153-169)",
+        "change": "add primary Generate style (bg fresh #2563EB tokens) for the generate button; add data-testid per tab2_generator_spec; insert sparkline preview section between toolbar (151) and fingerprint (153) rendering buildScenarioInputPreview(lab.scenario); keep fingerprint element data-testid=lab-fingerprint (153) and its format string verbatim (translations.ts:390)"
+      },
+      {
+        "file": "web_demo/src/i18n/translations.ts",
+        "lines": "370-409 (en lab), 411, 413, 776-814 (vi lab), 831-849",
+        "current": "en keys drive t(); TranslationKey=keyof en (411); vi is Record<TranslationKey,string> (413) so a missing vi key is a type error; existing lab keys at en 371-408 / vi 777-814",
+        "change": "add en+vi pairs for any NEW visible strings only (e.g. Generate Random Scenario, Run 10 Seeds if label changes, sparkline aria-label); keep existing keys '2 · Unseen Random Lab', 'Run {count} Unseen Seeds', fingerprint template, tier/comparator labels byte-identical for verifier text fallbacks"
+      }
+    ]
+  },
+  "tab2_generator_spec": {
+    "recommended_render_order_App_tsx": [
+      "web_demo/src/App.tsx imports: add StochasticLabPanel import next to PolicyRacePanel import (lines 4-11 block); no new controller wiring needed because App already holds const controller=useSimulationController() (line 20) and passes it to TopBar/lab callbacks (264-280).",
+      "App.tsx:262-280 TopBar unchanged except compression; walkthrough banner block (282-292) unchanged and still only mounts when walkthroughStep!==null.",
+      "App.tsx:379-387 aside (aria-label Policy race controls): render {controller.mode==='sandbox' && controller.lab.active ? <StochasticLabPanel controller={controller}/> : null} as the FIRST child of the aside, BEFORE <PolicyRacePanel controller={controller}/> (line 386). This lifts the generator above the scoreboard in the rail without shrinking the flex-1 stage in the left column.",
+      "PolicyRacePanel.tsx:284 sandbox-branch lab render must be DELETED in the same change (single mount only; duplicate data-testid subtrees would break querySelector-based CDP helpers in verify_v21:662-729).",
+      "Inside StochasticLabPanel.tsx the intended visual order becomes: header (64-71) -> generator toolbar (73-151: tiers, seed input, Apply, Generate, comparator, Run) -> sparkline preview (NEW, data-testid=random-input-sparkline) -> fingerprint/summary line (153-169, kept) -> progress (171-190) -> trial results (192-285).",
+      "Replay mode (Tab 1) render order unchanged: aside contains only PolicyRacePanel replay branch (PolicyRacePanel.tsx:162-281) because lab.active is false and mode!=='sandbox'."
+    ],
+    "data_testids": {
+      "generate": "btn-generate-random",
+      "run10": "btn-run-10-seeds",
+      "sparkline": "random-input-sparkline",
+      "tiers": "lab-tier-calm | lab-tier-dynamic | lab-tier-storm (one per tier button; KEEP existing data-tier=calm|dynamic|storm attribute at StochasticLabPanel.tsx:81 and aria-pressed at line 82, verifier clickTier uses data-tier at verify_v21:712-715)",
+      "seedInput": "lab-seed-input (KEEP existing StochasticLabPanel.tsx:94 unchanged; verifier primary selector verify_v21:662,693)",
+      "applySeed": "lab-apply-seed (NEW on the Apply button StochasticLabPanel.tsx:106-113 which today has only aria-label='Apply seed' line108; this fills the id the verifier already probes first at verify_v21:701)"
+    },
+    "method_to_wire": [
+      {
+        "file": "web_demo/src/components/TopBar.tsx",
+        "function/line": "mode tab 2 button lines 167-183, onClick lines 171-174",
+        "needed_change": "None required for wiring: onClick already calls onModeChange('sandbox') + onEnterLab(); keep label/aria-pressed/data-lab-active (169-181) verbatim. Optional: no change at all in W2"
+      },
+      {
+        "file": "web_demo/src/App.tsx",
+        "function/line": "TopBar props lines 277-279; aside lines 379-387",
+        "needed_change": "onEnterLab={()=>controller.lab.setActive(true)} already wired (278); add conditional StochasticLabPanel as first aside child when controller.mode==='sandbox' && controller.lab.active; delete PolicyRacePanel.tsx:284 duplicate mount"
+      },
+      {
+        "file": "web_demo/src/hooks/useSimulationController.ts",
+        "function/line": "setLabActive lines 2260-2282; labScenario useMemo lines 1327-1330; LabSlice interface lines 1168-1190, lab object lines 2466-2488",
+        "needed_change": "No API change: setLabActive(true) rolls a fresh seed when !labExplicitSeedRef (2264-2271) and sets labActiveRef/state; labScenario=generateStochasticScenario(labTier,labSeedValue,192) (1327-1330) is the single source the preview must read; buildLabRunner effect lines 1602-1607 rebuilds the runner when labActive/labScenario/labComparator/weights change"
+      },
+      {
+        "file": "web_demo/src/components/StochasticLabPanel.tsx",
+        "function/line": "Generate button lines 114-121 onClick lab.newRandomSeed()",
+        "needed_change": "Primary action: relabel/keep '🎲 New Seed' accessible text (translations.ts:380) OR add visible 'Generate' wording while keeping the string 'New Seed' in aria-label for the verifier fallback (verify_v21:707 text includes 'New Seed'); set data-testid='btn-generate-random' and id='lab-new-seed' (legacy hook) since one element can carry only one data-testid value; onClick stays lab.newRandomSeed() -> controller lines 2327-2335 (rollFreshSeed, updates seedInput, clears trial)"
+      },
+      {
+        "file": "web_demo/src/components/StochasticLabPanel.tsx",
+        "function/line": "Run button lines 137-150 onClick setDismissed(false)+lab.runTrial(), data-testid=lab-run-btn line139",
+        "needed_change": "Set data-testid='btn-run-10-seeds' and id='lab-run-btn' (legacy); keep visible text via t('Run {count} Unseen Seeds',{count:lab.count}) line149 so the regex fallback /Run \\d+ Unseen Seeds/ (verify_v21:729) still matches at default count=10 (controller line1320); onClick stays runTrial -> controller lines 2337-2367 -> runMultiSeedTrialAsync (stochasticLab.ts:1203-1230, ticks=192 line2353)"
+      },
+      {
+        "file": "web_demo/src/components/StochasticLabPanel.tsx",
+        "function/line": "tier buttons lines 74-90 data-tier line81 onClick lab.setTier; seed input lines 92-105 Enter->applySeedInput lines99-103; Apply lines106-113; comparator lines123-135",
+        "needed_change": "tiers: add data-testid lab-tier-<value> per button, keep data-tier/aria-pressed/onClick lab.setTier (controller 2284-2289 clears trial). seedInput: keep data-testid=lab-seed-input (94), value/onChange (97-98), Enter handler (99-103) verbatim. applySeed: add data-testid=lab-apply-seed, keep aria-label 'Apply seed' (108) and onClick applySeedInput (controller 2304-2317, hashSeedInput stochasticLab.ts:32-50). comparator: keep data-testid=lab-comparator (124)/values (16-22 COMPARATORS)"
+      },
+      {
+        "file": "web_demo/src/components/StochasticLabPanel.tsx",
+        "function/line": "NEW preview between lines 151 and 153",
+        "needed_change": "const preview=useMemo(()=>buildScenarioInputPreview(lab.scenario),[lab.scenario]); render <svg data-testid='random-input-sparkline' role='img' aria-label={summary text}> with 48-point polyline from preview.points, outage/burst span shading from preview.outageSpans/burstSpans, and counts text; lab.scenario identity is stable via controller useMemo (1327-1330) so preview recomputes exactly when tier/seed changes and never calls the generator"
+      }
+    ],
+    "above_fold_vertical_budget_estimate_1280x800": {
+      "topbar_h": 56,
+      "panel_toolbar_bottom_y": 182,
+      "preview_bottom_y": 254,
+      "within_800": true
+    }
+  },
+  "input_preview_helper_spec": {
+    "signature": "buildScenarioInputPreview(spec: StochasticScenarioSpec, horizonTicks?: number): ScenarioInputPreview",
+    "export_types_fields": {
+      "StochasticScenarioSpec": "export type StochasticScenarioSpec = StochasticScenario (alias the existing interface at stochasticLab.ts:18-30 to avoid drift); structural minimum actually read by the helper: tier, seed, horizonMacroTicks, N, cond, bCap, baseRho, pLoss, schedule{outageWaves,backlogBurstWaves,deratingWaves}, fingerprint (optional for tail). Helper must accept a plain StochasticScenario object (controller lab.scenario) with no conversion.",
+      "ScenarioInputPreview": {
+        "horizonTicks": "number - effective horizon = horizonTicks ?? spec.horizonMacroTicks ?? 192 (mirror default stochasticLab.ts:414)",
+        "bucketCount": "48 (literal)",
+        "points": "number[] length exactly 48, each finite and clamped to [0,1]: normalized exogenous load pressure per bucket (see algorithm)",
+        "outageFractions": "number[] length exactly 48, each in [0,1]: distinct scheduled-down nodes in bucket / spec.N (union per macro, not waveNode sum)",
+        "outageSpans": "Array<{startMacro:number; endMacro:number; nodes:number[]; nodeCount:number}> copied 1:1 from schedule.outageWaves (clamped to [0,horizonTicks], empties dropped, nodes copied+sorted unique, nodeCount=nodes.length)",
+        "burstSpans": "Array<{startMacro:number; endMacro:number}> copied 1:1 from schedule.backlogBurstWaves (clamped, empties dropped)",
+        "deratingSpans": "Array<{startMacro:number; endMacro:number; factor:number}> copied 1:1 from schedule.deratingWaves (clamped, empties dropped)",
+        "counts": "{outageWaves:number; burstWaves:number; deratingWaves:number; outageMacros:number; burstMacros:number; deratingMacros:number; outageNodeMacros:number} where wave counts = span array lengths, *Macros = size of the UNION of covered macro indices per type, outageNodeMacros = sum over macros of distinct down-node count",
+        "summary": "{tier:StochasticTier; seed:number; N:number; cond:'A'|'B'; bCap:number; baseRho:number; pLoss:number; meanLoad:number; peakLoad:number; outageFrac:number; burstFrac:number; minDeratingFactor:number} with meanLoad/peakLoad over per-macro loadRatio (unclamped), fracs = macros/horizonTicks, minDeratingFactor = min active factor or 1 if none",
+        "fingerprintTail": "string - last 8 hex chars of spec.fingerprint after 'fp=' if present (same extraction as StochasticLabPanel.tsx:31-41 fingerprintHex), else ''"
+      }
+    },
+    "algorithm_without_prng_mutation": "Pure read-only derivation from spec+s inversely: zero calls to createRng (stochasticLab.ts:101-121, private), generateStochasticScenario (398-557), rollFreshSeed (81-92), hashSeedInput (32-50), Math.random, Date, or crypto. Steps: (1) horizon=horizonTicks ?? spec.horizonMacroTicks ?? 192; validate integer >=1 with the same error style as generateStochasticScenario lines 406-413, throw on invalid. (2) Validate/clamp spans against sandboxEnv semantics: for each wave copy {startMacro,endMacro} with integer bounds, clamp start to >=0 and end to <=horizon, drop if end<=start after clamping; NEVER sort or mutate spec.schedule arrays in place - sort copies by (startMacro,endMacro) exactly as generate does at lines 535-537. Outage nodes: copy, filter integers in [0,spec.N) (validateStochasticSchedule sandboxEnv.ts:115-118), dedupe+sort ascending. (3) Per-macro arrays over m=0..horizon-1 using HALF-OPEN [startMacro,endMacro) activity identical to SandboxEnv application (sandboxEnv.ts:1371 outage, 1382 burst, 1390 derating-min) and stochasticLab helpers burstActiveAt (198-206)/minDeratingAt (208-217): burst(m)=any burst wave covering m; derate(m)=min factor among covering derating waves else 1; downSet(m)=union of nodes from covering outage waves; loadRatio(m)=(spec.baseRho*120 + (burst(m)?30:0)) / (120*derate(m)) - constants 120/30 and the 0.98 guard form are copied from guardHolds (stochasticLab.ts:219-229), NOT from SandboxEnv live fault state (manual deratingFactor/outageNodes are intentionally excluded; preview shows the scheduled stochastic world only, derating clip(...,0.55,1) at sandboxEnv.ts:1394 is a live-fault interaction and must not be applied). (4) Buckets: partition [0,horizon) into 48 contiguous buckets by floor boundaries b* horizon/48 .. floor((b+1)*horizon/48); for horizon=192 each bucket is exactly 4 macros. For each bucket: points[b]=clamp01(mean loadRatio over its macros); outageFractions[b]=mean over macros of (|downSet(m)|/spec.N) (0 if spec.N<=0 guard). Empty buckets (only possible when horizon<48): carry previous bucket value, bucket0 uses spec.baseRho clamped - keeps length-48 finite contract. clamp01(x)=min(1,max(0,x)) with non-finite guard -> 0. (5) Spans: emit clamped copies from step2 in sorted order. (6) Counts: wave counts from span lengths; macro unions via boolean arrays length horizon (or interval union sweep) per type; outageNodeMacros=sum |downSet(m)|. (7) Summary: echo tier/seed/N/cond/bCap/baseRho/pLoss; meanLoad=mean loadRatio(m); peakLoad=max loadRatio(m); outageFrac=outageMacros/horizon; burstFrac=burstMacros/horizon; minDeratingFactor=min derate(m) over m (1 if no derating wave). (8) fingerprintTail via /fp=([0-9a-fA-F]{8})/ on spec.fingerprint?. (9) Return fresh object/arrays; do not retain references to spec.schedule wave objects (span nodes arrays are copies). Complexity O(horizon + total wave coverage) trivial for horizon=192. The component renders points as the sparkline polyline and outageFractions+spans as shading; no simulation is run.",
+    "existing_stochasticLab_types_and_schedule_semantics_line_refs": [
+      "stochasticLab.ts:1-14 imports SandboxEnv and types BurstWave/DeratingWave/FaultInjectionState/OutageWave/SandboxPolicy/SandboxTickSnapshot/StochasticSchedule from './sandboxEnv'; line14 re-exports BurstWave, DeratingWave, OutageWave, StochasticSchedule",
+      "stochasticLab.ts:16 StochasticTier='calm'|'dynamic'|'storm'; lines18-30 StochasticScenario{version:1,tier,seed,horizonMacroTicks,N,cond:'A'|'B',bCap,baseRho,pLoss,schedule:StochasticSchedule,fingerprint:string}",
+      "sandboxEnv.ts:8-12 OutageWave{startMacro,endMacro,nodes:number[]}; 14-17 BurstWave{startMacro,endMacro}; 19-23 DeratingWave{startMacro,endMacro,factor}; 25-29 StochasticSchedule{outageWaves,backlogBurstWaves,deratingWaves}",
+      "sandboxEnv.ts:99-136 validateStochasticSchedule: integer startMacro>=0, endMacro>startMacro (108,123,129), outage nodes integers in [0,n) (115-118), derating factor finite (132-134)",
+      "sandboxEnv.ts:1368-1395 live application semantics: outage macro>=startMacro && macro<endMacro (1371) fills scheduledDown; burst same half-open (1382); derating effective = clip(derating*minWaveFactor,0.55,1.0) (1390-1394) - preview uses only minWaveFactor, not the live clip/manual derating",
+      "stochasticLab.ts:198-206 burstActiveAt half-open scan; 208-217 minDeratingAt returns min covering factor else 1; 219-229 guardHolds: load=baseRho*120+(burst?30:0), cap=120*minDerating, require meanLoad<0.98*meanCap - source of the 120/30 constants and loadRatio formula",
+      "stochasticLab.ts:398-557 generateStochasticScenario(tier,seed,horizonMacroTicks?): horizon default 192 (414), seedNorm=hashSeedInput(seed) (415), rng=createRng((seedNorm^0xa53a9d01)>>>0) (416), tier ranges 425-446, wave draws 448-533, waves sorted 535-537, repairToGuard may trim/raise waves in place 540 (302-353), fingerprintFor (355-396, canonical 'v21s1|...' line376, fp=hex 394-395), returns final schedule in scenario object 544-556 - preview must consume the FINAL returned schedule, never redraw",
+      "stochasticLab.ts:32-50 hashSeedInput (uint32 normalization, decimal-string BigInt path 40-44, FNV-1a hashStringToUint32 72-79) - used by controller applySeedInput, NOT by preview; stochasticLab.ts:81-92 rollFreshSeed (crypto.getRandomValues/Math.random fallback) - used by New Seed/setLabActive, NOT by preview; stochasticLab.ts:101-121 createRng mulberry-style private RNG - must not be called or replicated by preview",
+      "useSimulationController.ts:1327-1330 labScenario=useMemo(generateStochasticScenario(labTier,labSeedValue,192)) - the exact object passed to StochasticLabPanel as lab.scenario (2466-2488 lab slice, scenario field line2475) and therefore the exact input object for buildScenarioInputPreview(lab.scenario) with default horizon 192"
+    ],
+    "contract_tests": [
+      "Determinism/purity: buildScenarioInputPreview(spec) twice on generateStochasticScenario('dynamic',20270101) and ('storm',20270101) deep-equal; JSON.stringify(spec) byte-identical before/after; deep-frozen spec (Object.freeze on scenario, schedule, every wave, nodes arrays) does not throw (proves no in-place sort/mutation).",
+      "No-RNG enforcement: helper source/body contains no createRng/generateStochasticScenario/rollFreshSeed/hashSeedInput/Math.random/Date.now/crypto.getRandomValues call (static grep of the new function span); runtime test with Math.random temporarily throwing still passes.",
+      "Shape: for tiers calm/dynamic/storm x seeds [0,1,42,20270101,4294967295] at horizon 192: points.length===48, outageFractions.length===48, every value finite and in [0,1], counts.outageWaves===spec.schedule.outageWaves.length (same burst/derating), spans 1:1 with clamped bounds inside [0,192], outageSpans[i].nodeCount===outageSpans[i].nodes.length and nodes sorted unique within [0,N).",
+      "Hand-computed fixture: spec {baseRho:0.6,N:10,horizonMacroTicks:48,schedule:{outageWaves:[{startMacro:0,endMacro:48,nodes:[1,2]}],backlogBurstWaves:[{startMacro:0,endMacro:24}],deratingWaves:[{startMacro:24,endMacro:48,factor:0.75}]}} (no RNG involved) -> buckets0-23 points=clamp01((0.6*120+30)/120)=0.85, buckets24-47 points=clamp01((0.6*120)/(120*0.75))=0.96, outageFractions all 0.2, counts {outageMacros:48,burstMacros:24,deratingMacros:48,outageNodeMacros:96}, summary.meanLoad=(24*0.85+24*0.96)/48=0.905, peakLoad=0.96, minDeratingFactor=0.75.",
+      "Clamping/edge horizons: horizonTicks override 1, 47, 48, 49, 1000 on a fixed spec -> always 48 finite points in [0,1]; waves extending beyond horizon are clamped (endMacro===horizon), waves fully beyond horizon dropped from spans and counts; empty schedule -> points all clamp01(baseRho), outageFractions all 0, counts all zero except wave counts 0, summary.minDeratingFactor===1.",
+      "Tier sanity (regression, not threshold-tight): mean(points) for storm seed 20270101 > dynamic seed 20270101 > calm seed 20270101 is EXPECTED from tier ranges (stochasticLab.ts:425-446 rho/burst/derate) but assert only ordering of summary.meanLoad on the same seed if it holds after repairToGuard - otherwise assert storm peakLoad >= dynamic peakLoad; do not assert exact float equality against generateStochasticScenario output beyond determinism, because repairToGuard (540) legitimately trims waves.",
+      "Fingerprint/summary echo: summary.{tier,seed,N,cond,bCap,baseRho,pLoss} deep-equal spec fields; fingerprintTail equals last-8-hex of spec.fingerprint (cross-check StochasticLabPanel fingerprintHex lines31-41) and equals the 8 chars the verifier Node-hash compares (verify_v21:1022-1031).",
+      "Component contract: StochasticLabPanel renders svg[data-testid=random-input-sparkline] whose data-points attribute/points count is 48 and whose polyline points string parses to 48 coordinates in [0,1] matching buildScenarioInputPreview(lab.scenario).points within rounding (component rounds only at render); changing tier via lab-tier-storm or seed via lab-apply-seed updates both fingerprint text and sparkline in the same render."
+    ]
+  },
+  "verifier_update_spec": {
+    "existing_verify_v21_checks_to_preserve": [
+      "web_demo/tests/verify_v21_stochastic_lab.mjs:5-14 suite map: S1 generator ranges/determinism/uniqueness/avg-load guard, S2 scrambled weights 6023 params, S3 150 seeds x 4 comparators Win/Tie/Loss + Mean/Median/p95 dSLA, S4 CRN exogenous 0.0 + invariants (non-finite, negative queue, trust bounds, pillar drift<=1e-6, scheduled outage/derate), S5 Edge CDP Part1+Part2. Node-side validateScenario lines116-209 (tier ranges from TIER_RANGES 55-59, window checks 138-142, storm fraction 152-155, avg-load guard 172-186) must pass unchanged - theme/layout/preview changes touch no generator code.",
+      "Weights badge gates: CDP ready poll for '55c14de8' (957) and '6,023' (958), final pass conjunction lines1288-1291 including part1/part2/console/page errors zero - TopBar compression must keep both strings in body text (TopBar.tsx:98-107 provenanceParts, 200-206 chip).",
+      "Part 1 (965-996, pass 1272-1275): all 4 scenario pills clicked with playback text, SVG overlap max area 0, Guided Tour step3 frame 4/tick192 (banner copy regex 988, playback regex frame (4|5)/24 + tick192 at 992), tour close. Requires TopBar Guided Tour aria (TopBar.tsx:277-278) and WalkthroughBanner/App walkthrough wiring untouched.",
+      "Part 2 tabs/auto-seed (999-1005): exact-text tab clicks '1 · Paper Replay'/'2 · Unseen Random Lab' (961-962,999), auto initial seed present in input+fingerprint (1004), Advanced collapsed by default (1005: aria-expanded false + no derating slider).",
+      "Part 2 seed flows (1007-1042): New Seed changes input+fingerprint (1007-1012), custom seed 20270101 on dynamic tier with Node fingerprint hash-tail match (1014-1031, generateStochasticScenario('dynamic',20270101) line1022), all 3 tiers clicked with seed retained (1034-1039) and storm hash match (1041-1042).",
+      "Part 2 comparator+trial (1044-1078): scrambled_v22c selectable (1044-1047), Run 10 completes with rowCount 10 + winRate + aggregate + zero violations (1048-1064), row #3 loads seed 20270103 with Node storm hash match and rows still visible (1066-1078).",
+      "Part 2 i18n/believed/advanced (1079-1112): VI shows 'Đấu trường Ngẫu nhiên' (1083), EN restore (1087), True/Believed aria-pressed round-trip (1090-1096), Advanced expand shows derating slider then re-collapse (1098-1112).",
+      "Part 2 canvas click (1113-1241): real mouse click toggles a node outage live and persists >=1.2s (1188-1200), with honest DOM fallback accounting (1204-1227); depends on ArbitrationStage computeLayout geometry (220-262) and sr-only toggle buttons aria-label 'Toggle outage for node {id}' (ArbitrationStage.tsx:1324-1326) - color-only canvas changes must not alter geometry.",
+      "Part 2 palette audit (1242-1262): live BrainInspector SVG banned-color scan + static source scan of 8 files (1244-1248) against bannedRe /#818cf8|#6366f1|#8b5cf6|168,85,247|drop-shadow|#38bdf8|#0ea5e9|sky-/i (1249) - all white-first tokens (#FFFFFF,#F8FAFC,#E2E8F0,#0F172A,#2563EB,#D97706,#059669,#DC2626) are outside the banned set; verify_phase3/phase4/phase5 and cleanroom E2E (grep: no sce-theme/theme selectors in web_demo/tests) remain semantically unaffected except body-text snapshots that include TopBar labels."
+    ],
+    "new_v22_CDP_assertions": [
+      "White-first default (fresh profile, empty localStorage, viewport 1280x800): after load, document.documentElement.classList.contains('dark')===false, localStorage.getItem('sce-theme')===null or 'light', getComputedStyle(document.body).backgroundColor==='rgb(255, 255, 255)', and canvas pixel probe (read via toDataURL or 2d getImageData on ArbitrationStage canvas) at an empty grid corner equals #FFFFFF with a panel pixel equal to #F8FAFC - assert via evaluating canvas.getContext... note ctx is internal; acceptable proxy: wrapper div computed background rgb(255,255,255) (ArbitrationStage.tsx:1218 after change) plus screenshot pixel sampling in CDP if available, honestly SKIPPED (not faked) if pixel sampling is unavailable.",
+      "OS independence: Emulation.setEmulatedMedia prefers-color-scheme=dark on a fresh profile still yields light default (classList dark false); then click theme toggle (aria-label 'Toggle dark/light theme', TopBar.tsx:302) -> dark class true + localStorage sce-theme==='dark' + html.dark computed bg #020617 (index.css:40-43); reload preserves dark; toggle again -> light persisted. V21_SKIP_CDP honesty pattern (verify_v21:19-20) must be preserved: skipped CDP can never pass.",
+      "Above-fold Tab 2 at 1280x800 (NEW second viewport pass alongside existing 1400x1000 at verify_v21:948): click exact '2 · Unseen Random Lab'; assert [data-testid=btn-generate-random], [data-testid=btn-run-10-seeds], [data-testid=random-input-sparkline] exist and getBoundingClientRect().bottom<=800 and top>=0 for toolbar group and sparkline; assert document.documentElement.scrollWidth<=1280 (no horizontal overflow from TopBar); record rects in receipt (measured, not estimated).",
+      "Generate flow: capture fingerprint (lab-fingerprint) + sparkline data-points before; click btn-generate-random; poll until seed input (lab-seed-input) value changed AND fingerprint changed AND sparkline data-points changed; assert trial table cleared (rowCount 0) matching newRandomSeed controller lines2327-2335.",
+      "Sparkline correctness: parse 48 points from data-points (or polyline attribute) of random-input-sparkline; in Node compute buildScenarioInputPreview(generateStochasticScenario(currentTier,currentSeed)) for the displayed seed/tier and assert length 48, all finite in [0,1], max abs diff <= render rounding (1e-3 if 3-decimal rendering); assert displayed outage/burst counts text (fingerprint template translations.ts:390) equals preview.counts; assert changing tier storm->calm via lab-tier-* testids changes sparkline points.",
+      "Run-10 via new id: click btn-run-10-seeds (count select in Advanced still 10 by default, controller line1320) and repeat the v21 trial assertions (10 rows, win rate, aggregate line, zero violations, row#3 loadSeed) using data-testid=lab-trial-row (StochasticLabPanel.tsx:263) as row identity.",
+      "No duplicate mounts: document.querySelectorAll('[data-testid=btn-generate-random]').length===1 and same for btn-run-10-seeds/random-input-sparkline/lab-seed-input after Tab2 click (catches App+PolicyRacePanel double-mount regression).",
+      "Walkthrough interaction: opening Guided Tour (banner App.tsx:282-292) must not duplicate or hide the generator testids (assert counts still 1; generator rect may move down - record honestly, assert only visibility of testids after closing tour, matching v21 part1 tour-close check line996)."
+    ],
+    "weak_existing_UI_selectors_to_adapt": [
+      "verify_v21:701 clickApplySeed probes [data-testid=lab-apply-seed] which does NOT exist in src today (StochasticLabPanel.tsx:106-113 Apply button has aria-label only) and falls back to aria-label 'Apply seed' / exact text 'Apply' - W2 adds the real lab-apply-seed testid; keep fallback until v22 verifier is updated, then make testid primary.",
+      "verify_v21:707 clickNewSeed probes [data-testid=lab-new-seed] then button text includes 'New Seed'/'Hạt mới' - if the button gains data-testid=btn-generate-random, adapt primary selector to [data-testid=btn-generate-random] and keep id=lab-new-seed legacy hook so the old probe still resolves via #lab-new-seed fallback; do not rely on textContent including the dice emoji (translations.ts:380 '🎲 New Seed') alone.",
+      "verify_v21:729 clickRunTrial probes [data-testid=lab-run-btn] then regex /Run \\d+ Unseen Seeds|Chạy \\d+ hạt chưa thấy/ - with data-testid=btn-run-10-seeds, adapt primary selector accordingly and keep id=lab-run-btn hook + keep visible text t('Run {count} Unseen Seeds') (StochasticLabPanel.tsx:149) so the regex fallback survives locale/count changes (Advanced count select 10/25/50 at PolicyRacePanel.tsx:516-527).",
+      "verify_v21:662-666 labReadState fallbacks (seed input by aria-label Seed/Hạt ngẫu nhiên, fingerprint by /fp:[0-9a-f]{8}/ text, comparator by aria-label) - these survive only if W2 keeps aria-labels (StochasticLabPanel.tsx:95,125) and the fingerprint <p data-testid=lab-fingerprint> format (153-169, translations.ts:390) byte-identical; any fingerprint format change must update fallback regexes in the same change.",
+      "verify_v21:712-715 clickTier matches by data-tier attribute OR tier label text (Calm/Dynamic/Storm, EN/VI at 665) - W2 must keep data-tier=calm|dynamic|storm (StochasticLabPanel.tsx:81) and aria-pressed (82); adding lab-tier-* testids is additive, renaming tier labels in translations.ts:374-376/780-782 would break the label fallback.",
+      "verify_v21:961-963,979-994,999,1080-1096 exact-text/aria selectors for tabs ('1 · Paper Replay','2 · Unseen Random Lab'), Guided Tour aria ('Open Guided Tour','Close Guided Tour','Go to step 3'), VI/EN, 'AI Believed State (g14)'/'True Environment' - TopBar/banner/brain labels (TopBar.tsx:165,181,277; BrainInspector.tsx:465,477) must stay byte-identical even while TopBar is compressed.",
+      "verify_v21:1139-1154 canvas tileCenterFor hard-codes ArbitrationStage layout (pad14, zoneY0=38, zoneY1=H-38, leftW 0.26, gateW 0.17) duplicating computeLayout (ArbitrationStage.tsx:220-262) - any geometry change in W2 (there must be none; light canvas is color-only) would silently break canvas-click targeting; keep constants or update both sides together.",
+      "verify_v21:1244-1257 static palette scan reads 8 named source files and regex-bans sky/indigo hexes - new sparkline/preview code inside StochasticLabPanel.tsx/index.css/ArbitrationStage.tsx is automatically in scope; use only token hexes from white_first_theme_spec.tokens and avoid comments containing banned literals."
+    ]
+  },
+  "risks_and_non_negotiables": [
+    "wall_s measurement honesty: perf_counter at audit start 56275.709443 and at audit end 56323.458467 via .venv_rl\\Scripts\\python.exe -c time.perf_counter prints (delta 47.749024s = wall_s); generated_utc is the host clock at the end print (2027-01-01T01:58:02Z). All y-coordinates labelled ESTIMATE are derived from Tailwind class heights in code, NOT browser-measured; Primary must replace them with CDP rects in the v22 verifier.",
+    "Zero PRNG mutation (non-negotiable): buildScenarioInputPreview must never call createRng/generateStochasticScenario/rollFreshSeed/hashSeedInput/Math.random/crypto and must never mutate spec.schedule (repairToGuard at stochasticLab.ts:540 mutates waves during generation; preview consuming the final frozen schedule is the only correct input).",
+    "No locked-split leakage: preview reads only the in-memory StochasticScenario produced by the synthetic unseen generator (controller labScenario line1328); it must not read demo replay bundles, manifest traces, or any held-out split data. The lab is a synthetic stress generator, not an evaluation of test/crossnode/ghent_unseen/test_N32.",
+    "Single-mount rule: StochasticLabPanel must be mounted exactly once in sandbox+lab mode. Moving it to App.tsx aside-first (App.tsx:379-387) REQUIRES deleting PolicyRacePanel.tsx:284 in the same commit, or every [data-testid] query in CDP becomes ambiguous.",
+    "Selector preservation: tab labels, Guided Tour aria-labels, fingerprint format, tier data-tier attributes, comparator values (TrialComparator stochasticLab.ts:647), Run {count} text, and BrainInspector observer labels are load-bearing for verify_v21 CDP (lines cited in verifier_update_spec); W2 may ADD testids/ids but must not rename these strings.",
+    "Theme persistence semantics: white-first applies only when sce-theme is absent/invalid. Users who previously toggled to dark have sce-theme=dark stored (controller line1392) and MUST stay dark after upgrade - the v22 verifier needs a fresh profile for the default-light assertion and a stored-dark profile for the persistence assertion. index.html inline script runs before <body> exists (null-checks at lines16-25): the white default must set documentElement class/colorScheme/background synchronously there to avoid a dark FOUC from any hardening of line2.",
+    "Canvas pixel/verifier geometry: light-canvas change is color-only. Do not touch computeLayout (ArbitrationStage.tsx:220-262), tankGeometry (271-280), or hit-rect logic (1138-1186); the v21 canvas-click geometry (verify_v21:1139-1154) and palette static scan (1244-1262) both depend on current geometry remaining stable and on no banned hex literals appearing in the touched files.",
+    "i18n completeness: TranslationKey=keyof en (translations.ts:411) and vi:Record<TranslationKey,string> (413) make missing VI keys compile errors - every new visible string (Generate label if renamed, sparkline aria-label, preview counts caption) needs paired en/vi entries near lines370-409/776-814; run the existing phase4 i18n verifier after adding keys.",
+    "TopBar DOM-text preservation: compressing provenance/parity chips must not remove '55c14de8' or '6,023' from rendered text (verify_v21:954-958 polls bodyText) and must not move those strings into title attributes only (bodyText ignores attributes); CSS truncation (min-w-0/truncate) keeps text in DOM and is acceptable, display:none on the whole chip is not.",
+    "Aside-first trade-off accepted: placing the generator first in the rail (App.tsx:383 overflow-y-auto) means the scoreboard (PolicyRacePanel.tsx:99-160) requires rail scroll in Tab 2; this is intentional for the Random Lab UX (generate/preview/run above fold) and must be documented in the W2 receipt rather than silently reordering back. Stage height in the left column is preserved by this choice (vs a full-width generator row above main, which would squeeze the flex-1 stage at 800px).",
+    "Held-out/hardware locks from repo rules remain in force for implementation waves: Java via .\\sim\\build.ps1 / .\\sim\\run.ps1 only by Primary, Python via .venv_rl\\Scripts\\python.exe, vendor/ pristine, no git commit/push without operator approval; this audit was read-only (git log/status + file reads + grep only, HEAD verified dacf413d16d78379b2d8889add67ad7e2fcd33da)."
+  ],
+  "primary_persistence_metadata": {
+    "persisted_by": "primary-agent",
+    "persisted_utc": "2027-01-01T02:07:50Z",
+    "note": "Audit JSON fields above are the bf-work-research output verbatim; this metadata adds the baseline git-blob SHA-256 hashes of the read files.",
+    "baseline_head": "dacf413d16d78379b2d8889add67ad7e2fcd33da",
+    "evidence_file_sha256_git_blob_at_baseline": {
+      "web_demo/src/App.tsx": {
+        "bytes": 14331,
+        "sha256": "bb7010271e2c922ba51b065547b074e7fdecfff98d9f452bc73ad069cd797dfe"
+      },
+      "web_demo/src/components/TopBar.tsx": {
+        "bytes": 12898,
+        "sha256": "2a9cf41c5db512e1814295f6ebbfbe1440a5a0d03a6274873e78c419e4fc89b7"
+      },
+      "web_demo/src/components/StochasticLabPanel.tsx": {
+        "bytes": 13359,
+        "sha256": "2e95268952ae47ce06921a58db7c93c9d72ece51373872ca80d3a22dc378f43d"
+      },
+      "web_demo/src/components/PolicyRacePanel.tsx": {
+        "bytes": 25464,
+        "sha256": "983c1c47c7f1c95d9b73075af54c0e442a179acae07fea302eb3372d275faa4b"
+      },
+      "web_demo/src/components/ArbitrationStage.tsx": {
+        "bytes": 46612,
+        "sha256": "04425345bdf8dc45b3eea4c042cc13208e556e63ff4351d0d62d56a36ca3c7c2"
+      },
+      "web_demo/src/components/BrainInspector.tsx": {
+        "bytes": 19555,
+        "sha256": "57d3f9dacf50be468c3ee7246539f4ea7344049573f5b800d66e2b37d4335607"
+      },
+      "web_demo/src/components/TelemetryStrip.tsx": {
+        "bytes": 12023,
+        "sha256": "8c0fa1aa2e988d8932c0d292beb896bb8698baf9c5da07e7eb3fe8c28cbbee44"
+      },
+      "web_demo/src/components/WalkthroughBanner.tsx": {
+        "bytes": 6497,
+        "sha256": "24bac5e23ad8e0e0ce3b205d418fc29e1150c35740b617b6ce10adff6cd87714"
+      },
+      "web_demo/src/components/PlaybackBar.tsx": {
+        "bytes": 8464,
+        "sha256": "5a78bc77d5a4d0046abc0a035d855dc7bd78ca3fe6cc435447f69d0c7c1682ff"
+      },
+      "web_demo/src/components/PaperInfoDrawer.tsx": {
+        "bytes": 12446,
+        "sha256": "72272494d71c8e9b26f8f1dfad15b8f341018c96d793b1f6311280af65b1607f"
+      },
+      "web_demo/src/hooks/useSimulationController.ts": {
+        "bytes": 77599,
+        "sha256": "74cae023547d6d17c3864e1caabba439512e28ff74985effed9b725ea330fd9d"
+      },
+      "web_demo/src/engine/stochasticLab.ts": {
+        "bytes": 38083,
+        "sha256": "cd547c481771f0eedab8ad2ee43e9ebaf9dd628738ba39ccf3b5fded0d65de51"
+      },
+      "web_demo/src/index.css": {
+        "bytes": 2686,
+        "sha256": "f1d6b40aa877a3eecd26d1f3e24eb6f4bc991a317a1339a6be86e9097daac7c9"
+      },
+      "web_demo/index.html": {
+        "bytes": 1323,
+        "sha256": "cdd301732d7794c1da60e81370eb4cdfb5481de8dff9fceec07ced7410fd8cce"
+      },
+      "web_demo/src/i18n/translations.ts": {
+        "bytes": 71570,
+        "sha256": "65a91eefc5e6e00d89de25a4a8678277c51b5aa1461af6fd722d50410f85920e"
+      }
+    },
+    "worker_wall_s": 47.749024
+  }
+}

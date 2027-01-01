@@ -51,7 +51,7 @@ export function BrainInspector(props: BrainInspectorProps) {
   const arrowDir = brain.muRb >= 0 ? 1 : -1;
   const thumbX = xOf(brain.rbEff);
   const clamped = brain.wasClampedLow || brain.wasClampedHigh;
-  const thumbColor = clamped ? '#F59E0B' : '#059669';
+  const thumbColor = clamped ? '#D97706' : '#059669';
   const effLabelX = Math.min(238, Math.max(56, thumbX));
   const effAnchor = thumbX > 212 ? 'end' : thumbX < 88 ? 'start' : 'middle';
   const effTextX = effAnchor === 'end' ? gaugeX1 : effAnchor === 'start' ? gaugeX0 : effLabelX;
