@@ -33,6 +33,7 @@ export default function App(): JSX.Element {
     setWalkthroughStep(stepNumber);
     setWalkthroughActivation((value) => value + 1);
     if (step.mode === 'sandbox') {
+      controller.lab.setActive(false);
       controller.setMode('sandbox');
       controller.sandbox.selectPreset(step.presetId);
       controller.setSpeed(0.5);
@@ -254,12 +255,12 @@ export default function App(): JSX.Element {
       : [],
   );
   const spotlightRing =
-    'sce-spotlight ring-2 ring-emerald-400/70 ring-offset-2 ring-offset-slate-50 dark:ring-offset-slate-950';
+    'sce-spotlight ring-2 ring-blue-600/50 ring-offset-2 ring-offset-slate-50 dark:ring-offset-slate-950';
   const withSpotlight = (zone: SpotlightZone, baseClass: string): string =>
     spotlightZones.has(zone) ? `${baseClass} ${spotlightRing}` : baseClass;
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased dark:bg-[#0B1120] dark:text-slate-100 lg:h-screen lg:overflow-hidden">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100 lg:h-screen lg:overflow-hidden">
       <TopBar
         mode={controller.mode}
         onModeChange={controller.setMode}
@@ -273,6 +274,9 @@ export default function App(): JSX.Element {
         walkthroughActive={walkthroughStep !== null}
         onToggleWalkthrough={handleToggleWalkthrough}
         onOpenPaperInfo={() => setPaperOpen(true)}
+        labActive={controller.lab.active}
+        onEnterLab={() => controller.lab.setActive(true)}
+        onLeaveLab={() => controller.lab.setActive(false)}
       />
 
       {walkthroughStep !== null && activeStep !== null && (
@@ -302,7 +306,7 @@ export default function App(): JSX.Element {
               <button
                 type="button"
                 onClick={() => controller.retry()}
-                className="mt-4 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+                className="mt-4 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
               >
                 {t('Retry')}
               </button>
@@ -312,7 +316,7 @@ export default function App(): JSX.Element {
           <main className="flex flex-1 items-center justify-center p-4">
             <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900">
               <div
-                className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-sky-500 dark:border-slate-700 dark:border-t-sky-400"
+                className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600 dark:border-slate-700 dark:border-t-blue-500"
                 aria-hidden="true"
               />
               <h1 className="mt-4 text-base font-semibold">

@@ -5,15 +5,39 @@ import type { KnockoutMode, ShadowNetWeightsJSON, StepOutput } from './types';
 
 export type SandboxPolicy = 'fixed_c2' | 'rpq' | 'v22c_cm64' | 'v22c_m1';
 
+export interface OutageWave {
+  startMacro: number;
+  endMacro: number;
+  nodes: number[];
+}
+
+export interface BurstWave {
+  startMacro: number;
+  endMacro: number;
+}
+
+export interface DeratingWave {
+  startMacro: number;
+  endMacro: number;
+  factor: number;
+}
+
+export interface StochasticSchedule {
+  outageWaves: OutageWave[];
+  backlogBurstWaves: BurstWave[];
+  deratingWaves: DeratingWave[];
+}
+
 export interface SandboxConfig {
-  N: 6 | 16 | 32 | 64;
+  // integer in [1, 64]
+  N: number;
   cond: 'A' | 'B';
   // default: cond A 0, cond B Math.round(N * 62.5)
   bCap?: number;
-  // default 0.84 (clamp 0.55..1.15)
+  // default 0.84 (clamp 0.40..1.15)
   baseRho?: number;
   // Bernoulli telemetry report-loss probability per env tick (p_loss input).
-  // Kept for backward compatibility; default 0.07 (clamp 0.0..0.25).
+  // Kept for backward compatibility; default 0.07 (clamp 0.0..0.30).
   // Cond A (ideal) forces the effective loss to 0; Cond B uses the clipped value.
   telemetryNoiseG14?: number;
   // Alias for telemetryNoiseG14 (takes precedence when both are supplied).
@@ -31,10 +55,13 @@ export interface SandboxConfig {
   seed: number;
   // required for v22c_cm64/v22c_m1; throw descriptive Error if missing for those policies
   weights?: ShadowNetWeightsJSON;
+  // Optional macro-tick schedule (deep-cloned on resolve; treat as immutable).
+  stochasticSchedule?: StochasticSchedule;
 }
 
 export interface ResolvedSandboxConfig {
-  N: 6 | 16 | 32 | 64;
+  // integer in [1, 64]
+  N: number;
   cond: 'A' | 'B';
   bCap: number;
   baseRho: number;
@@ -47,6 +74,65 @@ export interface ResolvedSandboxConfig {
   knockoutMode: KnockoutMode;
   seed: number;
   weights?: ShadowNetWeightsJSON;
+  stochasticSchedule?: StochasticSchedule;
+}
+
+function cloneStochasticSchedule(schedule: StochasticSchedule): StochasticSchedule {
+  return {
+    outageWaves: schedule.outageWaves.map((wave) => ({
+      startMacro: wave.startMacro,
+      endMacro: wave.endMacro,
+      nodes: [...wave.nodes],
+    })),
+    backlogBurstWaves: schedule.backlogBurstWaves.map((wave) => ({
+      startMacro: wave.startMacro,
+      endMacro: wave.endMacro,
+    })),
+    deratingWaves: schedule.deratingWaves.map((wave) => ({
+      startMacro: wave.startMacro,
+      endMacro: wave.endMacro,
+      factor: wave.factor,
+    })),
+  };
+}
+
+function validateStochasticSchedule(schedule: StochasticSchedule, n: number): void {
+  if (!schedule || typeof schedule !== 'object') {
+    throw new Error('SandboxEnv: stochasticSchedule must be an object');
+  }
+  if (!Array.isArray(schedule.outageWaves) || !Array.isArray(schedule.backlogBurstWaves) || !Array.isArray(schedule.deratingWaves)) {
+    throw new Error('SandboxEnv: stochasticSchedule waves must be arrays');
+  }
+  for (let w = 0; w < schedule.outageWaves.length; w++) {
+    const wave = schedule.outageWaves[w];
+    if (!Number.isInteger(wave.startMacro) || !Number.isInteger(wave.endMacro) || wave.startMacro < 0 || wave.endMacro <= wave.startMacro) {
+      throw new Error(`SandboxEnv: stochasticSchedule.outageWaves[${w}] window invalid`);
+    }
+    if (!Array.isArray(wave.nodes)) {
+      throw new Error(`SandboxEnv: stochasticSchedule.outageWaves[${w}].nodes must be an array`);
+    }
+    for (let k = 0; k < wave.nodes.length; k++) {
+      const node = wave.nodes[k];
+      if (!Number.isInteger(node) || node < 0 || node >= n) {
+        throw new Error(`SandboxEnv: stochasticSchedule.outageWaves[${w}].nodes[${k}] out of range`);
+      }
+    }
+  }
+  for (let w = 0; w < schedule.backlogBurstWaves.length; w++) {
+    const wave = schedule.backlogBurstWaves[w];
+    if (!Number.isInteger(wave.startMacro) || !Number.isInteger(wave.endMacro) || wave.startMacro < 0 || wave.endMacro <= wave.startMacro) {
+      throw new Error(`SandboxEnv: stochasticSchedule.backlogBurstWaves[${w}] window invalid`);
+    }
+  }
+  for (let w = 0; w < schedule.deratingWaves.length; w++) {
+    const wave = schedule.deratingWaves[w];
+    if (!Number.isInteger(wave.startMacro) || !Number.isInteger(wave.endMacro) || wave.startMacro < 0 || wave.endMacro <= wave.startMacro) {
+      throw new Error(`SandboxEnv: stochasticSchedule.deratingWaves[${w}] window invalid`);
+    }
+    if (!Number.isFinite(wave.factor)) {
+      throw new Error(`SandboxEnv: stochasticSchedule.deratingWaves[${w}].factor must be finite`);
+    }
+  }
 }
 
 export interface FaultInjectionState {
@@ -381,6 +467,7 @@ export class SandboxEnv {
   private readonly prevUpScratch: boolean[];
 
   // scratch (preallocated; hot path stays allocation-free apart from snapshot)
+  private readonly scheduledDownScratch: boolean[];
   private readonly upScratch: boolean[];
   private readonly freshRaw: Float64Array;
   private readonly burstRaw: Float64Array;
@@ -451,9 +538,8 @@ export class SandboxEnv {
     if (!config || typeof config !== 'object') {
       throw new Error('SandboxEnv: config must be an object');
     }
-    const validN = [6, 16, 32, 64];
-    if (validN.indexOf(config.N) < 0) {
-      throw new Error(`SandboxEnv: N must be one of 6, 16, 32, 64 but was ${String(config.N)}`);
+    if (!Number.isInteger(config.N) || config.N < 1 || config.N > 64) {
+      throw new Error(`SandboxEnv: N must be an integer in [1, 64] but was ${String(config.N)}`);
     }
     if (config.cond !== 'A' && config.cond !== 'B') {
       throw new Error(`SandboxEnv: cond must be 'A' or 'B' but was ${String(config.cond)}`);
@@ -496,6 +582,9 @@ export class SandboxEnv {
         `SandboxEnv: telemetryDelayTicks must be finite but was ${String(config.telemetryDelayTicks)}`,
       );
     }
+    if (config.stochasticSchedule !== undefined) {
+      validateStochasticSchedule(config.stochasticSchedule, config.N);
+    }
 
     const n = config.N;
     const bCap =
@@ -517,7 +606,7 @@ export class SandboxEnv {
         : config.telemetryNoiseG14 !== undefined
           ? config.telemetryNoiseG14
           : 0.07;
-    const pLossRaw = clip(noiseRaw, 0.0, 0.25);
+    const pLossRaw = clip(noiseRaw, 0.0, 0.30);
     const delayRaw = config.telemetryDelayTicks === undefined ? 0 : config.telemetryDelayTicks;
     const telemetryDelayTicks = Math.min(10, Math.max(0, Math.trunc(delayRaw)));
 
@@ -525,7 +614,7 @@ export class SandboxEnv {
       N: n,
       cond: config.cond,
       bCap,
-      baseRho: clip(baseRhoRaw, 0.55, 1.15),
+      baseRho: clip(baseRhoRaw, 0.40, 1.15),
       telemetryNoiseG14: pLossRaw,
       telemetryLossProb: pLossRaw,
       telemetryDelayTicks,
@@ -537,6 +626,9 @@ export class SandboxEnv {
     };
     if (config.weights !== undefined) {
       resolved.weights = config.weights;
+    }
+    if (config.stochasticSchedule !== undefined) {
+      resolved.stochasticSchedule = cloneStochasticSchedule(config.stochasticSchedule);
     }
     this.configData = resolved;
     this.n = n;
@@ -583,6 +675,7 @@ export class SandboxEnv {
     this.drainStartEnvTick = new Int32Array(n);
     this.prevUpScratch = new Array<boolean>(n).fill(true);
 
+    this.scheduledDownScratch = new Array<boolean>(n).fill(false);
     this.upScratch = new Array<boolean>(n).fill(true);
     this.freshRaw = new Float64Array(n);
     this.burstRaw = new Float64Array(n);
@@ -1264,9 +1357,46 @@ export class SandboxEnv {
       this.expDb[i] = Math.exp(clip(deltaBArr[i], -2, 2));
     }
 
+    // Scheduled exogenous state for this macro (pure function of macro; no
+    // extra RNG draws). Without a schedule every term reduces to the legacy
+    // values, so legacy behaviour is unchanged.
+    const scheduledDown = this.scheduledDownScratch;
+    scheduledDown.fill(false);
+    let scheduledBurst = false;
+    let effectiveDerating = derating;
+    const schedule = cfg.stochasticSchedule;
+    if (schedule !== undefined) {
+      for (let w = 0; w < schedule.outageWaves.length; w++) {
+        const wave = schedule.outageWaves[w];
+        if (macro >= wave.startMacro && macro < wave.endMacro) {
+          for (let k = 0; k < wave.nodes.length; k++) {
+            const node = wave.nodes[k];
+            if (node >= 0 && node < n) {
+              scheduledDown[node] = true;
+            }
+          }
+        }
+      }
+      for (let w = 0; w < schedule.backlogBurstWaves.length; w++) {
+        const wave = schedule.backlogBurstWaves[w];
+        if (macro >= wave.startMacro && macro < wave.endMacro) {
+          scheduledBurst = true;
+          break;
+        }
+      }
+      let minWaveFactor = 1;
+      for (let w = 0; w < schedule.deratingWaves.length; w++) {
+        const wave = schedule.deratingWaves[w];
+        if (macro >= wave.startMacro && macro < wave.endMacro && wave.factor < minWaveFactor) {
+          minWaveFactor = wave.factor;
+        }
+      }
+      effectiveDerating = clip(derating * minWaveFactor, 0.55, 1.0);
+    }
+
     const lamFresh = cfg.baseRho * (TOKENS_PER_ENV_TICK / n);
     const lamBurst = BURST_LAMBDA_FRACTION * (TOKENS_PER_ENV_TICK / n);
-    const tokensSub = TOKENS_PER_ENV_TICK * derating;
+    const tokensSub = TOKENS_PER_ENV_TICK * effectiveDerating;
     const bCap = cfg.bCap;
     let macroGenNew = 0;
     let macroGenBack = 0;
@@ -1288,7 +1418,7 @@ export class SandboxEnv {
       const stormPhase = Math.floor(eIdx / 16);
       for (let i = 0; i < n; i++) {
         const stormDown = faults.outageStormActive && (i + stormPhase) % 4 === 0;
-        this.upScratch[i] = !faults.outageNodes[i] && !stormDown;
+        this.upScratch[i] = !faults.outageNodes[i] && !stormDown && !scheduledDown[i];
       }
 
       // Tick-start true state capture (pre-arrival): head ages for grant
@@ -1359,8 +1489,9 @@ export class SandboxEnv {
         // burst window (draws above are still always consumed); Cond A
         // keeps the permanent flag behaviour.
         const burstOn =
-          faults.backlogBurstActive &&
-          (isCondA || eIdx % COND_B_BURST_PERIOD_TICKS < COND_B_BURST_ON_TICKS);
+          (faults.backlogBurstActive &&
+            (isCondA || eIdx % COND_B_BURST_PERIOD_TICKS < COND_B_BURST_ON_TICKS)) ||
+          scheduledBurst;
         const burstAccepted = burstOn ? this.burstRaw[i] : 0;
         const backComp = (up ? 0 : this.freshRaw[i]) + burstAccepted;
         macroGenNew += freshComp;
@@ -1629,7 +1760,7 @@ export class SandboxEnv {
     for (let i = 0; i < n; i++) {
       trueOutageMask[i] = this.upScratch[i] ? 0 : 1;
       believedOutageMask[i] = this.believedUp[i] ? 0 : 1;
-      trueCapRatio[i] = this.upScratch[i] ? derating : 0;
+      trueCapRatio[i] = this.upScratch[i] ? effectiveDerating : 0;
       if (trueOutageMask[i] !== believedOutageMask[i]) {
         trueBeliefMismatch += 1;
       }

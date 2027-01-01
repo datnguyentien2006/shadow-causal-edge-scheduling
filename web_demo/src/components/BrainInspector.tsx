@@ -51,7 +51,7 @@ export function BrainInspector(props: BrainInspectorProps) {
   const arrowDir = brain.muRb >= 0 ? 1 : -1;
   const thumbX = xOf(brain.rbEff);
   const clamped = brain.wasClampedLow || brain.wasClampedHigh;
-  const thumbColor = clamped ? '#F59E0B' : '#10B981';
+  const thumbColor = clamped ? '#F59E0B' : '#059669';
   const effLabelX = Math.min(238, Math.max(56, thumbX));
   const effAnchor = thumbX > 212 ? 'end' : thumbX < 88 ? 'start' : 'middle';
   const effTextX = effAnchor === 'end' ? gaugeX1 : effAnchor === 'start' ? gaugeX0 : effLabelX;
@@ -91,7 +91,7 @@ export function BrainInspector(props: BrainInspectorProps) {
   /* ---- Card C: shadow observer ---- */
   const dotSizeClass = snapshot.N > 32 ? 'h-1.5 w-1.5' : 'h-2 w-2';
   const segBase =
-    'h-7 flex-1 rounded px-2 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500';
+    'h-7 flex-1 rounded px-2 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600';
 
   return (
     <section aria-label={t('Brain inspector')} className="tabular-nums grid grid-cols-1 gap-2 md:grid-cols-3">
@@ -139,7 +139,7 @@ export function BrainInspector(props: BrainInspectorProps) {
             y1={32}
             x2={arrowEndX}
             y2={32}
-            stroke="#818CF8"
+            stroke="#64748B"
             strokeWidth="2"
             strokeLinecap="round"
             className="sce-flowline"
@@ -150,14 +150,14 @@ export function BrainInspector(props: BrainInspectorProps) {
                 ? `${arrowEndX},32 ${arrowEndX - 7},28.5 ${arrowEndX - 7},35.5`
                 : `${arrowEndX},32 ${arrowEndX + 7},28.5 ${arrowEndX + 7},35.5`
             }
-            fill="#818CF8"
+            fill="#64748B"
           />
           <text
             x={arrowLabelX}
             y={24}
             textAnchor="middle"
             fontSize="9.5"
-            fill="#818CF8"
+            fill="#64748B"
             className="mono-num"
           >
             {t('GRU mu {value}', { value: fmtSigned(brain.muRb) })}
@@ -169,7 +169,7 @@ export function BrainInspector(props: BrainInspectorProps) {
             y={46}
             textAnchor="middle"
             fontSize="9.5"
-            fill="#818CF8"
+            fill="#64748B"
             className="mono-num"
           >
             {t('RPQ rb_base {base}', { base: rbBase.toFixed(3) })}
@@ -194,8 +194,7 @@ export function BrainInspector(props: BrainInspectorProps) {
               width={Math.max(2, bandX1 - bandX0)}
               height={12}
               rx={3}
-              fill="#10B981"
-              opacity={0.38}
+              fill="rgba(5,150,105,0.15)"
             />
           ) : (
             <rect
@@ -204,9 +203,9 @@ export function BrainInspector(props: BrainInspectorProps) {
               width={gaugeW}
               height={12}
               rx={3}
-              fill="#F43F5E"
+              fill="#DC2626"
               opacity={0.14}
-              stroke="#F43F5E"
+              stroke="#DC2626"
               strokeWidth="1.2"
               strokeDasharray="5 4"
             />
@@ -215,8 +214,8 @@ export function BrainInspector(props: BrainInspectorProps) {
           {/* RPQ diamond */}
           <polygon
             points={`${baseX},${trackY - 11} ${baseX + 6},${trackY} ${baseX},${trackY + 11} ${baseX - 6},${trackY}`}
-            fill="#818CF8"
-            stroke="#E0E7FF"
+            fill="#64748B"
+            stroke="#F1F5F9"
             strokeWidth="1"
           />
 
@@ -231,7 +230,7 @@ export function BrainInspector(props: BrainInspectorProps) {
               y={trackY + 18}
               textAnchor="middle"
               fontSize="9.5"
-              fill="#10B981"
+              fill="#059669"
               className="mono-num"
             >
               {t('Safe [{low}, {high}]', {
@@ -246,7 +245,7 @@ export function BrainInspector(props: BrainInspectorProps) {
               textAnchor="middle"
               fontSize="9.5"
               fontWeight={700}
-              fill="#F43F5E"
+              fill="#DC2626"
             >
               {t('TRUST REGION DISABLED')}
             </text>
@@ -278,11 +277,11 @@ export function BrainInspector(props: BrainInspectorProps) {
 
         <div className="mt-1 flex flex-wrap items-center gap-1.5">
           {brain.wasClampedLow ? (
-            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+            <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-bold text-amber-600">
               {t('CLAMPED LOW')}
             </span>
           ) : brain.wasClampedHigh ? (
-            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+            <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-bold text-amber-600">
               {t('CLAMPED HIGH')}
             </span>
           ) : (
@@ -294,7 +293,7 @@ export function BrainInspector(props: BrainInspectorProps) {
             {t('Δrb applied {value}', { value: fmtSigned(brain.deltaRbApplied) })}
           </span>
           {mode === 'replay' && !brain.usedLiveTsEngine && (
-            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+            <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-bold text-amber-600">
               {t('Interpolated snapshot · brain values at decision frames only')}
             </span>
           )}
@@ -316,7 +315,7 @@ export function BrainInspector(props: BrainInspectorProps) {
           <span
             className={
               decisionActive
-                ? 'rounded bg-emerald-500 px-1.5 py-0.5 text-[10px] font-bold text-white'
+                ? 'rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600'
                 : 'rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300'
             }
           >
@@ -335,11 +334,6 @@ export function BrainInspector(props: BrainInspectorProps) {
               m: brain.mRb,
               pct: Math.round(ringProgress * 100),
             })}
-            style={
-              decisionActive
-                ? { filter: 'drop-shadow(0 0 6px rgba(16,185,129,0.85))' }
-                : undefined
-            }
           >
             <circle
               cx={48}
@@ -354,7 +348,7 @@ export function BrainInspector(props: BrainInspectorProps) {
               cy={48}
               r={ringR}
               fill="none"
-              stroke={decisionActive ? '#10B981' : '#38BDF8'}
+              stroke={decisionActive ? '#059669' : '#64748B'}
               strokeWidth="7"
               strokeLinecap="round"
               strokeDasharray={ringC}
@@ -413,7 +407,7 @@ export function BrainInspector(props: BrainInspectorProps) {
               </div>
               <div className="mt-0.5 h-1.5 w-full overflow-hidden rounded bg-slate-200 dark:bg-slate-800">
                 <div
-                  className="h-full rounded bg-sky-500 transition-[width] duration-150"
+                  className="h-full rounded bg-slate-400 transition-[width] duration-150"
                   style={{ width: `${Math.round(hFrac * 100)}%` }}
                 />
               </div>
@@ -443,7 +437,7 @@ export function BrainInspector(props: BrainInspectorProps) {
         <div className="flex items-center justify-between gap-2">
           <h3 className={CARD_TITLE_CLASS}>{t('Shadow Observer (g14)')}</h3>
           {brain.usedLiveTsEngine ? (
-            <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-slate-600 dark:bg-slate-800 dark:text-slate-300">
               {t('LIVE TS ENGINE')}
             </span>
           ) : (
@@ -464,7 +458,7 @@ export function BrainInspector(props: BrainInspectorProps) {
             onClick={() => onObserverViewChange('true')}
             className={
               observerView === 'true'
-                ? `${segBase} bg-sky-500 text-white shadow-sm`
+                ? `${segBase} bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900`
                 : `${segBase} text-slate-600 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-700`
             }
           >
@@ -476,7 +470,7 @@ export function BrainInspector(props: BrainInspectorProps) {
             onClick={() => onObserverViewChange('believed')}
             className={
               observerView === 'believed'
-                ? `${segBase} bg-amber-500 text-white shadow-sm`
+                ? `${segBase} bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900`
                 : `${segBase} text-slate-600 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-700`
             }
           >
@@ -493,7 +487,7 @@ export function BrainInspector(props: BrainInspectorProps) {
           </div>
           <div className="mt-0.5 h-1.5 w-full overflow-hidden rounded bg-slate-200 dark:bg-slate-800">
             <div
-              className="h-full rounded bg-amber-500 transition-[width] duration-150"
+              className="h-full rounded bg-[#D97706] transition-[width] duration-150"
               style={{ width: `${Math.round(clamp01(brain.g14Rate) * 100)}%` }}
             />
           </div>
@@ -503,7 +497,7 @@ export function BrainInspector(props: BrainInspectorProps) {
           className={`mt-2.5 text-[11px] font-medium ${
             brain.mismatchCount > 0
               ? 'text-rose-600 dark:text-rose-400'
-              : 'text-emerald-600 dark:text-emerald-400'
+              : 'text-slate-600 dark:text-slate-300'
           }`}
         >
           {t('Belief-vs-Truth mismatched nodes: {count} / {total}', {
@@ -519,7 +513,7 @@ export function BrainInspector(props: BrainInspectorProps) {
                 key={node.id}
                 title={`n${node.id} ${mismatched ? t('mismatched') : t('ok')}`}
                 className={`${dotSizeClass} rounded-full ${
-                  mismatched ? 'bg-rose-500' : 'bg-emerald-500'
+                  mismatched ? 'bg-rose-500' : 'bg-slate-300'
                 }`}
               />
             );

@@ -77,11 +77,11 @@ interface Palette {
 }
 
 const DARK_PALETTE: Palette = {
-  fresh: '#38BDF8',
-  back: '#FBBF24',
-  trust: '#34D399',
-  rpq: '#818CF8',
-  danger: '#FB7185',
+  fresh: '#3B82F6',
+  back: '#D97706',
+  trust: '#059669',
+  rpq: '#94A3B8',
+  danger: '#EF4444',
   text: '#E2E8F0',
   sub: '#94A3B8',
   panel: 'rgba(17,24,39,0.72)',
@@ -90,11 +90,11 @@ const DARK_PALETTE: Palette = {
 };
 
 const LIGHT_PALETTE: Palette = {
-  fresh: '#0284C7',
+  fresh: '#2563EB',
   back: '#D97706',
   trust: '#059669',
-  rpq: '#6366F1',
-  danger: '#E11D48',
+  rpq: '#94A3B8',
+  danger: '#DC2626',
   text: '#0F172A',
   sub: '#64748B',
   panel: 'rgba(255,255,255,0.80)',
@@ -518,7 +518,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
         ctx.beginPath();
         ctx.moveTo(layout.leftX + 12, y);
         ctx.lineTo(colX - 4, y);
-        ctx.strokeStyle = withAlpha(color === pal.fresh ? '#0EA5E9' : '#F59E0B', 0.13);
+        ctx.strokeStyle = withAlpha(color === pal.fresh ? pal.fresh : pal.back, 0.13);
         ctx.lineWidth = 16;
         ctx.lineCap = 'round';
         ctx.stroke();
@@ -594,11 +594,11 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
         ctx.clip();
         const fillH = (tank.h - 6) * fillFrac;
         if (fillH > 0) {
-          ctx.fillStyle = mixRgba('#0EA5E9', '#F59E0B', 1 - freshShare, 0.85);
+          ctx.fillStyle = mixRgba(pal.fresh, pal.back, 1 - freshShare, 0.85);
           ctx.fillRect(tank.x + 3, tank.y + tank.h - 3 - fillH, tank.w - 6, fillH);
         }
         if (overflow) {
-          ctx.fillStyle = withAlpha('#F43F5E', 0.85);
+          ctx.fillStyle = withAlpha('#DC2626', 0.85);
           ctx.fillRect(tank.x + 3, tank.y + 3, tank.w - 6, 6);
         }
         ctx.restore();
@@ -687,7 +687,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
         ctx.font = `700 9px ${FONT_SANS}`;
         const clampW = ctx.measureText(clampText).width + 12;
         traceRoundRect(ctx, layout.gateX + 10, layout.zoneY0 + 58, clampW, 16, 7);
-        ctx.fillStyle = withAlpha('#F59E0B', 0.9);
+        ctx.fillStyle = withAlpha('#D97706', 0.9);
         ctx.fill();
         drawText(
           clampText,
@@ -705,7 +705,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
         ctx.beginPath();
         ctx.moveTo(x0, y0);
         ctx.lineTo(x1, y1);
-        ctx.strokeStyle = withAlpha(color === pal.fresh ? '#0EA5E9' : '#F59E0B', 0.45);
+        ctx.strokeStyle = withAlpha(color === pal.fresh ? pal.fresh : pal.back, 0.45);
         ctx.lineWidth = 2.5;
         ctx.lineCap = 'round';
         ctx.stroke();
@@ -719,9 +719,9 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
       ctx.save();
       traceRoundRect(ctx, colX, layout.colY, layout.colW, layout.colH, 8);
       ctx.clip();
-      ctx.fillStyle = withAlpha('#0EA5E9', 0.92);
+      ctx.fillStyle = withAlpha(pal.fresh, 0.92);
       ctx.fillRect(colX, layout.colY, layout.colW, freshH);
-      ctx.fillStyle = withAlpha('#F59E0B', 0.92);
+      ctx.fillStyle = withAlpha(pal.back, 0.92);
       ctx.fillRect(colX, layout.colY + freshH, layout.colW, backH);
       ctx.restore();
       traceRoundRect(ctx, colX, layout.colY, layout.colW, layout.colH, 8);
@@ -798,7 +798,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
       };
       for (const p of view.reducedMotion ? [] : particlesRef.current) {
         const pos = pointOnPath(p);
-        const base = p.kind === 'fresh' ? '#38BDF8' : '#FBBF24';
+        const base = p.kind === 'fresh' ? pal.fresh : pal.back;
         ctx.beginPath();
         ctx.arc(pos.x, pos.y, p.size * 2.1, 0, Math.PI * 2);
         ctx.fillStyle = withAlpha(base, 0.18);
@@ -814,7 +814,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
         const fade = 1 - s.life / s.maxLife;
         ctx.beginPath();
         ctx.arc(s.x, s.y, 1.8, 0, Math.PI * 2);
-        ctx.fillStyle = withAlpha('#F43F5E', clamp(fade, 0, 1));
+        ctx.fillStyle = withAlpha('#DC2626', clamp(fade, 0, 1));
         ctx.fill();
       }
 
@@ -877,14 +877,14 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
               : pal.border;
           if (believed && mismatched) {
             ctx.setLineDash([5, 4]);
-            ctx.strokeStyle = '#F59E0B';
+            ctx.strokeStyle = '#D97706';
           }
           ctx.stroke();
           ctx.setLineDash([]);
 
           if (believed && mismatched) {
             traceRoundRect(ctx, cardX, cardY, cardW, cardH, 8);
-            ctx.fillStyle = 'rgba(168,85,247,0.10)';
+            ctx.fillStyle = 'rgba(217,119,6,0.08)';
             ctx.fill();
           }
 
@@ -895,7 +895,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
               cardX + 52,
               cardY + 19,
               `700 8.5px ${FONT_SANS}`,
-              '#F59E0B',
+              '#D97706',
             );
           }
           if (shownOutage) {
@@ -954,7 +954,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
             const len = deltaHalf * clamp(Math.abs(value) / 2, 0, 1);
             if (len > 1) {
               const startX = value >= 0 ? deltaMidX : deltaMidX - len;
-              ctx.fillStyle = withAlpha(color === pal.fresh ? '#0EA5E9' : '#F59E0B', 0.9);
+              ctx.fillStyle = withAlpha(color === pal.fresh ? pal.fresh : pal.back, 0.9);
               ctx.fillRect(startX, y, len, 5);
             }
             drawText(label, cardX + 10, y + 5, `8.5px ${FONT_MONO}`, pal.sub);
@@ -1008,8 +1008,8 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
 
           traceRoundRect(ctx, tx, ty, tile, tile, 3);
           ctx.fillStyle = shownOutage
-            ? withAlpha('#F43F5E', 0.72)
-            : mixRgba('#0EA5E9', '#F59E0B', pressure, 0.45 + pressure * 0.5);
+            ? withAlpha('#DC2626', 0.72)
+            : mixRgba(pal.fresh, pal.back, pressure, 0.45 + pressure * 0.5);
           ctx.fill();
 
           if (shownOutage) {
@@ -1030,12 +1030,12 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
           if (node.deltaN > 0.25) {
             ctx.beginPath();
             ctx.arc(tx + tile / 2, ty + tile / 2, Math.max(2, tile * 0.16), 0, Math.PI * 2);
-            ctx.fillStyle = withAlpha('#10B981', clamp(node.deltaN / 2, 0, 1) * 0.9);
+            ctx.fillStyle = withAlpha('#059669', clamp(node.deltaN / 2, 0, 1) * 0.9);
             ctx.fill();
           } else if (node.deltaN < -0.25) {
             ctx.beginPath();
             ctx.arc(tx + tile / 2, ty + tile / 2, Math.max(2, tile * 0.13), 0, Math.PI * 2);
-            ctx.fillStyle = withAlpha('#6366F1', clamp(Math.abs(node.deltaN) / 2, 0, 1) * 0.8);
+            ctx.fillStyle = withAlpha('#94A3B8', clamp(Math.abs(node.deltaN) / 2, 0, 1) * 0.8);
             ctx.fill();
           }
 
@@ -1046,14 +1046,14 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
 
           if (believed && mismatched) {
             ctx.setLineDash([4, 3]);
-            ctx.strokeStyle = '#F59E0B';
+            ctx.strokeStyle = '#D97706';
             ctx.lineWidth = 1.6;
             traceRoundRect(ctx, tx + 1.5, ty + 1.5, tile - 3, tile - 3, 3);
             ctx.stroke();
             ctx.setLineDash([]);
             ctx.beginPath();
             ctx.arc(tx + tile - 4, ty + 4, 2.4, 0, Math.PI * 2);
-            ctx.fillStyle = '#F59E0B';
+            ctx.fillStyle = '#D97706';
             ctx.fill();
           }
 
@@ -1093,7 +1093,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
           const rp = (pulseAge - ringDelay) / 750;
           ctx.beginPath();
           ctx.arc(layout.gateCX, centerY, 12 + rp * 86, 0, Math.PI * 2);
-          ctx.strokeStyle = withAlpha('#10B981', (1 - rp) * (ring === 0 ? 0.85 : 0.5));
+          ctx.strokeStyle = withAlpha('#059669', (1 - rp) * (ring === 0 ? 0.85 : 0.5));
           ctx.lineWidth = 2.5;
           ctx.stroke();
         }
@@ -1205,11 +1205,11 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
     'rounded-md border border-slate-300/80 bg-white/85 px-2 py-1 text-[11px] shadow-sm backdrop-blur dark:border-slate-700/80 dark:bg-slate-900/85';
 
   const legendItems: Array<{ label: string; color: string }> = [
-    { label: t('Fresh'), color: '#0EA5E9' },
-    { label: t('Backlog'), color: '#F59E0B' },
-    { label: t('Safe Trust-Region'), color: '#10B981' },
-    { label: t('RPQ Anchor'), color: '#818CF8' },
-    { label: t('Outage'), color: '#F43F5E' },
+    { label: t('Fresh'), color: '#2563EB' },
+    { label: t('Backlog'), color: '#D97706' },
+    { label: t('Safe Trust-Region'), color: '#059669' },
+    { label: t('RPQ Anchor'), color: '#94A3B8' },
+    { label: t('Outage'), color: '#DC2626' },
   ];
 
   return (
@@ -1255,7 +1255,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
           className={
             observerView === 'believed'
               ? `${chipClass} font-semibold text-amber-700 dark:text-amber-300`
-              : `${chipClass} font-semibold text-sky-700 dark:text-sky-300`
+              : `${chipClass} font-semibold text-blue-700 dark:text-blue-300`
           }
         >
           {observerView === 'believed'
@@ -1325,7 +1325,7 @@ export function ArbitrationStage(props: ArbitrationStageProps) {
                 aria-label={t('Toggle outage for node {id}', { id: node.id })}
                 title={t('Toggle outage for node {id}', { id: node.id })}
                 onClick={() => onToggleNodeOutage(node.id)}
-                className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
+                className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
               >
                 {`n${node.id}`}
               </button>

@@ -4,8 +4,8 @@
   "task": "WebDemo-P4-WalkthroughPolish",
   "agent": "bf-work-impl-b",
   "model": "opencode-go/muse-ember-1.1#max",
-  "date": "2026-12-30T00:07:01.118Z",
-  "wall_s": 0.19765190000000002,
+  "date": "2027-01-01T01:13:54.564Z",
+  "wall_s": 0.2978084,
   "provenance": {
     "branch": "v2-adapter-ai",
     "head_from_audit": "83c42534e7eb3c2ecabb29e167bed02bc1dca683",
@@ -17,8 +17,8 @@
     "files": [
       {
         "path": "src/i18n/translations.ts",
-        "sha256": "bf3c5bb1990a8922d8751a3c5a1c48d1e3fcafa0d65657d15446a4c8eec3cb2e",
-        "bytes": 68264,
+        "sha256": "d6da3af69187fee92b0edda91b9e3e94d6f6a1f3177a86ce3b74fd5990f685e6",
+        "bytes": 72419,
         "missing": false
       },
       {
@@ -35,20 +35,20 @@
       },
       {
         "path": "src/components/WalkthroughBanner.tsx",
-        "sha256": "20aff885f9db123ce6dbfda7a762d5b496c2c6458fafeed78378c57b81c41587",
-        "bytes": 6417,
+        "sha256": "24bac5e23ad8e0e0ce3b205d418fc29e1150c35740b617b6ce10adff6cd87714",
+        "bytes": 6497,
         "missing": false
       },
       {
         "path": "src/components/PaperInfoDrawer.tsx",
-        "sha256": "a7c4ef9b6a8c679e8d5f280adf60a6c438308dcea985652cf14471c18f5eff13",
+        "sha256": "72272494d71c8e9b26f8f1dfad15b8f341018c96d793b1f6311280af65b1607f",
         "bytes": 12446,
         "missing": false
       },
       {
         "path": "src/index.css",
-        "sha256": "f32d1d0b39d20b465b0bbf4559e0490b0586b054902a3efacb45edf9d9c4eeea",
-        "bytes": 2806,
+        "sha256": "f1d6b40aa877a3eecd26d1f3e24eb6f4bc991a317a1339a6be86e9097daac7c9",
+        "bytes": 2686,
         "missing": false
       },
       {
@@ -59,50 +59,50 @@
       },
       {
         "path": "src/App.tsx",
-        "sha256": "702b8175a4c839b903df748190661b0a9bcc1894bf6f47ce2514d4711e5228ff",
-        "bytes": 14133,
+        "sha256": "bb7010271e2c922ba51b065547b074e7fdecfff98d9f452bc73ad069cd797dfe",
+        "bytes": 14331,
         "missing": false
       },
       {
         "path": "src/components/TopBar.tsx",
-        "sha256": "adc0fbcab551744e279f12bf9a832f201e1adcbe8a26e1c5b42fade7d6c2d07f",
-        "bytes": 12514,
+        "sha256": "2a9cf41c5db512e1814295f6ebbfbe1440a5a0d03a6274873e78c419e4fc89b7",
+        "bytes": 12898,
         "missing": false
       },
       {
         "path": "src/components/ArbitrationStage.tsx",
-        "sha256": "b2e0600cdbc4f56bfe1728d65f905b3b18fe7059d77cb0ff3dde835afbb77949",
-        "bytes": 46617,
+        "sha256": "04425345bdf8dc45b3eea4c042cc13208e556e63ff4351d0d62d56a36ca3c7c2",
+        "bytes": 46612,
         "missing": false
       },
       {
         "path": "src/components/BrainInspector.tsx",
-        "sha256": "422e52734f2451a0df9a05781df15d6a2f3bd92588e5f3044cf1612561865068",
-        "bytes": 19786,
+        "sha256": "57d3f9dacf50be468c3ee7246539f4ea7344049573f5b800d66e2b37d4335607",
+        "bytes": 19555,
         "missing": false
       },
       {
         "path": "src/components/PolicyRacePanel.tsx",
-        "sha256": "12efe65c717c60908174ff403480b80c70c6f1a09dcf9cafb6c86fdaf32b7c50",
-        "bytes": 23665,
+        "sha256": "983c1c47c7f1c95d9b73075af54c0e442a179acae07fea302eb3372d275faa4b",
+        "bytes": 25464,
         "missing": false
       },
       {
         "path": "src/components/TelemetryStrip.tsx",
-        "sha256": "ae2368941e23ebaf175a376145a145d55a297b7581f89a450db8176dbc346dc0",
+        "sha256": "8c0fa1aa2e988d8932c0d292beb896bb8698baf9c5da07e7eb3fe8c28cbbee44",
         "bytes": 12023,
         "missing": false
       },
       {
         "path": "src/components/PlaybackBar.tsx",
-        "sha256": "fea837c31a824fe9065a3004a7c6f5e2c5b1e371ecac0899d268a0d8f55a2033",
-        "bytes": 8435,
+        "sha256": "5a78bc77d5a4d0046abc0a035d855dc7bd78ca3fe6cc435447f69d0c7c1682ff",
+        "bytes": 8464,
         "missing": false
       },
       {
         "path": "src/hooks/useSimulationController.ts",
-        "sha256": "64a979ba4e325b6d6abb2ec9b8cc4ecdf010e45e26616aa76a05e0ebd35720bc",
-        "bytes": 64084,
+        "sha256": "74cae023547d6d17c3864e1caabba439512e28ff74985effed9b725ea330fd9d",
+        "bytes": 77599,
         "missing": false
       },
       {
@@ -173,8 +173,8 @@
       },
       {
         "path": "src/engine/sandboxEnv.ts",
-        "sha256": "5bc4a8dd316c558c417c26defb35ee0e83416ff83fcbb20dfe4f266b6f760958",
-        "bytes": 61969,
+        "sha256": "1eb93c311c255ac7edeb01468f2161cae215f92a308355f79b87d72e7dcf1a57",
+        "bytes": 67071,
         "missing": false
       },
       {
@@ -204,14 +204,14 @@
     ]
   },
   "i18n": {
-    "key_count_en": 344,
-    "key_count_vi": 344,
+    "key_count_en": 382,
+    "key_count_vi": 382,
     "missing_in_vi": [],
     "extra_in_vi": [],
     "empty_en": [],
     "empty_vi": [],
     "keys_equal": true,
-    "diacritics_vi_count": 303,
+    "diacritics_vi_count": 339,
     "domain_coverage_checked": 56,
     "domain_coverage_missing": [],
     "pass": true
@@ -469,7 +469,7 @@
     "playback_no_duplicate_listener": true,
     "no_external_cdn_source": true,
     "locked_token_scan": {
-      "files_scanned": 23,
+      "files_scanned": 25,
       "hits": [],
       "excluded_word_test": [
         {
@@ -495,6 +495,12 @@
           "token": "word:test",
           "kind": "required_badge_copy",
           "context": "badge: '4-Phase Stress Test · Honest Trade-off',"
+        },
+        {
+          "file": "src/hooks/useSimulationController.ts",
+          "token": "word:test",
+          "kind": "regex_method_call",
+          "context": "nst numeric = /^-?\\d+$/.test(trimmed) ? Number(trimm"
         },
         {
           "file": "src/i18n/translations.ts",
@@ -547,24 +553,24 @@
     "index_exists": true,
     "assets": [
       {
-        "ref": "./assets/index-CjXBnrSH.js",
-        "path": "dist/assets/index-CjXBnrSH.js",
+        "ref": "./assets/index-BmPV7naY.js",
+        "path": "dist/assets/index-BmPV7naY.js",
         "exists": true,
-        "bytes": 447609,
-        "sha256": "ee0fa99369c19de9ddebf31b4ab627c4c63a89e0602e45ada52eafd7646bb23e"
+        "bytes": 484618,
+        "sha256": "bf46e754d6ac83f44f945bb87f1b1815f6e123061794a228088ce90fb63ea733"
       },
       {
-        "ref": "./assets/index-DGwsy3NE.css",
-        "path": "dist/assets/index-DGwsy3NE.css",
+        "ref": "./assets/index-Dfe8inYt.css",
+        "path": "dist/assets/index-Dfe8inYt.css",
         "exists": true,
-        "bytes": 42769,
-        "sha256": "aa13793ea181bf75de00eaaf44ebf4c2e4cd813d681e323f4f6cd18862b3076f"
+        "bytes": 40193,
+        "sha256": "f87d9e9a29c8796e6c7dde22659e69c5a403036cd010989d757a326595aaf6fb"
       }
     ],
-    "js_raw_bytes": 447609,
-    "js_gzip_bytes": 128693,
-    "css_raw_bytes": 42769,
-    "css_gzip_bytes": 8158,
+    "js_raw_bytes": 484618,
+    "js_gzip_bytes": 140095,
+    "css_raw_bytes": 40193,
+    "css_gzip_bytes": 7890,
     "js_budget_pass": true,
     "css_budget_pass": true,
     "model_sha_matches": true,
@@ -617,14 +623,14 @@
   },
   "checks": {
     "i18n": {
-      "key_count_en": 344,
-      "key_count_vi": 344,
+      "key_count_en": 382,
+      "key_count_vi": 382,
       "missing_in_vi": [],
       "extra_in_vi": [],
       "empty_en": [],
       "empty_vi": [],
       "keys_equal": true,
-      "diacritics_vi_count": 303,
+      "diacritics_vi_count": 339,
       "domain_coverage_checked": 56,
       "domain_coverage_missing": [],
       "pass": true
@@ -882,7 +888,7 @@
       "playback_no_duplicate_listener": true,
       "no_external_cdn_source": true,
       "locked_token_scan": {
-        "files_scanned": 23,
+        "files_scanned": 25,
         "hits": [],
         "excluded_word_test": [
           {
@@ -908,6 +914,12 @@
             "token": "word:test",
             "kind": "required_badge_copy",
             "context": "badge: '4-Phase Stress Test · Honest Trade-off',"
+          },
+          {
+            "file": "src/hooks/useSimulationController.ts",
+            "token": "word:test",
+            "kind": "regex_method_call",
+            "context": "nst numeric = /^-?\\d+$/.test(trimmed) ? Number(trimm"
           },
           {
             "file": "src/i18n/translations.ts",
@@ -1008,8 +1020,8 @@
         "path": "web_demo/src/engine/sandboxEnv.ts",
         "historical_snapshot_sha256": "f9eaa6ec7a6ba041f3805337d25fb5a4b321ea4c4ec631320c4726ab7d6d7969",
         "historical_snapshot_bytes": 38243,
-        "disk_sha256": "5bc4a8dd316c558c417c26defb35ee0e83416ff83fcbb20dfe4f266b6f760958",
-        "disk_bytes": 61969,
+        "disk_sha256": "1eb93c311c255ac7edeb01468f2161cae215f92a308355f79b87d72e7dcf1a57",
+        "disk_bytes": 67071,
         "matches_historical_snapshot": false,
         "classification": "authorized_sandbox_v202"
       }
@@ -1018,24 +1030,24 @@
       "index_exists": true,
       "assets": [
         {
-          "ref": "./assets/index-CjXBnrSH.js",
-          "path": "dist/assets/index-CjXBnrSH.js",
+          "ref": "./assets/index-BmPV7naY.js",
+          "path": "dist/assets/index-BmPV7naY.js",
           "exists": true,
-          "bytes": 447609,
-          "sha256": "ee0fa99369c19de9ddebf31b4ab627c4c63a89e0602e45ada52eafd7646bb23e"
+          "bytes": 484618,
+          "sha256": "bf46e754d6ac83f44f945bb87f1b1815f6e123061794a228088ce90fb63ea733"
         },
         {
-          "ref": "./assets/index-DGwsy3NE.css",
-          "path": "dist/assets/index-DGwsy3NE.css",
+          "ref": "./assets/index-Dfe8inYt.css",
+          "path": "dist/assets/index-Dfe8inYt.css",
           "exists": true,
-          "bytes": 42769,
-          "sha256": "aa13793ea181bf75de00eaaf44ebf4c2e4cd813d681e323f4f6cd18862b3076f"
+          "bytes": 40193,
+          "sha256": "f87d9e9a29c8796e6c7dde22659e69c5a403036cd010989d757a326595aaf6fb"
         }
       ],
-      "js_raw_bytes": 447609,
-      "js_gzip_bytes": 128693,
-      "css_raw_bytes": 42769,
-      "css_gzip_bytes": 8158,
+      "js_raw_bytes": 484618,
+      "js_gzip_bytes": 140095,
+      "css_raw_bytes": 40193,
+      "css_gzip_bytes": 7890,
       "js_budget_pass": true,
       "css_budget_pass": true,
       "model_sha_matches": true,

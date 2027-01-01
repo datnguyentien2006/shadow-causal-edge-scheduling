@@ -1,0 +1,575 @@
+{
+  "schema": "v21_stochastic_and_cdp_receipt_v1",
+  "generated_utc": "2027-01-01T01:17:16.293Z",
+  "wall_s": 64.5930908,
+  "quick_mode": false,
+  "count_per_tier": 50,
+  "inputs": {
+    "script": {
+      "path": "C:\\MMT_261\\web_demo\\tests\\verify_v21_stochastic_lab.mjs",
+      "bytes": 85486,
+      "sha256": "9377beb1de11056c58d4c081a0c89f9533b49ac6b2cfef69408fceb65f241c2a"
+    },
+    "weights": {
+      "path": "C:\\MMT_261\\web_demo\\public\\models\\v22c_pilot_best.json",
+      "bytes": 164059,
+      "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "expected_sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a"
+    },
+    "manifest": {
+      "path": "C:\\MMT_261\\web_demo\\public\\traces\\manifest.json",
+      "bytes": 4168,
+      "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3"
+    },
+    "stochasticLab": {
+      "path": "C:\\MMT_261\\web_demo\\src\\engine\\stochasticLab.ts",
+      "bytes": 38083,
+      "sha256": "cd547c481771f0eedab8ad2ee43e9ebaf9dd628738ba39ccf3b5fded0d65de51"
+    },
+    "sandboxEnv": {
+      "path": "C:\\MMT_261\\web_demo\\src\\engine\\sandboxEnv.ts",
+      "bytes": 67071,
+      "sha256": "1eb93c311c255ac7edeb01468f2161cae215f92a308355f79b87d72e7dcf1a57"
+    },
+    "stochasticPanel": {
+      "path": "C:\\MMT_261\\web_demo\\src\\components\\StochasticLabPanel.tsx",
+      "bytes": 13359,
+      "sha256": "2e95268952ae47ce06921a58db7c93c9d72ece51373872ca80d3a22dc378f43d"
+    }
+  },
+  "empirical_150seed_summary": {
+    "receipt_path": "web_demo/reports/v21_stochastic_150seed_receipt.json",
+    "receipt_self_sha256": "63ddf7422414d87398cd976839ce74a0fc0e204c742c193a9b30c22f3a9d3ef8",
+    "gates": {
+      "calm_zero_harm_no_invariant_or_runaway": true,
+      "dynamic_beats_fixed_c2": true,
+      "dynamic_beats_scrambled": true,
+      "storm_beats_fixed_c2": true,
+      "storm_beats_scrambled": true,
+      "storm_trust_on_beats_trust_off": true
+    },
+    "matrix": {
+      "calm": {
+        "fixed_c2": {
+          "wins": 3,
+          "ties": 46,
+          "losses": 1,
+          "winRate": 0.06,
+          "mean_delta_sla": 0.00822318713104756,
+          "median_delta_sla": 0,
+          "p95_delta_sla": 0,
+          "total_violations": 0,
+          "walls_s": 1.4888109999999999,
+          "pass": true
+        },
+        "rpq": {
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "winRate": 0,
+          "mean_delta_sla": 2.220446049250313e-18,
+          "median_delta_sla": 0,
+          "p95_delta_sla": 0,
+          "total_violations": 0,
+          "walls_s": 1.4705808000000002,
+          "pass": true
+        },
+        "v22c_trust_off": {
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "winRate": 0,
+          "mean_delta_sla": 0,
+          "median_delta_sla": 0,
+          "p95_delta_sla": 0,
+          "total_violations": 0,
+          "walls_s": 1.8887648999999997,
+          "pass": true
+        },
+        "scrambled_v22c": {
+          "wins": 0,
+          "ties": 48,
+          "losses": 2,
+          "winRate": 0,
+          "mean_delta_sla": 6.709900461032703e-8,
+          "median_delta_sla": 0,
+          "p95_delta_sla": 0,
+          "total_violations": 0,
+          "walls_s": 2.0688069,
+          "pass": true
+        }
+      },
+      "dynamic": {
+        "fixed_c2": {
+          "wins": 39,
+          "ties": 0,
+          "losses": 11,
+          "winRate": 0.78,
+          "mean_delta_sla": -0.8792813393545561,
+          "median_delta_sla": -1.3942658884770776,
+          "p95_delta_sla": 8.213094137610202,
+          "total_violations": 0,
+          "walls_s": 3.0927395000000004,
+          "pass": true
+        },
+        "rpq": {
+          "wins": 31,
+          "ties": 2,
+          "losses": 17,
+          "winRate": 0.62,
+          "mean_delta_sla": -0.7437326985794926,
+          "median_delta_sla": -0.009421349254126632,
+          "p95_delta_sla": 0.9689624979014724,
+          "total_violations": 0,
+          "walls_s": 2.7161887000000005,
+          "pass": true
+        },
+        "v22c_trust_off": {
+          "wins": 0,
+          "ties": 28,
+          "losses": 22,
+          "winRate": 0,
+          "mean_delta_sla": 2.3202878506683593,
+          "median_delta_sla": 0,
+          "p95_delta_sla": 11.137954349281724,
+          "total_violations": 0,
+          "walls_s": 3.132856100000001,
+          "pass": true
+        },
+        "scrambled_v22c": {
+          "wins": 31,
+          "ties": 2,
+          "losses": 17,
+          "winRate": 0.62,
+          "mean_delta_sla": -0.8817145111441266,
+          "median_delta_sla": -0.03380597129291285,
+          "p95_delta_sla": 0.42254433685585013,
+          "total_violations": 0,
+          "walls_s": 3.361467699999999,
+          "pass": true
+        }
+      },
+      "storm": {
+        "fixed_c2": {
+          "wins": 40,
+          "ties": 0,
+          "losses": 10,
+          "winRate": 0.8,
+          "mean_delta_sla": -0.32853340242061113,
+          "median_delta_sla": -0.37976062243182795,
+          "p95_delta_sla": 0.4347808491606351,
+          "total_violations": 0,
+          "walls_s": 5.2102743999999985,
+          "pass": true
+        },
+        "rpq": {
+          "wins": 35,
+          "ties": 0,
+          "losses": 15,
+          "winRate": 0.7,
+          "mean_delta_sla": -0.46813856014791994,
+          "median_delta_sla": -0.07548751336632176,
+          "p95_delta_sla": 0.1293929259713842,
+          "total_violations": 0,
+          "walls_s": 5.183130099999999,
+          "pass": true
+        },
+        "v22c_trust_off": {
+          "wins": 22,
+          "ties": 18,
+          "losses": 10,
+          "winRate": 0.44,
+          "mean_delta_sla": -0.29428555376589016,
+          "median_delta_sla": 0,
+          "p95_delta_sla": 0.40179964035120364,
+          "total_violations": 0,
+          "walls_s": 5.654265800000001,
+          "pass": true
+        },
+        "scrambled_v22c": {
+          "wins": 39,
+          "ties": 0,
+          "losses": 11,
+          "winRate": 0.78,
+          "mean_delta_sla": -0.49335452109029004,
+          "median_delta_sla": -0.1731173740748595,
+          "p95_delta_sla": 0.14961571935513263,
+          "total_violations": 0,
+          "walls_s": 5.899808900000004,
+          "pass": true
+        }
+      }
+    },
+    "scramble_pass": true,
+    "crn_and_invariants_pass": true
+  },
+  "browser_cdp": {
+    "skipped": false,
+    "browser_cdp_status": "connected",
+    "browser_exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "console_error_count": 0,
+    "pageerror_count": 0,
+    "failed_app_request_count": 0,
+    "favicon_404_count": 1,
+    "pass": true,
+    "weights_badge_55c14de8_seen": true,
+    "weights_params_6023_seen": true,
+    "tabs": {
+      "part1_exists": true,
+      "part2_exists": true,
+      "guided_tour_exists": true
+    },
+    "part1": {
+      "scenarios": [
+        {
+          "index": 1,
+          "title": "Outage rescue: rb=0 protects fresh",
+          "clicked": true,
+          "playback_text": "frame 2/24 · tick 31 · Outage active"
+        },
+        {
+          "index": 2,
+          "title": "Trust region floor prevents rb collapse",
+          "clicked": true,
+          "playback_text": "frame 2/24 · tick 2 · Outage active"
+        },
+        {
+          "index": 3,
+          "title": "Cadence: holding 64 steps beats re-deciding every step",
+          "clicked": true,
+          "playback_text": "frame 2/24 · tick 2 · Outage active"
+        },
+        {
+          "index": 4,
+          "title": "Module D: four unseen phase shifts",
+          "clicked": true,
+          "playback_text": "frame 1/12 · tick 31 · P1 · Calm"
+        }
+      ],
+      "pills": {
+        "Outage rescue: rb=0 protects fresh": true,
+        "Trust region floor prevents rb collapse": true,
+        "Cadence: holding 64 steps beats re-deciding every step": true,
+        "Module D: four unseen phase shifts": true
+      },
+      "step3": {
+        "open_tour": true,
+        "clicked_step3": true,
+        "banner_heading": "Step 3 · Two-Timescale Cadence — M=64 holds, M=1 chatters",
+        "banner_has_tick192_copy": true,
+        "playback_text": "frame 5/24 · tick 192 · Outage active",
+        "frame4_tick192": true
+      },
+      "svg_overlap_max_area": 0,
+      "svg_overlap_samples": [
+        {
+          "rb": "rb_eff 0.000",
+          "mu": "mu 0.000",
+          "overlap_area": 0
+        },
+        {
+          "rb": "rb_eff 0.001",
+          "mu": "mu 0.000",
+          "overlap_area": 0
+        },
+        {
+          "rb": "rb_eff 0.003",
+          "mu": "mu 0.000",
+          "overlap_area": 0
+        },
+        {
+          "rb": "rb_eff 0.000",
+          "mu": "mu 0.000",
+          "overlap_area": 0
+        }
+      ],
+      "tour_closed": true
+    },
+    "console_error_samples": [],
+    "pageerror_samples": [],
+    "failed_app_request_samples": [],
+    "part1_pass": true,
+    "part2_pass": true,
+    "part2": {
+      "initial": {
+        "inputValue": "1173412198",
+        "fingerprint": "Seed #1173412198 · Average (Dynamic) · N=30 · Cond B · b_cap=1811 · p_loss=0.13 · 4 outage waves · 3 burst waves · 2 derating waves · fp:c2722f20",
+        "tierPressed": [
+          "Average (Dynamic)"
+        ],
+        "comparatorValue": "fixed_c2",
+        "comparatorOptions": [
+          {
+            "value": "fixed_c2",
+            "text": "vs Fixed-C2"
+          },
+          {
+            "value": "rpq",
+            "text": "vs RPQ"
+          },
+          {
+            "value": "v22c_trust_off",
+            "text": "vs Trust-OFF"
+          },
+          {
+            "value": "scrambled_v22c",
+            "text": "vs Scrambled Weights (6,023)"
+          },
+          {
+            "value": "v22c_m1",
+            "text": "vs M=1"
+          }
+        ],
+        "rowCount": 0,
+        "rowLabels": [],
+        "hasProgressDone": false,
+        "hasWinRate": false,
+        "hasAggregateLine": false,
+        "hasZeroViolations": false,
+        "advancedToggle": {
+          "exists": true,
+          "expanded": "false",
+          "text": "Advanced Controls ▾"
+        },
+        "derateSliderPresent": false,
+        "visibleButtons": 54,
+        "visibleRangeInputs": 0,
+        "bodySnippet": "Shadow-Causal Edge Scheduling V2\niFogSim2 · Safe Trust-Region AI\n1 · Paper Replay\n2 · Unseen Random Lab\nLive Weights: v22c_pilot_best.json · 6,023 params · SHA 55c14de8 · float64\nLive Browser Inference Latency\n0.200 ms / tick\nEN\nVI\nGuided Tour (60s)\nPaper & Parity\nSandbox live\nt=8 · env 45\nN=30 · Cond B\nObserver: TRUE STATE\nFresh\nBacklog\nSafe Trust-Region\nRPQ Anchor\nOutage\nparity 8.33e-17\nClick any edge node to toggle outage\n\nClick any edge node to toggle outage\n\nn0\nn1\nn2\nn3\nn4\nn5\nn6\nn7\nn8\nn9\nn10\nn11\nn12\nn13\nn14\nn15\nn16\nn17\nn18\nn19\nn20\nn21\nn22\nn23\nn24\nn25\nn26\nn27\nn28\nn29\nSAFE TRUST-REGION VALVE\n0.00–0.45\nrb_eff 0.000\nmu -0.217\nGRU mu -0.217\nRPQ rb_base 0.000\nSafe [0.00, 0.10]\n0.00\n0.15\n0.30\n0.45\nUNCLAMPED\nΔrb applied -0.200\n\n[0.65·rb_base, min(0.45, rb_base+0.10)] (finite buffer)\n\nTWO-TIMESCALE HEARTBEAT · M=64\nHOLD\nt % 64\n8.0 / 64\n\nHOLD · offset held (forward every macro)\n\ninference 0.200 ms\n\nGRU(32) ‖h‖₂\n1.286\n\nnext AI decision in 56 macros\n\nM_node=64 · node tick HELD\n\nTop boost n0 (-0.06) · suppressed n0 (-0.06)\n\nSHADOW OBSERVER (G14)\nLIVE TS ENGINE\nTrue Environment\nAI Believed State (g14)\ng14 telemetry-stale EMA\n0.0000\n\nBelief-vs-Truth mismatched nodes: 0 / 30\n\nShadow-Causal: t"
+      },
+      "after_new_seed": {
+        "clicked": true,
+        "changed": true,
+        "input_value": "1392424404",
+        "fingerprint": "Seed #1392424404 · Average (Dynamic) · N=26 · Cond B · b_cap=1916 · p_loss=0.14 · 4 outage waves · 2 burst waves · 2 derating waves · fp:6cda844e"
+      },
+      "custom_seed": {
+        "applied": {
+          "ok": true,
+          "setSeedOk": true,
+          "applyClicked": true
+        },
+        "input_value": "20270101",
+        "fingerprint": "Seed #20270101 · Average (Dynamic) · N=28 · Cond B · b_cap=1702 · p_loss=0.10 · 2 outage waves · 3 burst waves · 2 derating waves · fp:add9fd5d",
+        "contains_seed": true,
+        "tier_pressed": [
+          "Average (Dynamic)"
+        ],
+        "node_dynamic_hash_tail": "add9fd5d",
+        "hash_matches_node": true
+      },
+      "tiers": {
+        "calm": {
+          "clicked": true,
+          "fingerprint": "Seed #20270101 · Best (Calm) · N=16 · Cond B · b_cap=2154 · p_loss=0.02 · 0 outage waves · 1 burst waves · 0 derating waves · fp:92bda6eb",
+          "input_value": "20270101",
+          "tier_pressed": [
+            "Best (Calm)"
+          ],
+          "contains_seed": true
+        },
+        "dynamic": {
+          "clicked": true,
+          "fingerprint": "Seed #20270101 · Average (Dynamic) · N=28 · Cond B · b_cap=1702 · p_loss=0.10 · 2 outage waves · 3 burst waves · 2 derating waves · fp:add9fd5d",
+          "input_value": "20270101",
+          "tier_pressed": [
+            "Average (Dynamic)"
+          ],
+          "contains_seed": true
+        },
+        "storm": {
+          "clicked": true,
+          "fingerprint": "Seed #20270101 · Worst (Storm) · N=50 · Cond B · b_cap=2170 · p_loss=0.20 · 47 outage waves · 19 burst waves · 11 derating waves · fp:916a3f50",
+          "input_value": "20270101",
+          "tier_pressed": [
+            "Worst (Storm)"
+          ],
+          "contains_seed": true,
+          "hash_matches_node": true
+        }
+      },
+      "trial": {
+        "clicked": true,
+        "completed": true,
+        "row_count": 10,
+        "row_labels_sample": [
+          "Load seed 20270101",
+          "Load seed 20270102",
+          "Load seed 20270103"
+        ],
+        "has_win_rate": true,
+        "has_aggregate_line": true,
+        "has_zero_violations": true,
+        "visible_buttons_after_run": 85,
+        "visible_range_inputs_after_run": 0
+      },
+      "row3": {
+        "clicked_label": "Load seed 20270103",
+        "expected_seed": 20270103,
+        "input_value": "20270103",
+        "fingerprint": "Seed #20270103 · Worst (Storm) · N=39 · Cond B · b_cap=1708 · p_loss=0.20 · 38 outage waves · 21 burst waves · 13 derating waves · fp:0b481322",
+        "seed_loaded": true,
+        "hash_matches_node": true,
+        "rows_still_visible": 10
+      },
+      "i18n": {
+        "clicked_vi": true,
+        "vi_seen": true,
+        "clicked_en": true,
+        "en_seen": true
+      },
+      "believed": {
+        "believed_clicked": true,
+        "believed_pressed_after": "true",
+        "true_clicked": true,
+        "true_pressed_after": "true"
+      },
+      "canvas_click": {
+        "method": "canvas_mouse_click",
+        "playing_before_click": true,
+        "scroll_info": {
+          "x": 10,
+          "y": 67,
+          "width": 1002,
+          "height": 326.25,
+          "innerWidth": 1400,
+          "innerHeight": 1000
+        },
+        "node_id": 20,
+        "initial": {
+          "total_toggle_buttons": 39,
+          "pressed_true_count": 10,
+          "pressed_indices": [
+            "Toggle outage for node 4",
+            "Toggle outage for node 5",
+            "Toggle outage for node 6",
+            "Toggle outage for node 7",
+            "Toggle outage for node 8",
+            "Toggle outage for node 9",
+            "Toggle outage for node 10",
+            "Toggle outage for node 11",
+            "Toggle outage for node 12",
+            "Toggle outage for node 13"
+          ]
+        },
+        "after_click": {
+          "total_toggle_buttons": 39,
+          "pressed_true_count": 9,
+          "pressed_indices": [
+            "Toggle outage for node 14",
+            "Toggle outage for node 15",
+            "Toggle outage for node 16",
+            "Toggle outage for node 17",
+            "Toggle outage for node 18",
+            "Toggle outage for node 19",
+            "Toggle outage for node 20",
+            "Toggle outage for node 21",
+            "Toggle outage for node 22"
+          ]
+        },
+        "settled_after_1_2s": {
+          "total_toggle_buttons": 39,
+          "pressed_true_count": 9,
+          "pressed_indices": [
+            "Toggle outage for node 20",
+            "Toggle outage for node 29",
+            "Toggle outage for node 30",
+            "Toggle outage for node 31",
+            "Toggle outage for node 32",
+            "Toggle outage for node 33",
+            "Toggle outage for node 34",
+            "Toggle outage for node 35",
+            "Toggle outage for node 36"
+          ]
+        },
+        "attempts": 1,
+        "tried_points_sample": [
+          {
+            "label": "Toggle outage for node 20",
+            "nodeId": 20,
+            "row": 2,
+            "col": 4,
+            "x": 756,
+            "y": 240
+          }
+        ],
+        "attempt_diags_sample": [
+          {
+            "label": "Toggle outage for node 20",
+            "nodeId": 20,
+            "elementAtPoint": "CANVAS",
+            "hoverCursorPointer": true,
+            "before_pressed": 10,
+            "after_pressed": 9,
+            "node_pressed_after": true
+          }
+        ],
+        "toggled_live": true,
+        "pass": true
+      },
+      "advanced": {
+        "collapsed_initially": true,
+        "expand_clicked": true,
+        "expanded_slider_present": true,
+        "expanded_flag": "true",
+        "collapse_clicked": true,
+        "re_collapsed": true
+      },
+      "palette": {
+        "live": {
+          "brain_svg_found": true,
+          "banned_hits": [],
+          "banned_hit_count": 0,
+          "drop_shadow_inline_count": 0,
+          "banned_style_hit_count": 0,
+          "distinct_svg_hex_colors": [
+            "#059669",
+            "#2563EB",
+            "#64748B",
+            "#94A3B8",
+            "#D97706",
+            "#DC2626",
+            "#F1F5F9",
+            "#FFFFFF"
+          ]
+        },
+        "static_banned_hits": [],
+        "pass": true
+      },
+      "tab2_clicked": true,
+      "auto_initial_seed_present": true,
+      "advanced_collapsed_by_default": true,
+      "comparator": {
+        "set": true,
+        "value": "scrambled_v22c",
+        "options": [
+          {
+            "value": "fixed_c2",
+            "text": "vs Fixed-C2"
+          },
+          {
+            "value": "rpq",
+            "text": "vs RPQ"
+          },
+          {
+            "value": "v22c_trust_off",
+            "text": "vs Trust-OFF"
+          },
+          {
+            "value": "scrambled_v22c",
+            "text": "vs Scrambled Weights (6,023)"
+          },
+          {
+            "value": "v22c_m1",
+            "text": "vs M=1"
+          }
+        ]
+      }
+    },
+    "profile_removed": true
+  },
+  "browser_cdp_pass": true,
+  "ui_minimalism_verified": true,
+  "defects": [],
+  "warnings": [],
+  "pass": true
+}

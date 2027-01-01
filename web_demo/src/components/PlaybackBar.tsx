@@ -57,7 +57,7 @@ function ResetIcon(): JSX.Element {
 }
 
 const btnClass =
-  'inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs font-medium hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700';
+  'inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs font-medium hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700';
 
 export function PlaybackBar({ controller }: PlaybackBarProps): JSX.Element {
   const { t, td } = useLocale();
@@ -113,7 +113,7 @@ export function PlaybackBar({ controller }: PlaybackBarProps): JSX.Element {
           type="button"
           onClick={() => controller.togglePlaying()}
           aria-label={controller.playing ? t('Pause') : t('Play')}
-          className="inline-flex items-center gap-1 rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+          className="inline-flex items-center gap-1 rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
         >
           {controller.playing ? <PauseIcon /> : <PlayIcon />}
           {controller.playing ? t('Pause') : t('Play')}
@@ -146,9 +146,9 @@ export function PlaybackBar({ controller }: PlaybackBarProps): JSX.Element {
                 aria-label={t('{speed}×', { speed: value })}
                 aria-pressed={active}
                 onClick={() => controller.setSpeed(value)}
-                className={`rounded-full px-2 py-1 text-[11px] font-medium tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+                className={`rounded-full px-2 py-1 text-[11px] font-medium tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                   active
-                    ? 'bg-sky-600 text-white dark:bg-sky-500'
+                    ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
                     : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
@@ -189,7 +189,7 @@ export function PlaybackBar({ controller }: PlaybackBarProps): JSX.Element {
               value={replay.cursorFloat}
               disabled={frames.length < 2}
               onChange={(e) => replay.setCursorFloat(Number(e.target.value))}
-              className="w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+              className="w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               aria-label={t('Replay timeline scrubber (interpolated between sparse keyframes)')}
             />
             {keyMomentMarks.map((mark) => (
@@ -212,7 +212,7 @@ export function PlaybackBar({ controller }: PlaybackBarProps): JSX.Element {
         <div className="mt-2">
           <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
             <div
-              className="h-full bg-sky-500 transition-[width] duration-150"
+              className="h-full bg-blue-600 transition-[width] duration-150"
               style={{ width: `${Math.min(100, Math.max(0, sandboxHeart * 100))}%` }}
             />
           </div>

@@ -3,12 +3,12 @@
   "version": "1.0",
   "task": "Clean-room Node/ESBuild E2E + real UI/dist audit (V2.0.1 hotfix, branch v2-adapter-ai uncommitted)",
   "agent": "bf-work-impl-b",
-  "date_utc": "2026-12-30T00:09:09.750Z",
-  "start_utc": "2026-12-30T00:08:44.624Z",
-  "wall_s": 25.1263227,
+  "date_utc": "2027-01-01T01:16:08.340Z",
+  "start_utc": "2027-01-01T01:15:41.080Z",
+  "wall_s": 27.2597477,
   "git": {
     "branch": "v2-adapter-ai",
-    "head": "abbd1dccf448017545333930dcaa36fcb800d90e"
+    "head": "de3edf11e89e0b10b88105e87a49fb36a32c920f"
   },
   "provenance": {
     "node_version": "v24.21.0",
@@ -91,21 +91,21 @@
     ],
     "dist_files": [
       {
-        "path": "web_demo/dist/assets/index-CjXBnrSH.js",
+        "path": "web_demo/dist/assets/index-BmPV7naY.js",
         "missing": false,
-        "sha256": "ee0fa99369c19de9ddebf31b4ab627c4c63a89e0602e45ada52eafd7646bb23e",
-        "bytes": 447609
+        "sha256": "bf46e754d6ac83f44f945bb87f1b1815f6e123061794a228088ce90fb63ea733",
+        "bytes": 484618
       },
       {
-        "path": "web_demo/dist/assets/index-DGwsy3NE.css",
+        "path": "web_demo/dist/assets/index-Dfe8inYt.css",
         "missing": false,
-        "sha256": "aa13793ea181bf75de00eaaf44ebf4c2e4cd813d681e323f4f6cd18862b3076f",
-        "bytes": 42769
+        "sha256": "f87d9e9a29c8796e6c7dde22659e69c5a403036cd010989d757a326595aaf6fb",
+        "bytes": 40193
       },
       {
         "path": "web_demo/dist/index.html",
         "missing": false,
-        "sha256": "bd668c8ec43d86294a3e4e543bc3c4d5c2cb67419000e6edb24292480b938fd2",
+        "sha256": "bc30893327bd73973c92d0f1447c89afe370248b8455e21bdc18aa6dad9cdf73",
         "bytes": 1423
       },
       {
@@ -149,56 +149,62 @@
       {
         "path": "web_demo/src/App.tsx",
         "missing": false,
-        "sha256": "702b8175a4c839b903df748190661b0a9bcc1894bf6f47ce2514d4711e5228ff",
-        "bytes": 14133
+        "sha256": "bb7010271e2c922ba51b065547b074e7fdecfff98d9f452bc73ad069cd797dfe",
+        "bytes": 14331
       },
       {
         "path": "web_demo/src/components/ArbitrationStage.tsx",
         "missing": false,
-        "sha256": "b2e0600cdbc4f56bfe1728d65f905b3b18fe7059d77cb0ff3dde835afbb77949",
-        "bytes": 46617
+        "sha256": "04425345bdf8dc45b3eea4c042cc13208e556e63ff4351d0d62d56a36ca3c7c2",
+        "bytes": 46612
       },
       {
         "path": "web_demo/src/components/BrainInspector.tsx",
         "missing": false,
-        "sha256": "422e52734f2451a0df9a05781df15d6a2f3bd92588e5f3044cf1612561865068",
-        "bytes": 19786
+        "sha256": "57d3f9dacf50be468c3ee7246539f4ea7344049573f5b800d66e2b37d4335607",
+        "bytes": 19555
       },
       {
         "path": "web_demo/src/components/PaperInfoDrawer.tsx",
         "missing": false,
-        "sha256": "a7c4ef9b6a8c679e8d5f280adf60a6c438308dcea985652cf14471c18f5eff13",
+        "sha256": "72272494d71c8e9b26f8f1dfad15b8f341018c96d793b1f6311280af65b1607f",
         "bytes": 12446
       },
       {
         "path": "web_demo/src/components/PlaybackBar.tsx",
         "missing": false,
-        "sha256": "fea837c31a824fe9065a3004a7c6f5e2c5b1e371ecac0899d268a0d8f55a2033",
-        "bytes": 8435
+        "sha256": "5a78bc77d5a4d0046abc0a035d855dc7bd78ca3fe6cc435447f69d0c7c1682ff",
+        "bytes": 8464
       },
       {
         "path": "web_demo/src/components/PolicyRacePanel.tsx",
         "missing": false,
-        "sha256": "12efe65c717c60908174ff403480b80c70c6f1a09dcf9cafb6c86fdaf32b7c50",
-        "bytes": 23665
+        "sha256": "983c1c47c7f1c95d9b73075af54c0e442a179acae07fea302eb3372d275faa4b",
+        "bytes": 25464
+      },
+      {
+        "path": "web_demo/src/components/StochasticLabPanel.tsx",
+        "missing": false,
+        "sha256": "2e95268952ae47ce06921a58db7c93c9d72ece51373872ca80d3a22dc378f43d",
+        "bytes": 13359
       },
       {
         "path": "web_demo/src/components/TelemetryStrip.tsx",
         "missing": false,
-        "sha256": "ae2368941e23ebaf175a376145a145d55a297b7581f89a450db8176dbc346dc0",
+        "sha256": "8c0fa1aa2e988d8932c0d292beb896bb8698baf9c5da07e7eb3fe8c28cbbee44",
         "bytes": 12023
       },
       {
         "path": "web_demo/src/components/TopBar.tsx",
         "missing": false,
-        "sha256": "adc0fbcab551744e279f12bf9a832f201e1adcbe8a26e1c5b42fade7d6c2d07f",
-        "bytes": 12514
+        "sha256": "2a9cf41c5db512e1814295f6ebbfbe1440a5a0d03a6274873e78c419e4fc89b7",
+        "bytes": 12898
       },
       {
         "path": "web_demo/src/components/WalkthroughBanner.tsx",
         "missing": false,
-        "sha256": "20aff885f9db123ce6dbfda7a762d5b496c2c6458fafeed78378c57b81c41587",
-        "bytes": 6417
+        "sha256": "24bac5e23ad8e0e0ce3b205d418fc29e1150c35740b617b6ce10adff6cd87714",
+        "bytes": 6497
       },
       {
         "path": "web_demo/src/engine/index.ts",
@@ -221,8 +227,8 @@
       {
         "path": "web_demo/src/engine/sandboxEnv.ts",
         "missing": false,
-        "sha256": "5bc4a8dd316c558c417c26defb35ee0e83416ff83fcbb20dfe4f266b6f760958",
-        "bytes": 61969
+        "sha256": "1eb93c311c255ac7edeb01468f2161cae215f92a308355f79b87d72e7dcf1a57",
+        "bytes": 67071
       },
       {
         "path": "web_demo/src/engine/shadowNetV2.ts",
@@ -237,6 +243,12 @@
         "bytes": 7116
       },
       {
+        "path": "web_demo/src/engine/stochasticLab.ts",
+        "missing": false,
+        "sha256": "cd547c481771f0eedab8ad2ee43e9ebaf9dd628738ba39ccf3b5fded0d65de51",
+        "bytes": 38083
+      },
+      {
         "path": "web_demo/src/engine/types.ts",
         "missing": false,
         "sha256": "fe1e6ac96821de2680d99feec9b168acf43fc9cfa69992085bc7bf112a07ba85",
@@ -245,8 +257,8 @@
       {
         "path": "web_demo/src/hooks/useSimulationController.ts",
         "missing": false,
-        "sha256": "64a979ba4e325b6d6abb2ec9b8cc4ecdf010e45e26616aa76a05e0ebd35720bc",
-        "bytes": 64084
+        "sha256": "74cae023547d6d17c3864e1caabba439512e28ff74985effed9b725ea330fd9d",
+        "bytes": 77599
       },
       {
         "path": "web_demo/src/i18n/LocaleContext.tsx",
@@ -257,14 +269,14 @@
       {
         "path": "web_demo/src/i18n/translations.ts",
         "missing": false,
-        "sha256": "bf3c5bb1990a8922d8751a3c5a1c48d1e3fcafa0d65657d15446a4c8eec3cb2e",
-        "bytes": 68264
+        "sha256": "d6da3af69187fee92b0edda91b9e3e94d6f6a1f3177a86ce3b74fd5990f685e6",
+        "bytes": 72419
       },
       {
         "path": "web_demo/src/index.css",
         "missing": false,
-        "sha256": "f32d1d0b39d20b465b0bbf4559e0490b0586b054902a3efacb45edf9d9c4eeea",
-        "bytes": 2806
+        "sha256": "f1d6b40aa877a3eecd26d1f3e24eb6f4bc991a317a1339a6be86e9097daac7c9",
+        "bytes": 2686
       },
       {
         "path": "web_demo/src/main.tsx",
@@ -289,9 +301,9 @@
   },
   "compilation": {
     "method": "Fresh esbuild bundle of web_demo/src/** (engine + simulation controller + walkthrough + translations) into a unique .cleanroom_tmp_* dir under web_demo/; external [react]; define import.meta.env.BASE_URL=\"./\"; temp dir removed in finally (no .parity_build/fixtures/__pycache__ created).",
-    "temp_dir": ".cleanroom_tmp_ces4AU",
-    "bundle_sha256": "48c2c812424bd8de1fbd7efd2959fbcfd3d40d84d47072ef8e29e29ed0103874",
-    "bundle_bytes": 227540,
+    "temp_dir": ".cleanroom_tmp_BU2ly4",
+    "bundle_sha256": "2ca4d092153c0bc1036da96841a62d7f2b789e38112b2d497ebcd3da211f47e7",
+    "bundle_bytes": 278295,
     "temp_dir_removed": true,
     "actor_param_count": 6023,
     "param_breakdown": {
@@ -4236,7 +4248,7 @@
               "snippet": "fresh: node.believedQFresh ?? node.qFresh,"
             },
             {
-              "line": 821,
+              "line": 853,
               "snippet": "believedQFresh: ext.believedQFresh?.[i] ?? snap.qFresh[i] ?? 0,"
             }
           ]
@@ -4254,11 +4266,11 @@
           "pass": true,
           "evidence": [
             {
-              "line": 749,
+              "line": 781,
               "snippet": "return { runner, probe: null, leftSpec, rightSpec };"
             },
             {
-              "line": 773,
+              "line": 805,
               "snippet": "export function stepRaceWithProbe("
             }
           ]
@@ -4267,7 +4279,7 @@
           "pass": true,
           "evidence": [
             {
-              "line": 508,
+              "line": 540,
               "snippet": "const tick = Math.round(lerp(frameA.tick, frameB.tick, frac));"
             },
             {
@@ -4280,7 +4292,7 @@
           "pass": true,
           "evidence": [
             {
-              "line": 114,
+              "line": 115,
               "snippet": "{t('Snapshot SLA_v3')}"
             },
             {
@@ -4306,12 +4318,12 @@
           "pass": true,
           "evidence": [
             {
-              "line": 73,
+              "line": 74,
               "snippet": "deltaSla < -1e-12 ? t('Right wins') : deltaSla > 1e-12 ? t('Left wins') : t('Tie');"
             },
             {
-              "line": 52,
-              "snippet": "? 'border-rose-300 bg-rose-50 dark:border-rose-700/60 dark:bg-rose-500/10'"
+              "line": 53,
+              "snippet": "? 'border-rose-300 bg-white dark:border-rose-700/60 dark:bg-slate-900'"
             }
           ]
         },
@@ -4319,7 +4331,7 @@
           "pass": true,
           "evidence": [
             {
-              "line": 45,
+              "line": 46,
               "snippet": ": `${t('Live TS float64 engine · in-browser sandbox')} · ${t('V1-Aligned 60-FPS Fluid Sandbox (Live 6,023-param ShadowNet-V2.2c)')}`;"
             },
             {
@@ -4336,7 +4348,7 @@
           "pass": true,
           "evidence": [
             {
-              "line": 298,
+              "line": 297,
               "snippet": "{t('Interpolated snapshot · brain values at decision frames only')}"
             }
           ]
@@ -4365,15 +4377,15 @@
       },
       "i18n_parity": {
         "pass": true,
-        "en_key_count": 344,
-        "vi_key_count": 344,
+        "en_key_count": 382,
+        "vi_key_count": 382,
         "missing_in_vi": [],
         "extra_in_vi": [],
         "empty_en_values": 0,
         "empty_vi_values": 0
       },
       "locked_token_scan": {
-        "files_scanned": 23,
+        "files_scanned": 25,
         "locked_token_hits": [],
         "standalone_word_test_hits": [],
         "standalone_word_test_allowlist": [
@@ -4387,32 +4399,32 @@
     "pillar5_http_and_browser": {
       "http": {
         "server_started": true,
-        "port": 54652,
+        "port": 64690,
         "index": {
           "path": "/shadow-causal-edge-scheduling/",
           "status": 200,
           "bytes": 1423,
-          "sha256": "bd668c8ec43d86294a3e4e543bc3c4d5c2cb67419000e6edb24292480b938fd2",
-          "disk_sha256": "bd668c8ec43d86294a3e4e543bc3c4d5c2cb67419000e6edb24292480b938fd2",
+          "sha256": "bc30893327bd73973c92d0f1447c89afe370248b8455e21bdc18aa6dad9cdf73",
+          "disk_sha256": "bc30893327bd73973c92d0f1447c89afe370248b8455e21bdc18aa6dad9cdf73",
           "pass": true
         },
         "asset_refs": [
           {
-            "ref": "./assets/index-CjXBnrSH.js",
-            "request_path": "/shadow-causal-edge-scheduling/assets/index-CjXBnrSH.js",
+            "ref": "./assets/index-BmPV7naY.js",
+            "request_path": "/shadow-causal-edge-scheduling/assets/index-BmPV7naY.js",
             "status": 200,
-            "bytes": 447609,
-            "disk_sha256": "ee0fa99369c19de9ddebf31b4ab627c4c63a89e0602e45ada52eafd7646bb23e",
-            "http_sha256": "ee0fa99369c19de9ddebf31b4ab627c4c63a89e0602e45ada52eafd7646bb23e",
+            "bytes": 484618,
+            "disk_sha256": "bf46e754d6ac83f44f945bb87f1b1815f6e123061794a228088ce90fb63ea733",
+            "http_sha256": "bf46e754d6ac83f44f945bb87f1b1815f6e123061794a228088ce90fb63ea733",
             "pass": true
           },
           {
-            "ref": "./assets/index-DGwsy3NE.css",
-            "request_path": "/shadow-causal-edge-scheduling/assets/index-DGwsy3NE.css",
+            "ref": "./assets/index-Dfe8inYt.css",
+            "request_path": "/shadow-causal-edge-scheduling/assets/index-Dfe8inYt.css",
             "status": 200,
-            "bytes": 42769,
-            "disk_sha256": "aa13793ea181bf75de00eaaf44ebf4c2e4cd813d681e323f4f6cd18862b3076f",
-            "http_sha256": "aa13793ea181bf75de00eaaf44ebf4c2e4cd813d681e323f4f6cd18862b3076f",
+            "bytes": 40193,
+            "disk_sha256": "f87d9e9a29c8796e6c7dde22659e69c5a403036cd010989d757a326595aaf6fb",
+            "http_sha256": "f87d9e9a29c8796e6c7dde22659e69c5a403036cd010989d757a326595aaf6fb",
             "pass": true
           }
         ],
@@ -4568,7 +4580,7 @@
           "clicked_en_back": true,
           "en_strings_seen_after_return": true,
           "pass": true,
-          "sample_before_has_en": true
+          "sample_before_has_en": false
         },
         "believed_toggle": {
           "clicked": true,
@@ -4632,7 +4644,7 @@
           },
           {
             "rbEffText": "rb_eff 0.000",
-            "muText": "mu -0.287",
+            "muText": "mu -0.280",
             "rbRect": {
               "x": 47.353126525878906,
               "y": 427.94921875,
@@ -4686,7 +4698,7 @@
           },
           {
             "rbEffText": "rb_eff 0.000",
-            "muText": "mu -0.299",
+            "muText": "mu -0.288",
             "rbRect": {
               "x": 47.353126525878906,
               "y": 427.94921875,
@@ -4833,12 +4845,12 @@
         "profile_removed": true,
         "browser_killed": true,
         "static_fallback": null,
-        "topbar_badge_text": "Shadow-Causal Edge Scheduling V2\niFogSim2 · Safe Trust-Region AI\nExact Paper Replay\nV1-Aligned 60-FPS Fluid Sandbox (Live 6,023-param ShadowNet-V2.2c)\nLive Weights: v22c_pilot_best.json · 6,023 params · SHA 55c14de8 · float64\nLive Browser Parity vs Python:\n5.55e-17\n✓ < 1e-15\n· inference 0.000 ms\nEN\nVI\nGuided Tour (60s)\nPaper & Parity",
+        "topbar_badge_text": "Shadow-Causal Edge Scheduling V2\niFogSim2 · Safe Trust-Region AI\n1 · Paper Replay\n2 · Unseen Random Lab\nLive Weights: v22c_pilot_best.json · 6,023 params · SHA 55c14de8 · float64\nLive Browser Parity vs Python:\n5.55e-17\n✓ < 1e-15\n· inference 0.000 ms\nEN\nVI\nGuided Tour (60s)\nPaper & Parity",
         "console_error_samples": [],
         "pageerror_samples": [],
         "failed_app_request_samples": [],
         "favicon_404_samples": [
-          "http://127.0.0.1:54652/favicon.ico"
+          "http://127.0.0.1:64690/favicon.ico"
         ],
         "pass": true
       },

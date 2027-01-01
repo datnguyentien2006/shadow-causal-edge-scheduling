@@ -12,8 +12,8 @@
 }
 
 html.dark {
-  --sce-bg: #0b1120;
-  --sce-panel: #111827;
+  --sce-bg: #020617;
+  --sce-panel: #0f172a;
   --sce-border: #1e293b;
   --sce-text: #e2e8f0;
   --sce-muted: #94a3b8;
@@ -38,7 +38,7 @@ body {
 }
 
 html.dark body {
-  background: #0b1120;
+  background: #020617;
   color: #e2e8f0;
 }
 
@@ -93,13 +93,13 @@ canvas {
 }
 
 ::selection {
-  background: rgba(14, 165, 233, 0.35);
+  background: rgba(37, 99, 235, 0.28);
 }
 
 :focus-visible {
-  outline: 2px solid #0ea5e9;
+  outline: 2px solid #2563eb;
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.25);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
 }
 
 @keyframes sce-pulse-dot {
@@ -118,15 +118,8 @@ canvas {
   animation: sce-pulse-dot 1.6s ease-in-out infinite;
 }
 
-@keyframes sce-dash-flow {
-  to {
-    stroke-dashoffset: -18;
-  }
-}
-
 .sce-flowline {
   stroke-dasharray: 6 4;
-  animation: sce-dash-flow 0.9s linear infinite;
 }
 
 @keyframes sce-walkthrough-enter {

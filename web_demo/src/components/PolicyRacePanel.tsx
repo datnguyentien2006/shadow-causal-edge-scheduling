@@ -3,13 +3,14 @@ import type { SimulationController } from '../hooks/useSimulationController';
 import { replayArmLabel } from '../hooks/useSimulationController';
 import type { KnockoutMode } from '../engine';
 import { useLocale } from '../i18n/LocaleContext';
+import { StochasticLabPanel } from './StochasticLabPanel';
 
 export interface PolicyRacePanelProps {
   controller: SimulationController;
 }
 
 const segBase =
-  'px-2 py-1 rounded-md text-xs font-medium border transition-colors tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500';
+  'px-2 py-1 rounded-md text-xs font-medium border transition-colors tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600';
 const segOn =
   'bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100';
 const segOff =
@@ -28,12 +29,12 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
   const leftWorst = snap ? snap.left.worstAge : 0;
   const rightWorst = snap ? snap.right.worstAge : 0;
   const deltaWorst = rightWorst - leftWorst;
-  const deltaClass =
+  const deltaTextClass =
     deltaSla < -1e-12
-      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300'
+      ? 'text-emerald-600'
       : deltaSla > 1e-12
-        ? 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-300'
-        : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200';
+        ? 'text-rose-600'
+        : 'text-slate-500';
 
   const leftLabel = td(snap ? snap.left.label : sandbox.leftLabel);
   const rightLabel = td(snap ? snap.right.label : sandbox.rightLabel);
@@ -47,10 +48,10 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
   // Winner-aware right-card theming (D-18): emerald only when right wins.
   const rightCardClass =
     deltaSla < -1e-12
-      ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-700 dark:bg-emerald-500/10'
+      ? 'border-emerald-300 bg-emerald-500/10 dark:border-emerald-700/60 dark:bg-emerald-500/10'
       : deltaSla > 1e-12
-        ? 'border-rose-300 bg-rose-50 dark:border-rose-700/60 dark:bg-rose-500/10'
-        : 'border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800/60';
+        ? 'border-rose-300 bg-white dark:border-rose-700/60 dark:bg-slate-900'
+        : 'border-slate-200/80 bg-slate-50 dark:border-slate-800 dark:bg-slate-800/60';
   const rightLabelClass =
     deltaSla < -1e-12
       ? 'text-emerald-800 dark:text-emerald-200'
@@ -137,13 +138,13 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <span
-            className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold tabular-nums ${deltaClass}`}
+            className={`inline-flex items-center text-sm font-semibold tabular-nums ${deltaTextClass}`}
           >
             {t('ΔSLA (Right − Left) {delta}', { delta: deltaText })}
           </span>
           <span className="text-xs tabular-nums text-slate-600 dark:text-slate-300">{pctText}</span>
           <span
-            className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold ${deltaClass}`}
+            className={`inline-flex items-center text-[11px] font-semibold ${deltaTextClass}`}
           >
             {winnerText}
           </span>
@@ -179,9 +180,9 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
                     type="button"
                     aria-label={td(entry.title)}
                     onClick={() => replay.setBundleId(entry.id)}
-                    className={`rounded-lg border p-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+                    className={`rounded-lg border p-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                       active
-                        ? 'border-sky-500 bg-sky-50 ring-2 ring-sky-300 dark:border-sky-400 dark:bg-sky-500/10 dark:ring-sky-500/40'
+                        ? 'border-slate-900 bg-slate-50 dark:border-slate-100 dark:bg-slate-800'
                         : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800'
                     }`}
                   >
@@ -195,7 +196,7 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
                       {replay.loadingBundle && active ? ` ${t('· loading…')}` : ''}
                     </span>
                     {meta && (
-                      <span className="mt-1 inline-block rounded bg-slate-900 px-1.5 py-0.5 text-[11px] font-medium text-white dark:bg-slate-100 dark:text-slate-900">
+                      <span className="mt-1 block text-[11px] font-medium text-slate-500 dark:text-slate-400">
                         {td(meta.badge)}
                       </span>
                     )}
@@ -217,7 +218,7 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
                 value={replay.leftArm}
                 disabled={!bundle || replay.loadingBundle}
                 onChange={(e) => replay.setLeftArm(e.target.value as typeof replay.leftArm)}
-                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-600 dark:bg-slate-800"
+                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-600 dark:bg-slate-800"
               >
                 {(bundle ? bundle.meta.arms : []).map((arm) => (
                   <option key={arm} value={arm}>
@@ -232,7 +233,7 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
                 value={replay.rightArm}
                 disabled={!bundle || replay.loadingBundle}
                 onChange={(e) => replay.setRightArm(e.target.value as typeof replay.rightArm)}
-                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-600 dark:bg-slate-800"
+                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-600 dark:bg-slate-800"
               >
                 {(bundle ? bundle.meta.arms : []).map((arm) => (
                   <option key={arm} value={arm}>
@@ -264,14 +265,14 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
                     title={td(moment.note)}
                     aria-label={t('Key moment at t={tick}', { tick: moment.tick })}
                     onClick={() => replay.jumpToKeyMoment(moment.tick)}
-                    className="rounded-full border border-slate-300 bg-white px-2 py-1 text-[11px] hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700"
+                    className="rounded-full border border-slate-300 bg-white px-2 py-1 text-[11px] hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700"
                   >
                     {td(moment.label)} <span className="tabular-nums">t={moment.tick}</span>
                   </button>
                 ))}
               </div>
               {replay.scenarioMeta[bundle.meta.id] && (
-                <p className="mt-2 rounded-md bg-amber-50 px-2 py-1.5 text-[11px] leading-snug text-amber-900 dark:bg-amber-500/10 dark:text-amber-100">
+                <p className="mt-2 text-[11px] leading-snug text-slate-600 dark:text-slate-300">
                   {td(replay.scenarioMeta[bundle.meta.id].honestNote)}
                 </p>
               )}
@@ -280,6 +281,24 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
         </>
       ) : (
         <>
+          {controller.lab.active && <StochasticLabPanel controller={controller} />}
+
+          <div>
+            <button
+              type="button"
+              data-testid="lab-advanced-toggle"
+              aria-expanded={controller.lab.advancedOpen}
+              aria-controls="lab-advanced-controls"
+              onClick={() => controller.lab.setAdvancedOpen(!controller.lab.advancedOpen)}
+              className="rounded-md border border-slate-200/80 bg-white px-2 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+            >
+              {`${t('Advanced Controls')} ${controller.lab.advancedOpen ? '▴' : '▾'}`}
+            </button>
+          </div>
+
+          {controller.lab.advancedOpen && (
+            <div id="lab-advanced-controls" className="flex flex-col gap-3">
+            <>
           <section aria-label={t('Sandbox presets')}>
             <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               {t('Sandbox presets')}
@@ -293,9 +312,9 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
                     type="button"
                     aria-label={td(preset.label)}
                     onClick={() => sandbox.selectPreset(preset.id)}
-                    className={`rounded-lg border p-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+                    className={`rounded-lg border p-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                       active
-                        ? 'border-sky-500 bg-sky-50 ring-2 ring-sky-300 dark:border-sky-400 dark:bg-sky-500/10 dark:ring-sky-500/40'
+                        ? 'border-slate-900 bg-slate-50 dark:border-slate-100 dark:bg-slate-800'
                         : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800'
                     }`}
                   >
@@ -317,7 +336,7 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
             <p className="mt-1 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
               {t('Click any edge node in the stage to toggle its outage (or use Outage Storm).')}
             </p>
-            <p className="mt-1 text-[11px] leading-snug text-amber-800 dark:text-amber-300">
+            <p className="mt-1 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
               {t('Paper claims are proven in Exact Paper Replay mode and frozen paper receipts — not in this fluid sandbox.')}
             </p>
           </section>
@@ -384,7 +403,7 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
                   value={sandbox.deratingFactor}
                   aria-label={t('Capacity Derating')}
                   onChange={(e) => sandbox.setDeratingFactor(Number(e.target.value))}
-                  className="mt-1 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                  className="mt-1 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 />
                 <span className="block text-[10px] leading-snug text-slate-500 dark:text-slate-400">
                   {t('Applies live — no reset')}
@@ -403,7 +422,7 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
                   value={sandbox.baseRho}
                   aria-label={t('Load ρ')}
                   onChange={(e) => sandbox.setBaseRho(Number(e.target.value))}
-                  className="mt-1 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                  className="mt-1 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 />
                 <span className="block text-[10px] leading-snug text-slate-500 dark:text-slate-400">
                   {t('Setting change — restarts the run')}
@@ -422,7 +441,7 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
                   value={sandbox.telemetryNoiseG14}
                   aria-label={t('Telemetry loss prob. p_loss (input)')}
                   onChange={(e) => sandbox.setTelemetryNoiseG14(Number(e.target.value))}
-                  className="mt-1 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                  className="mt-1 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 />
                 <span className="block text-[10px] leading-snug text-slate-500 dark:text-slate-400">
                   {t(
@@ -487,6 +506,30 @@ export function PolicyRacePanel({ controller }: PolicyRacePanelProps): JSX.Eleme
               </div>
             </div>
           </section>
+
+          <section aria-label={t('Trial count')} className="space-y-2 text-xs">
+            <p className="text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+              {t('Manual scenario overrides — applies on rebuild')}
+            </p>
+            <label className="block">
+              <span className="font-medium text-slate-600 dark:text-slate-300">{t('Trial count')}</span>
+              <select
+                aria-label={t('Trial count')}
+                value={controller.lab.count}
+                onChange={(e) => controller.lab.setCount(Number(e.target.value))}
+                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-600 dark:bg-slate-800"
+              >
+                {[10, 25, 50].map((value) => (
+                  <option key={value} value={value}>
+                    {value}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </section>
+            </>
+            </div>
+          )}
         </>
       )}
     </div>

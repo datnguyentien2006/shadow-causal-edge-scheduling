@@ -44,14 +44,14 @@ export function PaperInfoDrawer(props: PaperInfoDrawerProps): JSX.Element | null
         type="button"
         aria-label={t("Close paper information")}
         onClick={onClose}
-        className="absolute inset-0 bg-slate-950/50 backdrop-blur-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
+        className="absolute inset-0 bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600"
       />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="paper-info-drawer-title"
         tabIndex={-1}
-        className="sce-fade relative flex h-full w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-2xl transition-transform duration-200 motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-900"
+        className="sce-fade relative flex h-full w-full max-w-md flex-col border-l border-slate-200/80 bg-white shadow-none transition-transform duration-200 motion-reduce:transition-none dark:border-slate-800 dark:bg-slate-900"
       >
         <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-700">
           <div className="min-w-0">
@@ -70,7 +70,7 @@ export function PaperInfoDrawer(props: PaperInfoDrawerProps): JSX.Element | null
             type="button"
             onClick={onClose}
             aria-label={t("Close paper information")}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white text-base leading-none text-slate-600 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 motion-reduce:transition-none"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white text-base leading-none text-slate-600 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 motion-reduce:transition-none"
           >
             {"×"}
           </button>
@@ -197,7 +197,7 @@ export function PaperInfoDrawer(props: PaperInfoDrawerProps): JSX.Element | null
                   href={REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-sky-700 underline decoration-sky-300 underline-offset-2 transition-colors hover:text-sky-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-sky-300 dark:hover:text-sky-200 motion-reduce:transition-none"
+                  className="font-medium text-blue-700 underline decoration-blue-300 underline-offset-2 transition-colors hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:text-blue-300 dark:hover:text-blue-200 motion-reduce:transition-none"
                 >
                   {t("GitHub repository")}
                 </a>
@@ -207,7 +207,7 @@ export function PaperInfoDrawer(props: PaperInfoDrawerProps): JSX.Element | null
                   href={`${REPO_URL}/releases/tag/v2-paper-lock-2026`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-sky-700 underline decoration-sky-300 underline-offset-2 transition-colors hover:text-sky-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-sky-300 dark:hover:text-sky-200 motion-reduce:transition-none"
+                  className="font-medium text-blue-700 underline decoration-blue-300 underline-offset-2 transition-colors hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:text-blue-300 dark:hover:text-blue-200 motion-reduce:transition-none"
                 >
                   {t("Release tag v2-paper-lock-2026")}
                 </a>
@@ -217,7 +217,7 @@ export function PaperInfoDrawer(props: PaperInfoDrawerProps): JSX.Element | null
                   href={`${REPO_URL}/releases/tag/v2-paper-release-2026`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-sky-700 underline decoration-sky-300 underline-offset-2 transition-colors hover:text-sky-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-sky-300 dark:hover:text-sky-200 motion-reduce:transition-none"
+                  className="font-medium text-blue-700 underline decoration-blue-300 underline-offset-2 transition-colors hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:text-blue-300 dark:hover:text-blue-200 motion-reduce:transition-none"
                 >
                   {t("Release tag v2-paper-release-2026")}
                 </a>

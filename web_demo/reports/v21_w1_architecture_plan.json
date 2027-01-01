@@ -1,0 +1,614 @@
+{
+  "schema": "v21_w1_architecture_plan_v1",
+  "generated_utc": "2027-01-01T00:25:23Z",
+  "wall_s": 183.953,
+  "head": "de3edf11e89e0b10b88105e87a49fb36a32c920f",
+  "branch": "v2-adapter-ai",
+  "inputs": [
+    {
+      "path": "web_demo/src/engine/sandboxEnv.ts",
+      "bytes": 61969,
+      "sha256": "5bc4a8dd316c558c417c26defb35ee0e83416ff83fcbb20dfe4f266b6f760958"
+    },
+    {
+      "path": "web_demo/src/engine/shadowNetV2.ts",
+      "bytes": 24160,
+      "sha256": "89a8ec9ed260d39c332ba2f1525a209da4e0915512426175d92fcdc08f89bae1"
+    },
+    {
+      "path": "web_demo/src/engine/shadowRace.ts",
+      "bytes": 7116,
+      "sha256": "682c2a3cd848828d2c73387891893c8ff0f76dc3aaff262c712c07460e84edcf"
+    },
+    {
+      "path": "web_demo/src/engine/types.ts",
+      "bytes": 2967,
+      "sha256": "fe1e6ac96821de2680d99feec9b168acf43fc9cfa69992085bc7bf112a07ba85"
+    },
+    {
+      "path": "web_demo/src/engine/index.ts",
+      "bytes": 284,
+      "sha256": "5af9772679a6253b0d6347520dde1eca28a9dcdaeb23b5d3a9d3d0d33d5a4c84"
+    },
+    {
+      "path": "web_demo/src/hooks/useSimulationController.ts",
+      "bytes": 64084,
+      "sha256": "64a979ba4e325b6d6abb2ec9b8cc4ecdf010e45e26616aa76a05e0ebd35720bc"
+    },
+    {
+      "path": "web_demo/src/App.tsx",
+      "bytes": 14133,
+      "sha256": "702b8175a4c839b903df748190661b0a9bcc1894bf6f47ce2514d4711e5228ff"
+    },
+    {
+      "path": "web_demo/src/components/TopBar.tsx",
+      "bytes": 12514,
+      "sha256": "adc0fbcab551744e279f12bf9a832f201e1adcbe8a26e1c5b42fade7d6c2d07f"
+    },
+    {
+      "path": "web_demo/src/components/WalkthroughBanner.tsx",
+      "bytes": 6417,
+      "sha256": "20aff885f9db123ce6dbfda7a762d5b496c2c6458fafeed78378c57b81c41587"
+    },
+    {
+      "path": "web_demo/src/components/PolicyRacePanel.tsx",
+      "bytes": 23665,
+      "sha256": "12efe65c717c60908174ff403480b80c70c6f1a09dcf9cafb6c86fdaf32b7c50"
+    },
+    {
+      "path": "web_demo/src/components/ArbitrationStage.tsx",
+      "bytes": 46617,
+      "sha256": "b2e0600cdbc4f56bfe1728d65f905b3b18fe7059d77cb0ff3dde835afbb77949"
+    },
+    {
+      "path": "web_demo/src/components/BrainInspector.tsx",
+      "bytes": 19786,
+      "sha256": "422e52734f2451a0df9a05781df15d6a2f3bd92588e5f3044cf1612561865068"
+    },
+    {
+      "path": "web_demo/src/components/TelemetryStrip.tsx",
+      "bytes": 12023,
+      "sha256": "ae2368941e23ebaf175a376145a145d55a297b7581f89a450db8176dbc346dc0"
+    },
+    {
+      "path": "web_demo/src/components/PaperInfoDrawer.tsx",
+      "bytes": 12446,
+      "sha256": "a7c4ef9b6a8c679e8d5f280adf60a6c438308dcea985652cf14471c18f5eff13"
+    },
+    {
+      "path": "web_demo/src/i18n/translations.ts",
+      "bytes": 68264,
+      "sha256": "bf3c5bb1990a8922d8751a3c5a1c48d1e3fcafa0d65657d15446a4c8eec3cb2e"
+    },
+    {
+      "path": "web_demo/src/index.css",
+      "bytes": 2806,
+      "sha256": "f32d1d0b39d20b465b0bbf4559e0490b0586b054902a3efacb45edf9d9c4eeea"
+    },
+    {
+      "path": "web_demo/tests/verify_phase3_ui_controller.mjs",
+      "bytes": 46904,
+      "sha256": "bc0f2e3109c414acc509871c58e3de034e09ad919b6f9740aed1ade730aa9e8e"
+    },
+    {
+      "path": "web_demo/tests/verify_phase4_walkthrough_i18n.mjs",
+      "bytes": 48993,
+      "sha256": "092db8d2ad7f9fedf5fa58df554e2467b0049a62d76d9597cb7702cd91e5673b"
+    },
+    {
+      "path": "web_demo/tests/verify_phase5_deploy_readiness.mjs",
+      "bytes": 83834,
+      "sha256": "c0bdbc91238c25427a1e9c68aa6893f7d20f83a8b46b24bf1946fdb9928f232b"
+    },
+    {
+      "path": "web_demo/tests/cleanroom_v201_e2e_and_ui_audit.mjs",
+      "bytes": 135715,
+      "sha256": "2e3a6052fa67aab6f56503885422bf977672df4905d9510f3f5ffc604b6115ed"
+    }
+  ],
+  "stochastic_generator_spec": {
+    "placement": "NEW file web_demo/src/engine/stochasticLab.ts (generator + scrambled weights + StochasticRaceRunner + runMultiSeedTrialSync/Async). Do NOT edit engine/index.ts:1-7 (frozen-12; re-export * from sandboxEnv/types/rpq/shadowRace only), shadowNetV2.ts, types.ts, shadowRace.ts, rpq.ts — all in EXPECTED_FROZEN12 (verify_phase3:81-94). New verifier esbuild entry imports ../src/engine/stochasticLab directly, mirroring P3 entry pattern verify_phase3:1093-1098. App/controller import stochasticLab by relative path directly.",
+    "deterministic_rng": {
+      "algorithm": "mulberry32 identical to cleanroom_v201:181-190 and SandboxEnv.nextU32 sandboxEnv.ts:776-783",
+      "stream_seed": "(seed ^ 0xA53A9D01) >>> 0 — distinct from reservoir p95 seed derivation (seed ^ 0x51AB27) sandboxEnv.ts:621-623,753 so scenario generation never perturbs exogenous streams",
+      "helpers": [
+        "u01(): nextU32()/4294967296",
+        "randintIncl(lo,hi): lo + Math.floor(u01()*(hi-lo+1))",
+        "uniform(lo,hi): lo + u01()*(hi-lo)",
+        "pickKDistinct(N,k): partial Fisher-Yates on [0..N-1], j=k+floor(u01()*(N-k)), take first k, sort ascending"
+      ],
+      "rules": "NO Math.random / Date in generator or scramble (New-Seed button only). Integer ops >>>0/Math.imul are V8-identical Node vs browser. Seed validated like SandboxEnv:467-469 (finite integer, normalized >>>0, so -1 === 4294967295)."
+    },
+    "types": {
+      "code": "export type StochasticTier = 'calm' | 'dynamic' | 'storm';\nexport interface OutageWave { startMacro: number; endMacro: number; nodes: number[] }\nexport interface BurstWave { startMacro: number; endMacro: number }\nexport interface DeratingWave { startMacro: number; endMacro: number; factor: number }\nexport interface StochasticSchedule { outageWaves: OutageWave[]; backlogBurstWaves: BurstWave[]; deratingWaves: DeratingWave[] }\nexport interface StochasticScenario { version: 1; tier: StochasticTier; seed: number; horizonMacroTicks: number; N: number; cond: 'A' | 'B'; bCap: number; baseRho: number; pLoss: number; schedule: StochasticSchedule; fingerprint: string }\nexport function generateStochasticScenario(tier: StochasticTier, seed: number, horizonMacroTicks?: number): StochasticScenario // default 192"
+    },
+    "tier_ranges": {
+      "calm": {
+        "label": "Best/Calm — Zero-Harm",
+        "N": "randintIncl(8,20)",
+        "cond": "u01()<0.5?'A':'B'",
+        "bCap": "draw randintIncl(2000,3500) always (stream order stable); effective bCap = cond==='A'?0:drawn (Cond A unbounded convention sandboxEnv.ts:501-506,545)",
+        "baseRho": "uniform(0.48,0.66) — NOTE below SandboxEnv clip floor 0.55 at sandboxEnv.ts:528; see extension point E2",
+        "pLoss": "uniform(0.00,0.04) drawn; effective = cond==='A'?0:drawn (sandboxEnv.ts:545); config telemetryNoiseG14=drawn clipped [0,0.25] sandboxEnv.ts:520",
+        "outageWaves": "count = u01()<0.5?0:1 (0-1 brief single-node hiccup, every seed well-defined); if 1: nodes=[randintIncl(0,N-1)], startMacro=randintIncl(16,160), len=randintIncl(4,12) macro",
+        "backlogBurstWaves": "count = u01()<0.7?0:1 (light/no burst); len randintIncl(8,24), start randintIncl(16,192-len)",
+        "deratingWaves": "[] (no derating)"
+      },
+      "dynamic": {
+        "label": "Average/Dynamic — Adaptive Arbitration",
+        "N": "randintIncl(12,36)",
+        "cond": "u01()<0.5?'A':'B'; bCap drawn randintIncl(1600,2600), effective 0 if A else drawn",
+        "baseRho": "uniform(0.70,0.84)",
+        "pLoss": "uniform(0.05,0.14)",
+        "outageWaves": "count randintIncl(2,4); each size=randintIncl(1,max(1,round(N*0.12))) distinct nodes, len randintIncl(6,20) macro, start randintIncl(16,192-len); windows independent (overlap allowed, subsets shift across nodes)",
+        "backlogBurstWaves": "count randintIncl(2,3); len randintIncl(12,32)",
+        "deratingWaves": "count randintIncl(1,2); factor uniform(0.78,0.92) rounded 6dp; len randintIncl(16,40); outside waves factor=1 (recovery intervals by construction)"
+      },
+      "storm": {
+        "label": "Worst/Storm — Survival & Trust Shield",
+        "N": "randintIncl(24,64)",
+        "cond": "'B' forced; bCap=randintIncl(1200,2200)",
+        "baseRho": "uniform(0.72,0.86)",
+        "pLoss": "uniform(0.15,0.28) — NOTE SandboxEnv clips telemetryLossProb to 0.25 at sandboxEnv.ts:520; see E2",
+        "outageWaves": "SEQUENTIAL non-overlapping rotating waves: count target randintIncl(6,10); cursor=randintIncl(8,32); each len=randintIncl(12,24), size=round(N*uniform(0.15,0.28)) distinct nodes (15-28% down), wave=[cursor,cursor+len), then cursor+=len+randintIncl(4,16) recovery gap; stop when cursor+len>192. Non-overlap guarantees instantaneous scheduled-down <=28% (+manual clicks)",
+        "backlogBurstWaves": "count randintIncl(3,5); len randintIncl(16,36); start randintIncl(8,192-len)",
+        "deratingWaves": "count randintIncl(2,4); factor uniform(0.58,0.78); len randintIncl(20,44); start randintIncl(8,192-len)"
+      }
+    },
+    "draw_order_fixed": [
+      "1 N",
+      "2 cond (storm: no draw, forced B — document: stream position differs by tier, acceptable because tier is scenario input)",
+      "3 bCapRaw",
+      "4 baseRho",
+      "5 pLoss",
+      "6 outageWaves (count, then per wave size/nodes/start/len in that order)",
+      "7 backlogBurstWaves (count, per wave start/len)",
+      "8 deratingWaves (count, per wave start/len/factor)",
+      "9 avg-load repair loop (may consume no further rng; deterministic pops/trims only)",
+      "10 fingerprint computed from final fields"
+    ],
+    "wave_semantics": {
+      "units": "All wave bounds are MACRO ticks, half-open [startMacro,endMacro), 0<=start<end<=horizonMacroTicks (default 192 macro = 960 env ticks at K=5, sandboxEnv.ts:131-132). SandboxEnv converts macro=floor(eIdx/5).",
+      "outage_combine": "scheduledDown(i,macro) = any outageWave with start<=macro<end and i in nodes. Effective up (replacing sandboxEnv.ts:1291) = !manualOutageNodes[i] && !stormLegacy(i,eIdx) && !scheduledDown. Legacy outageStormActive subset ((i+floor(eIdx/16))%4===0, sandboxEnv.ts:1288-1292) untouched.",
+      "burst_combine": "burstOn(substep) = legacyGate || scheduledBurstActive(macro). Legacy gate = faults.backlogBurstActive && (CondA || eIdx%256<120) sandboxEnv.ts:1361-1364, constants 150-151. Scheduled wave overrides the CondB periodic gate during its window. Burst draws burstRaw are ALWAYS consumed sandboxEnv.ts:1303-1309 regardless — acceptance only changes, draw count/order identical on both arms.",
+      "derating_combine": "waveFactor(macro)=min factor among active deratingWaves else 1. Effective per-macro factor = clip(manualDeratingFactor * waveFactor, 0.55, 1.0); tokensSub=120*effective (sandboxEnv.ts:1269,1191). With manual=1.0 (lab default) trueCapRatio[i]=effective when up (snapshot line 1632) equals wave factor exactly. Schedule quantized to macro boundaries so tokensSub stays per-macro as today.",
+      "no_schedule_bit_exact": "When stochasticSchedule undefined, scheduledDown=false, burstActive=false, waveFactor=1 => all four 192-tick presets reproduce bit-identical (P3 Suite C gate verify_phase3:465-741 must pass unchanged)."
+    },
+    "avg_load_guard": {
+      "check": "For each macro m in [0,H): load_m = baseRho*120 + (burstActive(m)?30:0) [BURST_LAMBDA_FRACTION=0.25 -> mean 30 tok/tick sandboxEnv.ts:139,1268]; cap_m = 120*minDeratingFactor(m). Require mean(load) < 0.98*mean(cap) (rho_effective<1 over episode, bounded transient overload only). Outages do not change total generated load (down-node fresh reclassifies to backfill sandboxEnv.ts:1357-1365).",
+      "repair_deterministic": "while violated and attempts<16: (1) pop backlogBurstWave with latest startMacro; else (2) trim latest deratingWave endMacro by 4 (floor len 8); else (3) baseRho-=0.02 (floor = tier rho min). Recompute. Storm Tier3 draws can otherwise violate (worst-case burst duty 5*36/192 with derating 4*44/192 at 0.58) — repair is mandatory, fingerprint reflects repaired scenario.",
+      "verifier_assertion": "New verifier recomputes mean(load)<mean(cap) for all 150 scenarios (with 0.98 margin documented) and asserts no wave exceeds bounds."
+    },
+    "fingerprint_format": {
+      "canonical": "['v21s1',tier,seed,N,cond,bCap,baseRho.toFixed(6),pLoss.toFixed(6),horizon, outageWaves.map(w=>w.startMacro+'-'+w.endMacro+':'+w.nodes.join(',')).join(';'), backlogBurstWaves.map(w=>w.startMacro+'-'+w.endMacro).join(';'), deratingWaves.map(w=>w.startMacro+'-'+w.endMacro+'@'+w.factor.toFixed(4)).join(';')].join('|')",
+      "hash": "FNV-1a 32-bit (offset 2166136261, prime 16777619, >>>0) over canonical char codes, hex padStart(8,'0'). Synchronous in browser+Node (no crypto.subtle async).",
+      "stored": "scenario.fingerprint = canonical + '|fp=' + hex",
+      "ui_line": "mono 11px slate-500: fp:<hex> + t('Seed {seed} · {tier} · N {n} · Cond {cond} · b_cap {bCap} · ρ {rho} · p_loss {p} · waves O{oc}/B{bc}/D{dc} · horizon {h}') with bCap rendered ∞ when 0"
+    },
+    "scrambled_weights": {
+      "signature": "export function createScrambledWeights(weights: ShadowNetWeightsJSON, seed: number): ShadowNetWeightsJSON",
+      "clone_first": "const w = JSON.parse(JSON.stringify(weights)) — deep clone precedent cleanroom_v201:234,255. Original controller weightsRef object (useSimulationController.ts:1258) must be sha256-identical before/after (verifier immutability assert). Never write scrambled JSON to disk/public.",
+      "traversal_fixed_order": "Sections [gru, head_rb, head_ctx, node_mlp]; gru keys [W_ir,b_ir,W_hr,b_hr,W_iz,b_iz,W_hz,b_hz,W_in,b_in,W_hn,b_hn] (shape types.ts:45-58); head_rb [W,b]; head_ctx [W,b]; node_mlp [W1,b1,W2,b2] (types.ts:59-61). Fixed literal order (NOT Object.values JSON order) for cross-implementation determinism.",
+      "per_array_algorithm": "For EACH numeric array (matrix flattened row-major): (1) Fisher-Yates shuffle entries with mulberry32(seed^0x5C7A9B3D) stream — exact multiset per tensor preserved => per-layer mean-square/variance preserved exactly; (2) sign flip: second pass per element u01()<0.5 => negate (0 stays 0). Global-pool scramble (cleanroom_v201:252-276 scrambleAllWeights, Fisher-Yates over all 6023) is the fallback precedent but per-array is chosen here to satisfy same-per-layer-variance.",
+      "schema_preservation": "Clone keeps schema_version/dims/obs_clip/action_bounds/base_policy byte-values (types.ts:18-64). Engine validates dims values shadowNetV2.ts:201-218, schema_version==='shadownet_v2.0' :191-195, exact section keys :243-254, matrix shapes :256-277, finite :68-119, breakdown {gru:4992,head_rb:33,head_ctx:396,node_mlp:602} total EXPECTED_ACTOR_PARAM_COUNT=6023 (types.ts:9; shadowNetV2.ts:297-320) — per-array permutation preserves all.",
+      "sha256_self_tagging": "Engine only checks typeof string and stores it (shadowNetV2.ts:238-241,613 cleanroom note: not consulted). Set cloned.sha256_self = orig.slice(0,16)+':scrambled:'+(seed>>>0).toString(16); cloned.metadata={...(weights.metadata??{}), scrambled:{seed:(seed>>>0), algorithm:'per-array-fisher-yates+sign-flip-v1', baseSha256:weights.sha256_self}} (metadata?:Record<string,unknown> types.ts:62, ignored by engine).",
+      "engine_compat": "new ShadowNetV2Engine(scrambled) (ctor shadowNetV2.ts:182-415) fuses copies to Float64Array :323-403 — identical cost. Outputs bounded: muRb=residScale*tanh :673, deltaN/B=2*tanh :697-698 clipped [-2,2] in step :534-535/types.ts:15-16; rbEff clipped [0,0.45] sandboxEnv.ts:1251. Finite in => zero NaN guaranteed structurally; verifier still asserts over 192-tick runs.",
+      "call_site": "Left comparator weights = createScrambledWeights(weights, (raceSeed ^ 0x9e3779b9) >>> 0) where raceSeed = scenario seed. ShadowNetV2Engine constructor must NOT be edited (frozen)."
+    },
+    "shadownet_weights_shape": {
+      "type_ref": "types.ts:18-64 ShadowNetWeightsJSON",
+      "dims": "{g_dim:18,local_dim:10,z_ctx_dim:12,node_input_dim:22,gru_hidden:32,node_hidden:24,delta_out:2} types.ts:1-8",
+      "gru_shapes": "W_ir/W_iz/W_in 32x18, b_ir/b_iz/b_in 32, W_hr/W_hz/W_hn 32x32, b_hr/b_hz/b_hn 32 (shadowNetV2.ts:256-267) = 4992",
+      "head_rb": "W 1x32 + b 1 = 33 (:269-270)",
+      "head_ctx": "W 12x32 + b 12 = 396 (:271-272)",
+      "node_mlp": "W1 24x22 + b1 24 + W2 2x24 + b2 2 = 602 (:274-277)",
+      "total": "6023 (:313-320)"
+    },
+    "sandbox_env_extension_points": [
+      {
+        "id": "E1 N widening (BLOCKER without it)",
+        "refs": "SandboxConfig.N sandboxEnv.ts:9 '6|16|32|64', ResolvedSandboxConfig.N :37, validation :454-457",
+        "change": "N: number in both interfaces; validation Number.isInteger(N) && 1<=N<=64. Engine is N-agnostic (arrays sized N :548-617, g11=log(N)/log(100) :937). Presets (N 6/16/32/64 useSimulationController.ts:151,203-296) remain assignable. ShadowRaceRunner RaceConfig.N shadowRace.ts:13 stays union (frozen) — lab bypasses it via StochasticRaceRunner. Alternative snap-to-{16,32,64} REJECTED: destroys spec range diversity Tier1 [8,20]/Tier3 [24,64]."
+      },
+      {
+        "id": "E2 clip floors",
+        "refs": "baseRho clip(0.55,1.15) sandboxEnv.ts:528; pLossRaw clip(0,0.25) :520",
+        "change": "Widen baseRho clip lower bound 0.55->0.40 (Tier1 rho 0.48 must survive; presets unaffected since >=0.8). Widen pLoss clip upper 0.25->0.30 (Tier3 0.28; CondA still forces 0 at :545). Controller setBaseRho clamp 0.55..1.15 useSimulationController.ts:1832 and setTelemetryNoise clamp 0..0.25 :1835 are legacy-sandbox only — lab slider in Advanced reuses them, no change needed there."
+      },
+      {
+        "id": "E3 schedule config",
+        "refs": "SandboxConfig :8-34, Resolved :36-50, ctor resolved build :524-540",
+        "change": "Add stochasticSchedule?: StochasticSchedule to both; ctor deep-clones waves (nodes arrays copied) into resolved; treat immutable thereafter. Import type from stochasticLab.ts — CAREFUL circularity: stochasticLab imports SandboxEnv; sandboxEnv importing type-only from stochasticLab is erased at compile (import type) so no runtime cycle. Prefer defining schedule types in sandboxEnv.ts and re-export from stochasticLab to avoid smell — impl decision, document in code."
+      },
+      {
+        "id": "E4 per-macro schedule precompute + substep use",
+        "refs": "derating capture :1191, tokensSub :1269, up/storm :1288-1292, burst gate :1361-1364, trueCapRatio :1632",
+        "change": "After policy step (~:1265) compute once per macro: scheduledDownScratch:boolean[N], scheduledBurst:boolean, effectiveDerating:number (algorithm in wave_semantics). Use in substep loop. Add private scratch fields near :398-407. No new RNG draws; exogenous block :1303-1309 untouched."
+      },
+      {
+        "id": "E5 constructor validation",
+        "refs": "policy list :461-466, isV22c :470, engine :543",
+        "change": "No new SandboxPolicy values. Scrambled arm = policy 'v22c_cm64' + scrambled weights via existing per-env weights field (:33,543). isAI checks elsewhere (policy==='v22c_cm64'||'v22c_m1') keep working."
+      }
+    ],
+    "existing_config_shape": {
+      "SandboxConfig": "sandboxEnv.ts:8-34 {N,cond,bCap?,baseRho? def0.84,telemetryNoiseG14?/telemetryLossProb? def0.07 clamp0..0.25,telemetryDelayTicks? def0 clamp0..10,ttlS? must0 :485-487,policy,trustRegionOn? deftrue,knockoutMode? def'full',seed uint32,weights? required for v22c_* :470-475}",
+      "FaultInjectionState": "sandboxEnv.ts:52-61 {outageNodes:boolean[N],outageStormActive,deratingFactor clamp0.55..1.0 :691,backlogBurstActive}; setFaults :655-693 copies arrays; reset clears to makeDefaultFaults :712,703-774",
+      "RaceConfig": "shadowRace.ts:12-21 {N union,cond,bCap?,baseRho?,telemetryNoiseG14?,seed,weights?,faults?}; ctor SHARED weights to both envs :98-118 — cannot express scrambled-left vs trained-right, hence StochasticRaceRunner",
+      "presets_unchanged": "SANDBOX_PRESETS useSimulationController.ts:203-296 (outage_rescue N6 A rho0.84 derate0.8 burst; condb_buffer_stress N32 B rho0.87 bCap2000 burst+storm derate1.0; cadence_m64_vs_m1 N32 B; large_n N64 B) + makeSandboxRace :707-750 + stepRaceWithProbe :773-783 (probe:null :749 D-13) stay byte-behavior identical"
+    },
+    "runner_and_trial_api": {
+      "stochastic_race_runner": "class StochasticRaceRunner in stochasticLab.ts mirroring ShadowRaceRunner semantics (shadowRace.ts:77-203): ctor(leftSpec,rightSpec,scenario,leftWeights,rightWeights,manualFaults?) builds two SandboxEnv with IDENTICAL {N,cond,bCap,baseRho,telemetryNoiseG14=pLoss,seed=scenario.seed,stochasticSchedule=scenario.schedule} differing only policy/trust/knockout/weights; stepOneTick() steps left then right, throws on tick divergence (shadowRace.ts:164-168 pattern), returns {tick,left,right,deltaSlaRightMinusLeft}; setFaults(f) forwards same partial to BOTH (manual canvas clicks stay CRN-fair); reset() rebuilds fresh envs from same scenario (SandboxEnv.reset clears faults :712 — runner reapplies initial manual faults clone, cf shadowRace.ts:138-148). RacePolicySpec extended locally: interface LabPolicySpec {policy:SandboxPolicy;label?:string;trustRegionOn?:boolean;knockoutMode?:KnockoutMode;weights?:ShadowNetWeightsJSON}.",
+      "comparator_mapping": {
+        "fixed_c2": "left {policy:'fixed_c2'}, right {policy:'v22c_cm64',trustRegionOn:true,knockoutMode:'full',weights:orig}",
+        "rpq": "left {policy:'rpq'}, right same",
+        "v22c_trust_off": "left {policy:'v22c_cm64',trustRegionOn:false,knockoutMode:'full',weights:orig}",
+        "scrambled_v22c": "left {policy:'v22c_cm64',trustRegionOn:true,knockoutMode:'full',weights:createScrambledWeights(orig,(seed^0x9e3779b9)>>>0)}, right trained orig",
+        "v22c_m1": "left {policy:'v22c_m1',trustRegionOn:true,weights:orig} (SandboxEnv mRb=mNode=1 path sandboxEnv.ts:1236,1244-1245)"
+      },
+      "signatures": "export type TrialComparator='fixed_c2'|'rpq'|'v22c_trust_off'|'scrambled_v22c'|'v22c_m1';\nexport interface SingleSeedRow {seed:number;tier:StochasticTier;N:number;cond:'A'|'B';bCap:number;pLoss:number;leftSla:number;rightSla:number;deltaSla:number;winner:'right'|'left'|'tie';invariantViolations:number}\nexport interface MultiSeedAggregate {count:number;wins:number;ties:number;losses:number;winRate:number;meanDeltaSla:number;medianDeltaSla:number;bestSeed:number;worstSeed:number;elapsedMs:number;totalViolations:number}\nexport interface MultiSeedTrialResult {tier:StochasticTier;comparator:TrialComparator;ticks:number;rows:SingleSeedRow[];aggregate:MultiSeedAggregate}\nexport function runSingleSeedTrial(scenario:StochasticScenario,left:LabPolicySpec,right:LabPolicySpec):SingleSeedRow\nexport function runMultiSeedTrialSync(args:{tier:StochasticTier;seedStart:number;count?:number;ticks?:number;comparator?:TrialComparator;weights:ShadowNetWeightsJSON}):MultiSeedTrialResult\nexport async function runMultiSeedTrialAsync(args:same & {onProgress?:(done:number,total:number)=>void}):Promise<MultiSeedTrialResult>",
+      "defaults_and_validation": "count default 10, integer clamp-validate [1,50] (throw outside, UI select offers 10/25/50); ticks default 192 macro; comparator default 'fixed_c2'; seeds = seedStart..seedStart+count-1 consecutive (UI row click #3 loads seedStart+2 exactly). deltaSla=rightSla-leftSla (ShadowRaceSnapshot.deltaSlaRightMinusLeft shadowRace.ts:173); winner tol 1e-12 mirror PolicyRacePanel.tsx:31-36; wins=right wins; bestSeed=min deltaSla, worstSeed=max, ties->lowest seed (scan order); median sorted copy middle/avg-of-two; elapsedMs=performance.now() diff (global in Node+browser).",
+      "invariantViolations_per_seed": "Count per tick: (a) any non-finite in cumSla/rbEff/qFresh/qBack/cumPillars (walk like verify_phase3:115-130 countNonFinite but bounded to snapshot scalars); (b) rbEff outside [-1e-12,0.45+1e-9] (verify_phase3:291); (c) pillar conservation |fresh+back+plrOff+plrOn+undel-cumSla|>1e-9 (computeCumPillars sandboxEnv.ts:1586, gate verify_phase3:99); (d) CRN mismatch: !Object.is on freshArrival/backfillArrival/g14Rate or trueOutageMask/trueCapRatio/believedOutageMask arrays (verify_phase3:140-149 streamsIdentical). One violation increment per category per tick max (document). Sum to row.invariantViolations.",
+      "async_chunking": "runMultiSeedTrialAsync: for each seed { row=runSingleSeedTrial(...); onProgress(done,total); await new Promise(r=>setTimeout(r,0)) } — yields between seeds so 10-seed browser run (~1-2s) keeps UI responsive; progress bar driven by onProgress. Sync variant identical math, no yield (Node verifier)."
+    },
+    "crn_mechanism": {
+      "why_zero_divergence": "Both envs: same seed -> rngState=config.seed sandboxEnv.ts:620,536; single mulberry32 exogenous stream :776-802; per substep per node ALWAYS draws freshPoisson(lamFresh), burstPoisson(lamBurst), telemetryUniform in fixed order :1303-1309 (independent of policy/faults/schedule acceptance); lamFresh from same baseRho :1267. Legacy storm subset pure f(eIdx) :1288. Schedule is pure f(macro) precomputed identically. Reservoir p95 uses separate stream seed^0x51AB27 :621-623 never touching exogenous. Telemetry delivery Bernoulli uses same telemetryU[i] :1325; believed-up rule f(delivered,lastLinkUp,lastRecv) :1342-1347 with identical delivery pattern => believedOutageMask identical (P3 streamsIdentical includes it). Policy affects only rbEff/deltaN/deltaB -> allocations -> queues -> believed queue CONTENTS diverge legitimately (not exogenous).",
+      "manual_clicks_fair": "Controller toggleNodeOutage useSimulationController.ts:1866-1885 -> runner.setFaults to both (shadowRace.ts:150-155 pattern; StochasticRaceRunner same). Scheduled OR manual semantics identical both arms.",
+      "verifier_proof": "Per tick Object.is equality on {freshArrival,backfillArrival,g14Rate} + elementwise trueOutageMask/trueCapRatio/believedOutageMask (cleanroom pillar3e cleanroom_v201:1029-1070, max diff must ===0.0)."
+    },
+    "preserved_v202_physics": [
+      "K=5 macro clock / DT=0.1 sandboxEnv.ts:129-138, stepTick 5 substeps :1274-1582",
+      "g12/g13 transit-lag EMAs :830-836, g14 stale>10 EMA :820,829, obs build :869-970",
+      "x2 eval: clip(bqB/bCap,0,2) :958 (eval_val_v2 semantics untouched)",
+      "0.0 edge leak: allocator candidates believed-up only :1429,1446,1457,1481; served clipped to truly-up :1507,1528 (bounce, no recycle :1500-1504)",
+      "bidirectional spillover 3-phase quota :1427-1498",
+      "believed-up gating <=10 ticks :1342-1347",
+      "northbound lag CondB 1-tick pending :1073-1100,1281,1522,1540",
+      "causal obs from BELIEVED only :848,1199-1206; engine step once/macro tick=macro :1237-1248",
+      "4 presets + defaults unchanged (no-schedule bit-exact path)"
+    ],
+    "performance_audit": {
+      "evidence_receipts": "phase3 receipt wall_s=0.731s (Suite C: 4 presets x192 dual race-steps + fault races 2x192 + live-fault 48 ≈ 1200 race-steps =2400 env-macros, N∈{6,32,64}, plus SuiteA/B) — web_demo/reports/phase3_verification_receipt.json; cleanroom receipt wall_s=25.13s total incl. CDP sleeps (pillar1: 2 scen x7 runs x512t; pillar2: presets 192+1024 x4 races + 56 cells x512 single-env =28672 env-macros; pillar3/4 sampling) — web_demo/reports/cleanroom_e2e_ui_receipt.json",
+      "per_tick_cost": "SandboxEnv.stepTick: 5 substeps x N nodes, typed-array hot loop, allocateQuota O(passes*N) :1006-1050, engine forward every macro (GRU 50x64 + NodeMLP 24x22xN shadowNetV2.ts:582-724). No per-tick allocation except snapshot arrays :1640-1684. Estimated 0.1-0.3ms per env-macro at N=32-64 on this class of host (derived from receipts above; primary MUST time runSingleSeedTrial Tier3 seed 20270101 before locking verifier timeouts).",
+      "browser_10_seeds": "10 seeds x192 ticks x2 envs =3840 env-macros ≈0.4-1.2s typical N mix; Tier3-only (N~44avg) ≈1-3s worst. Async yield per seed mandatory. Scramble+engine ctor per seed O(6023) negligible vs 192 ticks.",
+      "node_150x4_matrix": "150 seeds x4 comparators x192x2 =230,400 env-macros ≈25-70s sequential Node + ~1200 env constructions. Feasible as overnight/CI verifier tier; provide V21_QUICK=1 env (count=5/tier/comparator) + V21_SKIP_CDP=1 for smoke runs. Verifier may cache nothing across comparators (right arm recomputed per comparator by API design — correctness over cleverness).",
+      "dist_budget_headroom": "Current dist JS raw 447,609 / gzip 128,693 (phase3/4/5 receipts, identical bundle ee0fa993...) vs budgets raw 512,000 (verify_phase3:101-102) / P5 raw512000+gzip163840 (verify_phase5:89-92): headroom 64,391B raw / 35,147B gzip. Lab code budget: <40KB raw. Fail P3/P5 SuiteD if exceeded — do not raise budgets silently."
+    }
+  },
+  "ui_declutter_spec": {
+    "palette_tokens": {
+      "surface_light": "bg-slate-50 page / bg-white panels",
+      "surface_dark": "bg-slate-950 page / bg-slate-900 panels (replace dark:bg-[#0B1120] App.tsx:262, --sce-bg #0b1120 index.css:15 -> #020617; --sce-panel #111827:16 -> #0F172A)",
+      "hairline": "border-slate-200/80 dark:border-slate-800 (replace border-slate-300/700 saturation)",
+      "text_muted": "text-slate-600 primary-secondary / text-slate-500 captions (dark: slate-300/slate-400 retained only where contrast requires)",
+      "data_hue_1_fresh": "#2563EB blue-600 light / #3B82F6 blue-500 dark ONLY (stage fresh, telemetry fresh pillar, focus rings ring-blue-600)",
+      "data_hue_2_backlog": "#D97706 amber-600 light / #F59E0B amber-500 dark ONLY (stage backlog, back pillar, CLAMPED badge)",
+      "emerald_restricted": "#059669 emerald-600 text / bg-emerald-500/15 fill ONLY for winner (right-wins card/text) and safe trust band + DECISION badge. No emerald mode tabs/badges/dots elsewhere.",
+      "rose_restricted": "#DC2626 ONLY outage/overflow/plr-loss/mismatch text+border. Loser card: border-rose-300 retained (D18 string) + white bg + rose-700 text, NO rose fill.",
+      "banned": "ZERO violet/indigo/cyan/fuchsia/neon: remove #818CF8,#6366F1,#8B5CF6,#38BDF8,#0EA5E9(sky),rgba(168,85,247),sky-500/sky-300/sky-100 classes, drop-shadow glows, shadow-lg/shadow-2xl (shadow-none + hairline instead)",
+      "pillar_mapping": "fresh #2563EB, back #D97706, plrOff #DC2626@0.85fill, plrOn #DC2626@0.55fill (same hue alpha-split), undel #94A3B8 slate-400, Left-total dashed #64748B slate-500"
+    },
+    "clutter_inventory": [
+      {
+        "where": "BrainInspector.tsx:142,153,160,172,218 #818CF8 GRU arrow/RPQ; :219 #E0E7FF stroke",
+        "issue": "Indigo is the loudest accent; RPQ anchor indistinguishable from MU",
+        "fix": "All -> #64748B slate-500; diamond stroke -> #F1F5F9. Geometry/strings untouched (D05)."
+      },
+      {
+        "where": "BrainInspector.tsx:340 drop-shadow(0 0 6px rgba(16,185,129,.85)); :54,197,234,357 #10B981; :319 DECISION bg-emerald-500",
+        "issue": "Neon glow + saturated emerald on heartbeat",
+        "fix": "Delete filter style entirely; #10B981->#059669; DECISION badge -> text-emerald-600 bg-emerald-500/15."
+      },
+      {
+        "where": "BrainInspector.tsx:54,281-298 #F59E0B/amber-100 CLAMPED+interpolated badges; :416 bg-sky-500 h-norm bar; :467 bg-sky-500 True toggle; :479 bg-amber-500 Believed toggle; :496 amber-500 g14 bar",
+        "issue": "Rainbow badges; sky/amber fills compete with data hues",
+        "fix": "CLAMPED -> #D97706 text on amber-500/10 (hue2 caution, borderless); h-norm bar -> bg-slate-400; True active -> bg-slate-900 text-white (segOn pattern PolicyRacePanel.tsx:13-14); Believed active -> bg-slate-900 too (aria-pressed/text unchanged); g14 bar -> bg-[#D97706] (stale=backlog-adjacent caution)."
+      },
+      {
+        "where": "ArbitrationStage.tsx:79-103 palettes (#38BDF8,#FBBF24,#34D399,#818CF8,#FB7185 / #6366F1,#E11D48); hardcoded #0EA5E9 :521,597,708,722,801,957,1012; #F43F5E :601,1011; #6366F1 dot :1038; purple fill rgba(168,85,247,0.10) :887; pulse rings #10B981 :1096; particles+sparks :799-819,1083-1110",
+        "issue": "Six hues + purple stale fill + glow rings",
+        "fix": "Palette remap per palette_tokens (rpq->slate, trust->emerald-600/500, danger->#DC2626/#EF4444dark); #0EA5E9->pal.fresh hex; overflow->#DC2626; deltaN dots :1030-1040 -> >0.25 #2563EB alpha, <-0.25 #94A3B8; stale fill :887 -> rgba(217,119,6,0.08); pulse rings keep geometry, stroke #059669 alpha*0.6; particles use pal.fresh/back (kill hardcoded :801). Layout/hit geometry UNCHANGED."
+      },
+      {
+        "where": "TelemetryStrip.tsx:12-18 PILLAR_COLORS (#8B5CF6 undel violet, #FB7185/#E11D48 plr); :208,266 #818CF8 left dashed",
+        "issue": "Violet undel + indigo comparator line",
+        "fix": "pillar_mapping above; left dashed -> #64748B stroke + bg-slate-500 legend chip."
+      },
+      {
+        "where": "TopBar.tsx:29-36 BrandMark (#38BDF8,#FBBF24,#34D399,#818CF8); :152 replay tab bg-sky-500; :164 sandbox tab bg-emerald-500; :189-191 emerald provenance badge; :239,253 EN/VI active bg-sky-500; :267-270 emerald Guided Tour button",
+        "issue": "Every control shouts a different hue; emerald reserved-semantics violated",
+        "fix": "BrandMark -> slate-500 strokes + single #2563EB fresh segment. Active tab/EN/VI -> bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900. Provenance badge -> border-slate-200 bg=white text-slate-600, keep pulsing dot slate-400 (parity ✓ text emerald-600 at :201 is evidence, keep). Guided Tour -> slate outline button (keep exact text 'Guided Tour (60s)'/aria — verifier dependency)."
+      },
+      {
+        "where": "WalkthroughBanner.tsx:32 border-sky-300 shadow-lg backdrop-blur; :37 text-sky-700; :40 emerald-100 metric pill; :54 bg-sky-100 try-it; :60 amber-50 honest note; :108 active dot bg-sky-500; :121 Finish bg-emerald-600",
+        "issue": "Noisy sky banner permanently pushing stage down when open",
+        "fix": "border-slate-200/80 shadow-none; step label text-slate-500; metric pill bg-slate-100 text-slate-700; try-it bg-slate-100 text-slate-700 (keep text); honest note bg-slate-50 border-l-2 border-slate-300 text-slate-600; active dot bg-slate-900; Finish bg-slate-900. All aria/texts unchanged."
+      },
+      {
+        "where": "PolicyRacePanel.tsx:31-36 filled delta pills; :48-53 full emerald/rose card fills; :184,298 sky ring active card; :198 dark badge pill; :274 amber honest note; :320-322 amber sandbox warning; fault deck permanently exposed :325-489 (10+ controls)",
+        "issue": "Loud scoreboard + permanent fault wall = main declutter target",
+        "fix": "Scoreboard: no fills; winner = border-emerald-300+bg-emerald-500/10 text-emerald-700 (D18 strings border-emerald-300/border-rose-300 KEPT verbatim :50-52), loser border-rose-300 bg-white text-rose-700, delta/winner = colored TEXT only. Active scenario = border-slate-900 bg-slate-50 (kill ring-sky). Badge -> text-slate-500 (kill dark pill). Notes -> slate-500 text (keep strings). Entire fault/network/preset block moves into collapsed Advanced Controls (see state_architecture)."
+      },
+      {
+        "where": "App.tsx:257 spotlight ring-emerald-400/70; :305 focus ring-sky-500 retry; :315 spinner border-t-sky-500; :261-262 root dark arbitrary #0B1120",
+        "issue": "Emerald spotlight contradicts emerald-only-winner",
+        "fix": "Spotlight -> ring-2 ring-blue-600/50 ring-offset slate; spinner -> border-t-blue-600; focus rings -> ring-blue-600 globally (source replace ring-sky-500->ring-blue-600 + ring-emerald-500 tour focus in TopBar:267)."
+      },
+      {
+        "where": "PaperInfoDrawer.tsx:47 backdrop-blur; :54 shadow-2xl; :200 sky links",
+        "issue": "Blur+heavy shadow",
+        "fix": "bg-slate-950/40 no blur; shadow-none border-l hairline; links text-blue-700 dark:text-blue-300. All fact strings/aria untouched."
+      },
+      {
+        "where": "index.css:96 selection rgba(14,165,233,.35); :100-102 focus #0ea5e9; :127-130 .sce-flowline dash animation",
+        "issue": "Sky selection/focus; animated dash = motion noise",
+        "fix": "Selection rgba(37,99,235,.28); focus #2563EB + ring rgba(37,99,235,.25); .sce-flowline keep dasharray, REMOVE animation (static). Reduced-motion block :151-170 unchanged."
+      }
+    ],
+    "component_redesign": {
+      "TopBar.tsx": "Tabs (role=group aria-label t('Demo mode') KEPT :141-144): Part1 button onClick replay, aria-pressed=replayActive, label t('1 · Paper Replay'); Part2 button onClick ()=>{onModeChange('sandbox'); onEnterLab();} new prop, aria-pressed=!replayActive&&labActive? — simpler: aria-pressed={!replayActive} preserved, label t('2 · Unseen Random Lab'). Active style slate-900. Right cluster order: EN/VI group (:226-259, slate active), Guided Tour button (slate outline, text KEPT), Paper & Parity button (:276-284 unchanged text/aria), theme toggle (:286-294 unchanged aria t('Toggle dark/light theme')). Provenance/parity/latency chips (:186-224) restyled neutral slate, texts unchanged (cleanroom badge checks).",
+      "WalkthroughBanner.tsx": "Restyle only (palette above). Keep: aside aria-label t('Guided walkthrough') :31, Step {current}/{total} :38, metric/title/body/takeaway/tryIt/honestNote t() :41-62, Skip/× aria t('Close Guided Tour') :72-81, Prev/Next/Finish texts :87-134, dots aria t('Go to step {n}')+aria-current :100-115. Default CLOSED (App walkthroughStep null :23) — verify_v21 asserts banner absent on load (declutter) then G/1-4 still opens.",
+      "PolicyRacePanel.tsx": "Part1 (replay branch :161-280): 4 scenario PILLS single wrapping row (button per bundle, aria-label=td(entry.title) KEPT :180, active slate-900 border/bg-slate-50, body = title + t('N={n} · Cond {cond} · {frames} frames') :190). Calm summary under pills: active bundle badge text + honestNote as plain slate-600 text-[11px] (kill dark pill :198 + amber box :274). Arm selectors compact row KEPT (:213-244 labels/texts). Key moments KEPT (:254-279). Scoreboard restyled per inventory (keep t('Snapshot SLA_v3') :114,127 D16, winner strings D18, provenance line :45 VERBATIM t('V1-Aligned 60-FPS Fluid Sandbox (Live 6,023-param ShadowNet-V2.2c)') — cleanroom D19 substring check cleanroom:1556 + P4 paper_facts). Part2 sandbox branch REPLACED by <StochasticLabPanel> (new file) + Advanced drawer containing moved legacy blocks.",
+      "StochasticLabPanel.tsx (NEW, Track B)": "Props: controller.lab slice. Structure: (1) toolbar row: 3 tier segmented buttons (aria-pressed, t('Calm'|'Dynamic'|'Storm')), seed <input aria-label={t('Seed')} inputMode=numeric> (controlled, Enter/blur commit uint32), button t('🎲 New Seed'), comparator <select aria-label={t('Comparator')}> options values TrialComparator labels t('vs Fixed-C2')/t('vs RPQ')/t('vs V2.2c Trust-OFF')/t('vs Scrambled Weights (6,023)')/t('vs V2.2c (M=1)'), Run button t('Run {count} Unseen Seeds'); (2) fingerprint line mono (format above); (3) progress: div role=progressbar aria-valuenow=done aria-valuemin/max, inner width %, text t('{done}/{count} seeds') shown while running; (4) aggregate line when done: t('{wins}W / {ties}T / {losses}L · win rate {rate}% · mean Δ {mean} pts · best {best} · worst {worst}'); (5) rows: <button aria-label={t('Load seed {seed}')} onClick=loadSeed> per row, text `${seed} · N${N} · ${cond} · Δ ${delta>=0?'+':''}${delta.toFixed(2)} · ${winnerText}` winner right=>text-emerald-600, left=>text-rose-600, tie=>slate-500 (reuse t('Right wins') etc); (6) Advanced: button aria-expanded toggle t('Advanced Controls')+' ▾/▴', COLLAPSED default (conditional render null), expanded content = legacy PolicyRacePanel blocks moved VERBATIM: sandbox presets list (:283-323), fault deck (:325-437 incl slider aria-labels Capacity Derating/Load ρ/Telemetry loss prob. p_loss (input) + D22 note strings), network controls (:439-489 N/Cond/Knockout), PLUS lab overrides: trial count select t('Trial count') [10,25,50], manual scalar overrides listed in risks (apply on rebuild).",
+      "ArbitrationStage.tsx": "Palette/geometry: change ONLY color literals (palettes :79-103, hardcoded hexes listed, legend :1207-1213 RPQ->#94A3B8). KEEP verbatim strings required by P4/cleanroom: 'const backH = layout.colH * clamp(smoothRb, 0, 1);' :465, 'const ceilY = layout.colY + layout.colH * (1 - 0.45);' :739, rpqY line with clamp(snap.right.rbBase, 0, 1) :757, NOT 'rbBase / 0.45' (verify_phase4:642-646); 'peakQueue(snap)' :583 + 'peak.peakQ / snap.bCap' :586 + 'peak.peakQ > snap.bCap' :587, NOT totalQueue (cleanroom D04 :1505-1511); computeLayout constants pad14/top38/bottom38/0.26/0.17 :220-262 + tile cols logic :985 UNCHANGED (cleanroom CDP tileCenterFor mirrors them cleanroom:2305-2327; dense-scan fallback also exists). KEEP canvas onClick :1177-1186, SR toggle buttons aria-label t('Toggle outage for node {id}') :1325 + aria-pressed=trueOutage :1324, hover tooltip texts, legend labels t('Fresh'/'Backlog'/'Safe Trust-Region'/'RPQ Anchor'/'Outage').",
+      "BrainInspector.tsx": "Color-only edits listed in inventory. KEEP verbatim: gaugeX0=26/gaugeX1=284/xOf :33-38, arrowEndX=xOf(...rbBase + brain.muRb) :50 (D05), 'thumbX > 200 ? 28 : 15' :62 (D05/cleanroom overlap model :1094-1121), svg aria-label prefix 'Trust region valve' :109-112 (CDP svgOverlap startsWith cleanroom:1869), rb_eff text :123 + mu text :133 (CDP finds startsWith 'rb_eff'/'mu ' cleanroom:1872-1873), band rect geometry :190-212, t('True Environment') :471 + t('AI Believed State (g14)') :483 EXACT (CDP believedPressed cleanroom:1863-1865), t('Snapshot...') n/a, interpolated pill string :298 (D20), countdown t('next AI decision in {n} macros') :422 + ticksUntilNextRbDecision % brain.mRb :66 (D21), caption strings :69-74 (D17). Safe band fill -> rgba(5,150,105,0.15) same rect; TRUST OFF dashed rose kept (loss semantics).",
+      "TelemetryStrip.tsx": "Color-only: PILLAR_COLORS remap + left dashed slate. KEEP: t('Snapshot SLA_v3') tile :287 (D16), xAtTick :83-86 + trapezoidal mean '0.5 * (visible[i].right.rbEff' :137 (D15 cleanroom:1533-1537), pillar labels Fresh/Backlog/PLR off/PLR on/Undelivered :38-51, sum-check tile :316-325.",
+      "PaperInfoDrawer.tsx": "Restyle only. KEEP role=dialog :50, aria-modal :51, Escape handler :21-24, backdrop onClick=onClose :43-48, focus() :20, ALL fact strings :80-148 (P4 paper_facts verify_phase4:743-771 regexes incl. 36.3388/36.4398/37.8201/3.33e-16/1.11e-16/6,023/0.117 tagged/0.665 tagged/440-slot/Ghent tagged/-12.42/2.9916/58.27/58.13/55.72/-0.2897/-0.1663/8.08e-7/55c14de8) + heading t('V1-Aligned 60-FPS Fluid Sandbox (Live 6,023-param ShadowNet-V2.2c)') :81.",
+      "App.tsx": "Wiring edits ONLY: pass labActive/onEnterLab to TopBar; enterWalkthroughStep sandbox branch (:35-39) ADD setLabActive(false) before selectPreset (walkthrough Step4 = legacy large_n preset, P4 binding verify_phase4:151,516-530); tab2 handler setLabActive(true)+setMode('sandbox'). KEEP verbatim keyboard literals: 'Space' :174, 'ArrowRight' :182, 'Digit([1-4])' regex :198 (P4 static check verify_phase4:655 requires substring 'Digit([1-4])'), 'KeyG' :211, 'KeyL' :222, 'KeyT' :229, 'KeyI' :236, 'Escape' :155 (verify_phase4:652-661). NOTE: no KeyD/KeyR shortcuts exist today (grep: only KeyG/KeyL/KeyT/KeyI) — do not invent; Task mention of D/R is not in code. Guard digit G/L/T/I handlers to ignore when event target is lab seed input (existing guard :140-149 covers HTMLInputElement — seed input is input, safe). Spotlight ring color change only :257. Keep WalkthroughBanner/PaperInfoDrawer import+render substrings :10-11,278-288,387 (P4 :663-664).",
+      "index.css": "Tokens per inventory. KEEP ':focus-visible' :99 + '@media (prefers-reduced-motion' :151 substrings (P4 css checks verify_phase4:648-651). .sce-spotlight/.sce-walkthrough-enter classes retained (App uses names :257,279)."
+    },
+    "state_architecture": {
+      "controller_slice": "Extend useSimulationController.ts with lab slice (Track B) reusing existing snapshot pipeline: SimulationController.lab {active:boolean; setActive(v); tier:StochasticTier; setTier; seed:number; setSeed(n); scenario:StochasticScenario|null; comparator:TrialComparator; setComparator; count:number; setCount; trial:MultiSeedTrialResult|null; trialRunning:boolean; trialDone:number; runTrial():Promise<void>; loadSeed(seed:number):void; newRandomSeed():void; advancedOpen:boolean; setAdvancedOpen}. Internals: labRunnerRef (StochasticRaceRunner|null), weightsRef (:1258) source of truth for scramble. Runner-build effect (:1438-1504 pattern): when lab.active && weights, build StochasticRaceRunner from scenario+comparator (scrambled left weights via createScrambledWeights(weights,(seed^0x9e3779b9)>>>0) when comparator==='scrambled_v22c'), set initial snapshot via makeInitialSandboxSnapshot (:1066-1134). advanceSandboxTicks (:1506-1545): if labRunnerRef.current use it via stepRaceWithProbe-compatible structural type — change stepRaceWithProbe signature (:773) param type to {stepOneTick():ShadowRaceSnapshot} structural, KEEP body substrings 'runner.stepOneTick()' (:780) + 'lastStepOutput' (:781) and NOT '.step(' (cleanroom D13 :1528-1532), keep 'probe: null' :749. toggleNodeOutage/applyLiveFaults (:1771-1796,1866-1885) route to labRunner when lab.active (setFaults both envs). resetSandbox legacy path untouched when !lab.active; lab Reset rebuilds lab runner same scenario.",
+      "default_landing": "KEEP Part1 default: mode initial 'replay' (:1223), autoplay after load (:1376 setPlayingState(true)), DEFAULT_BUNDLE_ID replay_01 (:171). Rationale: cleanroom CDP expects ready badge + EN strings on load (cleanroom:2217-2270) and walkthrough Step1 assumes replay default arms fixed_c2/v22c_cm64 (REPLAY_SCENARIO_META controller:306-335, P4 bindings verify_phase4:121-152). Part2 is opt-in via tab2. First lab entry: tier='dynamic', seed=generate default 20270101? — choose seed=1001 (deterministic, matches verifier matrix start) rather than random, so first fingerprint is reproducible; 🎲 button randomizes thereafter.",
+      "tab_mapping": "Part1 tab -> setMode('replay') (controller.setMode auto-plays :1595-1599 — keep). Part2 tab -> setLabActive(true)+setMode('sandbox'). Walkthrough steps 1-3 replay, step4 sandbox legacy (labActive=false). Switching back to Part1 preserves lab scenario/trial state in controller (no remount loss).",
+      "advanced_overrides_semantics": "Drawer scalars N/Cond/bCap/rho/p_loss edit LEGACY sandbox state (preset runner) when lab inactive. When lab active, changing them sets labOverrides {N?,cond?,bCap?,baseRho?,pLoss?} applied ONLY on lab runner rebuild (fingerprint suffix '|manual' recomputed over effective fields; schedule unchanged). Trust toggle/Knockout in drawer map to lab right-spec (rebuild, 'Setting change — restarts the run' D22). OutageStorm/Burst/Derating toggles apply LIVE via setFaults to both lab envs (OR with schedule). Trial count select lives in drawer; Run button label uses current count."
+    },
+    "dom_verifier_contract_map": [
+      {
+        "verifier": "verify_phase3 (Node, non-DOM)",
+        "keep": [
+          "exports via engine/index + controller entry :1123-1130 (ShadowNetV2Engine, SANDBOX_PRESETS len4 :485-488, makeSandboxRace, stepRaceWithProbe, snapshotToStage, makeDefaultFaults)",
+          "192 ticks/preset :104, condb calibration exact label/blurb/N32/B/rho0.87/faults burst+storm+derate1.0 :608-613, outage_rescue delta<-1.0 :721-728",
+          "streamsIdentical fields :140-149, pillar conservation <1e-9 :99,151-154, brain snapshot === consistency :544-560",
+          "locked-token scan src/** tokens [crossnode,ghent_unseen,iot_sensor_test,test_n32,n64,n100] + word-test allowlist (.test( / Stress Test / locked-test) :95-97,1007-1059",
+          "frozen-12 hashes :81-94 incl types/shadowNetV2/shadowRace/rpq/replayTypes/index + model/traces; sandboxEnv tracked separately :80,897-920",
+          "SuiteD dist budgets raw500KB/gzip160KB :101-102, model sha 55c14de8... :46-47,84-94"
+        ],
+        "update": "NONE if frozen files untouched + no-schedule bit-exact + dist under budget. New stochasticLab.ts is unfrozen new file (hashed in receipt inputs only)."
+      },
+      {
+        "verifier": "verify_phase4 (i18n/walkthrough/static)",
+        "keep": [
+          "EN/VI key parity, >=80 keys, >=60 VI diacritic values :301-313; domain coverage presets/meta/arms/manifest/PHASE_LABELS :315-380",
+          "Walkthrough bindings EXPECTED_STEP_BINDINGS :121-152 (S1 tick2/f1 fixed/cm64, S2 tick64/f2 trust_off/cm64, S3 tick192/f4 m1/cm64 Step-3 frame4, S4 preset large_n_extrapolation) + nav helpers next/prev/getByNumber :554-585 + preset3 cadence constants frozen :589-605",
+          "Static substrings: PaperInfoDrawer role=dialog/aria-modal/Escape/backdrop/focus :625-632; Stage prefers-reduced-motion/matchMedia/useLocale/>5 .t( + .td(/sr-only + D03 geometry strings :633-647; css prefers-reduced-motion+:focus-visible :648-651; App Space/ArrowRight/Digit([1-4])/KeyG/KeyL/KeyT/KeyI/Escape :652-661; App renders WalkthroughBanner+PaperInfoDrawer :662-665; TopBar EN+VI+setLocale/Guided Tour/Paper & Parity :666-673; PlaybackBar NO 'keydown' :674",
+          "Paper facts regexes :743-771 + VI tag section :823-848 (see PaperInfoDrawer keep list) + negative scans consulted-once/bare-0µs/untagged-0.665 :798-820",
+          "Frozen-12 :865-947, dist deps exactly react+react-dom :980-998"
+        ],
+        "update": "NONE planned. Tab rename does not touch checked substrings (TopBar still contains EN/VI/Guided Tour/Paper & Parity text). Adding i18n keys both dicts keeps parity. If impl removes 'Guided Tour' button text, P4 topBar.guided_tour FAILS — keep it."
+      },
+      {
+        "verifier": "verify_phase5 (deploy/git)",
+        "keep": [
+          "workflow/dist/http/readme gates :316-1467 (budgets JS512000/163840 CSS61440/15360 :89-92; ./ relative refs; model 164059B sha)",
+          "git hygiene: tracked diff only web_demo/ :1601-1618, staged==0 :1614-1618, untracked inside allowlist :121-131,1693-1708, outside baseline 154 :95,1719-1734, frozen12+V1 11/11 :1751-1880, .gitattributes -text rules :1896-1915"
+        ],
+        "update_selector_only": [
+          "isAllowedInsideUntracked :121-131 add prefixes 'web_demo/reports/v21_' and 'web_demo/tests/verify_v21_' (else new plan/verifier files = unexpected untracked pre-commit). New src files predictably untracked until primary commits them — P5 pass requires either commit or exact-path allowlist additions for stochasticLab.ts/StochasticLabPanel.tsx; primary decides, document in receipt.",
+          "VERIFIER_SCRIPTS :73-79 + web_demo/README mention only if primary chooses to document new verifier (web_demo/README edits allowed; root README additions-only :1382 — do not edit root README)."
+        ]
+      },
+      {
+        "verifier": "cleanroom_v201 (Node pillars + Edge CDP)",
+        "keep": [
+          "P1 scramble precedent seed20261230 global perm cleanroom:252-276,436 + mutation mechanics (sha256_self ignored :613) — new per-array scramble is stricter",
+          "P2 cost precedent 56-cell + presets 192/1024 :707-828 (perf audit basis)",
+          "P3 fairness ===0.0 :1029-1070",
+          "P4 static D03-D22 strings :1496-1582 — enumerated in component_redesign keeps (D03,D04,D05,D09 coalesce,D11 forwarded every macro+Frame 4 tick192,D13 probe:null,D15 Math.round(lerp(frameA.tick+xAtTick+trapezoid,D16 Snapshot SLA_v3,D17 bCap<=0 captions,D18 border-emerald-300/border-rose-300+Right/Left wins/Tie,D19 tags incl panel sandbox t() + transText condb label + step4 takeaway '[Paper aggregate',D20 interpolated pill,D21 countdown,D22 Applies-live>=2+Setting-change>=3 counts — Advanced drawer MUST retain fault-deck verbatim strings)",
+          "P5 CDP DOM :1832-2467: bodyText '55c14de8' :2217-2222; header '6,023' :2223-2225; aria 'Open Guided Tour' :2228; aside[aria-label=Guided walkthrough] h2 + /Step\\s+\\d+\\s*\\/\\s*4/ :1847-1858,2230-2246; aria 'Go to step {n}' :2237; exact button texts 'VI'/'EN' :2250,2254 + VI strings ('Phát lại đúng bài báo'|'Chế độ demo'|'Bước 4') :2253 + EN ('Exact Paper Replay'|'Guided Tour') :2257; exact 'AI Believed State (g14)' + aria-pressed :1863-1865,2272-2281; SVG aria /^Trust region valve/ + texts rb_eff/mu + overlap==0 :1867-1889,2283-2296; buttons aria^'Toggle outage for node' pressed count :1890-1904 + canvas tile click increment :2298-2436 (layout mirror :2305-2327, SR fallback :2401-2413); static markers incl 'Exact Paper Replay','True Environment','Toggle outage for node','rb_eff' :2479; sandboxModePressed helper :1944-1947 is DEFINED-BUT-UNUSED (grep: single occurrence) — tab rename safe there"
+        ],
+        "update_selector_only": [
+          "CDP enSeen :2257 add alternative 'Paper Replay' (new tab text) — selector-only regex widening, physics untouched. viSeen :2253 still satisfied by walkthrough Step4 banner 'Bước 4' while tour open at Step4 (language toggle runs after steps :2248-2270) — keep step4 VI strings verbatim; optionally add 'Đấu trường Ngẫu nhiên' alternative.",
+          "Canvas tileCenterFor :2305-2327 assumes Step4 legacy N=64 sandbox layout — unchanged by design (step4 labActive=false, computeLayout untouched). No update needed; dense-scan Phase B :2377-2396 is fallback."
+        ]
+      },
+      {
+        "verifier": "general DOM facts (grep-verified)",
+        "keep": [
+          "NO data-testid / data-* attributes anywhere in src (grep data- : only id=paper-info-drawer-title PaperInfoDrawer.tsx:59) — new v21 verifier must use aria-label/exact-text/role selectors like existing CDP helpers, or impl may ADD data-testid to NEW lab controls only (harmless, no existing assertion breaks).",
+          "Keyboard: Space/ArrowRight/Shift+ArrowRight/Digit1-4/G/L/T/I/Escape in App.tsx:134-247; inputs/selects/textarea/contentEditable guarded :140-149 (seed input safe). No D/R shortcuts exist.",
+          "ADVANCED fault controls have NO id attributes today — identified by aria-label: 'Capacity Derating' range PolicyRacePanel:385, 'Load ρ' :404, 'Telemetry loss prob. p_loss (input)' :423, buttons 'Outage Storm ON/OFF' :339-341, 'Backlog Burst {state}' :349-351, 'Safe Trust-Region {state}' :360-362. Keep identical inside drawer."
+        ]
+      }
+    ]
+  },
+  "i18n_plan": {
+    "convention": "translations.ts:1-3 gettext-style: EN source string IS the key; t('exact') static, td(dynamic) controller/bundle strings. vi: Record<TranslationKey,string> :373 must mirror en keys exactly (P4 parity). Add section comment '// ---- V2.1 Stochastic Lab ----' in both dicts. Locked-token scan applies to ALL src incl comments/keys: NO standalone word 'test', NO substrings n64/n100/crossnode/ghent_unseen/iot_sensor_test/test_n32 in any new key/value/comment/identifier (use 'trial/lab/seed' wording; 'latest'/'contest' technically safe but avoid).",
+    "must_keep_keys_unchanged": [
+      "'Exact Paper Replay' translations.ts:12 + VI 'Phát lại đúng bài báo' :378 — still rendered?? TopBar tab replaced, but key MUST remain in dict: P4 viTags sandbox_vs_replay_note checks VI section contains /Exact Paper Replay/ :841, cleanroom static marker :2479, CDP enSeen alternative. Dict literal ships in bundle regardless of call-site use.",
+      "'V1-Aligned 60-FPS Fluid Sandbox (Live 6,023-param ShadowNet-V2.2c)' :13/:379 — keep rendered in PaperInfoDrawer heading :81 + PolicyRacePanel provenance :45 (P4 paper_facts sandbox_label_v202 + cleanroom D19 panel substring). VI value must keep substrings V1-Aligned 60-FPS Fluid Sandbox + 6,023 + ShadowNet-V2.2c (verify_phase4:839-840).",
+      "All walkthrough Step1-4 keys :285-304/:651-670 (P4 bindings + cleanroom claims + 'Frame 4 (tick 192)' D11 + '[Paper aggregate' takeaway prefix).",
+      "All D16-D22 strings (Snapshot SLA_v3, Applies live — no reset, Setting change — restarts the run, Interpolated snapshot..., next AI decision in {n} macros)."
+    ],
+    "new_keys_en_vi": [
+      {
+        "en": "1 · Paper Replay",
+        "vi": "1 · Kiểm chứng Bài báo"
+      },
+      {
+        "en": "2 · Unseen Random Lab",
+        "vi": "2 · Đấu trường Ngẫu nhiên"
+      },
+      {
+        "en": "Calm",
+        "vi": "Yên bình"
+      },
+      {
+        "en": "Dynamic",
+        "vi": "Linh hoạt"
+      },
+      {
+        "en": "Storm",
+        "vi": "Bão"
+      },
+      {
+        "en": "Seed",
+        "vi": "Hạt ngẫu nhiên"
+      },
+      {
+        "en": "🎲 New Seed",
+        "vi": "🎲 Hạt mới"
+      },
+      {
+        "en": "Comparator",
+        "vi": "Đối thủ so sánh"
+      },
+      {
+        "en": "vs Fixed-C2",
+        "vi": "so với Fixed-C2"
+      },
+      {
+        "en": "vs RPQ",
+        "vi": "so với RPQ"
+      },
+      {
+        "en": "vs V2.2c Trust-OFF",
+        "vi": "so với V2.2c Trust-OFF"
+      },
+      {
+        "en": "vs Scrambled Weights (6,023)",
+        "vi": "so với Trọng số xáo trộn (6,023)"
+      },
+      {
+        "en": "vs V2.2c (M=1)",
+        "vi": "so với V2.2c (M=1)"
+      },
+      {
+        "en": "Run {count} Unseen Seeds",
+        "vi": "Chạy {count} hạt chưa thấy"
+      },
+      {
+        "en": "{done}/{count} seeds",
+        "vi": "{done}/{count} hạt"
+      },
+      {
+        "en": "Advanced Controls",
+        "vi": "Điều khiển nâng cao"
+      },
+      {
+        "en": "Unseen Random Lab",
+        "vi": "Đấu trường Ngẫu nhiên"
+      },
+      {
+        "en": "Seed {seed} · {tier} · N {n} · Cond {cond} · b_cap {bCap} · ρ {rho} · p_loss {p} · waves O{oc}/B{bc}/D{dc} · horizon {h}",
+        "vi": "Hạt {seed} · {tier} · N {n} · Cond {cond} · b_cap {bCap} · ρ {rho} · p_loss {p} · sóng O{oc}/B{bc}/D{dc} · horizon {h}"
+      },
+      {
+        "en": "Load seed {seed}",
+        "vi": "Tải hạt {seed}"
+      },
+      {
+        "en": "{wins}W / {ties}T / {losses}L",
+        "vi": "{wins}T / {ties}H / {losses}B"
+      },
+      {
+        "en": "win rate {rate}% · mean Δ {mean} pts · best {best} · worst {worst}",
+        "vi": "tỉ lệ thắng {rate}% · Δ trung bình {mean} điểm · tốt nhất {best} · tệ nhất {worst}"
+      },
+      {
+        "en": "Trial count",
+        "vi": "Số lượng thử"
+      },
+      {
+        "en": "Stochastic trial vs V2.2c (M=64) · same exogenous stream both arms",
+        "vi": "Thử ngẫu nhiên so với V2.2c (M=64) · cùng luồng ngoại sinh cho cả hai nhánh"
+      },
+      {
+        "en": "Manual scenario overrides — applies on rebuild",
+        "vi": "Ghi đè kịch bản thủ công — áp dụng khi dựng lại"
+      },
+      {
+        "en": "Click a row to load that exact seed",
+        "vi": "Nhấp một dòng để tải đúng hạt đó"
+      }
+    ]
+  },
+  "verification_plan": {
+    "new_verifier": "web_demo/tests/verify_v21_stochastic_lab.mjs (Track B impl-b or primary; mirror P3 esbuild-into-.parity_build + finally-rm pattern verify_phase3:1092-1146; receipt web_demo/reports/v21_stochastic_lab_receipt.json schema v21_stochastic_lab_receipt_v1, wall_s via performance.now(), exit 0 iff overall pass). Entry imports engine/index + hooks/useSimulationController + engine/stochasticLab directly + i18n/translations (for scramble immutability hashing of public model bytes). Env: V21_QUICK=1 => count 5/tier; V21_SKIP_CDP=1 skips S5 (receipt records skipped honestly, never fake pass — cleanroom precedent :2468-2495).",
+    "suites": [
+      {
+        "id": "S1 generator",
+        "checks": "Tiers x seeds [1001..1050],[2001..2050],[3001..3050]: N/cond/bCap-effective/rho/pLoss ranges per tier (condA: bCap==0 && pLossEff==0 documented); wave counts; bounds 0<=start<end<=192; nodes distinct/sorted/in-range; derating in tier range; storm wave node fraction in [0.15,0.28], non-overlap + recovery gaps >=4; avg-load guard mean(load)<0.98*mean(cap); determinism: regenerate deep-equal (JSON stringify equal incl fingerprint); uniqueness: 50 distinct fingerprints/tier; seed norm: generate(tier,-1).seed===4294967295 equals generate(tier,4294967295)."
+      },
+      {
+        "id": "S2 scramble",
+        "checks": "createScrambledWeights(weights,12345): new ShadowNetV2Engine ok, actorParamCount===6023, breakdown {4992,33,396,602}; all finite count==0; per-array sorted multiset equals original per tensor (gru keys/head/node_mlp lists); >90% positions differ from orig; same-seed deep-equal, diff-seed differs; sha256_self starts orig16+':scrambled:'; metadata.scrambled.baseSha256===orig; ORIGINAL weights file sha256 (55c14de8...) unchanged in memory JSON.stringify before/after; 192-tick SandboxEnv scrambled arm countNonFinite==0."
+      },
+      {
+        "id": "S3 trial matrix Node",
+        "checks": "For tier in calm/dynamic/storm, seedStart 1001/2001/3001, count50, ticks192, comparator in [fixed_c2,rpq,v22c_trust_off,scrambled_v22c]: runMultiSeedTrialSync -> rows50, aggregate recomputed (wins+ties+losses=50, winRate=wins/50, mean/median/best/worst match rows), totalViolations===0, every row fields finite, deltaSla===rightSla-leftSla (Object.is-ish <1e-12), winner consistent tol1e-12. Spot v22c_m1: 5 seeds/tier (or full if time permits). Determinism: seed1001 fixed_c2 twice -> leftSla/rightSla Object.is equal. CRN direct: StochasticRaceRunner seeds [1001,2050,3001,20270101-storm] every tick streamsIdentical (P3:140-149) AND at ticks inside outage waves trueOutageMask equals scheduled∪manual(empty)∪legacyStorm(empty in lab)."
+      },
+      {
+        "id": "S4 invariants spot",
+        "checks": "Seeds [1001 calm, 2001 dynamic, 3001 storm, 20270101 storm] fixed_c2 vs cm64 192t: per tick pillar conservation <1e-9, rbEff in [0,0.45], trust-ON snap rbEff within [trustLow-1e-12,trustHigh+1e-12], countNonFinite==0, queues >=0 (allow -1e-9), gen/deliv counters monotone nondecreasing."
+      },
+      {
+        "id": "S5 Edge CDP (real, mirror cleanroom pillar5 :2024-2532)",
+        "checks": "Serve dist under /shadow-causal-edge-scheduling/ loopback (reuse pattern). Viewport 1400x1000. Assert: body '55c14de8' + header '6,023'; click tab exact '2 · Unseen Random Lab' (new helper clickButtonByExactText) -> fingerprint text /fp:[0-9a-f]{8}/; click 'Storm' tier; set seed input (native value setter + input/change dispatch, React controlled) to 20270101 + Enter -> fingerprint line contains '20270101' AND tier Storm; click '🎲 New Seed' -> seed input value changed && fingerprint changed; select comparator value 'scrambled_v22c' (assert option text 'vs Scrambled Weights (6,023)' exists); click 'Run 10 Unseen Seeds' -> poll progress text '10/10 seeds' (timeout 60s) -> 10 row buttons aria^'Load seed ' -> aggregate /\\d+W \\/ \\d+T \\/ \\d+L/ + 'win rate'; click row#3 aria 'Load seed <seedStart+2>' (seedStart=20270101 if set, else captured start) -> fingerprint seed equals row seed && stage chip t=0; VI: click 'VI' -> text 'Đấu trường Ngẫu nhiên' seen; EN back -> 'Paper Replay' seen; Believed: click exact 'AI Believed State (g14)' -> aria-pressed true (then click 'True Environment' back); Canvas: reuse cleanroom tile geometry (computeLayout constants unchanged) attempt canvas click, fallback SR 'Toggle outage for node 5' button (same onToggle path) -> pressed_true_count increments (record method honestly); Palette: BrainInspector section querySelectorAll('svg [fill],[stroke],text') attrs+inline styles: zero matches /818cf8|6366f1|8b5cf6|indigo|violet/i and no 'drop-shadow' in any style attr; static source: BrainInspector.tsx + ArbitrationStage.tsx + TelemetryStrip.tsx text contains none of ['#818CF8','#6366F1','#8B5CF6','168,85,247','drop-shadow'] (case-insens); Advanced: initially 'Capacity Derating' slider NOT rendered (query null) -> click 'Advanced Controls' (aria-expanded false->true) -> slider by aria-label appears."
+      }
+    ],
+    "existing_verifiers_after_change": [
+      {
+        "cmd": "cd web_demo && npm run typecheck && npm run build",
+        "expect": "clean TS (SandboxConfig.N:number widening ripples: controller setN union stays for legacy; lab cast confined), dist under P5 budgets"
+      },
+      {
+        "cmd": "node tests/verify_phase3_ui_controller.mjs",
+        "expect": "PASS unchanged (frozen12 + SuiteC bit-exact no-schedule + SuiteD budgets). First failure here = schedule/N widening leaked into legacy path."
+      },
+      {
+        "cmd": "node tests/verify_phase4_walkthrough_i18n.mjs",
+        "expect": "PASS with zero edits if keeps honored (i18n parity with new keys; TopBar substrings; paper facts)."
+      },
+      {
+        "cmd": "node tests/verify_phase5_deploy_readiness.mjs",
+        "expect": "PASS after selector-only allowlist edit (v21_ prefixes) + primary commit decision for new src files; budgets hold."
+      },
+      {
+        "cmd": "node tests/cleanroom_v201_e2e_and_ui_audit.mjs",
+        "expect": "PASS pillars1-4 unchanged; pillar5 CDP after enSeen regex selector widening (add 'Paper Replay'). Any D22 count drop = fault deck not moved verbatim."
+      },
+      {
+        "cmd": "node tests/verify_v21_stochastic_lab.mjs",
+        "expect": "PASS full (allow generous wall; S3 dominant). V21_QUICK=1 for smoke."
+      }
+    ],
+    "qa_gate": "Per repo qa-loop.md: after implementation, bf-qa-code + bf-qa-audit in parallel, fix, re-QA (max 5 iter). No claim of PASS without receipt on disk."
+  },
+  "risks_and_gotchas": [
+    "FROZEN-12 TRAP: types.ts/shadowNetV2.ts/shadowRace.ts/rpq.ts/replayTypes.ts/index.ts + model/traces hashed in P3/P4/P5 (verify_phase3:81-94). Editing shadowRace.ts to add per-arm weights or index.ts to export stochasticLab BREAKS all three verifiers. Design avoids both (new StochasticRaceRunner + direct imports). sandboxEnv.ts is the ONLY authorized engine edit (tracked separately verify_phase3:897-920) — keep its diff minimal (E1-E4).",
+    "N widening ripple: useSimulationController SandboxPreset.N:151 + setN:1179,1814 typed union; PolicyRacePanel N buttons :446 hardcoded [6,16,32,64]. Lab path uses number-N via new runner; legacy UI untouched. TS structural: makeSandboxRace overrides N? :685 union — lab must NOT reuse makeSandboxRace.",
+    "CondA semantics surprise: bCap forced 0 and pLossEff forced 0 for Cond A (sandboxEnv.ts:501-506,545) regardless drawn values; Tier1/2 CondA seeds show b_cap ∞, p_loss 0.00 in fingerprint. Verifier range asserts must branch on cond or false-fail.",
+    "Clip floors: baseRho<0.55 silently clipped to 0.55 today (:528) and pLoss>0.25 clipped (:520) — Tier1 rho down to 0.48 and Tier3 pLoss to 0.28 REQUIRE E2 widening or ranges are fictitious. Changing clips does not affect presets (rho>=0.8,p=0.07).",
+    "Locked-token scan (src/**, case-insens): substrings crossnode/ghent_unseen/iot_sensor_test/test_n32/n64/n100 + standalone word 'test' (allowlist only .test(/Stress Test/locked-test). New src comments/identifiers/keys must avoid e.g. 'testSeed','n64Safe','...test...' — scan greps whole file text. Note existing translations legitimately contain 'N=64' (n=64 safe) and 'Stress Test' badge. New verifier under tests/ is NOT scanned.",
+    "False-claim scans: never add 'consulted once', bare '0 µs', or untagged '0.665' anywhere in src (P4 :798-820, cleanroom D11).",
+    "D22 counts are SOURCE substring counts in PolicyRacePanel.tsx (cleanroom:1576-1581): 'Applies live — no reset' >=2, 'Setting change — restarts the run' >=3. Moving fault deck to StochasticLabPanel.tsx BREAKS cleanroom D22 (it reads panelText only :1463). Fix options: (a) keep fault deck JSX in PolicyRacePanel.tsx and render <AdvancedControls> wrapper there (recommended — lab panel owns toolbar/trial, PolicyRacePanel owns drawer content), or (b) selector-only cleanroom update to count both files. Prefer (a).",
+    "D18/D19/D16 similarly read PolicyRacePanel.tsx source (cleanroom:1538-1564): keep t('Snapshot SLA_v3'), border-emerald-300/border-rose-300, Right/Left wins/Tie, provenance t('V1-Aligned...') strings IN PolicyRacePanel.tsx file. Scoreboard stays in PolicyRacePanel (restyled), lab panel is separate section below/above in sandbox branch.",
+    "CDP Step-4 geometry: cleanroom tileCenterFor hardcodes computeLayout constants + cols=8/rows=8 for N=64 (cleanroom:2305-2327). Any ArbitrationStage layout constant change (pad/topPad/leftW/gateW/grid offsets :220-262) breaks Phase-A clicks (Phase-B dense scan + SR fallback rescue but record MINOR). Keep geometry byte-stable; palette-only edits inside draw code.",
+    "Walkthrough Step4 vs lab: App enterWalkthroughStep sandbox branch (:35-39) must clear labActive else Step4 builds stochastic runner and P4/cleanroom Step4 preset expectations (large_n N64 preset, canvas N64 tiles) break. Digit keys 1-4 (App:198-208) route through same function — keep.",
+    "Seed input is HTMLInputElement: existing App keyboard guard (:140-149) already ignores Space/G/L/T/I inside it — lab seed field inherits safety. But digit keys 1-4 also guarded by same early return. Good; do not add lab-specific keydown listener (P4 checks PlaybackBar has none; App is sole global listener).",
+    "Scramble determinism across Node/browser: use only Math.imul/>>>0 u32 ops (V8 exact); avoid Math.random, avoid Object.values order (fixed key lists), avoid locale number formatting in fingerprint. Node verifier + browser must produce identical fingerprints for same seed — S5 asserts UI fingerprint hex equals S1 Node-generated hex for 20270101 storm (cross-runtime determinism proof).",
+    "Reset semantics: SandboxEnv.reset clears faults to nominal (:712) but schedule is config-immutable — lab Reset must REBUILD runner (controller resetSandbox pattern :1930-1947) not call env.reset() alone, or manual clicks silently persist via faultsRef. Document in UI: Reset clears manual faults.",
+    "Performance honesty: Tier3 10-seed browser run may exceed 2s on weak hosts (N=64 worst). Async chunking + progress is the mitigation; verifier timeouts generous (60s poll). Do NOT reduce ticks below 192 in trial defaults to hit target — spec fixes 192.",
+    "P5 untracked accounting: web_demo/reports/v21_w1_architecture_plan.json itself + verify_v21 file + new src files are 'unexpected untracked' until allowlist/commit decision (verify_phase5:121-131,1693-1708). Primary must handle before claiming P5 PASS; never claim P5 pass with defects present.",
+    "Emoji seed button: '🎲 New Seed' as i18n KEY — ensure file encoding UTF-8, CDP textContent trim comparison includes emoji+space exactly. VI value keeps emoji prefix identically."
+  ],
+  "recommended_file_ownership": {
+    "trackA_engine_owner": "NEW web_demo/src/engine/stochasticLab.ts (generator, scramble, StochasticRaceRunner, trial APIs) + EDIT web_demo/src/engine/sandboxEnv.ts ONLY E1-E4 (N widen, clips, schedule config/precompute, scratch fields). Forbidden: shadowNetV2.ts, types.ts, shadowRace.ts, rpq.ts, replayTypes.ts, index.ts, public/models, public/traces.",
+    "trackB_ui_owner": "EDIT web_demo/src/components/TopBar.tsx (tabs+palette), WalkthroughBanner.tsx (palette only), PolicyRacePanel.tsx (Part1 pills, scoreboard restyle, Advanced drawer host keeping fault-deck verbatim), BrainInspector.tsx (colors only), ArbitrationStage.tsx (colors only), TelemetryStrip.tsx (colors only), PaperInfoDrawer.tsx (minor chrome only), App.tsx (lab wiring + keyboard literals preserved), src/index.css (tokens), src/hooks/useSimulationController.ts (lab slice; keep 'probe: null' + stepRaceWithProbe body strings), src/i18n/translations.ts (append keys both dicts). NEW web_demo/src/components/StochasticLabPanel.tsx (toolbar/fingerprint/trial rows/aggregate/progress). Forbidden: engine files (Track A), walkthroughSteps.ts bindings, REPLAY_SCENARIO_META/SANDBOX_PRESETS constants.",
+    "primary_agent": "Persist this plan to web_demo/reports/v21_w1_architecture_plan.json; NEW web_demo/tests/verify_v21_stochastic_lab.mjs; selector-only edits: verify_phase5 allowlist (+v21_ prefixes), cleanroom enSeen regex (+Paper Replay) IF needed; sequential typecheck/build + P3/P4/P5/cleanroom/v21 runs; git. QA gate bf-qa-code+bf-qa-audit parallel after edits per qa-loop.md.",
+    "disjointness": "Track A files ∩ Track B files = ∅. Controller (Track B) consumes stochasticLab API (Track A) via documented signatures above — implement API stub types first if parallelizing."
+  },
+  "wall_s_source": "measured: OpenCode session message span 2027-01-01T00:23:12Z..00:26:16Z (183.953 s)",
+  "worker_reported_wall_s": 1200
+}

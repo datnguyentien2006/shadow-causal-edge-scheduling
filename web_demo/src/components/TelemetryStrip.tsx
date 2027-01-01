@@ -10,11 +10,11 @@ const PILLAR_KEYS = ['fresh', 'back', 'plrOff', 'plrOn', 'undel'] as const;
 type PillarKey = (typeof PILLAR_KEYS)[number];
 
 const PILLAR_COLORS: Record<PillarKey, string> = {
-  fresh: '#0EA5E9',
-  back: '#F59E0B',
-  plrOff: '#FB7185',
-  plrOn: '#E11D48',
-  undel: '#8B5CF6',
+  fresh: '#2563EB',
+  back: '#D97706',
+  plrOff: '#DC2626',
+  plrOn: '#DC2626',
+  undel: '#94A3B8',
 };
 
 const VIEW_W = 960;
@@ -205,7 +205,7 @@ export function TelemetryStrip({ controller }: TelemetryStripProps): JSX.Element
             <path
               d={leftLinePath()}
               fill="none"
-              stroke="#818CF8"
+              stroke="#64748B"
               strokeWidth={2}
               strokeDasharray="6 4"
               vectorEffect="non-scaling-stroke"
@@ -263,7 +263,7 @@ export function TelemetryStrip({ controller }: TelemetryStripProps): JSX.Element
           </span>
         ))}
         <span className="inline-flex items-center gap-1 tabular-nums">
-          <span className="inline-block h-0.5 w-4 bg-[#818CF8]" />
+          <span className="inline-block h-0.5 w-4 bg-slate-500" />
           {t('Left total {value}', { value: leftCumSla.toFixed(2) })}
         </span>
       </div>

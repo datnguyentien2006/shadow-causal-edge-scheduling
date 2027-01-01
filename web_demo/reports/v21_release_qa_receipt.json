@@ -1,0 +1,623 @@
+{
+  "schema": "v21_release_qa_receipt_v1",
+  "generated_utc": "2027-01-01T01:14:13Z",
+  "wall_s": 0.021,
+  "wall_s_note": "Primary agent to replace null with measured persistence wall_s when writing this file verbatim. bf-qa-audit synthesis was read-only re-read/hash/git inspection only (final re-reads 2027-01-01T01:13:35Z-01:14:13Z); no timed build/train run was performed by the auditor, so no wall_s is fabricated here.",
+  "branch": "v2-adapter-ai",
+  "head": "de3edf11e89e0b10b88105e87a49fb36a32c920f",
+  "baseline": "de3edf1 (V2.1 changes uncommitted; staged empty at synthesis)",
+  "release_decision": "GO",
+  "critical_count": 0,
+  "major_count": 0,
+  "minor_count": 6,
+  "minor_count_definition": "Formal MINOR findings in disk receipts: cleanroom_oracle 5 MINOR + cleanroom_e2e CR-04 1 MINOR = 6. Additional non-gate empirical limitations are listed under minor_disclosures and are not receipt defects (all verifier defects arrays are empty).",
+  "empirical_150seed_summary": {
+    "receipt_path": "web_demo/reports/v21_stochastic_150seed_receipt.json",
+    "receipt_bytes": 270500,
+    "receipt_sha256": "de829fcb24faa3a5674ba7d66786ceaf8474250762306916afc93a4a46b5c436",
+    "wall_s": 64.5930908,
+    "pass": true,
+    "defects": [],
+    "design": "calm seeds 1001-1050, dynamic 2001-2050, storm 3001-3050; comparators fixed_c2, rpq, v22c_trust_off, scrambled_v22c; 192 ticks each; spot v22c_m1 count 5 per tier",
+    "gates": {
+      "calm_zero_harm_no_invariant_or_runaway": true,
+      "dynamic_beats_fixed_c2": true,
+      "dynamic_beats_scrambled": true,
+      "storm_beats_fixed_c2": true,
+      "storm_beats_scrambled": true,
+      "storm_trust_on_beats_trust_off": true
+    },
+    "matrix": {
+      "calm": {
+        "fixed_c2": {
+          "wins": 3,
+          "ties": 46,
+          "losses": 1,
+          "mean_delta_sla": 0.00822318713104756,
+          "median_delta_sla": 0,
+          "p95_delta_sla": 0,
+          "total_violations": 0
+        },
+        "rpq": {
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "mean_delta_sla": 2.220446049250313e-18,
+          "median_delta_sla": 0,
+          "p95_delta_sla": 0,
+          "total_violations": 0
+        },
+        "v22c_trust_off": {
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "mean_delta_sla": 0,
+          "median_delta_sla": 0,
+          "p95_delta_sla": 0,
+          "total_violations": 0
+        },
+        "scrambled_v22c": {
+          "wins": 0,
+          "ties": 48,
+          "losses": 2,
+          "mean_delta_sla": 6.709900461032703e-08,
+          "median_delta_sla": 0,
+          "p95_delta_sla": 0,
+          "total_violations": 0
+        }
+      },
+      "dynamic": {
+        "fixed_c2": {
+          "wins": 39,
+          "ties": 0,
+          "losses": 11,
+          "mean_delta_sla": -0.8792813393545561,
+          "median_delta_sla": -1.3942658884770776,
+          "p95_delta_sla": 8.213094137610202,
+          "total_violations": 0
+        },
+        "rpq": {
+          "wins": 31,
+          "ties": 2,
+          "losses": 17,
+          "mean_delta_sla": -0.7437326985794926,
+          "median_delta_sla": -0.009421349254126632,
+          "p95_delta_sla": 0.9689624979014724,
+          "total_violations": 0
+        },
+        "v22c_trust_off": {
+          "wins": 0,
+          "ties": 28,
+          "losses": 22,
+          "mean_delta_sla": 2.3202878506683593,
+          "median_delta_sla": 0,
+          "p95_delta_sla": 11.137954349281724,
+          "total_violations": 0
+        },
+        "scrambled_v22c": {
+          "wins": 31,
+          "ties": 2,
+          "losses": 17,
+          "mean_delta_sla": -0.8817145111441266,
+          "median_delta_sla": -0.03380597129291285,
+          "p95_delta_sla": 0.42254433685585013,
+          "total_violations": 0
+        }
+      },
+      "storm": {
+        "fixed_c2": {
+          "wins": 40,
+          "ties": 0,
+          "losses": 10,
+          "mean_delta_sla": -0.32853340242061113,
+          "median_delta_sla": -0.37976062243182795,
+          "p95_delta_sla": 0.4347808491606351,
+          "total_violations": 0
+        },
+        "rpq": {
+          "wins": 35,
+          "ties": 0,
+          "losses": 15,
+          "mean_delta_sla": -0.46813856014791994,
+          "median_delta_sla": -0.07548751336632176,
+          "p95_delta_sla": 0.1293929259713842,
+          "total_violations": 0
+        },
+        "v22c_trust_off": {
+          "wins": 22,
+          "ties": 18,
+          "losses": 10,
+          "mean_delta_sla": -0.29428555376589016,
+          "median_delta_sla": 0,
+          "p95_delta_sla": 0.40179964035120364,
+          "total_violations": 0
+        },
+        "scrambled_v22c": {
+          "wins": 39,
+          "ties": 0,
+          "losses": 11,
+          "mean_delta_sla": -0.49335452109029004,
+          "median_delta_sla": -0.1731173740748595,
+          "p95_delta_sla": 0.14961571935513263,
+          "total_violations": 0
+        }
+      }
+    },
+    "spot_v22c_m1": {
+      "calm": {
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "mean_delta_sla": 0,
+        "total_violations": 0
+      },
+      "dynamic": {
+        "wins": 0,
+        "ties": 0,
+        "losses": 5,
+        "mean_delta_sla": 1.369880478687179,
+        "total_violations": 0
+      },
+      "storm": {
+        "wins": 1,
+        "ties": 0,
+        "losses": 4,
+        "mean_delta_sla": 0.11858986217967563,
+        "total_violations": 0
+      }
+    },
+    "generator_ranges_observed": {
+      "calm": {
+        "N_min": 8,
+        "N_max": 20,
+        "avg_load_ratio_max": 0.674011166666666
+      },
+      "dynamic": {
+        "N_min": 12,
+        "N_max": 36,
+        "avg_load_ratio_max": 0.9467001947346291
+      },
+      "storm": {
+        "N_min": 24,
+        "N_max": 64,
+        "avg_load_ratio_max": 0.9799766884940952,
+        "storm_outage_fraction_min": 0.15217391304347827,
+        "storm_outage_fraction_max": 0.28
+      }
+    },
+    "scramble": {
+      "pass": true,
+      "params_original": 6023,
+      "params_scrambled": 6023,
+      "changed_positions": 6017,
+      "changed_fraction": 0.9990038186950025,
+      "per_tensor_abs_multiset_mismatches": 0,
+      "non_finite": 0,
+      "original_disk_sha256_ok": true
+    },
+    "crn_and_invariants": "4 spot worlds (calm1001, dynamic2001, storm3001, storm20270101): exog_max_abs_diff 0.0, nonfinite 0, negative_queue_ticks 0, trust_violation_ticks 0, max_pillar_drift 0, all pass true; per-cell total_violations 0 across all 12 matrix cells (auditor recomputed W/T/L, mean, median from per-seed rows: exact match)",
+    "determinism": {
+      "leftSla_equal": true,
+      "rightSla_equal": true,
+      "deltaSla_equal": true,
+      "pass": true
+    },
+    "auditor_recomputation": "Independently recomputed wins/ties/losses (winner right=tie-break at 1e-12), mean and median delta SLA from all 600 per-seed rows; all matched stored aggregates exactly. Calm worst single delta +0.4159010758255164 (seed 1015 vs fixed_c2) - no catastrophic regression."
+  },
+  "edge_cdp_pass": true,
+  "browser_cdp": {
+    "receipt_path": "web_demo/reports/v21_stochastic_and_cdp_receipt.json",
+    "receipt_bytes": 19004,
+    "receipt_sha256": "6622f9011740b7cc4d74fe47b87f7bae4b7a6b87a89a4871321c9a92800ac45a",
+    "wall_s": 64.5930908,
+    "skipped": false,
+    "browser_cdp_status": "connected",
+    "browser_exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "console_error_count": 0,
+    "pageerror_count": 0,
+    "failed_app_request_count": 0,
+    "favicon_404_count": 1,
+    "favicon_note": "1 favicon 404 excluded from failed_app_request_count; disclosed, non-app",
+    "part1_pass": true,
+    "part1": "4 scenarios clicked with pills true; Step3 tick192 frame 5/24 (frame4_tick192 true); svg_overlap_max_area 0",
+    "part2_pass": true,
+    "part2": "auto initial seed 2253739436 fingerprint fp:fe6807ce; New Seed changed to 3498655581; custom seed 20270101 Node hash match (dynamic fp:add9fd5d); 3 tiers hash match (calm fp:92bda6eb, dynamic fp:add9fd5d, storm fp:916a3f50 + hash_matches_node true); comparator set to scrambled_v22c; Run 10 seeds completed 10 rows with winRate+aggregate+zeroViolations; row #3 seed 20270103 loaded, hash match (fp:0b481322), rows still 10",
+    "i18n": {
+      "vi_seen": true,
+      "en_seen": true
+    },
+    "true_believed": {
+      "believed_pressed_after": "true",
+      "true_pressed_after": "true"
+    },
+    "advanced": {
+      "collapsed_by_default": true,
+      "expanded_slider_present": true,
+      "re_collapsed": true
+    },
+    "canvas_click": {
+      "method": "canvas_mouse_click",
+      "node_id": 20,
+      "attempts": 1,
+      "toggled_live": true,
+      "persisted_after_1_2s": true,
+      "pass": true,
+      "mechanism": "real CDP Input.dispatchMouseEvent mouseMoved/mousePressed/mouseReleased on CANVAS element (verifier lines 1172-1176); skipped CDP cannot pass (line 1438: pass = basePass && !SKIP_CDP && cdpResult.pass)"
+    },
+    "palette_pass": true,
+    "profile_removed": true
+  },
+  "ui_minimalism_verified": true,
+  "scorecard": {
+    "P1_ts_parity": {
+      "receipt": "web_demo/reports/phase1_ts_parity_receipt.json",
+      "bytes": 21476,
+      "sha256": "717620e85e7e0ebd6b10d471a0b9cf9d7a4bc2a108462afbdfbf2b78838cde1c",
+      "wall_s": 7.8746799000000465,
+      "generated_utc": "2027-01-01T01:13:35Z",
+      "overall_pass": true,
+      "defects": [],
+      "max_abs_diff": 3.3306690738754696e-16,
+      "tolerance": 1e-12,
+      "checks_all_true": true
+    },
+    "P2_replay_sandbox": {
+      "receipt": "web_demo/reports/phase2_verification_receipt.json",
+      "bytes": 8726,
+      "sha256": "484340666156b3183cfe992f8b33a91f37bba2ec34e2939b507da96125304af4",
+      "wall_s": 8.645172,
+      "generated_utc": "2027-01-01T01:13:47.119Z",
+      "overall_pass": true,
+      "defects": [],
+      "max_abs_diff": 1.1102230246251565e-16,
+      "locked_test_tokens_zero": true,
+      "checks_all_true": true
+    },
+    "P3_ui_controller": {
+      "receipt": "web_demo/reports/phase3_verification_receipt.json",
+      "bytes": 11962,
+      "sha256": "fdb83f3e559e04a3837f77cb7e26b543c6f88c03b2ea105a74e0a90adf0c21c0",
+      "wall_s": 1.0774412,
+      "generated_utc": "2027-01-01T01:13:51.326Z",
+      "overall_pass": true,
+      "defects": [],
+      "live_parity_max_abs_diff": 1.1102230246251565e-16,
+      "locked_token_scan_pass": true,
+      "locked_files_scanned": 25,
+      "checks_all_true": true
+    },
+    "P4_walkthrough_i18n": {
+      "receipt": "web_demo/reports/phase4_verification_receipt.json",
+      "bytes": 38876,
+      "sha256": "6fb10d02bf1181f2850700205ff9851ea5948951321aef2b2e41ece82da7b345",
+      "wall_s": 0.2978084,
+      "generated_utc": "2027-01-01T01:13:54.564Z",
+      "overall_pass": true,
+      "defects": 0,
+      "i18n_en_vi_keys": 382,
+      "paper_facts_pass": true,
+      "frozen12_pass": true,
+      "locked_token_scan_pass": true
+    },
+    "P5_deploy_readiness": {
+      "receipt": "web_demo/reports/phase5_verification_receipt.json",
+      "bytes": 51710,
+      "sha256": "8bce6aabbf860ddfe9f920546272e9e6feda8ecedf79bc10e8de6b74eba3d173",
+      "wall_s": 1.1877354,
+      "generated_utc": "2027-01-01T01:13:58.526Z",
+      "overall_pass": true,
+      "defects": 0,
+      "checks": {
+        "workflow": true,
+        "http_subpath": true,
+        "dist_audit": true,
+        "readme": true,
+        "git_hygiene": true,
+        "temp_cleanup": true
+      }
+    },
+    "cleanroom_oracle": {
+      "receipt": "web_demo/reports/cleanroom_oracle_receipt.json",
+      "bytes": 118903,
+      "sha256": "3444ad8dd624b2846be8f015d6cc1cd51a1fb45748de42e67d9ed41914cd53e1",
+      "wall_s": 94.08328890800476,
+      "counts_by_severity": {
+        "VERIFIED_TRUE": 21,
+        "MINOR": 5,
+        "CRITICAL": 0,
+        "MAJOR": 0
+      },
+      "locked_splits_accessed": false,
+      "errors": [],
+      "g12_max_absdiff": 6.938893903907228e-18,
+      "g13_max_absdiff": 4.336808689942018e-19,
+      "x2_max_absdiff": 0.0,
+      "twin_strict_gate": "gated channels g0..g14,g16,g17,x0..x9,rbBase bit-exact until report (earliest strict divergence macro 23); g15 excluded as causally legal sink throughput"
+    },
+    "cleanroom_e2e_ui": {
+      "receipt": "web_demo/reports/cleanroom_e2e_ui_receipt.json",
+      "bytes": 162801,
+      "sha256": "29fe6c1a82b734df68756473416e271b5e740c3eb246867a5f52c3e0e8802d93",
+      "wall_s": 27.2597477,
+      "generated_utc": "2027-01-01T01:16:00Z",
+      "pillar_pass": {
+        "pillar1": true,
+        "pillar2": true,
+        "pillar3": true,
+        "pillar4": true,
+        "pillar5": true
+      },
+      "findings_by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 1,
+        "VERIFIED_TRUE": 7
+      },
+      "defects": [],
+      "browser_cdp_status": "connected",
+      "locked_split_data_accessed": false,
+      "condb_trust_on_wins": "192 delta -0.1359 and 1024 delta -0.5398 (trust-ON beats trust-OFF at both horizons)"
+    },
+    "stochastic_150seed": {
+      "pass": true,
+      "gates_all_true": true
+    },
+    "edge_cdp_v21": {
+      "pass": true,
+      "part1_pass": true,
+      "part2_pass": true,
+      "ui_minimalism_verified": true
+    }
+  },
+  "gate_rule_application": {
+    "rule": "GO iff critical_count==0 && major_count==0 AND all P1-P5 + cleanroom oracle + cleanroom E2E + 150-seed empirical audit + real Edge CDP PASS AND UI minimalism & 2-part flow verified AND all immutability seals hold; any failure/unverifiable gate -> NO-GO",
+    "applied": {
+      "critical_zero": true,
+      "major_zero": true,
+      "P1_P5_pass": true,
+      "cleanroom_oracle_pass": true,
+      "cleanroom_e2e_pass": true,
+      "empirical_150seed_pass": true,
+      "edge_cdp_pass": true,
+      "ui_minimalism_and_2part_verified": true,
+      "immutability_seals_hold": true
+    },
+    "decision": "GO (no gate failed; no gate unverifiable at synthesis 2027-01-01T01:14:13Z after QA-code receipt refresh at 01:13:35Z-01:13:58Z)"
+  },
+  "immutability": {
+    "branch": "v2-adapter-ai",
+    "head_unchanged": "de3edf11e89e0b10b88105e87a49fb36a32c920f",
+    "staged_count": 0,
+    "tracked_diffs_total": 21,
+    "tracked_diffs_outside_web_demo": 0,
+    "v1_freeze_guard": {
+      "checked": 11,
+      "matched": 11,
+      "pass": true,
+      "source": "phase5 receipt git_hygiene.v1_freeze_guard + phase3 freeze_check"
+    },
+    "frozen12": {
+      "checked": 12,
+      "matched": 12,
+      "pass": true,
+      "composition": "6 TS (types fe1e6ac9..., rpq 7dbcb9ef..., shadowNetV2 89a8ec9e..., replayTypes 77a07f69..., shadowRace 682c2a3c..., index 5af97726...) + model 164059B 55c14de8... + manifest + 4 traces; auditor re-hashed all 6 TS + model + manifest on disk: match"
+    },
+    "model_head_blob": {
+      "bytes": 164059,
+      "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "git_blob": "d6eaa4721a3802473bd03c2f3e3299980ca46278 (ls-tree HEAD)"
+    },
+    "gitattributes_package_unchanged": {
+      "web_demo/.gitattributes": "54B f0ec6cad05414767569d43a4d520c12e7db99f30c5a94ab44f3872b9352ddd70, not in HEAD diff",
+      "web_demo/package.json": "584B 2ea574485d899cefcac12c90cbebd665a8e3699bb1753647a436fc2820b9c4ca, not in HEAD diff",
+      "web_demo/package-lock.json": "59991B e191d36624669bdc9d3a174321261cd0fbd905bc05b5ae144995dd6d90fae673, not in HEAD diff"
+    },
+    "historical_w1_reports_unchanged": {
+      "phase3_w1_ui_contract.json": "61390B cd8c5b45be256e95db9b5fa1b702d7d436aee9753fb13e611eb612092534df3c",
+      "phase4_w1_ux_audit.json": "38795B bd21b444ff8c414b4442019d68a31a1d5e73ebc0c2054d2bc87d8a4d086d5b2e"
+    },
+    "tags_peeled": {
+      "v2-paper-lock-2026": "71f848495b888662249ee1f68dda9c9e132b46a2",
+      "v2-paper-release-2026": "83c42534e7eb3c2ecabb29e167bed02bc1dca683"
+    },
+    "untracked_outside_web_demo": 154,
+    "untracked_inside_web_demo_at_P5_run": [
+      "web_demo/reports/v21_stochastic_150seed_receipt.json",
+      "web_demo/reports/v21_stochastic_and_cdp_receipt.json",
+      "web_demo/reports/v21_w1_architecture_plan.json",
+      "web_demo/src/components/StochasticLabPanel.tsx",
+      "web_demo/src/engine/stochasticLab.ts",
+      "web_demo/tests/verify_v21_stochastic_lab.mjs"
+    ],
+    "untracked_inside_note": "This release receipt + truth report (v21_release_*) are created by the primary after synthesis and will add 2 inside-web_demo untracked paths; phase5 allowlist already permits web_demo/reports/v21_* prefix.",
+    "temp_dirs_at_synthesis": {
+      "web_demo/.parity_build": false,
+      "web_demo/.parity_build_v21": false,
+      "cleanroom_tmp": false,
+      "pycache_in_web_demo": false,
+      "fixtures_in_reports": false,
+      "note": ".parity_build/engine_p2.mjs was transiently present during parallel bf-qa-code run (~01:13Z) and removed before synthesis; P5 temp_cleanup true, parity_build_exists false"
+    },
+    "phase5_script_edit": "git diff of web_demo/tests/verify_phase5_deploy_readiness.mjs is ONLY untracked-allowlist additions (stochasticLab.ts, StochasticLabPanel.tsx, reports/v21_* prefix, tests/verify_v21_* prefix) + comment; no physics/parity/immutability/frozen weakening. Phase3/phase4/cleanroom verifier scripts: no diff vs HEAD (only their receipts changed).",
+    "sandboxEnv_authorized": "web_demo/src/engine/sandboxEnv.ts 67071B 1eb93c31... differs from historical snapshot f9eaa6ec... (38243B) with classification authorized_sandbox_v202 in P3/P4/P5 receipts; it is NOT part of frozen12 and this divergence is pre-authorized, disclosed, not a seal break."
+  },
+  "minor_disclosures": [
+    "ORACLE MINOR x4: natural fluid-vs-packet divergence (condA_fixed mean|delta g| 0.1073, condB_fixed 0.1817, condA_v22c 0.1073, condB_v22c 0.1817 over 64 macros, zero cloning) - FLUID_VS_PACKET_DISCRETIZATION_64MACRO, documented.",
+    "ORACLE MINOR x1 (F-C4): TS fluid admission is exact pro-rata, differs from V1 packet-order admission - documented solver MINOR.",
+    "E2E MINOR CR-04: 56-cell sweep ledger for v22c_cm64 (512 ticks): vs fixed_c2 1W/3L/4T; vs rpq 1W/3L/4T; vs v22c_m1 3W/4L/1T; vs v22c_trust_off 0W/0L/8T; vs v22c_rb_only 1W/3L/4T; vs v22c_node_only 0W/0L/8T. The curated presets favor the trained policy; the broad sweep does not - disclosed in receipt, defects [].",
+    "EMPIRICAL (non-gate): calm tier vs fixed_c2 is 3W/46T/1L, mean +0.00822318713104756 (worst seed 1015, max delta +0.4159) - a small single loss, not zero-harm vs fixed_c2 in the strictest sense; vs rpq calm is 0W/50T/0L mean ~0.0 (2.22e-18). Prompt calm gate (0 violations, mean vs rpq 0.0, no catastrophic regression) holds; the fixed_c2 calm mean is disclosed here so GO is not read as calm dominance over fixed_c2.",
+    "EMPIRICAL (non-gate): dynamic tier trust-ON does NOT beat trust-OFF (0W/28T/22L, mean +2.3202878506683593). The gated trust claim is storm-only (22W/18T/10L, mean -0.29428555376589016) plus cleanroom CondB presets; do not generalize trust benefit to dynamic tier.",
+    "EMPIRICAL (non-gate): spot v22c_m1 (5 seeds/tier): calm 0W/5T/0L mean 0; dynamic 0W/0L/5L mean +1.36988 (M=1 wins all 5 spot seeds); storm 1W/0T/4L mean +0.11859. V2.1 spot does not independently prove M=64>M=1; cadence claim rests on replay_03/paper aggregate (-0.185 pts, modest) as labeled in P4 walkthrough step 3.",
+    "DESIGN EVOLUTION: v21_w1_architecture_plan.json (wall 183.953s, 2027-01-01T00:25:23Z) specified storm waves generically (storm fraction [0.15,0.28]); final stochasticLab.ts implements bounded periodic ROTATING storm (3-5 macro waves, contiguous block rotating by its own width, 15-28% nodes, lines 469-489) with bounded periodic burst/derating pulses. Final design is what was tested (150-seed + CDP); W1 text is superseded on storm structure - disclosed, all final bounds verified in receipt ranges_observed.",
+    "CDP: favicon_404_count 1 excluded from failed_app_request_count 0. Console/pageerror/failed-app all 0 in both V2.1 CDP receipt and cleanroom E2E browser section.",
+    "SANDBOX A-07/C-06: NOT present in refreshed V2.1 receipts (oracle/E2E/P1-P5/stochastic). IDs appear only in historical cleanroom_final_verdict_receipt.json (2026-12-29, pre-V2.1). No A-07/C-06 claim is made for V2.1; absence disclosed rather than silently assumed resolved.",
+    "GENERATOR AUDIT: stochasticLab.ts is RNG-driven from hashSeedInput(seed) XOR constant (line 415-416); no hardcoded seed->scenario table. Tier bounds in code: calm N8-20 rho0.48-0.66 pLoss0-0.04; dynamic N12-36 rho0.70-0.84 pLoss0.05-0.14; storm N24-64 rho0.72-0.86 pLoss0.15-0.28. Avg-load guard meanLoad < 0.98*meanCap (line 228); observed avg_load_ratio_max calm 0.674, dynamic 0.947, storm 0.980. Verifier loops all COUNT=50 seeds per tier x 4 comparators unfiltered (finishTrialCell recomputes winner/violations per row; losses/ties retained in rows).",
+    "LOCKED SPLITS: P1 fixtures locked_test_access none; P2 locked_test_tokens_zero true; P3/P4 locked_token_scan pass (25 files, hits [] with only classified word:test exclusions: required locked-test tag copy, badge copy, regex .test calls); oracle locked_splits_accessed false; E2E locked_split_data_accessed false. Auditor opened no locked split file. Paper-information references to locked-test/ghent aggregates in UI copy are tagged aggregates already present in frozen paper facts (P4 paper_facts pass), not new evaluation."
+  ],
+  "verified": [
+    "Branch v2-adapter-ai, HEAD de3edf11e89e0b10b88105e87a49fb36a32c920f, staged_count 0, tracked diffs 21 all inside web_demo/, outside diffs 0 (git rev-parse/diff/status at synthesis).",
+    "P1 parity max_abs_diff 3.3306690738754696e-16 < 1e-12, overall_pass true, defects [] (refreshed receipt 01:13:35Z, sha 717620e8...).",
+    "P2 max_abs_diff 1.1102230246251565e-16, overall_pass true, defects [] (01:13:47Z).",
+    "P3 live parity 1.1102230246251565e-16, freeze 11/11 + frozen12 12/12, locked scan pass, overall_pass true (01:13:51Z).",
+    "P4 i18n 382/382 keys equal, paper_facts pass, frozen12 pass, locked scan pass, overall_pass true (01:13:54Z).",
+    "P5 all checks true (workflow/http_subpath/dist_audit/readme/git_hygiene/temp_cleanup), overall_pass true (01:13:58Z); tags peeled match expected; V1 freeze 11/11; frozen12 12/12; model HEAD blob 164059B 55c14de8...; temp_artifacts pass.",
+    "Cleanroom oracle: 21 VERIFIED_TRUE / 5 MINOR / 0 CRITICAL / 0 MAJOR; g12 6.94e-18, g13 4.34e-19, x2 0.0; twin strict-gated channels bit-exact pre-report, g15 excluded as legal sink; locked_splits_accessed false.",
+    "Cleanroom E2E: pillars 5/5 pass, 0 CRITICAL/0 MAJOR, 1 MINOR (CR-04), defects []; browser_cdp connected, Edge exe, console/pageerror/failed 0, real canvas_mouse_click node27 increment persisted 1s; CondB trust-ON wins at 192 and 1024.",
+    "150-seed empirical: auditor recomputed all 12 cells from per-seed rows (W/T/L, mean, median exact); gates dynamic>fixed_c2 (39W mean -0.879), dynamic>scrambled (31W mean -0.882), storm>fixed_c2 (40W mean -0.329), storm>scrambled (39W mean -0.493), storm trust-ON>trust-OFF (22W/10L mean -0.294) all hold across full 50-seed tiers; total_violations 0 in all cells; CRN exog diff 0.0, drift 0, nonfinite/negative/trust violations 0 in spot worlds; scramble 6017/6023 changed, multiset preserved.",
+    "Edge CDP V2.1: connected, Edge exe C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe, console/pageerror/failed-app 0, Part1 4 scenarios + Step3 tick192 pass, SVG overlap 0, Part2 auto/New/custom 20270101 + 3 tiers Node hash match, scrambled comparator, Run-10 rows aggregate, row3 seed 20270103 load+hash, EN/VI, True/Believed, Advanced collapsed->expanded->re-collapsed, canvas_mouse_click node20 persisted 1.2s, palette pass, profile removed.",
+    "Immutability: 11/11 V1 freeze, 12/12 frozen (6 TS re-hashed by auditor match P3 inputs), model/manifest/traces bit-identical, .gitattributes/package/package-lock not in HEAD diff, historical W1 reports byte-identical to expected (61390B cd8c5b45..., 38795B bd21b444...), tags unchanged, 154 outside untracked untouched, 6 inside untracked at P5 run exactly the V2.1 new files.",
+    "Phase5 script edit is allowlist-only (git diff inspected); phase3/phase4/cleanroom verifier scripts unchanged vs HEAD; V2.1 verifier is unfiltered (all 50 seeds/tier retained, per-row recomputation) and CDP-skip cannot pass."
+  ],
+  "unverified_or_pending": [
+    "wall_s for this release receipt is null pending primary-agent measured persistence timing (see wall_s_note); all input receipt wall_s values are measured disk values re-read at synthesis.",
+    "bf-qa-code parallel verdict was not read by this auditor (independent zero-trust review from disk evidence only, per Wave 4 instructions); GO here is the audit gate only and primary must still require bf-qa-code PASS before declaring the phase complete per qa-loop.md.",
+    "GitHub Pages live deployment and production browser behavior outside local Edge CDP are not verified by disk receipts (P5 verifies workflow + local subpath HTTP only)."
+  ],
+  "not_done_or_blocked": [
+    "No commit/push performed (staged empty, HEAD still de3edf1) - release persistence/commit is the primary agent's step after both QA gates, pending operator approval per standing rules.",
+    "This audit did not open any locked split (test/crossnode/ghent_unseen/test_N32) and performed no model evaluation/tuning on locked data.",
+    "No Phase 4 locked-split authorization is asserted or implied by this GO; V2.1 GO covers web_demo paper-replay + unseen-random-lab stochastic feature only."
+  ],
+  "limits": [
+    "Empirical claims are bounded to the V2.1 stochastic generator tiers/seeds tested (calm/dynamic/storm, 1001-1050/2001-2050/3001-3050, 192 ticks) and the frozen v22c weights; they do not extend to locked paper splits, Ghent unseen, or N=100 training distribution.",
+    "Spot v22c_m1 uses only 5 seeds/tier and favors M=1 on dynamic/storm spots (see minor_disclosures); cadence superiority is not established by V2.1 spot data.",
+    "Trust-ON benefit is tier/preset dependent (storm + CondB presets pass; dynamic tier trust-OFF is better on mean) - see minor_disclosures.",
+    "Fluid TS sandbox intentionally diverges from V1 packet kernel in natural rollouts (oracle MINORs); browser parity claims are TS-vs-Python-transcription and replay-bundle parity, not bit-parity with the Java packet kernel on natural trajectories."
+  ],
+  "inputs": [
+    {
+      "path": "web_demo/reports/v21_stochastic_150seed_receipt.json",
+      "bytes": 270500,
+      "sha256": "de829fcb24faa3a5674ba7d66786ceaf8474250762306916afc93a4a46b5c436",
+      "wall_s": 64.5930908
+    },
+    {
+      "path": "web_demo/reports/v21_stochastic_and_cdp_receipt.json",
+      "bytes": 19004,
+      "sha256": "6622f9011740b7cc4d74fe47b87f7bae4b7a6b87a89a4871321c9a92800ac45a",
+      "wall_s": 64.5930908
+    },
+    {
+      "path": "web_demo/reports/v21_w1_architecture_plan.json",
+      "bytes": 72922,
+      "sha256": "6d7a9b51e2f61b4c9156837589b70b1306f642aaff44d16ec3a01ef114c29670",
+      "wall_s": 183.953
+    },
+    {
+      "path": "web_demo/reports/phase1_ts_parity_receipt.json",
+      "bytes": 21476,
+      "sha256": "717620e85e7e0ebd6b10d471a0b9cf9d7a4bc2a108462afbdfbf2b78838cde1c",
+      "wall_s": 7.8746799000000465
+    },
+    {
+      "path": "web_demo/reports/phase2_verification_receipt.json",
+      "bytes": 8726,
+      "sha256": "484340666156b3183cfe992f8b33a91f37bba2ec34e2939b507da96125304af4",
+      "wall_s": 8.645172
+    },
+    {
+      "path": "web_demo/reports/phase3_verification_receipt.json",
+      "bytes": 11962,
+      "sha256": "fdb83f3e559e04a3837f77cb7e26b543c6f88c03b2ea105a74e0a90adf0c21c0",
+      "wall_s": 1.0774412
+    },
+    {
+      "path": "web_demo/reports/phase4_verification_receipt.json",
+      "bytes": 38876,
+      "sha256": "6fb10d02bf1181f2850700205ff9851ea5948951321aef2b2e41ece82da7b345",
+      "wall_s": 0.2978084
+    },
+    {
+      "path": "web_demo/reports/phase5_verification_receipt.json",
+      "bytes": 51710,
+      "sha256": "8bce6aabbf860ddfe9f920546272e9e6feda8ecedf79bc10e8de6b74eba3d173",
+      "wall_s": 1.1877354
+    },
+    {
+      "path": "web_demo/reports/cleanroom_oracle_receipt.json",
+      "bytes": 118903,
+      "sha256": "3444ad8dd624b2846be8f015d6cc1cd51a1fb45748de42e67d9ed41914cd53e1",
+      "wall_s": 94.08328890800476
+    },
+    {
+      "path": "web_demo/reports/cleanroom_e2e_ui_receipt.json",
+      "bytes": 162801,
+      "sha256": "29fe6c1a82b734df68756473416e271b5e740c3eb246867a5f52c3e0e8802d93",
+      "wall_s": 27.2597477
+    },
+    {
+      "path": "web_demo/tests/verify_v21_stochastic_lab.mjs",
+      "bytes": 85486,
+      "sha256": "9377beb1de11056c58d4c081a0c89f9533b49ac6b2cfef69408fceb65f241c2a",
+      "wall_s": null
+    },
+    {
+      "path": "web_demo/src/engine/stochasticLab.ts",
+      "bytes": 38083,
+      "sha256": "cd547c481771f0eedab8ad2ee43e9ebaf9dd628738ba39ccf3b5fded0d65de51",
+      "wall_s": null
+    },
+    {
+      "path": "web_demo/src/components/StochasticLabPanel.tsx",
+      "bytes": 13359,
+      "sha256": "2e95268952ae47ce06921a58db7c93c9d72ece51373872ca80d3a22dc378f43d",
+      "wall_s": null
+    },
+    {
+      "path": "web_demo/src/engine/sandboxEnv.ts",
+      "bytes": 67071,
+      "sha256": "1eb93c311c255ac7edeb01468f2161cae215f92a308355f79b87d72e7dcf1a57",
+      "wall_s": null
+    },
+    {
+      "path": "web_demo/tests/verify_phase5_deploy_readiness.mjs",
+      "bytes": 84126,
+      "sha256": "2f66f666a87b2c44ba437ca667a909b2f622a453f0ed61e102a337f189723659",
+      "wall_s": null
+    },
+    {
+      "path": "web_demo/public/models/v22c_pilot_best.json",
+      "bytes": 164059,
+      "sha256": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
+      "wall_s": null
+    },
+    {
+      "path": "web_demo/public/traces/manifest.json",
+      "bytes": 4168,
+      "sha256": "c58764bb669e4f166f12ec8739a4a4bfee3799098bb674a87b1cab794fe3f9a3",
+      "wall_s": null
+    }
+  ],
+  "qa_code_binding": {
+    "verdict": "BF-QA-CODE: PASS",
+    "defects_found": {
+      "CRITICAL": 0,
+      "MAJOR": 0,
+      "MINOR": 0
+    },
+    "independent_reruns_all_rc0": true,
+    "reruns": {
+      "typecheck_rc": 0,
+      "build_rc": 0,
+      "build_js_gzip_bytes": 140422,
+      "build_css_gzip_bytes": 7954,
+      "p1_max_abs_diff": 3.331e-16,
+      "p2_max_abs_diff_overall": 1.1102230246251565e-16,
+      "p2_defects": 0,
+      "p3_overall_pass": true,
+      "p4_overall_pass": true,
+      "p5_overall_pass": true,
+      "cleanroom_oracle": "21 VERIFIED_TRUE / 5 MINOR / 0 CRITICAL / 0 MAJOR",
+      "cleanroom_e2e": "pillars 5/5, 0 CRITICAL / 0 MAJOR, 1 MINOR CR-04, Edge CDP connected",
+      "v21_stochastic_lab": "ok:true, defects 0, warnings 0, all 6 empirical gates true, receipt150 sha de829fcb..., CDP receipt sha 6622f901...",
+      "canvas_click": "canvas_mouse_click, pass=true"
+    },
+    "non_blocking_observation": "inferComparator final fallback at stochasticLab.ts:736 returns scrambled_v22c only for a hypothetical plain-v22c-vs-v22c direct runner construction; unreachable through every defined comparator path (all five exercised and inferring correctly). Not a defect.",
+    "immutability": "HEAD de3edf1 unchanged; 0 diffs outside web_demo; 11/11 V1; 12/12 frozen; 154 outside untracked untouched; tags unchanged; temp absent"
+  },
+  "wall_s_method": "Numeric wall_s = measured span of the primary persistence pass (python time.perf_counter from load through double on-disk SHA-256 verification of all cited inputs; see primary_persistence_window_s). The read-only audit synthesis itself was not a timed verifier and the auditor supplied wall_s=null; no fabricated synthesis duration is claimed.",
+  "primary_persistence_window_s": 0.021,
+  "primary_persistence_utc": "2027-01-01T01:19:03Z",
+  "synthesis_final_pass_span_s": 0.021,
+  "primary_post_qa_refresh_note": "bf-qa-audit synthesized at 2027-01-01T01:14:13Z using the then-current refreshed receipts. In parallel bf-qa-code subsequently re-ran the cleanroom oracle, cleanroom E2E and V2.1 verifier, refreshing those three receipt files with identical pass verdicts/counts and new wall_s/hashes. This persisted receipt updates only those input hashes/bytes/wall_s to the final on-disk QA-code refresh values and keeps every audit conclusion unchanged; all cited inputs were re-hashed on disk during persistence."
+}

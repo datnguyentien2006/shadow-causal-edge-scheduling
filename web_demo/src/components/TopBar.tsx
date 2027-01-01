@@ -14,6 +14,9 @@ export interface TopBarProps {
   walkthroughActive: boolean;
   onToggleWalkthrough: () => void;
   onOpenPaperInfo: () => void;
+  labActive?: boolean;
+  onEnterLab?: () => void;
+  onLeaveLab?: () => void;
 }
 
 function BrandMark() {
@@ -26,14 +29,14 @@ function BrandMark() {
       aria-hidden="true"
       className="shrink-0"
     >
-      <line x1="5" y1="13" x2="13" y2="5" stroke="#38BDF8" strokeWidth="1.6" />
-      <line x1="5" y1="13" x2="13" y2="21" stroke="#FBBF24" strokeWidth="1.6" />
-      <line x1="13" y1="5" x2="21" y2="13" stroke="#34D399" strokeWidth="1.6" />
-      <line x1="13" y1="21" x2="21" y2="13" stroke="#818CF8" strokeWidth="1.6" />
-      <circle cx="5" cy="13" r="2.6" fill="#38BDF8" />
-      <circle cx="13" cy="5" r="2.4" fill="#34D399" />
-      <circle cx="13" cy="21" r="2.4" fill="#FBBF24" />
-      <circle cx="21" cy="13" r="2.8" fill="#818CF8" />
+      <line x1="5" y1="13" x2="13" y2="5" stroke="#64748B" strokeWidth="1.6" />
+      <line x1="5" y1="13" x2="13" y2="21" stroke="#94A3B8" strokeWidth="1.6" />
+      <line x1="13" y1="5" x2="21" y2="13" stroke="#2563EB" strokeWidth="1.6" />
+      <line x1="13" y1="21" x2="21" y2="13" stroke="#64748B" strokeWidth="1.6" />
+      <circle cx="5" cy="13" r="2.6" fill="#64748B" />
+      <circle cx="13" cy="5" r="2.4" fill="#2563EB" />
+      <circle cx="13" cy="21" r="2.4" fill="#94A3B8" />
+      <circle cx="21" cy="13" r="2.8" fill="#64748B" />
     </svg>
   );
 }
@@ -85,6 +88,9 @@ export function TopBar(props: TopBarProps) {
     walkthroughActive,
     onToggleWalkthrough,
     onOpenPaperInfo,
+    labActive = false,
+    onEnterLab,
+    onLeaveLab,
   } = props;
   const { locale, setLocale, t } = useLocale();
 
@@ -119,7 +125,7 @@ export function TopBar(props: TopBarProps) {
 
   const replayActive = mode === 'replay';
   const modeButtonBase =
-    'h-8 rounded px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500';
+    'h-8 rounded px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600';
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 dark:border-slate-800 dark:bg-slate-950/95">
@@ -146,26 +152,33 @@ export function TopBar(props: TopBarProps) {
           <button
             type="button"
             aria-pressed={replayActive}
-            onClick={() => onModeChange('replay')}
+            onClick={() => {
+              onLeaveLab?.();
+              onModeChange('replay');
+            }}
             className={
               replayActive
-                ? `${modeButtonBase} bg-sky-500 text-white shadow-sm`
+                ? `${modeButtonBase} bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900`
                 : `${modeButtonBase} text-slate-600 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-700`
             }
           >
-            {t('Exact Paper Replay')}
+            {t('1 · Paper Replay')}
           </button>
           <button
             type="button"
+            data-lab-active={labActive ? 'true' : 'false'}
             aria-pressed={!replayActive}
-            onClick={() => onModeChange('sandbox')}
+            onClick={() => {
+              onModeChange('sandbox');
+              onEnterLab?.();
+            }}
             className={
               !replayActive
-                ? `${modeButtonBase} bg-emerald-500 text-white shadow-sm`
+                ? `${modeButtonBase} bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900`
                 : `${modeButtonBase} text-slate-600 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-700`
             }
           >
-            {t('V1-Aligned 60-FPS Fluid Sandbox (Live 6,023-param ShadowNet-V2.2c)')}
+            {t('2 · Unseen Random Lab')}
           </button>
         </div>
 
@@ -186,9 +199,9 @@ export function TopBar(props: TopBarProps) {
         {status === 'ready' && (
           <span
             title={weightsSha256 ?? undefined}
-            className="flex h-8 shrink-0 items-center gap-2 rounded-md border border-emerald-300 bg-emerald-50 px-2.5 text-xs text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200"
+            className="flex h-8 shrink-0 items-center gap-2 rounded-md border border-slate-200/80 bg-white px-2.5 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
           >
-            <span className="sce-pulsing inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
+            <span className="sce-pulsing inline-block h-2 w-2 shrink-0 rounded-full bg-slate-400" />
             <span className="mono-num">{provenanceParts.join(' · ')}</span>
           </span>
         )}
@@ -213,9 +226,9 @@ export function TopBar(props: TopBarProps) {
           </span>
         ) : (
           <span className="flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-slate-300 bg-slate-50 px-2.5 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
-            <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
+            <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-slate-400" />
             <span>{t('Live Browser Inference Latency')}</span>
-            <span className="mono-num font-semibold text-emerald-600 dark:text-emerald-400">
+            <span className="mono-num font-semibold text-slate-700 dark:text-slate-200">
               {liveInferenceMs !== null && Number.isFinite(liveInferenceMs)
                 ? t('{ms} ms / tick', { ms: liveInferenceMs.toFixed(3) })
                 : '—'}
@@ -234,9 +247,9 @@ export function TopBar(props: TopBarProps) {
             aria-label={t('English')}
             title={t('English')}
             onClick={() => setLocale('en')}
-            className={`h-7 rounded px-2 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+            className={`h-7 rounded px-2 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
               locale === 'en'
-                ? 'bg-sky-500 text-white shadow-sm'
+                ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
                 : 'text-slate-600 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-700'
             }`}
           >
@@ -248,9 +261,9 @@ export function TopBar(props: TopBarProps) {
             aria-label={t('Vietnamese')}
             title={t('Vietnamese')}
             onClick={() => setLocale('vi')}
-            className={`h-7 rounded px-2 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+            className={`h-7 rounded px-2 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
               locale === 'vi'
-                ? 'bg-sky-500 text-white shadow-sm'
+                ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
                 : 'text-slate-600 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-700'
             }`}
           >
@@ -264,10 +277,10 @@ export function TopBar(props: TopBarProps) {
           aria-label={walkthroughActive ? t('Close Guided Tour') : t('Open Guided Tour')}
           title={walkthroughActive ? t('Close Guided Tour') : t('Open Guided Tour')}
           onClick={onToggleWalkthrough}
-          className={`flex h-8 shrink-0 items-center rounded-md border px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
+          className={`flex h-8 shrink-0 items-center rounded-md border px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
             walkthroughActive
-              ? 'border-emerald-500 bg-emerald-500 text-white shadow-sm'
-              : 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200 dark:hover:bg-emerald-900/60'
+              ? 'border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900'
+              : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
           }`}
         >
           {walkthroughActive ? t('Close Guided Tour') : t('Guided Tour (60s)')}
@@ -278,7 +291,7 @@ export function TopBar(props: TopBarProps) {
           aria-label={t('Paper & Parity')}
           title={t('Paper & Parity')}
           onClick={onOpenPaperInfo}
-          className="flex h-8 shrink-0 items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          className="flex h-8 shrink-0 items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
           {t('Paper & Parity')}
         </button>
@@ -288,7 +301,7 @@ export function TopBar(props: TopBarProps) {
           onClick={onToggleTheme}
           aria-label={t('Toggle dark/light theme')}
           title={t('Toggle dark/light theme')}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-slate-50 text-slate-600 transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-slate-50 text-slate-600 transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
         >
           {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
         </button>

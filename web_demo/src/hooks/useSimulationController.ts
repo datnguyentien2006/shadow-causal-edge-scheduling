@@ -20,6 +20,22 @@ import type {
   ShadowRaceSnapshot,
   StepOutput,
 } from '../engine';
+import {
+  StochasticRaceRunner,
+  comparatorPolicySpecs,
+  createStochasticRace,
+  generateStochasticScenario,
+  hashSeedInput,
+  rollFreshSeed,
+  runMultiSeedTrialAsync,
+} from '../engine/stochasticLab';
+import type {
+  LabPolicySpec,
+  MultiSeedTrialResult,
+  StochasticScenario,
+  StochasticTier,
+  TrialComparator,
+} from '../engine/stochasticLab';
 
 export type DemoMode = 'replay' | 'sandbox';
 export type ObserverView = 'true' | 'believed';
@@ -198,6 +214,22 @@ function resizeOutageNodes(nodes: readonly boolean[], n: number): boolean[] {
     out[i] = nodes[i] === true;
   }
   return out;
+}
+
+function labLeftLabel(comparator: TrialComparator): string {
+  switch (comparator) {
+    case 'rpq':
+      return 'RPQ';
+    case 'v22c_trust_off':
+      return 'V2.2c Trust-OFF';
+    case 'scrambled_v22c':
+      return 'V2.2c Scrambled Weights';
+    case 'v22c_m1':
+      return 'V2.2c (M=1)';
+    case 'fixed_c2':
+    default:
+      return 'Fixed-C2';
+  }
 }
 
 export const SANDBOX_PRESETS: readonly SandboxPreset[] = [
@@ -771,7 +803,7 @@ export interface SandboxSnapshotExt extends SandboxTickSnapshot {
  * ignored.
  */
 export function stepRaceWithProbe(
-  runner: ShadowRaceRunner,
+  runner: { stepOneTick(): ShadowRaceSnapshot },
   _probe: ShadowNetV2Engine | null,
   _rightSpec: RacePolicySpec,
 ): { race: ShadowRaceSnapshot; probeOut: StepOutput | null } {
@@ -1133,6 +1165,30 @@ function makeInitialSandboxSnapshot(
   };
 }
 
+export interface LabSlice {
+  active: boolean;
+  setActive: (v: boolean) => void;
+  tier: StochasticTier;
+  setTier: (tier: StochasticTier) => void;
+  seed: number;
+  seedInput: string;
+  setSeedInput: (v: string) => void;
+  applySeedInput: () => void;
+  scenario: StochasticScenario;
+  comparator: TrialComparator;
+  setComparator: (comparator: TrialComparator) => void;
+  count: number;
+  setCount: (n: number) => void;
+  trial: MultiSeedTrialResult | null;
+  trialRunning: boolean;
+  trialDone: number;
+  runTrial: () => Promise<void>;
+  loadSeed: (seed: number) => void;
+  newRandomSeed: () => void;
+  advancedOpen: boolean;
+  setAdvancedOpen: (v: boolean) => void;
+}
+
 export interface SimulationController {
   status: 'loading' | 'ready' | 'error';
   errorMessage: string | null;
@@ -1204,6 +1260,7 @@ export interface SimulationController {
     presetList: readonly SandboxPreset[];
     activePreset: SandboxPreset;
   };
+  lab: LabSlice;
 }
 
 export function useSimulationController(): SimulationController {
@@ -1255,6 +1312,23 @@ export function useSimulationController(): SimulationController {
   const [sandboxSnapshot, setSandboxSnapshot] = useState<StageSnapshot | null>(null);
   const [sandboxHistory, setSandboxHistory] = useState<TelemetryPoint[]>([]);
 
+  const [labActive, setLabActiveState] = useState(false);
+  const [labTier, setLabTierState] = useState<StochasticTier>('dynamic');
+  const [labSeedValue, setLabSeedValueState] = useState<number>(() => rollFreshSeed());
+  const [labSeedInput, setLabSeedInputState] = useState('');
+  const [labComparator, setLabComparatorState] = useState<TrialComparator>('fixed_c2');
+  const [labCount, setLabCountState] = useState(10);
+  const [labTrial, setLabTrialState] = useState<MultiSeedTrialResult | null>(null);
+  const [labTrialRunning, setLabTrialRunningState] = useState(false);
+  const [labTrialDone, setLabTrialDoneState] = useState(0);
+  const [labAdvancedOpen, setLabAdvancedOpenState] = useState(false);
+  const [legacyRebuildNonce, setLegacyRebuildNonce] = useState(0);
+
+  const labScenario = useMemo<StochasticScenario>(
+    () => generateStochasticScenario(labTier, labSeedValue, 192),
+    [labTier, labSeedValue],
+  );
+
   const weightsRef = useRef<ShadowNetWeightsJSON | null>(null);
   const bundlesCacheRef = useRef<Map<string, ReplayBundle>>(new Map());
   const liveCacheRef = useRef<Map<string, Map<number, LiveDecisionResult>>>(new Map());
@@ -1271,6 +1345,26 @@ export function useSimulationController(): SimulationController {
   const historyRef = useRef<TelemetryPoint[]>([]);
   const bundleSwitchTokenRef = useRef(0);
   const sandboxAccRef = useRef(0);
+  const labActiveRef = useRef(false);
+  const labTierRef = useRef<StochasticTier>('dynamic');
+  const labSeedRef = useRef<number>(labSeedValue);
+  const labComparatorRef = useRef<TrialComparator>('fixed_c2');
+  const labCountRef = useRef(10);
+  const labExplicitSeedRef = useRef(false);
+  const labRunnerRef = useRef<StochasticRaceRunner | null>(null);
+  const labLeftSpecRef = useRef<LabPolicySpec>({ policy: 'fixed_c2', label: 'Fixed-C2' });
+  const labRightSpecRef = useRef<LabPolicySpec>({
+    policy: 'v22c_cm64',
+    label: 'V2.2c (M=64)',
+    trustRegionOn: true,
+    knockoutMode: 'full',
+  });
+  const labTrustRef = useRef(true);
+  const labKnockoutRef = useRef<KnockoutMode>('full');
+  const labFaultsRef = useRef<FaultInjectionState>(makeDefaultFaults(16));
+  const labTrialRunningRef = useRef(false);
+  const trustRegionRef = useRef(true);
+  const knockoutRef = useRef<KnockoutMode>('full');
 
   useEffect(() => {
     modeRef.current = mode;
@@ -1435,6 +1529,83 @@ export function useSimulationController(): SimulationController {
     return { leftLabel, rightLabel };
   }, [activePreset, trustRegionOn, presetId]);
 
+  const buildLabRunner = useCallback(
+    (
+      scenario: StochasticScenario,
+      comparator: TrialComparator,
+      w: ShadowNetWeightsJSON,
+      faults: FaultInjectionState,
+    ): void => {
+      const specs = comparatorPolicySpecs(comparator, w, scenario.seed);
+      const leftSpec: LabPolicySpec = { ...specs.left };
+      let rightSpec: LabPolicySpec = { ...specs.right };
+      const faultArg: Partial<FaultInjectionState> = {
+        outageNodes: [...faults.outageNodes],
+        outageStormActive: faults.outageStormActive,
+        deratingFactor: faults.deratingFactor,
+        backlogBurstActive: faults.backlogBurstActive,
+      };
+      const wantsOverride =
+        labTrustRef.current !== (rightSpec.trustRegionOn ?? true) ||
+        labKnockoutRef.current !== (rightSpec.knockoutMode ?? 'full');
+      let runner: StochasticRaceRunner;
+      if (wantsOverride) {
+        rightSpec = {
+          ...rightSpec,
+          trustRegionOn: labTrustRef.current,
+          knockoutMode: labKnockoutRef.current,
+        };
+        runner = new StochasticRaceRunner(
+          leftSpec,
+          rightSpec,
+          scenario,
+          leftSpec.weights ?? w,
+          rightSpec.weights ?? w,
+          faultArg,
+        );
+      } else {
+        runner = createStochasticRace(scenario, comparator, w, faultArg);
+      }
+      labRunnerRef.current = runner;
+      labLeftSpecRef.current = leftSpec;
+      labRightSpecRef.current = rightSpec;
+      labFaultsRef.current = cloneFaults({
+        outageNodes: resizeOutageNodes(faults.outageNodes, scenario.N),
+        outageStormActive: faults.outageStormActive,
+        deratingFactor: faults.deratingFactor,
+        backlogBurstActive: faults.backlogBurstActive,
+      });
+      historyRef.current = [];
+      setSandboxHistory([]);
+      sandboxAccRef.current = 0;
+      const leftIsAI = leftSpec.policy === 'v22c_cm64' || leftSpec.policy === 'v22c_m1';
+      const rightIsAI = rightSpec.policy === 'v22c_cm64' || rightSpec.policy === 'v22c_m1';
+      const isM1 = rightSpec.policy === 'v22c_m1';
+      setSandboxSnapshot(
+        makeInitialSandboxSnapshot(
+          scenario.N,
+          scenario.cond,
+          scenario.bCap,
+          leftSpec.label ?? labLeftLabel(comparator),
+          rightSpec.label ?? 'V2.2c (M=64)',
+          leftIsAI,
+          rightIsAI,
+          isM1 ? 1 : 64,
+          isM1 ? 1 : 64,
+          rightSpec.trustRegionOn ?? true,
+        ),
+      );
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (!labActive || !weights) {
+      return;
+    }
+    buildLabRunner(labScenario, labComparator, weights, makeDefaultFaults(labScenario.N));
+  }, [labActive, labScenario, labComparator, weights, buildLabRunner]);
+
   useEffect(() => {
     if (!weights) {
       return;
@@ -1470,6 +1641,9 @@ export function useSimulationController(): SimulationController {
     runnerRef.current = runner;
     leftSpecRef.current = leftSpec;
     rightSpecRef.current = rightSpec;
+    if (labActiveRef.current) {
+      return;
+    }
     const rightIsAI =
       rightSpec.policy === 'v22c_cm64' || rightSpec.policy === 'v22c_m1';
     historyRef.current = [];
@@ -1501,15 +1675,21 @@ export function useSimulationController(): SimulationController {
     trustRegionOn,
     knockoutMode,
     seed,
+    legacyRebuildNonce,
   ]);
 
   const advanceSandboxTicks = useCallback((count: number): void => {
-    const runner = runnerRef.current;
+    const labRunner = labActiveRef.current ? labRunnerRef.current : null;
+    const runner = labRunner ?? runnerRef.current;
     if (!runner || count < 1) {
       return;
     }
-    const rightSpec = rightSpecRef.current;
-    const leftSpec = leftSpecRef.current;
+    const rightSpec: RacePolicySpec = labRunner
+      ? (labRightSpecRef.current as unknown as RacePolicySpec)
+      : rightSpecRef.current;
+    const leftSpec: RacePolicySpec = labRunner
+      ? (labLeftSpecRef.current as unknown as RacePolicySpec)
+      : leftSpecRef.current;
     let lastStage: StageSnapshot | null = null;
     for (let stepIdx = 0; stepIdx < count; stepIdx += 1) {
       const { race, probeOut } = stepRaceWithProbe(runner, null, rightSpec);
@@ -1523,7 +1703,9 @@ export function useSimulationController(): SimulationController {
       const decisionPulse =
         race.tick < 0 ? 0 : Math.floor(race.tick / mRb) + 1;
       lastStage = snapshotToStage(race, {
-        leftLabel: leftSpec.label ?? leftSpec.policy,
+        leftLabel: labRunner
+          ? (leftSpec.label ?? labLeftLabel(labComparatorRef.current))
+          : (leftSpec.label ?? leftSpec.policy),
         rightLabel: rightSpec.label ?? rightSpec.policy,
         leftIsAI:
           leftSpec.policy === 'v22c_cm64' || leftSpec.policy === 'v22c_m1',
@@ -1769,6 +1951,30 @@ export function useSimulationController(): SimulationController {
   }, []);
 
   const applyLiveFaults = useCallback((partial: Partial<FaultInjectionState>) => {
+    if (labActiveRef.current && labRunnerRef.current) {
+      const labMerged: FaultInjectionState = {
+        outageNodes: resizeOutageNodes(
+          partial.outageNodes ?? labFaultsRef.current.outageNodes,
+          labFaultsRef.current.outageNodes.length,
+        ),
+        outageStormActive:
+          partial.outageStormActive ?? labFaultsRef.current.outageStormActive,
+        deratingFactor:
+          partial.deratingFactor !== undefined
+            ? clampNum(partial.deratingFactor, 0.55, 1.0)
+            : labFaultsRef.current.deratingFactor,
+        backlogBurstActive:
+          partial.backlogBurstActive ?? labFaultsRef.current.backlogBurstActive,
+      };
+      labFaultsRef.current = cloneFaults(labMerged);
+      labRunnerRef.current.setFaults({
+        outageNodes: [...labMerged.outageNodes],
+        outageStormActive: labMerged.outageStormActive,
+        deratingFactor: labMerged.deratingFactor,
+        backlogBurstActive: labMerged.backlogBurstActive,
+      });
+      return;
+    }
     const runner = runnerRef.current;
     const merged: FaultInjectionState = {
       outageNodes: resizeOutageNodes(
@@ -1805,6 +2011,8 @@ export function useSimulationController(): SimulationController {
     setTelemetryNoiseG14(preset.telemetryNoiseG14);
     setTrustRegionOnState(preset.right.trustRegionOn ?? true);
     setKnockoutModeState(preset.right.knockoutMode ?? 'full');
+    trustRegionRef.current = preset.right.trustRegionOn ?? true;
+    knockoutRef.current = preset.right.knockoutMode ?? 'full';
     setOutageNodesState(resizeOutageNodes(preset.faults.outageNodes, preset.N));
     setOutageStormState(preset.faults.outageStormActive);
     setBacklogBurstState(preset.faults.backlogBurstActive);
@@ -1856,15 +2064,57 @@ export function useSimulationController(): SimulationController {
     },
     [applyLiveFaults],
   );
-  const setTrustRegionOn = useCallback((value: boolean) => {
-    setTrustRegionOnState(value);
-  }, []);
-  const setKnockoutMode = useCallback((value: KnockoutMode) => {
-    setKnockoutModeState(value);
-  }, []);
+  const setTrustRegionOn = useCallback(
+    (value: boolean) => {
+      setTrustRegionOnState(value);
+      trustRegionRef.current = value;
+      labTrustRef.current = value;
+      if (labActiveRef.current && weightsRef.current) {
+        const scenarioNow = generateStochasticScenario(labTierRef.current, labSeedRef.current, 192);
+        buildLabRunner(
+          scenarioNow,
+          labComparatorRef.current,
+          weightsRef.current,
+          cloneFaults(labFaultsRef.current),
+        );
+      }
+    },
+    [buildLabRunner],
+  );
+  const setKnockoutMode = useCallback(
+    (value: KnockoutMode) => {
+      setKnockoutModeState(value);
+      knockoutRef.current = value;
+      labKnockoutRef.current = value;
+      if (labActiveRef.current && weightsRef.current) {
+        const scenarioNow = generateStochasticScenario(labTierRef.current, labSeedRef.current, 192);
+        buildLabRunner(
+          scenarioNow,
+          labComparatorRef.current,
+          weightsRef.current,
+          cloneFaults(labFaultsRef.current),
+        );
+      }
+    },
+    [buildLabRunner],
+  );
 
   const toggleNodeOutage = useCallback(
     (nodeIndex: number) => {
+      if (labActiveRef.current && labRunnerRef.current) {
+        const labLength = labFaultsRef.current.outageNodes.length;
+        if (nodeIndex < 0 || nodeIndex >= labLength) {
+          return;
+        }
+        const nextLabNodes = [...labFaultsRef.current.outageNodes];
+        nextLabNodes[nodeIndex] = !nextLabNodes[nodeIndex];
+        labFaultsRef.current = {
+          ...cloneFaults(labFaultsRef.current),
+          outageNodes: nextLabNodes,
+        };
+        labRunnerRef.current.setFaults({ outageNodes: [...nextLabNodes] });
+        return;
+      }
       const runner = runnerRef.current;
       const length = faultsRef.current.outageNodes.length;
       if (nodeIndex < 0 || nodeIndex >= length) {
@@ -1891,7 +2141,8 @@ export function useSimulationController(): SimulationController {
 
   const jumpToNextDecisionTick = useCallback(() => {
     setPlayingState(false);
-    const runner = runnerRef.current;
+    const activeRef = labActiveRef.current ? labRunnerRef : runnerRef;
+    const runner = activeRef.current;
     if (!runner) {
       return;
     }
@@ -1902,12 +2153,27 @@ export function useSimulationController(): SimulationController {
     } while (
       runner.tick % 64 !== 0 &&
       guard < 256 &&
-      runnerRef.current === runner
+      activeRef.current === runner &&
+      labActiveRef.current === (activeRef === labRunnerRef)
     );
   }, [advanceSandboxTicks]);
 
   const resetSandbox = useCallback(() => {
     setPlayingState(false);
+    if (labActiveRef.current) {
+      const w = weightsRef.current;
+      if (!w) {
+        return;
+      }
+      const scenarioNow = generateStochasticScenario(labTierRef.current, labSeedRef.current, 192);
+      buildLabRunner(
+        scenarioNow,
+        labComparatorRef.current,
+        w,
+        makeDefaultFaults(scenarioNow.N),
+      );
+      return;
+    }
     const runner = runnerRef.current;
     const w = weightsRef.current;
     if (!runner || !w) {
@@ -1978,6 +2244,7 @@ export function useSimulationController(): SimulationController {
     baseRho,
     telemetryNoiseG14,
     seed,
+    buildLabRunner,
   ]);
 
   const reset = useCallback(() => {
@@ -1989,6 +2256,115 @@ export function useSimulationController(): SimulationController {
       resetSandbox();
     }
   }, [resetSandbox]);
+
+  const setLabActive = useCallback((value: boolean) => {
+    if (value) {
+      labTrustRef.current = trustRegionRef.current;
+      labKnockoutRef.current = knockoutRef.current;
+      if (!labActiveRef.current && !labExplicitSeedRef.current) {
+        const freshSeed = rollFreshSeed();
+        labSeedRef.current = freshSeed;
+        setLabSeedValueState(freshSeed);
+        setLabSeedInputState(String(freshSeed));
+        setLabTrialState(null);
+        setLabTrialDoneState(0);
+      }
+      labActiveRef.current = true;
+      setLabActiveState(true);
+    } else {
+      const wasActive = labActiveRef.current;
+      labActiveRef.current = false;
+      setLabActiveState(false);
+      if (wasActive) {
+        setLegacyRebuildNonce((nonce) => nonce + 1);
+      }
+    }
+  }, []);
+
+  const setLabTier = useCallback((tier: StochasticTier) => {
+    labTierRef.current = tier;
+    setLabTierState(tier);
+    setLabTrialState(null);
+    setLabTrialDoneState(0);
+  }, []);
+
+  const setLabComparator = useCallback((comparator: TrialComparator) => {
+    labComparatorRef.current = comparator;
+    setLabComparatorState(comparator);
+    setLabTrialState(null);
+    setLabTrialDoneState(0);
+  }, []);
+
+  const setLabCount = useCallback((n: number) => {
+    const clamped = Number.isFinite(n) ? Math.min(50, Math.max(1, Math.round(n))) : 10;
+    labCountRef.current = clamped;
+    setLabCountState(clamped);
+  }, []);
+
+  const applySeedInput = useCallback(() => {
+    const trimmed = labSeedInput.trim();
+    if (trimmed === '') {
+      return;
+    }
+    const numeric = /^-?\d+$/.test(trimmed) ? Number(trimmed) : Number.NaN;
+    const resolved = Number.isFinite(numeric) ? numeric >>> 0 : hashSeedInput(trimmed);
+    labSeedRef.current = resolved;
+    labExplicitSeedRef.current = true;
+    setLabSeedValueState(resolved);
+    setLabSeedInputState(String(resolved));
+    setLabTrialState(null);
+    setLabTrialDoneState(0);
+  }, [labSeedInput]);
+
+  const loadSeed = useCallback((chosenSeed: number) => {
+    const resolved = chosenSeed >>> 0;
+    labSeedRef.current = resolved;
+    labExplicitSeedRef.current = true;
+    setLabSeedValueState(resolved);
+    setLabSeedInputState(String(resolved));
+  }, []);
+
+  const newRandomSeed = useCallback(() => {
+    const freshSeed = rollFreshSeed();
+    labSeedRef.current = freshSeed;
+    labExplicitSeedRef.current = true;
+    setLabSeedValueState(freshSeed);
+    setLabSeedInputState(String(freshSeed));
+    setLabTrialState(null);
+    setLabTrialDoneState(0);
+  }, []);
+
+  const runTrial = useCallback(async (): Promise<void> => {
+    if (labTrialRunningRef.current) {
+      return;
+    }
+    const w = weightsRef.current;
+    if (!w) {
+      return;
+    }
+    labTrialRunningRef.current = true;
+    setLabTrialRunningState(true);
+    setLabTrialDoneState(0);
+    try {
+      const result = await runMultiSeedTrialAsync({
+        tier: labTierRef.current,
+        seedStart: labSeedRef.current,
+        count: labCountRef.current,
+        ticks: 192,
+        comparator: labComparatorRef.current,
+        weights: w,
+        onProgress: (done: number) => {
+          setLabTrialDoneState(done);
+        },
+      });
+      setLabTrialState(result);
+    } catch {
+      // A failed run leaves the prior panel state untouched.
+    } finally {
+      labTrialRunningRef.current = false;
+      setLabTrialRunningState(false);
+    }
+  }, []);
 
   const replaySnapshot = useMemo<StageSnapshot | null>(() => {
     if (!bundle) {
@@ -2086,6 +2462,29 @@ export function useSimulationController(): SimulationController {
       rightLabel: sandboxLabels.rightLabel,
       presetList: SANDBOX_PRESETS,
       activePreset,
+    },
+    lab: {
+      active: labActive,
+      setActive: setLabActive,
+      tier: labTier,
+      setTier: setLabTier,
+      seed: labSeedValue,
+      seedInput: labSeedInput,
+      setSeedInput: setLabSeedInputState,
+      applySeedInput,
+      scenario: labScenario,
+      comparator: labComparator,
+      setComparator: setLabComparator,
+      count: labCount,
+      setCount: setLabCount,
+      trial: labTrial,
+      trialRunning: labTrialRunning,
+      trialDone: labTrialDone,
+      runTrial,
+      loadSeed,
+      newRandomSeed,
+      advancedOpen: labAdvancedOpen,
+      setAdvancedOpen: setLabAdvancedOpenState,
     },
   };
   return controller;

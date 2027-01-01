@@ -2,8 +2,8 @@
   "schema": "v2_web_demo_phase3_verification_receipt",
   "version": "1.0",
   "task": "WebDemo-P3-ArbitrationStageUI",
-  "date_utc": "2026-12-30T00:06:58.338Z",
-  "wall_s": 0.7311456999999999,
+  "date_utc": "2027-01-01T01:13:51.326Z",
+  "wall_s": 1.0774412,
   "overall_pass": true,
   "defects": [],
   "inputs_sha256": {
@@ -11,7 +11,7 @@
     "web_demo/src/engine/rpq.ts": "7dbcb9ef2543c77573c551151ca3ce678efbe9dcc643097452991d782a4558e8",
     "web_demo/src/engine/shadowNetV2.ts": "89a8ec9ed260d39c332ba2f1525a209da4e0915512426175d92fcdc08f89bae1",
     "web_demo/src/engine/replayTypes.ts": "77a07f69b4864828b1cba6971a145ea7154ac3f4fa913ccca47832e9339844b7",
-    "web_demo/src/engine/sandboxEnv.ts": "5bc4a8dd316c558c417c26defb35ee0e83416ff83fcbb20dfe4f266b6f760958",
+    "web_demo/src/engine/sandboxEnv.ts": "1eb93c311c255ac7edeb01468f2161cae215f92a308355f79b87d72e7dcf1a57",
     "web_demo/src/engine/shadowRace.ts": "682c2a3cd848828d2c73387891893c8ff0f76dc3aaff262c712c07460e84edcf",
     "web_demo/src/engine/index.ts": "5af9772679a6253b0d6347520dde1eca28a9dcdaeb23b5d3a9d3d0d33d5a4c84",
     "web_demo/public/models/v22c_pilot_best.json": "55c14de853931c7cbb604121ff8d4378d18e14ca843ad298062237ba75e11c7a",
@@ -31,8 +31,8 @@
     "authorized_sandbox_v202": {
       "path": "web_demo/src/engine/sandboxEnv.ts",
       "historical_snapshot_sha256": "f9eaa6ec7a6ba041f3805337d25fb5a4b321ea4c4ec631320c4726ab7d6d7969",
-      "disk_sha256": "5bc4a8dd316c558c417c26defb35ee0e83416ff83fcbb20dfe4f266b6f760958",
-      "disk_bytes": 61969,
+      "disk_sha256": "1eb93c311c255ac7edeb01468f2161cae215f92a308355f79b87d72e7dcf1a57",
+      "disk_bytes": 67071,
       "matches_historical_snapshot": false,
       "classification": "authorized_sandbox_v202"
     }
@@ -49,7 +49,7 @@
     "temp_cleanup_ok": true
   },
   "locked_token_scan": {
-    "files_scanned": 23,
+    "files_scanned": 25,
     "hits": [],
     "excluded_word_test_occurrences": [
       {
@@ -75,6 +75,12 @@
         "token": "word:test",
         "kind": "required_badge_copy",
         "context": "badge: '4-Phase Stress Test · Honest Trade-off',"
+      },
+      {
+        "file": "src/hooks/useSimulationController.ts",
+        "token": "word:test",
+        "kind": "regex_method_call",
+        "context": "nst numeric = /^-?\\d+$/.test(trimmed) ? Number(trimm"
       },
       {
         "file": "src/i18n/translations.ts",
@@ -331,21 +337,21 @@
     "index_html_exists": true,
     "model_sha_ok": true,
     "traces_ok": true,
-    "js_raw_bytes": 447609,
-    "js_gzip_bytes": 128693,
-    "css_raw_bytes": 42769,
+    "js_raw_bytes": 484618,
+    "js_gzip_bytes": 140095,
+    "css_raw_bytes": 40193,
     "js_raw_budget_bytes": 512000,
     "js_gzip_budget_bytes": 163840,
     "assets": [
       {
-        "file": "assets/index-CjXBnrSH.js",
-        "bytes": 447609,
-        "gzip_bytes": 128693
+        "file": "assets/index-BmPV7naY.js",
+        "bytes": 484618,
+        "gzip_bytes": 140095
       },
       {
-        "file": "assets/index-DGwsy3NE.css",
-        "bytes": 42769,
-        "gzip_bytes": 8158
+        "file": "assets/index-Dfe8inYt.css",
+        "bytes": 40193,
+        "gzip_bytes": 7890
       }
     ],
     "no_external_cdn": true,
